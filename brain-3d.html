@@ -101,7 +101,15 @@ li{margin:4px 0}
 }
 @media (max-width:600px){#legend{display:none}#tools{gap:4px;left:8px;right:8px}.chip{font-size:12px;min-height:30px;padding:2px 9px}#bottom{left:8px;right:8px;gap:6px}.box{padding:3px 5px;gap:2px}.box b{display:none}.box button{padding:2px 7px;min-height:30px}#sl{width:84px}h1{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#full{display:none}
+.embed body{overflow:hidden}
+.embed #app{display:block;height:100%}
+.embed header,.embed aside,.embed #legend,.embed #tools{display:none}
+.embed #stage{height:100%;min-height:0}
+.embed .box b{display:none}
+.embed #full{display:block;position:absolute;top:10px;right:12px;padding:6px 12px;border-radius:999px;background:rgba(19,27,30,.86);border:1px solid var(--line);color:var(--ink);font-size:13px;text-decoration:none}
 </style>
+<script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
 <body>
 <div id="app">
@@ -119,6 +127,7 @@ li{margin:4px 0}
     <div id="tip"></div>
     <div id="load">正在生成大脑模型…</div>
     <div id="tools"></div>
+    <a id="full" href="#" target="_blank" rel="noopener">完整图谱 ↗</a>
     <div id="bottom">
       <div class="box" id="views"><b>视角</b></div>
       <div class="box" id="slice"><b>剖面</b><input type="range" id="sl" min="0" max="100" value="50" aria-label="剖面位置"></div>
@@ -827,7 +836,8 @@ window.MD = (function () {
     const out = ['---', 'aliases: [' + aliases.map(q).join(', ') + ']', '英文名: ' + q(d.en), '分组: ' + d.g];
     if (d.kind) out.push('纤维成分: ' + d.kind);
     out.push('图谱链接: ' + q(url), 'tags: [神经病学, 神经解剖/' + d.g + ']', '---', '',
-      '# ' + d.zh, '', `*${d.en}* · [在 3D 图谱中查看](${url})`, '',
+      '# ' + d.zh, '', `<iframe src="${ATLAS}?embed=1#${id}" width="100%" height="480" style="border:0;border-radius:12px"></iframe>`, '',
+      `*${d.en}* · [在浏览器中打开完整图谱](${url})`, '',
       '## ' + T[0], L(d.loc), '', '## ' + T[1], L(d.fn), '', '## ' + T[2], L(d.nerve ? d.nuc : d.blood), '',
       '## ' + (d.vessel ? '闭塞或病变表现' : '损伤表现'), ...d.lesion.map(x => '- ' + L(x)), '',
       '## 相关疾病', L(d.dz), '', '> [!tip] 记忆要点', '> ' + L(d.tip));
@@ -868,7 +878,7 @@ window.MD = (function () {
   const files = () => Object.keys(S).map(id => ({ path: path(id) + '.md', text: note(id) }))
     .concat([{ path: DIR + '/' + CASE_NOTE + '.md', text: cases() }, { path: OVERVIEW + '.md', text: index() }]);
   const obsidianUrl = id => 'obsidian://open?vault=' + VAULT + '&file=' + encodeURIComponent(path(id));
-  return { note, cases, index, files, name, path, obsidianUrl, CN_ORDER, DIR, setQualified: s => { qualified = s; } };
+  return { note, cases, index, files, name, path, obsidianUrl, CN_ORDER, DIR, OVERVIEW, setQualified: s => { qualified = s; } };
 })();
 
 </script>
@@ -1276,8 +1286,9 @@ window.APP = (function () {
   const S = window.S, BR = window.BR, $ = s => document.querySelector(s);
   const st = { mode: 'anat', sel: null, side: '', hideName: false, xray: false, labels: true, slice: 'none', sliceV: 50,
     layers: { hemiL: true, hemiR: true, cb: true, stem: true, deep: true, vent: true, vessel: false, visual: false, cn: false } };
-  try { const sv = JSON.parse(localStorage.getItem('brain3d') || '{}'); if (sv.layers) Object.assign(st.layers, sv.layers); if (sv.mode) st.mode = sv.mode; } catch (e) { }
-  const save = () => { try { localStorage.setItem('brain3d', JSON.stringify({ layers: st.layers, mode: st.mode })); } catch (e) { } };
+  const EMBED = document.documentElement.classList.contains('embed');   // 笔记内嵌模式：不读写保存的图层
+  if (!EMBED) try { const sv = JSON.parse(localStorage.getItem('brain3d') || '{}'); if (sv.layers) Object.assign(st.layers, sv.layers); if (sv.mode) st.mode = sv.mode; } catch (e) { }
+  const save = () => { if (EMBED) return; try { localStorage.setItem('brain3d', JSON.stringify({ layers: st.layers, mode: st.mode })); } catch (e) { } };
   const api = { st, onSelect: null, onLayers: null, onMode: null };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1689,6 +1700,7 @@ window.APP = (function () {
   let ready = false;
   A.onSelect = (id, o) => {
     info(id, o); $$('#gl .it').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+    $('#full').href = location.pathname + (id ? '#' + id : '');
     if (ready && id && !st.hideName && location.hash.slice(1) !== id) { try { location.replace('#' + id); } catch (er) { } }
   };
   const hashId = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (er) { return ''; } };

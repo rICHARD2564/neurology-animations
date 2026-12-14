@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 脑结构图谱</title>
+<meta name="claude:search" content="一个可旋转、可剖切的 3D 大脑模型，用于学习神经解剖和神经病学定位诊断。可按脑叶、皮层功能区或动脉供血区着色，显示基底节、丘脑、脑干、小脑、脑室、Willis 环、12 对脑神经和视觉通路；点击任意结构查看位置、功能、血供、损伤表现与记忆要点，可复制为 Markdown 笔记或跳转到 Obsidian，并用病例题练习病灶定位。深色医学影像风格，类似 3D 解剖图谱或交互式脑图谱。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1315;--pan:#131b1e;--pan2:#1a2428;--line:#27363c;--ink:#e9eff1;--mut:#9fb2b8;--acc:#ff5a5f;--tis:#e8b4a8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:6px 12px;min-height:36px}
+button:hover{border-color:#3f545c}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto minmax(0,1fr);height:100%}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--pan)}
+h1{font-size:22px;line-height:1.1;margin:0;font-weight:700;letter-spacing:.02em}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:4px;letter-spacing:0}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.seg button{border:0;background:none;border-radius:7px;padding:6px 14px}
+.seg button.on{background:var(--acc);color:#fff;font-weight:500}
+#modes{margin-left:auto}
+#stage{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1b272b 0%,var(--bg) 70%)}
+#c{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px;pointer-events:none}
+#tools{position:absolute;left:12px;right:12px;top:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+#tools>*{pointer-events:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;min-height:34px;font-size:13px;background:rgba(19,27,30,.82);backdrop-filter:blur(6px)}
+.chip[aria-pressed=false]{color:var(--mut);opacity:.75}
+.chip[aria-pressed=true]{border-color:#4e666e}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c,#888)}
+#bottom{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;pointer-events:none}
+#bottom>*{pointer-events:auto}
+.box{background:rgba(19,27,30,.86);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.box b{font-weight:500;font-size:12px;color:var(--mut);padding:0 4px}
+.box button{min-height:32px;padding:4px 10px;font-size:13px;border-color:transparent;background:none}
+.box button.on{background:var(--pan2);border-color:#4e666e}
+#sl{width:130px;accent-color:var(--acc)}
+#legend{margin-left:auto;max-width:520px;justify-content:flex-end}
+#legend button{display:inline-flex;align-items:center;gap:6px}
+#legend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#labels span{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.2;padding:2px 7px;border-radius:6px;background:rgba(10,15,17,.72);color:#f1f5f6;white-space:nowrap}
+#labels span.sel{font-size:14px;font-weight:700;background:var(--acc);color:#fff;z-index:2}
+#tip{position:absolute;pointer-events:none;padding:4px 9px;border-radius:6px;background:#000c;font-size:13px;display:none;white-space:nowrap}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--pan)}
+#tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line)}
+#tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--mut)}
+#tabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:500}
+.pane{display:none;overflow-y:auto;padding:16px;flex:1;min-height:0}
+.pane.on{display:block}
+.hd{display:flex;gap:12px;align-items:flex-start}
+.hd i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:9px;background:var(--c)}
+h2{font-size:24px;line-height:1.2;margin:0}
+.en{margin:2px 0 0;color:var(--mut);font-size:14px}
+.grp{display:inline-block;margin:10px 0 4px;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--pan2);color:var(--mut)}
+dl{margin:10px 0 0}
+dt{font-size:12px;color:var(--mut);margin-top:12px}
+dd{margin:2px 0 0}
+h3{font-size:14px;margin:18px 0 6px;color:var(--tis)}
+ul{margin:0;padding-left:1.2em}
+li{margin:4px 0}
+.tip{margin:18px 0 0;padding:10px 12px;border-radius:10px;background:#2a1c1d;border:1px solid #5a2f31}
+.tip b{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts .pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.acts a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--pan2);color:var(--ink);text-decoration:none}
+.acts a:hover{border-color:#3f545c}
+.acts a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.empty{color:var(--mut)}
+.empty h2{color:var(--ink);font-size:20px;margin-bottom:8px}
+#q{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.gl{margin-top:14px}
+.gl h4{margin:0 0 4px;font-size:12px;color:var(--mut);font-weight:500}
+.it{display:flex;width:100%;text-align:left;align-items:center;gap:10px;border:0;border-radius:8px;background:none;padding:6px 8px;min-height:40px}
+.it:hover,.it.on{background:var(--pan2)}
+.it i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.it span{flex:1}
+.it small{color:var(--mut);font-size:12px}
+.qk{display:flex;gap:6px;margin-bottom:14px}
+.qk button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.score{color:var(--mut);font-size:13px;margin-bottom:10px}
+.qt{font-size:17px;line-height:1.65;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;padding:10px 12px;min-height:44px}
+.opts button.ok{background:#173a2a;border-color:#3fbf7f}
+.opts button.no{background:#3a1b1c;border-color:var(--acc)}
+.why{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--pan2)}
+@media (max-width:860px){
+  body{overflow:auto}
+  #app{display:block;height:auto}
+  #stage{height:66vh;min-height:420px}
+  aside{border-left:0;border-top:1px solid var(--line)}
+  .pane{overflow:visible}
+  #legend{margin-left:0}
+}
+@media (max-width:600px){#legend{display:none}#tools{gap:4px;left:8px;right:8px}.chip{font-size:12px;min-height:30px;padding:2px 9px}#bottom{left:8px;right:8px;gap:6px}.box{padding:3px 5px;gap:2px}.box b{display:none}.box button{padding:2px 7px;min-height:30px}#sl{width:84px}h1{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#full{display:none}
+.embed body{overflow:hidden}
+.embed #app{display:block;height:100%}
+.embed header,.embed aside,.embed #legend,.embed #tools{display:none}
+.embed #stage{height:100%;min-height:0}
+.embed .box b{display:none}
+.embed #full{display:block;position:absolute;top:10px;right:12px;padding:6px 12px;border-radius:999px;background:rgba(19,27,30,.86);border:1px solid var(--line);color:var(--ink);font-size:13px;text-decoration:none}
+</style>
+<script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>3D 脑结构图谱<small>拖动旋转 · 滚轮或双指缩放 · 点击结构查看临床要点</small></h1>
+    <div class="seg" id="modes" role="tablist" aria-label="着色方式">
+      <button data-m="anat" class="on">脑叶分区</button>
+      <button data-m="func">功能分区</button>
+      <button data-m="vasc">血供分区</button>
+    </div>
+  </header>
+  <section id="stage">
+    <canvas id="c" tabindex="0" aria-label="可旋转的三维大脑模型"></canvas>
+    <div id="labels"></div>
+    <div id="tip"></div>
+    <div id="load">正在生成大脑模型…</div>
+    <div id="tools"></div>
+    <a id="full" href="#" target="_blank" rel="noopener">完整图谱 ↗</a>
+    <div id="bottom">
+      <div class="box" id="views"><b>视角</b></div>
+      <div class="box" id="slice"><b>剖面</b><input type="range" id="sl" min="0" max="100" value="50" aria-label="剖面位置"></div>
+      <div class="box" id="legend"></div>
+    </div>
+  </section>
+  <aside>
+    <nav id="tabs">
+      <button data-t="info" class="on">结构详情</button>
+      <button data-t="list">结构目录</button>
+      <button data-t="quiz">病例测验</button>
+    </nav>
+    <div class="pane on" id="info"><div class="empty"><h2>点击模型上的任意结构</h2><p>也可以在“结构目录”中搜索。选中深部结构时，外层皮质会自动变得透明。</p></div></div>
+    <div class="pane" id="list">
+      <input id="q" type="search" placeholder="搜索结构、疾病或体征，如“偏盲”" autocomplete="off">
+      <div id="gl"></div>
+    </div>
+    <div class="pane" id="quiz">
+      <div class="qk"><button data-k="case" class="on">病例定位</button><button data-k="id">认结构</button></div>
+      <div class="score" id="score"></div>
+      <div id="qbox"></div>
+    </div>
+  </aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>if(!window.THREE){document.getElementById("load").textContent="3D 引擎加载失败，请检查网络后刷新页面。"}</script>
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
+<script src="md.js"></script>
+<script src="brain.js"></script>
+<script src="parts.js"></script>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

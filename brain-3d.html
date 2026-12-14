@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 脑结构图谱</title>
+<meta name="claude:search" content="一个可旋转、可剖切的 3D 大脑模型，用于学习神经解剖和神经病学定位诊断。可按脑叶、皮层功能区或动脉供血区着色，显示基底节、丘脑、脑干、小脑、脑室、Willis 环、12 对脑神经和视觉通路；点击任意结构查看位置、功能、血供、损伤表现与记忆要点，可复制为 Markdown 笔记或跳转到 Obsidian，并用病例题练习病灶定位。深色医学影像风格，类似 3D 解剖图谱或交互式脑图谱。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1315;--pan:#131b1e;--pan2:#1a2428;--line:#27363c;--ink:#e9eff1;--mut:#9fb2b8;--acc:#ff5a5f;--tis:#e8b4a8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:6px 12px;min-height:36px}
+button:hover{border-color:#3f545c}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto minmax(0,1fr);height:100%}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--pan)}
+h1{font-size:22px;line-height:1.1;margin:0;font-weight:700;letter-spacing:.02em}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:4px;letter-spacing:0}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg);padding:4px;border-radius:10px;border:1px solid var(--line)}
+.seg button{border:0;background:none;border-radius:7px;padding:6px 14px}
+.seg button.on{background:var(--acc);color:#fff;font-weight:500}
+#modes{margin-left:auto}
+#stage{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1b272b 0%,var(--bg) 70%)}
+#c{display:block;width:100%;height:100%;touch-action:none;outline:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px;pointer-events:none}
+#tools{position:absolute;left:12px;right:12px;top:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+#tools>*{pointer-events:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;min-height:34px;font-size:13px;background:rgba(19,27,30,.82);backdrop-filter:blur(6px)}
+.chip[aria-pressed=false]{color:var(--mut);opacity:.75}
+.chip[aria-pressed=true]{border-color:#4e666e}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c,#888)}
+#bottom{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;pointer-events:none}
+#bottom>*{pointer-events:auto}
+.box{background:rgba(19,27,30,.86);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.box b{font-weight:500;font-size:12px;color:var(--mut);padding:0 4px}
+.box button{min-height:32px;padding:4px 10px;font-size:13px;border-color:transparent;background:none}
+.box button.on{background:var(--pan2);border-color:#4e666e}
+#sl{width:130px;accent-color:var(--acc)}
+#legend{margin-left:auto;max-width:520px;justify-content:flex-end}
+#legend button{display:inline-flex;align-items:center;gap:6px}
+#legend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#labels span{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.2;padding:2px 7px;border-radius:6px;background:rgba(10,15,17,.72);color:#f1f5f6;white-space:nowrap}
+#labels span.sel{font-size:14px;font-weight:700;background:var(--acc);color:#fff;z-index:2}
+#tip{position:absolute;pointer-events:none;padding:4px 9px;border-radius:6px;background:#000c;font-size:13px;display:none;white-space:nowrap}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--pan)}
+#tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line)}
+#tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--mut)}
+#tabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:500}
+.pane{display:none;overflow-y:auto;padding:16px;flex:1;min-height:0}
+.pane.on{display:block}
+.hd{display:flex;gap:12px;align-items:flex-start}
+.hd i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:9px;background:var(--c)}
+h2{font-size:24px;line-height:1.2;margin:0}
+.en{margin:2px 0 0;color:var(--mut);font-size:14px}
+.grp{display:inline-block;margin:10px 0 4px;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--pan2);color:var(--mut)}
+dl{margin:10px 0 0}
+dt{font-size:12px;color:var(--mut);margin-top:12px}
+dd{margin:2px 0 0}
+h3{font-size:14px;margin:18px 0 6px;color:var(--tis)}
+ul{margin:0;padding-left:1.2em}
+li{margin:4px 0}
+.tip{margin:18px 0 0;padding:10px 12px;border-radius:10px;background:#2a1c1d;border:1px solid #5a2f31}
+.tip b{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts .pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.acts a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--pan2);color:var(--ink);text-decoration:none}
+.acts a:hover{border-color:#3f545c}
+.acts a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.empty{color:var(--mut)}
+.empty h2{color:var(--ink);font-size:20px;margin-bottom:8px}
+#q{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.gl{margin-top:14px}
+.gl h4{margin:0 0 4px;font-size:12px;color:var(--mut);font-weight:500}
+.it{display:flex;width:100%;text-align:left;align-items:center;gap:10px;border:0;border-radius:8px;background:none;padding:6px 8px;min-height:40px}
+.it:hover,.it.on{background:var(--pan2)}
+.it i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.it span{flex:1}
+.it small{color:var(--mut);font-size:12px}
+.qk{display:flex;gap:6px;margin-bottom:14px}
+.qk button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.score{color:var(--mut);font-size:13px;margin-bottom:10px}
+.qt{font-size:17px;line-height:1.65;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;padding:10px 12px;min-height:44px}
+.opts button.ok{background:#173a2a;border-color:#3fbf7f}
+.opts button.no{background:#3a1b1c;border-color:var(--acc)}
+.why{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--pan2)}
+@media (max-width:860px){
+  body{overflow:auto}
+  #app{display:block;height:auto}
+  #stage{height:66vh;min-height:420px}
+  aside{border-left:0;border-top:1px solid var(--line)}
+  .pane{overflow:visible}
+  #legend{margin-left:0}
+}
+@media (max-width:600px){#legend{display:none}#tools{gap:4px;left:8px;right:8px}.chip{font-size:12px;min-height:30px;padding:2px 9px}#bottom{left:8px;right:8px;gap:6px}.box{padding:3px 5px;gap:2px}.box b{display:none}.box button{padding:2px 7px;min-height:30px}#sl{width:84px}h1{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>3D 脑结构图谱<small>拖动旋转 · 滚轮或双指缩放 · 点击结构查看临床要点</small></h1>
+    <div class="seg" id="modes" role="tablist" aria-label="着色方式">
+      <button data-m="anat" class="on">脑叶分区</button>
+      <button data-m="func">功能分区</button>
+      <button data-m="vasc">血供分区</button>
+    </div>
+  </header>
+  <section id="stage">
+    <canvas id="c" tabindex="0" aria-label="可旋转的三维大脑模型"></canvas>
+    <div id="labels"></div>
+    <div id="tip"></div>
+    <div id="load">正在生成大脑模型…</div>
+    <div id="tools"></div>
+    <div id="bottom">
+      <div class="box" id="views"><b>视角</b></div>
+      <div class="box" id="slice"><b>剖面</b><input type="range" id="sl" min="0" max="100" value="50" aria-label="剖面位置"></div>
+      <div class="box" id="legend"></div>
+    </div>
+  </section>
+  <aside>
+    <nav id="tabs">
+      <button data-t="info" class="on">结构详情</button>
+      <button data-t="list">结构目录</button>
+      <button data-t="quiz">病例测验</button>
+    </nav>
+    <div class="pane on" id="info"><div class="empty"><h2>点击模型上的任意结构</h2><p>也可以在“结构目录”中搜索。选中深部结构时，外层皮质会自动变得透明。</p></div></div>
+    <div class="pane" id="list">
+      <input id="q" type="search" placeholder="搜索结构、疾病或体征，如“偏盲”" autocomplete="off">
+      <div id="gl"></div>
+    </div>
+    <div class="pane" id="quiz">
+      <div class="qk"><button data-k="case" class="on">病例定位</button><button data-k="id">认结构</button></div>
+      <div class="score" id="score"></div>
+      <div id="qbox"></div>
+    </div>
+  </aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>if(!window.THREE){document.getElementById("load").textContent="3D 引擎加载失败，请检查网络后刷新页面。"}</script>
+<script>
+// 结构知识库（一）：脑叶、皮层功能区、三大动脉供血区
+window.S = window.S || {};
+Object.assign(window.S, {
+  frontal: { zh: '额叶', en: 'Frontal lobe', g: '脑叶', c: '#f2a65a',
+    loc: '中央沟以前、外侧沟以上，约占大脑半球的前 1/3。',
+    fn: '随意运动（中央前回）、运动计划、随意眼球运动、语言表达（优势半球额下回）、执行功能、人格与社会行为、排尿的随意控制。',
+    blood: '外侧面主要由大脑中动脉（MCA）供血；内侧面及上缘由大脑前动脉（ACA）供血。',
+    lesion: ['对侧中枢性偏瘫（中央前回）', '运动性失语（优势半球 Broca 区）', '双眼向病灶侧凝视（额叶眼区破坏性病灶）', '人格改变：淡漠或去抑制，执行功能障碍', '强握、吸吮等原始反射重现', '尿失禁（内侧额叶 / 旁中央小叶）'],
+    dz: '额颞叶痴呆、额叶胶质瘤、ACA / MCA 梗死、额叶挫裂伤',
+    tip: '额叶损伤可概括为“运动、语言、性格”三方面的问题。' },
+
+  parietal: { zh: '顶叶', en: 'Parietal lobe', g: '脑叶', c: '#5fb3d9',
+    loc: '中央沟之后、顶枕沟之前、外侧沟以上。',
+    fn: '躯体感觉（中央后回）、多感觉整合、空间定向与注意、体象；优势半球参与读写与计算。',
+    blood: '外侧面为 MCA；内侧面（楔前叶）为 ACA；后部与 PCA 供血区交界。',
+    lesion: ['对侧皮层性感觉障碍：实体觉、两点辨别觉、图形觉减退', '优势侧（多为左）：Gerstmann 综合征——失写、失算、手指失认、左右失定向', '非优势侧（多为右）：对侧偏侧忽略、穿衣失用、疾病失认', '对侧下象限盲（顶叶视辐射）', '观念运动性失用（优势侧）'],
+    dz: 'MCA 上 / 下干梗死、顶叶肿瘤、皮质基底节变性',
+    tip: '右顶叶看“忽略”，左顶叶看 Gerstmann。' },
+
+  temporal: { zh: '颞叶', en: 'Temporal lobe', g: '脑叶', c: '#9ed36a',
+    loc: '外侧沟以下，前端为颞极，后方与枕叶相续。',
+    fn: '听觉（颞横回）、语言理解（优势侧颞上回后部）、记忆（内侧颞叶 / 海马）、情绪、物体与面孔识别（腹侧颞叶）。',
+    blood: '外侧面为 MCA 下干；底面及内侧面为 PCA；前内侧部分来自脉络膜前动脉。',
+    lesion: ['感觉性失语（优势侧颞上回后部）', '对侧上象限盲（视辐射 Meyer 环）', '记忆障碍（双侧内侧颞叶受损时最明显）', '颞叶癫痫：幻嗅、似曾相识感、口咽自动症', '皮质性聋（双侧颞横回受损，少见）'],
+    dz: '颞叶内侧硬化、单纯疱疹病毒性脑炎、阿尔茨海默病（早期内侧颞叶萎缩）',
+    tip: '发热 + 精神行为异常 + 癫痫，影像示颞叶内侧病变：首先想到 HSV 脑炎。' },
+
+  occipital: { zh: '枕叶', en: 'Occipital lobe', g: '脑叶', c: '#c98bdb',
+    loc: '大脑半球后部。内侧面以顶枕沟为界，外侧面以顶枕切迹与枕前切迹的连线为界。',
+    fn: '视觉信息处理：初级视觉皮层（距状沟两侧）与视觉联合皮层。',
+    blood: '主要为大脑后动脉（PCA）；枕极的黄斑代表区常有 MCA 双重供血。',
+    lesion: ['对侧同向性偏盲，常伴黄斑回避', '双侧受损：皮质盲，可伴 Anton 综合征（否认失明）', '简单视幻觉（闪光、光点）', '视觉失认'],
+    dz: 'PCA 梗死、后部可逆性脑病综合征（PRES）、枕叶癫痫',
+    tip: '偏盲伴黄斑回避，想到枕叶或 PCA 病变。' },
+
+  limbic: { zh: '边缘叶（扣带回、海马旁回）', en: 'Limbic lobe', g: '脑叶', c: '#f07c9a',
+    loc: '大脑半球内侧面环绕胼胝体和脑干上端的环形皮质，包括扣带回、海马旁回和钩。',
+    fn: '情绪、动机、记忆（Papez 环路）、自主神经调节、疼痛的情感成分。',
+    blood: '扣带回主要由 ACA 供血；海马旁回由 PCA 供血。',
+    lesion: ['双侧前扣带回：淡漠、无动性缄默', '海马旁回 / 内嗅皮质：近记忆障碍', '情绪与行为异常'],
+    dz: '自身免疫性边缘叶脑炎（抗 NMDAR、抗 LGI1 等）、阿尔茨海默病、颞叶内侧癫痫',
+    tip: 'Papez 环路：海马 → 穹窿 → 乳头体 → 丘脑前核 → 扣带回 → 海马旁回 → 海马。' },
+
+  insula: { zh: '岛叶', en: 'Insula', g: '脑叶', c: '#f4d35e',
+    loc: '外侧沟深部，被额、顶、颞叶的岛盖覆盖；向内依次为最外囊、屏状核、外囊和壳核。',
+    fn: '内感受（心跳、内脏感觉）、味觉、自主神经调节、情绪与共情、言语运动计划。',
+    blood: 'MCA 的 M2 段岛叶分支。',
+    lesion: ['味觉障碍', '自主神经功能紊乱、心律失常（右侧岛叶梗死更常见）', '言语失用（左侧）', '早期 MCA 梗死的 CT 征象：“岛带征”消失'],
+    dz: 'MCA 梗死、岛叶胶质瘤、岛叶癫痫',
+    tip: '早期 MCA 梗死 CT 三征：岛带征消失、豆状核轮廓模糊、脑沟变浅。' },
+
+  // ---------- 皮层功能区 ----------
+  m1: { zh: '中央前回（初级运动皮层）', en: 'Primary motor cortex · BA4', g: '功能区', c: '#ff6b5e',
+    loc: '中央沟前方的中央前回，向内侧面延续为旁中央小叶前部。',
+    fn: '发出皮质脊髓束和皮质核束，支配对侧随意运动。呈“倒置小人”排列：下肢在顶端和内侧面，面部在外下方。',
+    blood: '外侧面（面、手区）为 MCA；内侧面（下肢区）为 ACA。',
+    lesion: ['对侧上运动神经元瘫：肌张力高、腱反射亢进、病理征阳性（急性期可呈弛缓）', '外侧部受损：对侧面、上肢瘫重于下肢', '中枢性面瘫：仅对侧下部面肌受累，额纹保留', '局灶运动性癫痫，可呈 Jackson 扩散'],
+    dz: '卒中、肿瘤、Jackson 癫痫、肌萎缩侧索硬化（上运动神经元受累）',
+    tip: '中枢性面瘫只累及对侧下半面部，因为额肌接受双侧皮质支配。' },
+
+  s1: { zh: '中央后回（初级躯体感觉皮层）', en: 'Primary somatosensory cortex · BA3/1/2', g: '功能区', c: '#4ea8ff',
+    loc: '中央沟后方的中央后回。',
+    fn: '接受丘脑腹后核投射，对对侧躯体感觉进行精细定位；同样呈倒置小人分布。',
+    blood: '外侧面为 MCA，内侧面（下肢区）为 ACA。',
+    lesion: ['对侧偏身感觉障碍，以复合感觉（实体觉、两点辨别觉、定位觉）受损为主', '感觉性局灶癫痫：发作性麻木、针刺感'],
+    dz: 'MCA 上干梗死、顶叶肿瘤',
+    tip: '痛温觉在丘脑已能粗略感知，因此皮层病变时痛觉常只轻度减退。' },
+
+  para: { zh: '旁中央小叶', en: 'Paracentral lobule', g: '功能区', c: '#ff9f6b',
+    loc: '大脑半球内侧面，是中央前、后回在内侧面的延续。',
+    fn: '对侧下肢的运动与感觉；参与排尿、排便的随意控制。',
+    blood: '大脑前动脉（ACA）。',
+    lesion: ['对侧下肢瘫痪及感觉障碍，上肢相对保留', '双侧受损（如矢状窦旁脑膜瘤）：双下肢痉挛性瘫 + 尿失禁，易误诊为脊髓病变'],
+    dz: '矢状窦旁 / 大脑镰脑膜瘤、ACA 梗死、上矢状窦血栓形成',
+    tip: '双下肢瘫不一定是脊髓病，要想到旁中央小叶。' },
+
+  sma: { zh: '辅助运动区', en: 'Supplementary motor area', g: '功能区', c: '#ffbe76',
+    loc: '额上回内侧面，旁中央小叶前方。',
+    fn: '运动启动、序列运动计划与双手协调；参与言语启动。',
+    blood: '大脑前动脉（ACA）。',
+    lesion: ['对侧运动启动困难、少动（SMA 综合征，多为暂时性）', '优势侧：经皮质运动性失语——自发言语少，但复述保留', '合并胼胝体受累：异己手综合征'],
+    dz: 'ACA 梗死、额叶内侧肿瘤术后',
+    tip: '术后 SMA 综合征常在数周内明显恢复，不要误判为永久性偏瘫。' },
+
+  fef: { zh: '额叶眼区', en: 'Frontal eye field · BA8', g: '功能区', c: '#ffd86b',
+    loc: '额中回后部，中央前回前方。',
+    fn: '控制双眼向对侧的随意性扫视运动。',
+    blood: '大脑中动脉（MCA）。',
+    lesion: ['破坏性病灶：双眼向病灶侧凝视', '刺激性病灶（癫痫发作）：双眼向病灶对侧偏斜'],
+    dz: 'MCA 梗死、额叶癫痫',
+    tip: '大脑半球病灶“眼看病灶”；脑桥病灶“眼看偏瘫侧”。' },
+
+  pfc: { zh: '前额叶皮层（背外侧）', en: 'Dorsolateral prefrontal cortex', g: '功能区', c: '#d9a86c',
+    loc: '额叶运动区前方的大片联合皮质，以背外侧部为主。',
+    fn: '执行功能：计划、工作记忆、注意转换、抽象思维与判断。',
+    blood: 'ACA 与 MCA。',
+    lesion: ['执行功能障碍：计划、组织、转换困难', '淡漠、意志缺乏、反应迟钝', '言语或动作持续（perseveration）', '原始反射重现'],
+    dz: '额颞叶痴呆、额叶肿瘤、脑外伤',
+    tip: '背外侧受损偏“淡漠”，眶额受损偏“去抑制”。' },
+
+  ofc: { zh: '眶额皮层', en: 'Orbitofrontal cortex', g: '功能区', c: '#c08552',
+    loc: '额叶底面，位于眶顶之上，内侧邻嗅束。',
+    fn: '情绪与奖赏评估、社会行为调控、决策。',
+    blood: 'MCA 眶额支与 ACA 眶支。',
+    lesion: ['去抑制、冲动、社交行为不当', '人格改变（经典病例 Phineas Gage）', '嗅觉减退（嗅束受累）', 'Foster Kennedy 综合征：嗅沟脑膜瘤致同侧视神经萎缩 + 对侧视乳头水肿'],
+    dz: '脑外伤（对冲伤好发）、嗅沟脑膜瘤、行为变异型额颞叶痴呆',
+    tip: '额底与颞极是减速伤（对冲伤）最易受累的部位。' },
+
+  broca: { zh: 'Broca 区', en: "Broca's area · BA44/45", g: '功能区', c: '#ff4fa3',
+    loc: '优势半球（多为左侧）额下回后部：岛盖部与三角部。',
+    fn: '语言表达：言语运动计划与语法组织。',
+    blood: 'MCA 上干。',
+    lesion: ['运动性（Broca）失语：言语不流利、费力，电报式语言', '理解相对保留，复述差', '常伴对侧面部和上肢无力（邻近中央前回下部）', '患者多能意识到缺陷，易继发抑郁'],
+    dz: '左 MCA 上干梗死、额叶肿瘤',
+    tip: 'Broca 说不出、Wernicke 听不懂；复述差且不成比例时想到弓状束（传导性失语）。' },
+
+  wernicke: { zh: 'Wernicke 区', en: "Wernicke's area · BA22", g: '功能区', c: '#a66bff',
+    loc: '优势半球颞上回后部。',
+    fn: '语言理解：把听到的语音与词义联系起来。',
+    blood: 'MCA 下干。',
+    lesion: ['感觉性（Wernicke）失语：言语流利但内容空洞，大量错语、新语', '理解与复述均差', '缺乏自知力，通常无偏瘫', '可伴对侧上象限盲'],
+    dz: '左 MCA 下干梗死',
+    tip: '突发“说胡话”且无偏瘫的老人，可能被误认为谵妄或精神病。' },
+
+  a1: { zh: '初级听觉皮层（颞横回）', en: "Primary auditory cortex · Heschl's gyrus", g: '功能区', c: '#3fd0c9',
+    loc: '颞上回上面、深藏于外侧沟内的颞横回。',
+    fn: '接受内侧膝状体的听觉投射，按音频高低有序排列。',
+    blood: '大脑中动脉（MCA）。',
+    lesion: ['单侧受损：听力基本不受影响（听觉通路双侧投射）', '双侧受损：皮质性聋或听觉失认', '刺激性病灶：听幻觉（颞叶癫痫先兆）'],
+    dz: '双侧 MCA 下干梗死（少见）、颞叶癫痫',
+    tip: '听觉通路在脑干以上双侧投射，单侧病灶很少导致耳聋。' },
+
+  v1: { zh: '初级视觉皮层（距状沟）', en: 'Primary visual cortex · BA17', g: '功能区', c: '#c77dff',
+    loc: '枕叶内侧面距状沟上下两唇，延伸至枕极。',
+    fn: '接受视辐射传来的对侧视野信息：上唇 = 下方视野，下唇 = 上方视野，枕极 = 黄斑（中心视野）。',
+    blood: 'PCA 距状沟支；枕极常有 MCA 参与供血。',
+    lesion: ['对侧同向性偏盲，常伴黄斑回避', '上唇受损：对侧下象限盲；下唇受损：对侧上象限盲', '双侧受损：皮质盲，但瞳孔对光反射保留'],
+    dz: 'PCA 梗死、基底动脉尖综合征、枕叶出血',
+    tip: '皮质盲时瞳孔对光反射正常——反射弧不经过枕叶。' },
+
+  ipl: { zh: '顶下小叶（缘上回、角回）', en: 'Inferior parietal lobule', g: '功能区', c: '#6be08f',
+    loc: '顶内沟以下：缘上回环绕外侧沟末端，角回环绕颞上沟末端。',
+    fn: '多感觉整合；优势侧参与阅读、书写、计算和语言，非优势侧主导空间注意。',
+    blood: 'MCA 下干（角回支、顶后支）。',
+    lesion: ['左侧角回：Gerstmann 综合征（失写、失算、手指失认、左右失定向），失读伴失写', '右侧：对侧（左侧）偏侧忽略、疾病失认、结构性失用', '优势侧缘上回：传导性失语、观念运动性失用'],
+    dz: 'MCA 下干梗死、顶叶肿瘤',
+    tip: '画钟测验只画出右半边，提示右侧顶叶受损。' },
+
+  spl: { zh: '顶上小叶', en: 'Superior parietal lobule', g: '功能区', c: '#9ad1ff',
+    loc: '顶内沟以上、中央后回之后。',
+    fn: '视觉与运动整合，在空间中引导肢体运动；参与体象。',
+    blood: 'MCA 与 ACA 交界的分水岭区。',
+    lesion: ['视觉性共济失调：伸手取物不准', '双侧受损：Balint 综合征（同时失认、视觉性共济失调、眼球运动失用）', '对侧皮层感觉障碍'],
+    dz: '分水岭梗死、后部皮质萎缩（视觉变异型阿尔茨海默病）',
+    tip: 'Balint 综合征常见于双侧顶枕交界的分水岭梗死。' },
+
+  fusi: { zh: '梭状回（腹侧颞枕区）', en: 'Fusiform gyrus', g: '功能区', c: '#7bd8b0',
+    loc: '颞叶与枕叶的底面，位于海马旁回外侧。',
+    fn: '面孔识别（梭状回面孔区）、颜色知觉、视觉词形识别（左侧）。',
+    blood: '大脑后动脉（PCA）。',
+    lesion: ['面孔失认（多为右侧或双侧受损）', '中枢性全色盲', '纯失读（左侧，常合并胼胝体压部受累）'],
+    dz: 'PCA 梗死、后部皮质萎缩',
+    tip: '认不出熟人的脸却能凭声音认出 → 梭状回。' },
+
+  // ---------- 三大动脉供血区（同时对应血管模型） ----------
+  aca: { zh: '大脑前动脉（ACA）', en: 'Anterior cerebral artery', g: '脑血管', c: '#4cc9f0', vessel: true,
+    loc: '起自颈内动脉，两侧经前交通动脉相连，绕胼胝体膝部沿其上方向后走行。',
+    fn: '供血区：额、顶叶内侧面，旁中央小叶，半球上缘约 1–2 cm，胼胝体前 4/5；Heubner 回返动脉供应尾状核头和内囊前肢。',
+    blood: '颈内动脉；经前交通动脉与对侧形成侧支。',
+    lesion: ['对侧下肢瘫与感觉障碍为主，上肢轻，面部多不受累', '尿失禁', '双侧受损：淡漠、意志缺乏、无动性缄默', '优势侧：经皮质运动性失语', '胼胝体受累：异己手综合征'],
+    dz: 'ACA 梗死；前交通动脉瘤是蛛网膜下腔出血最常见的出血来源之一',
+    tip: '“腿重手轻”想 ACA，“面、手重于腿”想 MCA。' },
+
+  mca: { zh: '大脑中动脉（MCA）', en: 'Middle cerebral artery', g: '脑血管', c: '#ff7b54', vessel: true,
+    loc: '颈内动脉的直接延续：M1 段水平向外，M2 段在外侧沟内走行于岛叶表面，M3 / M4 段分布于半球外侧面。',
+    fn: '供血区：大脑半球外侧面大部（额、顶、颞叶）和岛叶；M1 段发出豆纹动脉供应基底节和内囊。',
+    blood: '颈内动脉；软脑膜侧支来自 ACA 和 PCA。',
+    lesion: ['对侧偏瘫和偏身感觉障碍，面部、上肢重于下肢', '优势半球失语：上干 → Broca，下干 → Wernicke，主干 → 完全性失语', '非优势半球：偏侧忽略、疾病失认', '对侧同向性偏盲', '双眼向病灶侧凝视', '主干闭塞可致恶性脑水肿和脑疝'],
+    dz: '心源性栓塞、大动脉粥样硬化；MCA 是缺血性卒中最常受累的血管',
+    tip: 'CT 上的“高密度 MCA 征”提示血管内血栓，应尽快评估取栓。' },
+
+  pca: { zh: '大脑后动脉（PCA）', en: 'Posterior cerebral artery', g: '脑血管', c: '#b388ff', vessel: true,
+    loc: '基底动脉的终末分支，绕中脑向后外侧走行，分布于枕叶和颞叶底面。',
+    fn: '供血区：枕叶、颞叶下内侧面（含海马）、胼胝体压部；近端穿支供应丘脑和中脑。',
+    blood: '基底动脉；经后交通动脉与颈内动脉相连。部分人为胚胎型 PCA，主要由颈内动脉经后交通动脉供血。',
+    lesion: ['对侧同向性偏盲伴黄斑回避', '优势侧合并胼胝体压部受累：失读不伴失写', '双侧海马受累：记忆障碍', '丘脑穿支受累：对侧偏身感觉障碍、丘脑痛', '中脑穿支受累：动眼神经麻痹（Weber 综合征）', '双侧闭塞：皮质盲、Anton 综合征'],
+    dz: '后循环栓塞、基底动脉尖综合征',
+    tip: '偏盲 + 偏身感觉障碍而无明显偏瘫，想到 PCA。' }
+});
+
+</script>
+<script>
+// 结构知识库（二）：其余脑血管、基底节与间脑、边缘系统
+window.S = window.S || {};
+Object.assign(window.S, {
+  ica: { zh: '颈内动脉（ICA）', en: 'Internal carotid artery', g: '脑血管', c: '#ff5a5f', vessel: true,
+    loc: '起自颈总动脉，经颈动脉管入颅，穿海绵窦，在视交叉外侧分为大脑前动脉和大脑中动脉。',
+    fn: '供血区：同侧大脑半球前 2/3（经 ACA、MCA）；眼动脉供应眼球；脉络膜前动脉供应内囊后肢下部、视束和海马前部。',
+    blood: '颈总动脉。',
+    lesion: ['眼动脉受累：同侧一过性黑矇', '同侧失明 + 对侧偏瘫（眼动脉与 MCA 同时受累）', 'MCA 和 / 或 ACA 供血区梗死', '颈动脉夹层：同侧 Horner 综合征 + 头颈部疼痛', '颈内动脉海绵窦瘘：搏动性突眼、结膜充血水肿、眼肌麻痹'],
+    dz: '颈动脉粥样硬化狭窄、颈动脉夹层、颈内动脉海绵窦瘘',
+    tip: '一过性单眼黑矇属于颈动脉系统 TIA，需尽快评估颈动脉狭窄。' },
+
+  acom: { zh: '前交通动脉', en: 'Anterior communicating artery', g: '脑血管', c: '#ff8fa3', vessel: true,
+    loc: '连接两侧大脑前动脉 A1 段，位于视交叉前上方。',
+    fn: 'Willis 环前部的侧支通道；发出穿支供应下丘脑前部、穹窿柱和基底前脑。',
+    blood: '两侧大脑前动脉。',
+    lesion: ['动脉瘤破裂：蛛网膜下腔出血（突发“一生中最剧烈的头痛”）', '基底前脑受累：遗忘、虚构、人格改变', '较大动脉瘤可压迫视交叉，引起视野缺损'],
+    dz: '颅内动脉瘤（前交通动脉是最常见部位之一）',
+    tip: '蛛网膜下腔出血后出现虚构 → 前交通动脉瘤累及基底前脑。' },
+
+  pcom: { zh: '后交通动脉', en: 'Posterior communicating artery', g: '脑血管', c: '#ff8fa3', vessel: true,
+    loc: '连接颈内动脉与大脑后动脉，位于动眼神经上方并与之伴行。',
+    fn: 'Willis 环中前、后循环之间的侧支通道；穿支供应丘脑和下丘脑的部分区域。',
+    blood: '颈内动脉与大脑后动脉。',
+    lesion: ['动脉瘤压迫动眼神经：同侧瞳孔散大、上睑下垂、眼球外下斜（瞳孔受累的动眼神经麻痹）', '动脉瘤破裂：蛛网膜下腔出血'],
+    dz: '后交通动脉瘤',
+    tip: '动眼神经麻痹伴瞳孔散大，在排除动脉瘤之前都按动脉瘤处理；糖尿病性动眼神经麻痹多瞳孔回避。' },
+
+  basilar: { zh: '基底动脉', en: 'Basilar artery', g: '脑血管', c: '#ff5a5f', vessel: true,
+    loc: '两侧椎动脉在脑桥延髓交界处汇合而成，沿脑桥腹侧正中上行，于脑桥中脑交界处分为两侧大脑后动脉。',
+    fn: '供血区：脑桥（旁正中支、短旋支），小脑（AICA、SCA），并经 PCA 供应中脑、丘脑和枕叶；迷路动脉供应内耳。',
+    blood: '双侧椎动脉。',
+    lesion: ['闭锁综合征（双侧脑桥腹侧）：四肢瘫、不能言语，意识清楚，仅保留眨眼与眼球垂直运动', '基底动脉尖综合征：意识障碍、眼球运动障碍、皮质盲、记忆障碍', '进行性意识障碍、四肢瘫、交叉性体征，可迅速致死'],
+    dz: '基底动脉血栓形成、椎-基底动脉延长扩张症',
+    tip: '头晕 + 构音障碍 + 复视 + 交叉体征，要警惕基底动脉闭塞，需紧急血管评估。' },
+
+  vert: { zh: '椎动脉', en: 'Vertebral artery', g: '脑血管', c: '#ff5a5f', vessel: true,
+    loc: '起自锁骨下动脉，穿行 C6–C1 横突孔，经枕骨大孔入颅，沿延髓腹外侧上行，汇合成基底动脉。',
+    fn: '供血区：延髓、小脑下部（经 PICA）、上段脊髓（脊髓前、后动脉）。',
+    blood: '锁骨下动脉。',
+    lesion: ['延髓背外侧综合征（Wallenberg）：常由椎动脉或 PICA 闭塞引起', '延髓内侧综合征：同侧舌肌瘫 + 对侧偏瘫 + 对侧深感觉障碍', '椎动脉夹层：枕颈部疼痛 + 后循环卒中', '锁骨下动脉盗血：患侧上肢活动后头晕'],
+    dz: '椎动脉夹层（颈部推拿、外伤）、椎动脉起始部狭窄',
+    tip: '年轻人颈部按摩后出现后颈痛和头晕，要警惕椎动脉夹层。' },
+
+  sca: { zh: '小脑上动脉（SCA）', en: 'Superior cerebellar artery', g: '脑血管', c: '#ff8a65', vessel: true,
+    loc: '起自基底动脉上端、大脑后动脉起点下方，绕中脑向后；动眼神经从 SCA 与 PCA 之间穿出。',
+    fn: '供血区：小脑上表面、小脑上脚、齿状核，以及中脑和脑桥上部背外侧。',
+    blood: '基底动脉。',
+    lesion: ['同侧肢体共济失调', '同侧 Horner 综合征', '对侧痛温觉减退（脊髓丘脑束）', '眩晕、构音障碍'],
+    dz: '小脑上动脉梗死；SCA 血管襻压迫三叉神经根是三叉神经痛的常见原因',
+    tip: '三叉神经痛的微血管减压术中，最常见的“责任血管”是 SCA。' },
+
+  aica: { zh: '小脑前下动脉（AICA）', en: 'Anterior inferior cerebellar artery', g: '脑血管', c: '#ff8a65', vessel: true,
+    loc: '起自基底动脉下段，走向小脑前下面，常发出迷路动脉。',
+    fn: '供血区：小脑前下部、小脑中脚、脑桥下部外侧及内耳。',
+    blood: '基底动脉。',
+    lesion: ['突发同侧耳聋、耳鸣（迷路动脉）', '眩晕、同侧共济失调', '同侧周围性面瘫、同侧面部感觉障碍', '同侧 Horner 综合征，对侧躯体痛温觉减退'],
+    dz: 'AICA 梗死（脑桥下部外侧综合征）',
+    tip: '突发眩晕伴急性听力下降，不要只当作耳石症，要想到 AICA 梗死。' },
+
+  pica: { zh: '小脑后下动脉（PICA）', en: 'Posterior inferior cerebellar artery', g: '脑血管', c: '#ff8a65', vessel: true,
+    loc: '椎动脉颅内段最大的分支，绕延髓向后至小脑下面。',
+    fn: '供血区：延髓背外侧、小脑下后部（含蚓部下部）。',
+    blood: '椎动脉。',
+    lesion: ['Wallenberg 综合征：同侧面部 + 对侧躯体痛温觉减退（交叉性感觉障碍）', '吞咽困难、声音嘶哑、呃逆（疑核）', '同侧 Horner 综合征', '同侧共济失调、眩晕、眼震', '孤立性小脑梗死可仅表现为眩晕'],
+    dz: '椎动脉或 PICA 闭塞、椎动脉夹层',
+    tip: '同侧面部 + 对侧躯体的交叉性感觉障碍，是延髓背外侧综合征的标志。' },
+
+  lsa: { zh: '豆纹动脉', en: 'Lenticulostriate arteries', g: '脑血管', c: '#ffb703', vessel: true,
+    loc: '由 MCA 的 M1 段近乎垂直向上发出的细小穿支，经前穿质入脑。',
+    fn: '供血区：壳核、苍白球外侧部、尾状核体部、内囊前肢上部及后肢。',
+    blood: '大脑中动脉 M1 段。',
+    lesion: ['腔隙性梗死：纯运动性偏瘫、纯感觉性卒中、共济失调性轻偏瘫、构音障碍-手笨拙综合征', '高血压性脑出血最常见部位（壳核出血）：对侧偏瘫、偏身感觉障碍、偏盲', '大量出血：双眼向病灶侧凝视、意识障碍'],
+    dz: '高血压小动脉硬化（脂质透明变性）、Charcot–Bouchard 微动脉瘤',
+    tip: '豆纹动脉被称为“出血动脉”，与长期高血压关系最密切。' },
+
+  // ---------- 基底节与间脑 ----------
+  caudate: { zh: '尾状核', en: 'Caudate nucleus', g: '基底节与间脑', c: '#8fb3ff',
+    loc: '呈 C 形弯曲：头部膨大，构成侧脑室前角外侧壁；体部沿侧脑室体部；尾部转入颞叶，止于杏仁核附近。',
+    fn: '与壳核合称纹状体，参与运动调控、认知、动机与学习（皮质-基底节-丘脑环路）。',
+    blood: 'Heubner 回返动脉（ACA）、豆纹动脉（MCA）、脉络膜前动脉。',
+    lesion: ['亨廷顿病：尾状核萎缩，侧脑室前角呈“蝴蝶状”扩大', '舞蹈样不自主运动', '认知下降、执行功能障碍、精神行为异常', '尾状核梗死：淡漠、意志缺乏'],
+    dz: '亨廷顿病（常染色体显性，HTT 基因 CAG 重复扩增）、小舞蹈病',
+    tip: '亨廷顿病 = 舞蹈 + 痴呆 + 精神症状 + 家族史。' },
+
+  putamen: { zh: '壳核', en: 'Putamen', g: '基底节与间脑', c: '#6f8cff',
+    loc: '内囊外侧，与苍白球合称豆状核；外侧隔外囊与屏状核相邻。',
+    fn: '纹状体的一部分，接受皮质和黑质多巴胺能投射，主要参与运动调控。',
+    blood: '豆纹动脉（MCA）。',
+    lesion: ['高血压性脑出血最好发部位：对侧偏瘫、偏身感觉障碍、偏盲（“三偏”）', '帕金森病的多巴胺缺失以壳核后部最明显', 'Wilson 病：豆状核铜沉积，震颤、肌张力障碍', '多系统萎缩：壳核外侧“裂隙征”'],
+    dz: '高血压性脑出血、Wilson 病、多系统萎缩',
+    tip: '壳核出血向内压迫内囊，于是出现“三偏”。' },
+
+  gp: { zh: '苍白球', en: 'Globus pallidus', g: '基底节与间脑', c: '#b9c8ff',
+    loc: '豆状核的内侧部，位于壳核与内囊之间。',
+    fn: '内侧部是基底节的主要输出核，通过抑制丘脑调节运动；外侧部属于间接通路。',
+    blood: '豆纹动脉、脉络膜前动脉。',
+    lesion: ['一氧化碳中毒：双侧苍白球对称性病灶', '肌张力障碍、帕金森综合征', '内侧苍白球（GPi）是脑深部电刺激的靶点之一', '泛酸激酶相关神经变性：MRI“虎眼征”'],
+    dz: '一氧化碳中毒、泛酸激酶相关神经变性、锰中毒',
+    tip: '双侧苍白球对称性病灶，先问有没有一氧化碳接触史。' },
+
+  ic: { zh: '内囊', en: 'Internal capsule', g: '基底节与间脑', c: '#f3efe6',
+    loc: '位于尾状核、丘脑（内侧）与豆状核（外侧）之间的白质；水平切面呈“><”形，分前肢、膝部和后肢。',
+    fn: '皮质与皮质下的投射纤维高度集中于此：膝部走行皮质核束，后肢走行皮质脊髓束和丘脑皮质感觉纤维，后肢最后部有视辐射和听辐射。',
+    blood: '豆纹动脉（MCA）、脉络膜前动脉（后肢下部）、Heubner 回返动脉（前肢）。',
+    lesion: ['“三偏”征：对侧偏瘫、偏身感觉障碍、同向性偏盲', '后肢腔隙梗死：纯运动性偏瘫，面、上肢、下肢同等受累', '膝部受累：对侧中枢性面舌瘫'],
+    dz: '腔隙性梗死、高血压性脑出血',
+    tip: '内囊纤维高度集中，很小的病灶就能造成面、上肢、下肢同等程度的偏瘫。' },
+
+  thalamus: { zh: '丘脑', en: 'Thalamus', g: '基底节与间脑', c: '#7fd1b9',
+    loc: '第三脑室两侧的卵圆形灰质团块，位于内囊后肢内侧，后端膨大为丘脑枕。',
+    fn: '感觉中继（VPL 传导躯体感觉，VPM 传导面部感觉）、运动环路中继（VA / VL）、视觉与听觉中继（外 / 内侧膝状体）、觉醒（板内核）、记忆（前核、背内侧核）。',
+    blood: 'PCA 与后交通动脉的穿支（丘脑膝状体动脉、丘脑穿通动脉）、脉络膜后动脉。Percheron 动脉闭塞可致双侧丘脑旁正中梗死。',
+    lesion: ['对侧偏身各种感觉障碍，深感觉常重于浅感觉', 'Dejerine–Roussy 综合征：对侧自发性剧痛、感觉过敏（丘脑痛）', '双侧旁正中梗死：嗜睡或昏迷、垂直凝视麻痹、记忆障碍', '丘脑出血：易破入脑室，双眼可向内下凝视'],
+    dz: '丘脑出血、丘脑梗死、致死性家族性失眠症',
+    tip: 'VPL 管躯体，VPM 管面部（M = Mouth）。' },
+
+  hypoth: { zh: '下丘脑', en: 'Hypothalamus', g: '基底节与间脑', c: '#ff8fb1',
+    loc: '第三脑室下部的侧壁和底；前为视交叉，后为乳头体，向下借漏斗连于垂体。',
+    fn: '内环境稳态中枢：体温、摄食饮水、昼夜节律（视交叉上核）、自主神经调节、内分泌（经垂体）、情绪行为。',
+    blood: 'Willis 环发出的穿支（前交通、后交通动脉等）。',
+    lesion: ['中枢性尿崩症：多尿、烦渴', '体温调节障碍：中枢性高热或低体温', '摄食异常：外侧区损伤致厌食，腹内侧核损伤致贪食、肥胖', '睡眠–觉醒障碍（发作性睡病与下丘脑分泌素缺乏有关）', 'Wernicke 脑病可累及乳头体'],
+    dz: '颅咽管瘤、下丘脑错构瘤（痴笑性癫痫）、Wernicke 脑病（维生素 B1 缺乏）',
+    tip: '儿童痴笑样发作 + 性早熟，想到下丘脑错构瘤。' },
+
+  pit: { zh: '垂体', en: 'Pituitary gland', g: '基底节与间脑', c: '#ff6f91',
+    loc: '位于蝶鞍垂体窝内，借漏斗（垂体柄）连于下丘脑；视交叉位于其正上方。',
+    fn: '前叶分泌 GH、PRL、ACTH、TSH、LH / FSH；后叶储存并释放下丘脑合成的抗利尿激素和催产素。',
+    blood: '垂体上、下动脉（来自颈内动脉）；垂体门脉系统。',
+    lesion: ['腺瘤向上压迫视交叉：双颞侧偏盲（常先累及颞上象限）', '功能性腺瘤：泌乳素瘤（闭经泌乳）、肢端肥大症、库欣病', '垂体卒中：突发剧烈头痛、视力下降、眼肌麻痹、意识障碍', '垂体功能减退；垂体柄受损可致尿崩症'],
+    dz: '垂体腺瘤、垂体卒中、Sheehan 综合征、颅咽管瘤',
+    tip: '双颞侧偏盲 + 内分泌异常 → 鞍区占位。' },
+
+  pineal: { zh: '松果体', en: 'Pineal gland', g: '基底节与间脑', c: '#ffd166',
+    loc: '第三脑室后上方，位于两侧上丘之间的浅凹内。',
+    fn: '分泌褪黑素，参与昼夜节律调节。',
+    blood: '脉络膜后内侧动脉（PCA 分支）。',
+    lesion: ['压迫顶盖前区：Parinaud 综合征——上视麻痹、瞳孔光-近反射分离、会聚-退缩性眼震', '压迫中脑导水管：梗阻性脑积水（头痛、呕吐、视乳头水肿）'],
+    dz: '生殖细胞瘤（松果体区最常见）、松果体母细胞瘤、松果体囊肿',
+    tip: '青少年男性 + 上视不能 + 脑积水 → 松果体区生殖细胞瘤。' },
+
+  // ---------- 边缘系统 ----------
+  hippo: { zh: '海马', en: 'Hippocampus', g: '边缘系统', c: '#ffcf56',
+    loc: '颞叶内侧，构成侧脑室下角底壁；前端膨大为海马头（邻杏仁核），后端经穹窿脚延续。',
+    fn: '陈述性（情景）记忆的形成与巩固、空间记忆与导航。',
+    blood: 'PCA 海马支、脉络膜前动脉。',
+    lesion: ['双侧受损：顺行性遗忘，无法形成新记忆（经典病例 H.M.）', '颞叶内侧硬化：难治性颞叶癫痫', 'CA1 区对缺氧、低血糖极其敏感', '短暂性全面遗忘'],
+    dz: '阿尔茨海默病（最早萎缩的部位之一）、颞叶内侧硬化、边缘叶脑炎、缺氧缺血性脑病',
+    tip: '记忆“存不进去”看海马；“取不出来 + 虚构”多见于 Korsakoff 综合征（乳头体、丘脑背内侧核）。' },
+
+  amyg: { zh: '杏仁核', en: 'Amygdala', g: '边缘系统', c: '#ff9e4f',
+    loc: '颞叶内侧前部，海马头的前上方、侧脑室下角尖端前方。',
+    fn: '情绪处理（尤其恐惧）、情绪记忆，以及对威胁的自主神经和内分泌反应。',
+    blood: '脉络膜前动脉，MCA 及 PCA 的颞支。',
+    lesion: ['Klüver–Bucy 综合征（双侧颞叶前内侧）：恐惧消失、口部探索行为、性行为亢进、视觉失认', '颞叶癫痫先兆：恐惧感、上腹部上升感', '对恐惧表情的识别障碍'],
+    dz: '颞叶癫痫、HSV 脑炎、Urbach–Wiethe 病',
+    tip: 'Klüver–Bucy 综合征可见于 HSV 脑炎后遗症。' },
+
+  fornix: { zh: '穹窿', en: 'Fornix', g: '边缘系统', c: '#f5e6a8',
+    loc: '起自海马伞，在丘脑后上方弓形向前，沿透明隔下缘走行，止于下丘脑乳头体。',
+    fn: '海马的主要传出纤维束，Papez 记忆环路的组成部分。',
+    blood: '胼胝体下动脉、前交通动脉穿支、脉络膜后动脉。',
+    lesion: ['双侧受损：顺行性遗忘', '第三脑室胶样囊肿或手术可损伤穹窿'],
+    dz: '第三脑室区肿瘤、胶样囊肿、外伤',
+    tip: '胶样囊肿阻塞室间孔可引起体位性头痛，甚至猝死。' }
+});
+
+</script>
+<script>
+// 结构知识库（三）：白质与脑室、脑干与小脑、视觉通路；以及病例定位题
+window.S = window.S || {};
+Object.assign(window.S, {
+  cc: { zh: '胼胝体', en: 'Corpus callosum', g: '白质与脑室', c: '#f4f1ea',
+    loc: '大脑纵裂底部连接两侧半球的最大连合纤维，矢状面呈弓形：嘴部、膝部、体部、压部。',
+    fn: '连接两侧大脑半球的对应皮层，传递感觉、运动与认知信息。',
+    blood: 'ACA（胼周动脉）供应前 4/5；PCA 供应压部。',
+    lesion: ['离断综合征：左手失用、左手失写、左手触物不能命名', '异己手综合征', '压部合并左枕叶受损：失读不伴失写', 'Marchiafava–Bignami 病（长期饮酒）：胼胝体脱髓鞘坏死'],
+    dz: '多发性硬化（垂直于胼胝体的“Dawson 手指征”）、胶质母细胞瘤或淋巴瘤（跨中线“蝴蝶状”生长）、胼胝体发育不全',
+    tip: '跨胼胝体呈蝴蝶状的肿瘤，首先考虑胶质母细胞瘤或原发性中枢神经系统淋巴瘤。' },
+
+  latv: { zh: '侧脑室', en: 'Lateral ventricles', g: '白质与脑室', c: '#4aa8ff',
+    loc: '两侧大脑半球内的 C 形腔隙：前角（额叶）、体部（顶叶）、三角区、后角（枕叶）、下角（颞叶）；经室间孔通第三脑室。',
+    fn: '脉络丛分泌脑脊液，每天约 500 mL，任一时刻总量约 150 mL。',
+    blood: '脉络丛由脉络膜前动脉（ICA）和脉络膜后动脉（PCA）供血。',
+    lesion: ['脑积水：头痛、呕吐、视乳头水肿；婴儿头围增大、前囟膨隆', '正常压力脑积水：步态障碍、认知下降、尿失禁三联征', '脑室周围白质病变：多发性硬化、脑小血管病'],
+    dz: '梗阻性 / 交通性脑积水、正常压力脑积水、脑室内出血、室管膜瘤、脉络丛乳头状瘤',
+    tip: '正常压力脑积水三联征：走不稳、尿不住、记不清。' },
+
+  v3: { zh: '第三脑室', en: 'Third ventricle', g: '白质与脑室', c: '#4aa8ff',
+    loc: '两侧丘脑和下丘脑之间的矢状位裂隙；前上方经室间孔通侧脑室，后下方经中脑导水管通第四脑室。',
+    fn: '脑脊液循环通道；室壁上的室周器（如终板血管器）参与渴觉和渗透压感知。',
+    blood: '脉络丛由脉络膜后内侧动脉供血。',
+    lesion: ['胶样囊肿阻塞室间孔：急性梗阻性脑积水、体位性头痛', '中脑导水管狭窄时第三脑室扩大', '周围的下丘脑、乳头体受累：Wernicke 脑病'],
+    dz: '胶样囊肿、颅咽管瘤、导水管狭窄',
+    tip: '第三脑室底造瘘术（ETV）是治疗导水管狭窄所致脑积水的常用方法。' },
+
+  v4: { zh: '第四脑室与中脑导水管', en: 'Fourth ventricle & aqueduct', g: '白质与脑室', c: '#4aa8ff',
+    loc: '脑桥、延髓背侧与小脑之间的菱形腔隙，底为菱形窝；上经中脑导水管通第三脑室，下经正中孔和两侧外侧孔通蛛网膜下腔。',
+    fn: '脑脊液由此离开脑室系统进入蛛网膜下腔；菱形窝深面有多组脑神经核。',
+    blood: '脉络丛由 PICA 分支供血。',
+    lesion: ['中脑导水管狭窄：侧脑室和第三脑室扩大，第四脑室大小正常', 'Dandy–Walker 畸形：第四脑室囊性扩张、小脑蚓部发育不良', '第四脑室肿瘤：梗阻性脑积水、顽固性呕吐、共济失调'],
+    dz: '髓母细胞瘤、室管膜瘤、Dandy–Walker 畸形、Chiari 畸形',
+    tip: '儿童后颅窝中线（蚓部 / 第四脑室）肿瘤，以髓母细胞瘤最常见。' },
+
+  // ---------- 脑干与小脑 ----------
+  midbrain: { zh: '中脑', en: 'Midbrain', g: '脑干与小脑', c: '#e0b48a',
+    loc: '脑干最上段，位于间脑与脑桥之间：腹侧为大脑脚，背侧为四叠体（上丘、下丘），中央有中脑导水管。',
+    fn: '动眼神经（III）、滑车神经（IV）核；红核、黑质；上丘参与视觉反射，下丘为听觉中继；皮质脊髓束经大脑脚下行；网状结构维持觉醒。',
+    blood: 'PCA 及基底动脉尖穿支、SCA。',
+    lesion: ['Weber 综合征（大脑脚）：同侧动眼神经麻痹 + 对侧偏瘫', 'Benedikt 综合征（红核）：同侧动眼神经麻痹 + 对侧不自主运动、震颤', 'Parinaud 综合征（背侧顶盖）：上视麻痹、光-近反射分离', '钩回疝压迫：同侧瞳孔散大、意识障碍'],
+    dz: '中脑梗死、松果体区肿瘤、钩回疝、进行性核上性麻痹（中脑萎缩，MRI“蜂鸟征”）',
+    tip: '进行性核上性麻痹：垂直凝视麻痹（以下视为主）+ 早期跌倒 + 蜂鸟征。' },
+
+  pons: { zh: '脑桥', en: 'Pons', g: '脑干与小脑', c: '#d4a073',
+    loc: '脑干中段：腹侧膨隆的基底部借小脑中脚与小脑相连，背侧构成第四脑室底的上半。',
+    fn: '三叉神经（V）、展神经（VI）、面神经（VII）、前庭蜗神经（VIII）相关核团；皮质脊髓束和皮质脑桥小脑纤维通过；脑桥旁正中网状结构（PPRF）控制水平凝视；参与呼吸调节。',
+    blood: '基底动脉旁正中支、短旋支，以及 AICA、SCA。',
+    lesion: ['闭锁综合征（双侧腹侧）', 'Millard–Gubler 综合征：同侧展神经 + 面神经麻痹 + 对侧偏瘫', 'Foville 综合征：同侧水平凝视麻痹 + 同侧面瘫 + 对侧偏瘫', '核间性眼肌麻痹（内侧纵束）：患侧眼内收不能，对侧眼外展伴眼震', '脑桥出血：针尖样瞳孔、四肢瘫、昏迷、中枢性高热'],
+    dz: '脑桥梗死、脑桥出血、渗透性脱髓鞘综合征（低钠纠正过快）、多发性硬化（年轻人双侧核间性眼肌麻痹）',
+    tip: '针尖样瞳孔 + 昏迷：想到脑桥出血或阿片类中毒。' },
+
+  medulla: { zh: '延髓', en: 'Medulla oblongata', g: '脑干与小脑', c: '#c98f63',
+    loc: '脑干最下段，下经枕骨大孔续于脊髓；腹侧有锥体和锥体交叉，外侧有橄榄。',
+    fn: '舌咽（IX）、迷走（X）、副（XI）、舌下（XII）神经核；锥体交叉；薄束核、楔束核与内侧丘系交叉；呼吸和心血管中枢；最后区（呕吐中枢）。',
+    blood: '椎动脉、PICA、脊髓前动脉。',
+    lesion: ['延髓背外侧综合征（Wallenberg）：眩晕、同侧面部 + 对侧躯体痛温觉丧失、同侧 Horner、吞咽困难、声嘶、同侧共济失调', '延髓内侧综合征（Dejerine）：同侧舌肌瘫（伸舌偏向患侧）+ 对侧偏瘫 + 对侧深感觉障碍', '真性球麻痹：吞咽困难、饮水呛咳、构音障碍、咽反射消失', '枕骨大孔疝：呼吸循环骤停'],
+    dz: '延髓梗死、运动神经元病（进行性延髓麻痹）、延髓空洞症、Chiari 畸形',
+    tip: '真性球麻痹咽反射消失、舌肌萎缩；假性球麻痹（双侧皮质核束）咽反射亢进、强哭强笑。' },
+
+  sn: { zh: '黑质', en: 'Substantia nigra', g: '脑干与小脑', c: '#8a7f9e',
+    loc: '中脑大脑脚与被盖之间的板状灰质，分为致密部（含黑色素的多巴胺能神经元）和网状部。',
+    fn: '致密部经黑质纹状体通路向纹状体输送多巴胺，调控运动启动；网状部是基底节的输出核之一。',
+    blood: 'PCA 和基底动脉尖穿支。',
+    lesion: ['致密部多巴胺能神经元丢失 → 帕金森病：静止性震颤、运动迟缓、肌强直、姿势平衡障碍', 'MRI 磁敏感加权像“燕尾征”消失', '多巴胺受体阻滞剂可致药源性帕金森综合征'],
+    dz: '帕金森病、路易体痴呆、多系统萎缩、MPTP 中毒',
+    tip: '出现运动症状时，黑质多巴胺能神经元通常已丢失过半，纹状体多巴胺减少约 80%。' },
+
+  rn: { zh: '红核', en: 'Red nucleus', g: '脑干与小脑', c: '#ff3b3b',
+    loc: '中脑上丘平面被盖内的卵圆形核团，动眼神经根丝从其内侧穿过。',
+    fn: '接受对侧小脑齿状核（经小脑上脚）和大脑皮质的纤维，发出红核脊髓束，参与运动协调；属 Guillain–Mollaret 三角的一部分。',
+    blood: 'PCA 和基底动脉尖穿支。',
+    lesion: ['Benedikt 综合征：同侧动眼神经麻痹 + 对侧不自主运动、意向性震颤', 'Claude 综合征：同侧动眼神经麻痹 + 对侧小脑性共济失调', 'Holmes 震颤：静止、姿势和意向时均出现的低频粗大震颤', '红核以下脑干受损：去大脑强直'],
+    dz: '中脑梗死或出血、多发性硬化',
+    tip: '齿状核—红核—下橄榄核构成 Guillain–Mollaret 三角，受损可出现腭肌阵挛。' },
+
+  cbh: { zh: '小脑半球', en: 'Cerebellar hemispheres', g: '脑干与小脑', c: '#e39a8f',
+    loc: '后颅窝内，位于脑桥和延髓背侧，借小脑上、中、下脚与脑干相连；深部有齿状核等小脑核。',
+    fn: '同侧肢体的运动协调、精细运动计划与运动学习；也参与认知与情感。',
+    blood: 'SCA（上面）、AICA（前下部）、PICA（后下部）。',
+    lesion: ['同侧肢体共济失调：指鼻、跟膝胫试验不准，辨距不良', '意向性震颤、轮替运动障碍', '眼球震颤；小脑性构音障碍（吟诗样、爆发性言语）', '肌张力减低', '大面积梗死或出血压迫第四脑室和脑干，可迅速恶化'],
+    dz: '小脑梗死或出血、多系统萎缩（小脑型）、脊髓小脑性共济失调、儿童毛细胞型星形细胞瘤',
+    tip: '小脑症状出现在病灶同侧（双重交叉）。' },
+
+  verm: { zh: '小脑蚓部', en: 'Cerebellar vermis', g: '脑干与小脑', c: '#d98880',
+    loc: '两侧小脑半球之间的中线部分，下部邻接第四脑室顶；包括绒球小结叶的小结。',
+    fn: '躯干平衡、姿势控制与步态；绒球小结叶参与前庭-眼动调节。',
+    blood: 'SCA（上蚓）、PICA（下蚓）。',
+    lesion: ['躯干共济失调：宽基步态、站立不稳，睁眼闭眼都不稳', '四肢共济失调可不明显', '眼震与前庭症状（绒球小结叶）'],
+    dz: '酒精性小脑变性（以上蚓前部为主）、髓母细胞瘤、Dandy–Walker 畸形',
+    tip: '走路像醉汉、手部指鼻却基本正常 → 想到小脑蚓部。' },
+
+  // ---------- 视觉通路 ----------
+  on: { zh: '视神经（CN II）', en: 'Optic nerve', g: '视觉通路', c: '#ffe066', num: 'II', kind: '感觉',
+    loc: '由视网膜神经节细胞轴突组成，经视神经管入颅，在鞍上与对侧视神经汇合成视交叉。',
+    fn: '传导同侧眼全部视野的信息；也是瞳孔对光反射的传入支。',
+    blood: '眼动脉分支（视网膜中央动脉、睫状后动脉）。',
+    lesion: ['同侧单眼视力下降或全盲', '相对性传入性瞳孔障碍（RAPD，Marcus Gunn 瞳孔）', '视神经炎：亚急性视力下降 + 眼球转动痛', '视乳头水肿早期视力常保留，表现为生理盲点扩大'],
+    dz: '视神经炎（多发性硬化、视神经脊髓炎谱系疾病）、缺血性视神经病变、巨细胞动脉炎、视神经胶质瘤',
+    tip: '视神经脊髓炎谱系疾病的视神经炎常双侧、程度重、可累及视交叉，需查 AQP4 抗体。' },
+
+  chiasm: { zh: '视交叉', en: 'Optic chiasm', g: '视觉通路', c: '#ffd43b',
+    loc: '位于鞍上池、垂体上方；前方为前交通动脉，后方为漏斗和下丘脑。',
+    fn: '来自双眼鼻侧视网膜（对应颞侧视野）的纤维在此交叉，颞侧视网膜纤维不交叉。',
+    blood: 'Willis 环穿支（ICA、ACA、前交通动脉）。',
+    lesion: ['中部受压：双颞侧偏盲', '自下方受压（垂体腺瘤）：先出现双颞上象限缺损', '自上方受压（颅咽管瘤）：先出现双颞下象限缺损', '外侧受压（颈内动脉瘤）：同侧鼻侧视野缺损'],
+    dz: '垂体腺瘤、颅咽管瘤、鞍结节脑膜瘤、颈内动脉瘤',
+    tip: '垂体瘤从下方压迫先损颞上象限，颅咽管瘤从上方压迫先损颞下象限。' },
+
+  ot: { zh: '视束', en: 'Optic tract', g: '视觉通路', c: '#fcc419',
+    loc: '自视交叉向后外绕大脑脚至外侧膝状体，含同侧颞侧和对侧鼻侧视网膜纤维。',
+    fn: '传导对侧视野的信息；部分纤维至顶盖前区参与瞳孔对光反射。',
+    blood: '脉络膜前动脉（ICA）、后交通动脉。',
+    lesion: ['对侧同向性偏盲，双眼常不完全一致', '可伴对侧眼 RAPD', '晚期视神经部分萎缩（带状萎缩）'],
+    dz: '脉络膜前动脉梗死、鞍区肿瘤向后生长、多发性硬化',
+    tip: '视路病变越靠前，双眼偏盲越不一致；越靠后（枕叶）越对称一致。' },
+
+  lgn: { zh: '外侧膝状体', en: 'Lateral geniculate nucleus', g: '视觉通路', c: '#fab005',
+    loc: '丘脑枕下外侧的小隆起，属后丘脑。',
+    fn: '视觉通路的丘脑中继站：接受视束纤维，发出视辐射至初级视觉皮层；共 6 层。',
+    blood: '脉络膜前动脉与脉络膜后外侧动脉双重供血。',
+    lesion: ['对侧同向性偏盲', '脉络膜前动脉区梗死：上下象限的楔形缺损', '脉络膜后外侧动脉区梗死：水平扇形缺损'],
+    dz: '丘脑梗死、出血或肿瘤',
+    tip: '外侧膝状体中继视觉（Lateral = Light），内侧膝状体中继听觉（Medial = Music）。' },
+
+  or: { zh: '视辐射（含 Meyer 环）', en: 'Optic radiation', g: '视觉通路', c: '#f59f00',
+    loc: '自外侧膝状体发出：下部纤维先向前绕侧脑室下角（Meyer 环）进入颞叶，上部纤维经顶叶深部，最终到达距状沟皮质。',
+    fn: '将对侧视野信息传到初级视觉皮层；颞叶部分对应对侧上方视野，顶叶部分对应对侧下方视野。',
+    blood: 'MCA（颞、顶叶段）、PCA（后段）、脉络膜前动脉（起始段）。',
+    lesion: ['颞叶 Meyer 环受损：对侧上象限盲（pie in the sky）', '顶叶部分受损：对侧下象限盲（pie on the floor）', '完全受损：对侧同向性偏盲'],
+    dz: '颞叶切除术后、颞叶或顶叶肿瘤及梗死',
+    tip: '颞叶管上象限（Temporal = Top），顶叶管下象限。' }
+});
+
+// 病例定位题：q 病例，a 正确答案，o 干扰项，why 解析
+window.CASES = [
+  { q: '68 岁男性，突发右侧面部和右上肢无力，说话费力、断断续续，但能听懂指令，复述差。', a: 'broca', o: ['wernicke', 'ipl', 'ic'], why: '非流利性失语 + 理解保留 + 右侧面部、上肢无力 → 左侧额下回 Broca 区（MCA 上干）。' },
+  { q: '72 岁女性，突然“说话没有逻辑”：语速流畅，夹杂大量错语，听不懂家人的问题，四肢活动正常。', a: 'wernicke', o: ['broca', 'pfc', 'hippo'], why: '流利性失语 + 理解障碍 + 无偏瘫 → 左侧颞上回后部 Wernicke 区（MCA 下干）。' },
+  { q: '60 岁男性，突发左下肢无力，左上肢轻度无力，面部正常，伴尿失禁和淡漠。', a: 'aca', o: ['mca', 'ic', 'pca'], why: '下肢重于上肢 + 尿失禁 + 淡漠 → 右侧大脑前动脉（ACA）供血区。' },
+  { q: '高血压患者，突发右侧面部、上肢、下肢同等程度无力，无感觉障碍、失语或视野缺损。', a: 'ic', o: ['m1', 'thalamus', 'cc'], why: '纯运动性偏瘫（面、上肢、下肢同等受累）是经典腔隙综合征，最常见于左侧内囊后肢（豆纹动脉）。' },
+  { q: '卒中后数周，患者左侧半身出现难以忍受的烧灼样自发痛，轻触即可诱发剧痛，并有左侧感觉减退。', a: 'thalamus', o: ['s1', 'ic', 'spl'], why: '对侧偏身感觉障碍 + 自发性中枢痛 → 右侧丘脑（Dejerine–Roussy 综合征）。' },
+  { q: '65 岁男性，右手静止性“搓丸样”震颤、动作缓慢、齿轮样肌强直，逐渐加重 3 年。', a: 'sn', o: ['caudate', 'cbh', 'rn'], why: '静止性震颤 + 运动迟缓 + 肌强直 → 帕金森病：黑质致密部多巴胺能神经元变性。' },
+  { q: '40 岁女性，逐渐出现不自主舞蹈样动作、易激惹和记忆下降，父亲有类似病史。', a: 'caudate', o: ['sn', 'gp', 'putamen'], why: '舞蹈症 + 认知精神症状 + 常染色体显性遗传 → 亨廷顿病，以尾状核萎缩为特征。' },
+  { q: '35 岁女性，闭经、溢乳，查体发现双眼颞侧视野缺损。', a: 'chiasm', o: ['on', 'ot', 'v1'], why: '双颞侧偏盲 → 视交叉中部受压；结合闭经泌乳，最可能为垂体泌乳素瘤。' },
+  { q: '患者突发眩晕、呕吐，左侧面部和右侧躯体痛温觉减退，声音嘶哑、吞咽困难，左侧眼睑下垂伴瞳孔缩小。', a: 'medulla', o: ['pons', 'midbrain', 'cbh'], why: '交叉性感觉障碍 + 球麻痹 + 同侧 Horner → 左侧延髓背外侧综合征（椎动脉或 PICA）。' },
+  { q: '患者左眼睑下垂、左眼外下斜、瞳孔散大，同时右侧肢体偏瘫。', a: 'midbrain', o: ['pons', 'medulla', 'thalamus'], why: '同侧动眼神经麻痹 + 对侧偏瘫 → 左侧中脑大脑脚（Weber 综合征）。' },
+  { q: '患者意识清楚，但四肢完全瘫痪、不能说话，只能靠眨眼和眼球上下运动与人交流。', a: 'pons', o: ['midbrain', 'medulla', 'm1'], why: '闭锁综合征：双侧脑桥腹侧的皮质脊髓束和皮质核束受损，网状结构保留，故意识清楚；多为基底动脉闭塞。' },
+  { q: '患者右手指鼻试验明显不准、有意向性震颤，右手轮替动作笨拙，伴水平眼震。', a: 'cbh', o: ['verm', 'sn', 'spl'], why: '同侧肢体共济失调 + 意向性震颤 → 右侧小脑半球病变。' },
+  { q: '长期大量饮酒者，行走时双足分开、左右摇晃，但双手指鼻试验基本正常。', a: 'verm', o: ['cbh', 'para', 'medulla'], why: '躯干共济失调而肢体协调相对保留 → 小脑蚓部（酒精性小脑变性以上蚓前部为主）。' },
+  { q: '因癫痫切除部分颞叶后，患者出现对侧双眼上方视野的象限缺损。', a: 'or', o: ['ot', 'v1', 'chiasm'], why: '对侧上象限盲（pie in the sky）→ 颞叶内视辐射的下部纤维（Meyer 环）受损。' },
+  { q: '患者突发右侧同向性偏盲，但中心视野（黄斑）保留，无肢体无力。', a: 'pca', o: ['mca', 'ot', 'aca'], why: '同向性偏盲伴黄斑回避 → 左侧枕叶视皮层（PCA 梗死）；枕极常有 MCA 侧支供血。' },
+  { q: '患者不会写字、不会计算，分不清左右，也说不出自己手指的名称。', a: 'ipl', o: ['broca', 'pfc', 's1'], why: '失写、失算、左右失定向、手指失认 → Gerstmann 综合征，左侧角回（顶下小叶）。' },
+  { q: '右侧大脑半球卒中后，患者只吃盘子右半边的饭、只刮右半边胡子，并否认左侧肢体瘫痪。', a: 'ipl', o: ['fef', 'spl', 'occipital'], why: '左侧偏侧忽略 + 疾病失认 → 右侧顶下小叶（非优势半球顶叶）。' },
+  { q: '车祸脑外伤后，原本内向稳重的患者变得冲动易怒、言语粗俗、不顾社交礼仪。', a: 'ofc', o: ['pfc', 'amyg', 'temporal'], why: '去抑制、冲动和人格改变 → 眶额皮层（额底是对冲伤好发部位）。' },
+  { q: '心脏骤停复苏后，患者能回忆多年前的往事，却记不住刚发生的事和新认识的人。', a: 'hippo', o: ['fornix', 'pfc', 'thalamus'], why: '顺行性遗忘 → 双侧海马（CA1 区对缺氧最敏感）。' },
+  { q: '鞍区手术后，患者每天尿量超过 5 升，口渴明显，尿比重低。', a: 'hypoth', o: ['pit', 'thalamus', 'v3'], why: '中枢性尿崩症 → 下丘脑视上核、室旁核或垂体柄受损，抗利尿激素分泌不足。' },
+  { q: '患者突发右侧偏瘫，双眼持续向左侧凝视。', a: 'fef', o: ['pons', 'midbrain', 'm1'], why: '大脑半球破坏性病灶“眼看病灶”：双眼看向左侧、偏瘫在右侧 → 左侧额叶眼区受累，多见于左 MCA 梗死。' },
+  { q: '青少年男性，头痛、呕吐，双眼不能向上看，瞳孔对光反射迟钝而调节反射存在。', a: 'pineal', o: ['midbrain', 'chiasm', 'v4'], why: 'Parinaud 综合征 + 梗阻性脑积水 → 松果体区占位（生殖细胞瘤最常见）压迫中脑顶盖。' },
+  { q: '70 岁男性，进行性步态不稳、尿失禁、反应迟钝 1 年，CT 示脑室明显扩大，脑沟无相应增宽。', a: 'latv', o: ['v4', 'caudate', 'cc'], why: '步态障碍 + 尿失禁 + 认知障碍 + 脑室扩大 → 正常压力脑积水。' },
+  { q: '年轻女性，左眼视力 3 天内明显下降，眼球转动时疼痛，左眼相对性传入性瞳孔障碍阳性。', a: 'on', o: ['chiasm', 'ot', 'v1'], why: '单眼视力下降 + 眼球转动痛 + RAPD → 左侧视神经炎，需警惕多发性硬化或视神经脊髓炎谱系疾病。' },
+  { q: '患者认不出妻子和孩子的脸，但一听声音就能认出来，视力检查正常。', a: 'fusi', o: ['occipital', 'amyg', 'hippo'], why: '面孔失认 → 梭状回面孔区（常为右侧或双侧颞枕叶腹侧）。' },
+  { q: '突发剧烈头痛后，右侧瞳孔散大、右上睑下垂、右眼外展位，无肢体瘫痪。', a: 'pcom', o: ['basilar', 'midbrain', 'ica'], why: '瞳孔受累的孤立性动眼神经麻痹 + 突发剧烈头痛 → 后交通动脉瘤压迫动眼神经，需紧急血管影像检查。' }
+];
+
+</script>
+<script>
+// 结构知识库（四）：12 对脑神经（视神经见 data3.js 的 on）及相关病例
+window.S = window.S || {};
+(function () {
+  const SEN = '#ffe066', MOT = '#8fe388', MIX = '#f7a8ff';
+  Object.assign(window.S, {
+    cn1: { zh: '嗅神经（CN I）', en: 'Olfactory nerve', g: '脑神经', c: SEN, num: 'I', kind: '感觉', nerve: true,
+      loc: '嗅黏膜的嗅丝穿筛板入颅，止于嗅球；嗅束沿额叶眶面的嗅沟向后，止于前穿质附近。',
+      fn: '特殊内脏感觉：嗅觉。它是唯一不经丘脑中继、直接投射到皮层（梨状皮质、杏仁核周围皮质）的感觉。',
+      nuc: '嗅球内的僧帽细胞（二级神经元）。',
+      lesion: ['单侧或双侧嗅觉减退、丧失', '颅前窝（筛板）骨折：嗅觉丧失伴脑脊液鼻漏', '嗅沟脑膜瘤：嗅觉丧失，可伴 Foster Kennedy 综合征', '嗅觉减退可早于帕金森病、阿尔茨海默病的典型症状出现', '钩回发作：发作性幻嗅'],
+      dz: '头外伤、嗅沟脑膜瘤、帕金森病、病毒感染后嗅觉障碍',
+      tip: '检查嗅觉要用咖啡、香皂等无刺激性气味；氨水会刺激三叉神经，不能用来测嗅觉。' },
+
+    cn3: { zh: '动眼神经（CN III）', en: 'Oculomotor nerve', g: '脑神经', c: MOT, num: 'III', kind: '运动（含副交感）', nerve: true,
+      loc: '自中脑脚间窝出脑，在大脑后动脉与小脑上动脉之间向前，经后交通动脉外侧，穿海绵窦外侧壁，经眶上裂入眶。',
+      fn: '躯体运动：上睑提肌、上直肌、下直肌、内直肌、下斜肌；副交感：瞳孔括约肌和睫状肌（缩瞳、调节）。',
+      nuc: '动眼神经核、动眼神经副核（Edinger–Westphal 核），均位于中脑上丘平面。',
+      lesion: ['上睑下垂', '眼球处于外下斜位，内收、上视、下视受限', '复视', '瞳孔散大，对光反射和调节反射消失', '压迫性病变（动脉瘤、钩回疝）常先累及瞳孔；糖尿病等缺血性病变多瞳孔回避'],
+      dz: '后交通动脉瘤、钩回疝、糖尿病性单神经病、中脑梗死（Weber 综合征）、海绵窦病变',
+      tip: '副交感纤维走在动眼神经表层，所以外部压迫先出现瞳孔散大；缺血主要损害神经中央，瞳孔常不受累。' },
+
+    cn4: { zh: '滑车神经（CN IV）', en: 'Trochlear nerve', g: '脑神经', c: MOT, num: 'IV', kind: '运动', nerve: true,
+      loc: '唯一从脑干背侧出脑的脑神经（下丘下方）。纤维先在中脑背侧交叉，再绕大脑脚外侧向前，穿海绵窦外侧壁，经眶上裂入眶；颅内行程最长、最细。',
+      fn: '支配上斜肌：使眼球内旋、下转，眼球内收时下视作用最强。',
+      nuc: '滑车神经核（中脑下丘平面）；因纤维交叉，核性损害表现为对侧上斜肌麻痹。',
+      lesion: ['垂直复视，下楼梯、看书时最明显', '患眼上斜视，内收位下视不能', '代偿性头位：头向健侧倾斜（Bielschowsky 歪头试验阳性）'],
+      dz: '头部外伤（获得性病因中最常见之一）、先天性滑车神经麻痹、微血管缺血',
+      tip: '下楼梯时重影加重、头总歪向一侧，想到滑车神经麻痹。' },
+
+    cn5: { zh: '三叉神经（CN V）', en: 'Trigeminal nerve', g: '脑神经', c: MIX, num: 'V', kind: '混合', nerve: true,
+      loc: '自脑桥基底部与小脑中脚交界处出脑，向前至颞骨岩部尖的三叉神经节（Meckel 腔），分为眼神经 V1（眶上裂）、上颌神经 V2（圆孔）、下颌神经 V3（卵圆孔）。',
+      fn: '一般躯体感觉：面部皮肤、角膜、口鼻腔黏膜、舌前 2/3 一般感觉、硬脑膜；运动（V3）：咀嚼肌（咬肌、颞肌、翼内外肌）等。',
+      nuc: '感觉主核（触觉）、脊束核（痛温觉，下延至上颈髓）、中脑核（本体觉）、运动核（脑桥）。',
+      lesion: ['同侧面部感觉减退，按 V1 / V2 / V3 分布', '角膜反射减弱或消失（传入支受损）', '咀嚼无力，张口时下颌偏向患侧', '三叉神经痛：阵发性电击样剧痛，多累及 V2、V3', '延髓背外侧病变累及脊束核：同侧面部痛温觉减退（洋葱皮样分布）'],
+      dz: '三叉神经痛（多为血管压迫，年轻患者需排查多发性硬化）、眼带状疱疹（V1）、脑桥小脑角肿瘤、海绵窦病变',
+      tip: '张口时下颌偏向患侧（翼外肌无力）；伸舌偏向患侧则是舌下神经受损。' },
+
+    cn6: { zh: '展神经（CN VI）', en: 'Abducens nerve', g: '脑神经', c: MOT, num: 'VI', kind: '运动', nerve: true,
+      loc: '自脑桥延髓沟中线两侧出脑，沿斜坡上行，颅内行程长；在海绵窦内位于颈内动脉外下方，经眶上裂入眶。',
+      fn: '支配外直肌，使眼球外展。',
+      nuc: '展神经核（脑桥下部面丘深面，面神经纤维绕其走行）。',
+      lesion: ['眼球内斜视、外展不能', '水平复视，向患侧注视时加重', '核性病变：同侧水平凝视麻痹，常合并同侧周围性面瘫'],
+      dz: '颅内压增高（假性定位体征）、微血管缺血、海绵窦病变、斜坡肿瘤、Wernicke 脑病',
+      tip: '颅内压增高可牵拉展神经，出现单侧或双侧外展麻痹，是典型的“假性定位体征”。' },
+
+    cn7: { zh: '面神经（CN VII）', en: 'Facial nerve', g: '脑神经', c: MIX, num: 'VII', kind: '混合', nerve: true,
+      loc: '在脑桥小脑角（脑桥延髓沟外侧）出脑，与前庭蜗神经同入内耳门，经面神经管（膝状神经节）后出茎乳孔，入腮腺分支。',
+      fn: '运动：面部表情肌、镫骨肌；副交感：泪腺、下颌下腺、舌下腺；味觉：舌前 2/3（经鼓索）。',
+      nuc: '面神经核（脑桥）、上泌涎核、孤束核（味觉）。',
+      lesion: ['周围性面瘫：同侧额纹消失、闭眼不全、鼻唇沟变浅、口角歪向健侧', '贝尔现象：闭眼时眼球上翻、露出巩膜', '听觉过敏（镫骨肌支）', '舌前 2/3 味觉减退（鼓索）', '泪液分泌减少（膝状神经节以上受损）'],
+      dz: '特发性面神经麻痹（Bell 麻痹）、Ramsay Hunt 综合征、前庭神经鞘瘤、Guillain–Barré 综合征（双侧面瘫）',
+      tip: '周围性面瘫额纹消失；中枢性面瘫只累及下半面部，额纹保留。' },
+
+    cn8: { zh: '前庭蜗神经（CN VIII）', en: 'Vestibulocochlear nerve', g: '脑神经', c: SEN, num: 'VIII', kind: '感觉', nerve: true,
+      loc: '在脑桥小脑角、面神经后外侧出入脑，经内耳门至内耳，分为蜗神经和前庭神经。',
+      fn: '特殊躯体感觉：听觉（蜗神经）与平衡觉（前庭神经）。',
+      nuc: '蜗神经核（腹侧、背侧）、前庭神经核群（延髓与脑桥交界处）。',
+      lesion: ['感音神经性耳聋、耳鸣（单侧需排查前庭神经鞘瘤）', '眩晕、恶心呕吐、眼震、平衡障碍', '前庭神经炎：急性持续性眩晕，不伴听力下降', '头脉冲试验阳性提示周围性前庭病变'],
+      dz: '前庭神经鞘瘤（听神经瘤）、前庭神经炎、梅尼埃病、氨基糖苷类耳毒性',
+      tip: '单侧进行性听力下降 + 耳鸣，首先排除脑桥小脑角的前庭神经鞘瘤；肿瘤增大可累及 V、VII 神经。' },
+
+    cn9: { zh: '舌咽神经（CN IX）', en: 'Glossopharyngeal nerve', g: '脑神经', c: MIX, num: 'IX', kind: '混合', nerve: true,
+      loc: '自延髓橄榄后沟上部出脑，经颈静脉孔出颅。',
+      fn: '舌后 1/3 一般感觉和味觉、咽部感觉（咽反射传入支）、颈动脉窦与颈动脉体的压力和化学感受；支配茎突咽肌；副交感支配腮腺。',
+      nuc: '疑核（运动）、下泌涎核（副交感）、孤束核（味觉与内脏感觉）。',
+      lesion: ['咽反射减弱（传入支受损）', '舌后 1/3 感觉和味觉减退', '舌咽神经痛：吞咽时咽部、耳深部阵发性剧痛', '常与迷走、副神经同时受累（颈静脉孔综合征）'],
+      dz: '颈静脉孔区肿瘤（颈静脉球瘤、神经鞘瘤）、舌咽神经痛、延髓病变',
+      tip: 'IX、X、XI 同时受损 = 颈静脉孔综合征（Vernet 综合征）。' },
+
+    cn10: { zh: '迷走神经（CN X）', en: 'Vagus nerve', g: '脑神经', c: MIX, num: 'X', kind: '混合', nerve: true,
+      loc: '自延髓橄榄后沟出脑（位于舌咽神经下方），经颈静脉孔出颅，在颈动脉鞘内下行，分布至胸腹腔脏器。',
+      fn: '支配软腭、咽、喉肌（吞咽、发声、构音）；胸腹腔脏器的副交感支配（减慢心率、促进胃肠蠕动）；咽喉与部分外耳道感觉、内脏感觉。',
+      nuc: '疑核（咽喉肌）、迷走神经背核（副交感）、孤束核（内脏感觉）。',
+      lesion: ['吞咽困难、饮水呛咳', '声音嘶哑（喉返神经）', '软腭上抬无力，悬雍垂偏向健侧', '咽反射减弱（传出支受损）', '双侧受损：严重吞咽障碍、呼吸困难'],
+      dz: '延髓背外侧综合征（疑核）、颈静脉孔区肿瘤、喉返神经损伤（甲状腺手术、肺尖肿瘤、主动脉瘤）、运动神经元病',
+      tip: '悬雍垂偏向健侧，伸舌偏向患侧，方向相反，容易记混。' },
+
+    cn11: { zh: '副神经（CN XI）', en: 'Accessory nerve', g: '脑神经', c: MOT, num: 'XI', kind: '运动', nerve: true,
+      loc: '脊髓根起自上颈髓（C1–C5）前角，经枕骨大孔上行入颅，再经颈静脉孔出颅，下行至胸锁乳突肌和斜方肌。',
+      fn: '支配胸锁乳突肌（使头转向对侧）和斜方肌（耸肩）。',
+      nuc: '副神经核（上颈髓前角外侧）；颅根纤维来自疑核，随迷走神经分布。',
+      lesion: ['向健侧转头无力（同侧胸锁乳突肌瘫痪）', '患侧耸肩无力、肩下垂、翼状肩胛（斜方肌）', '相应肌肉萎缩'],
+      dz: '颈部淋巴结活检或颈清扫术损伤、颈静脉孔区肿瘤、运动神经元病',
+      tip: '右侧胸锁乳突肌收缩使头转向左侧，所以“向左转头无力”提示右侧副神经受损。' },
+
+    cn12: { zh: '舌下神经（CN XII）', en: 'Hypoglossal nerve', g: '脑神经', c: MOT, num: 'XII', kind: '运动', nerve: true,
+      loc: '自延髓锥体与橄榄之间的前外侧沟出脑，经舌下神经管出颅，支配舌肌。',
+      fn: '支配除腭舌肌以外的全部舌内肌和舌外肌（颏舌肌使舌前伸）。',
+      nuc: '舌下神经核（延髓背侧，第四脑室底舌下神经三角深面）。',
+      lesion: ['伸舌偏向患侧（健侧颏舌肌把舌推向患侧）', '核性或周围性损害：患侧舌肌萎缩、肌束颤动', '核上性（皮质核束）损害：伸舌偏向病灶对侧，无舌肌萎缩', '延髓内侧综合征：同侧舌肌瘫 + 对侧偏瘫'],
+      dz: '延髓内侧梗死、运动神经元病（舌肌纤颤）、颈动脉夹层、颅底肿瘤',
+      tip: '舌肌萎缩 + 肌束颤动是下运动神经元损害的标志，常见于肌萎缩侧索硬化。' }
+  });
+  window.CASES = (window.CASES || []).concat([
+    { q: '58 岁糖尿病患者，突发右眼睑下垂、复视，右眼外下斜，但瞳孔等大、对光反射存在。', a: 'cn3', o: ['cn4', 'cn6', 'midbrain'], why: '上睑下垂 + 眼球外下斜 = 动眼神经麻痹；瞳孔回避提示缺血性（糖尿病性）单神经病，与动脉瘤压迫（瞳孔先受累）相鉴别。' },
+    { q: '头部外伤后，患者下楼梯时看东西重影，总是把头歪向左侧。', a: 'cn4', o: ['cn3', 'cn6', 'cbh'], why: '垂直复视、下楼加重、头向健侧（左）倾斜 → 右侧滑车神经（上斜肌）麻痹；外伤是常见原因。' },
+    { q: '颅内压增高的患者出现双眼外展不能、水平复视，影像未见脑干病灶。', a: 'cn6', o: ['cn3', 'pons', 'fef'], why: '展神经颅内行程长，颅内压增高时易受牵拉而出现外展麻痹，属于“假性定位体征”。' },
+    { q: '受凉后次晨发现左侧额纹消失、左眼闭不紧、鼓腮漏气，口角歪向右侧，舌前部味觉减退。', a: 'cn7', o: ['m1', 'cn5', 'pons'], why: '同侧上、下面部都受累的周围性面瘫 + 味觉减退 → 左侧面神经（Bell 麻痹）；中枢性面瘫额纹保留。' },
+    { q: '50 岁女性，右侧面颊和下颌反复发作数秒的电击样剧痛，刷牙、洗脸可诱发，神经系统查体正常。', a: 'cn5', o: ['cn7', 'cn9', 'thalamus'], why: 'V2 / V3 分布区阵发性电击样剧痛、有扳机点 → 三叉神经痛，多由小脑上动脉压迫三叉神经根所致。' },
+    { q: '患者右耳进行性听力下降伴耳鸣 2 年，近来右侧面部麻木、角膜反射减弱。', a: 'cn8', o: ['a1', 'cn7', 'cbh'], why: '单侧感音神经性耳聋 + 耳鸣，逐渐累及三叉神经 → 脑桥小脑角的前庭神经鞘瘤（听神经瘤）。' },
+    { q: '伸舌时舌尖偏向左侧，左侧舌肌萎缩并可见肌束颤动。', a: 'cn12', o: ['cn10', 'cn9', 'm1'], why: '伸舌偏向患侧 + 舌肌萎缩、纤颤 → 左侧舌下神经（下运动神经元）损害。' },
+    { q: '甲状腺手术后，患者声音嘶哑，喉镜见左侧声带麻痹。', a: 'cn10', o: ['cn9', 'cn12', 'medulla'], why: '喉返神经是迷走神经的分支，甲状腺手术易损伤，导致同侧声带麻痹、声音嘶哑。' },
+    { q: '颈部淋巴结活检后，患者右肩下垂、右侧耸肩无力。', a: 'cn11', o: ['cn12', 'm1', 'cn10'], why: '斜方肌无力 → 走行于颈后三角的副神经受损，颈部淋巴结手术是常见原因。' },
+    { q: '颅前窝骨折后，患者闻不到气味，并有清水样鼻漏。', a: 'cn1', o: ['ofc', 'on', 'cn5'], why: '筛板骨折撕断嗅丝导致嗅觉丧失，同时硬脑膜破裂引起脑脊液鼻漏。' }
+  ]);
+})();
+
+</script>
+<script>
+// 把结构知识库生成 Obsidian 笔记：页面里的“复制 Markdown”和本地导出脚本共用这一份代码
+window.MD = (function () {
+  const S = window.S, CASES = window.CASES;
+  const ATLAS = 'https://richard2564.github.io/neurology-animations/brain-3d.html';
+  const DIR = '01-学习/神经病学/10-3D脑结构图谱', OVERVIEW = '01-学习/神经病学/3D脑结构图谱', CASE_NOTE = '神经定位病例题', VAULT = '27530dca291f4532';
+  const GROUPS = ['脑叶', '功能区', '脑血管', '基底节与间脑', '边缘系统', '白质与脑室', '脑干与小脑', '脑神经', '视觉通路'];
+  const CN_ORDER = ['cn1', 'on', 'cn3', 'cn4', 'cn5', 'cn6', 'cn7', 'cn8', 'cn9', 'cn10', 'cn11', 'cn12'];
+  const EXTRA = { a1: ['颞横回'], v1: ['距状沟'], ipl: ['角回', '缘上回'], limbic: ['扣带回', '海马旁回'], broca: ['Broca'], wernicke: ['Wernicke'],
+    aca: ['ACA'], mca: ['MCA'], pca: ['PCA'], ica: ['ICA'], sca: ['SCA'], aica: ['AICA'], pica: ['PICA'], v4: ['第四脑室', '中脑导水管'], or: ['Meyer 环'] };
+  const STOP = ['Wernicke 脑病', 'Wernicke–Korsakoff', '视神经脊髓炎'];
+  const name = id => S[id].zh.split('（')[0].trim();
+  const path = id => DIR + '/' + S[id].g + '/' + name(id);
+  const q = s => JSON.stringify(s);
+  let qualified = new Set();                       // 与仓库里已有笔记重名时，改用带路径的双链
+
+  const pats = [];
+  for (const id in S) new Set([S[id].zh, name(id)].concat(EXTRA[id] || [])).forEach(p => pats.push([p, id]));
+  STOP.forEach(p => pats.push([p, null]));
+  pats.sort((a, b) => b[0].length - a[0].length);
+
+  const wl = (id, label) => {
+    const target = qualified.has(name(id)) ? path(id) : name(id);
+    return target === label ? `[[${label}]]` : `[[${target}|${label}]]`;
+  };
+  function link(text, self, used) {                // 每篇笔记中，每个结构只在第一次出现时加双链
+    let out = '', i = 0;
+    while (i < text.length) {
+      let hit = null;
+      for (const pr of pats) if (text.startsWith(pr[0], i)) { hit = pr; break; }
+      if (!hit) { out += text[i++]; continue; }
+      const [p, id] = hit; i += p.length;
+      if (!id || id === self || used.has(id)) { out += p; continue; }
+      used.add(id); out += wl(id, p);
+    }
+    return out;
+  }
+
+  function note(id) {
+    const d = S[id], used = new Set(), L = t => link(t, id, used), url = ATLAS + '#' + id;
+    const T = d.vessel ? ['走行', '供血范围', '来源与侧支'] : d.nerve ? ['出脑与出颅', '纤维成分与功能', '相关核团'] : ['位置', '主要功能', '血液供应'];
+    const aliases = [d.zh !== name(id) ? d.zh : '', d.en, d.num ? 'CN ' + d.num : ''].concat(EXTRA[id] || []).filter(Boolean);
+    const rel = CASES.map((c, i) => c.a === id ? i + 1 : 0).filter(Boolean);
+    const out = ['---', 'aliases: [' + aliases.map(q).join(', ') + ']', '英文名: ' + q(d.en), '分组: ' + d.g];
+    if (d.kind) out.push('纤维成分: ' + d.kind);
+    out.push('图谱链接: ' + q(url), 'tags: [神经病学, 神经解剖/' + d.g + ']', '---', '',
+      '# ' + d.zh, '', `*${d.en}* · [在 3D 图谱中查看](${url})`, '',
+      '## ' + T[0], L(d.loc), '', '## ' + T[1], L(d.fn), '', '## ' + T[2], L(d.nerve ? d.nuc : d.blood), '',
+      '## ' + (d.vessel ? '闭塞或病变表现' : '损伤表现'), ...d.lesion.map(x => '- ' + L(x)), '',
+      '## 相关疾病', L(d.dz), '', '> [!tip] 记忆要点', '> ' + L(d.tip));
+    if (rel.length) out.push('', '## 相关病例', ...rel.map(n => `- [[${CASE_NOTE}#病例 ${n}]]`));
+    return out.join('\n') + '\n';
+  }
+
+  function cases() {
+    const out = ['---', 'tags: [神经病学, 病例题]', '---', '', '# 神经定位病例题', '',
+      `> 先根据症状判断病灶部位，再展开答案。每题都能在 [3D 图谱](${ATLAS}) 里查看对应结构。`, ''];
+    CASES.forEach((c, i) => {
+      const opts = [c.a].concat(c.o); let s = i * 7919 + 17;
+      for (let k = opts.length - 1; k > 0; k--) { s = (s * 16807) % 2147483647; const j = s % (k + 1); const t = opts[k]; opts[k] = opts[j]; opts[j] = t; }
+      out.push('## 病例 ' + (i + 1), c.q, '', opts.map((id, k) => 'ABCD'[k] + '. ' + name(id)).join('　'), '',
+        '> [!success]- 答案', `> **${wl(c.a, name(c.a))}**（${'ABCD'[opts.indexOf(c.a)]}）`, '> ' + link(c.why, c.a, new Set()),
+        `> [在 3D 图谱中查看](${ATLAS}#${c.a})`, '');
+    });
+    return out.join('\n');
+  }
+
+  function index() {
+    const out = ['---', 'tags: [神经病学, 神经解剖]', '---', '# 3D 脑结构图谱', '',
+      `<iframe src="${ATLAS}" width="100%" height="900" style="border:0;border-radius:12px"></iframe>`, '',
+      '- 上面的图谱需要联网；网址后加结构代号可直接打开对应结构，如 `#thalamus` `#cn3` `#mca`。每篇结构笔记开头的“在 3D 图谱中查看”就是这种链接',
+      '- 在浏览器里打开图谱、选中结构后，点“在 Obsidian 中打开”可以跳回对应笔记',
+      '- 网页地址：' + ATLAS, '',
+      `- [[${CASE_NOTE}]]：${CASES.length} 道神经定位病例题，答案默认折叠`, ''];
+    for (const g of GROUPS) {
+      const ids = g === '脑神经' ? CN_ORDER : Object.keys(S).filter(id => S[id].g === g);
+      out.push('## ' + g, ...ids.map(id => `- ${wl(id, name(id))} · ${S[id].en}`), '');
+    }
+    out.push('## 结构总表', '需要启用 Dataview 插件。', '', '```dataview', 'TABLE 英文名, 分组, 纤维成分', `FROM "${DIR}"`, 'WHERE 分组', 'SORT 分组 ASC, file.name ASC', '```', '',
+      '> [!note] 关于这些笔记', '> 结构笔记和病例题在“10-3D脑结构图谱”文件夹里，由图谱的知识库自动导出，双链按内容自动生成。重新导出会覆盖那里的同名笔记，自己的补充建议写在单独的笔记里。', '',
+      '---', '3D 模型为程序生成的示意图，结构位置和比例为近似；临床要点为常见考点整理，请以所用教材为准。', '');
+    return out.join('\n');
+  }
+
+  const files = () => Object.keys(S).map(id => ({ path: path(id) + '.md', text: note(id) }))
+    .concat([{ path: DIR + '/' + CASE_NOTE + '.md', text: cases() }, { path: OVERVIEW + '.md', text: index() }]);
+  const obsidianUrl = id => 'obsidian://open?vault=' + VAULT + '&file=' + encodeURIComponent(path(id));
+  return { note, cases, index, files, name, path, obsidianUrl, CN_ORDER, DIR, setQualified: s => { qualified = s; } };
+})();
+
+</script>
+<script>
+// 程序化生成大脑与小脑表面。坐标：+x = 患者左侧，+y = 上，+z = 前（单位约为 cm）
+(function () {
+  // ---------- 噪声与 SDF 工具 ----------
+  const P = new Uint8Array(512);
+  { const p = []; for (let i = 0; i < 256; i++) p[i] = i; let s = 20240611;
+    for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); const t = p[i]; p[i] = p[j]; p[j] = t; }
+    for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+  const fade = t => t * t * t * (t * (t * 6 - 15) + 10), mix = (a, b, t) => a + (b - a) * t;
+  function grad(h, x, y, z) { h &= 15; const u = h < 8 ? x : y, v = h < 4 ? y : (h === 12 || h === 14 ? x : z); return ((h & 1) ? -u : u) + ((h & 2) ? -v : v); }
+  function noise(x, y, z) {
+    const fx = Math.floor(x), fy = Math.floor(y), fz = Math.floor(z); const X = fx & 255, Y = fy & 255, Z = fz & 255;
+    x -= fx; y -= fy; z -= fz; const u = fade(x), v = fade(y), w = fade(z);
+    const A = P[X] + Y, AA = P[A] + Z, AB = P[A + 1] + Z, B = P[X + 1] + Y, BA = P[B] + Z, BB = P[B + 1] + Z;
+    return mix(mix(mix(grad(P[AA], x, y, z), grad(P[BA], x - 1, y, z), u), mix(grad(P[AB], x, y - 1, z), grad(P[BB], x - 1, y - 1, z), u), v),
+      mix(mix(grad(P[AA + 1], x, y, z - 1), grad(P[BA + 1], x - 1, y, z - 1), u), mix(grad(P[AB + 1], x, y - 1, z - 1), grad(P[BB + 1], x - 1, y - 1, z - 1), u), v), w);
+  }
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  function ell(x, y, z, a, b, c) {
+    const k0 = Math.sqrt((x / a) ** 2 + (y / b) ** 2 + (z / c) ** 2);
+    const k1 = Math.sqrt((x / a / a) ** 2 + (y / b / b) ** 2 + (z / c / c) ** 2) || 1e-6;
+    return k0 * (k0 - 1) / k1;
+  }
+  function smin(a, b, k) { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; }
+  const smax = (a, b, k) => -smin(-a, -b, k);
+  function cap(x, y, z, ax, ay, az, bx, by, bz, r) {
+    const px = x - ax, py = y - ay, pz = z - az, dx = bx - ax, dy = by - ay, dz = bz - az;
+    const h = Math.max(0, Math.min(1, (px * dx + py * dy + pz * dz) / (dx * dx + dy * dy + dz * dz)));
+    return Math.hypot(px - dx * h, py - dy * h, pz - dz * h) - r;
+  }
+  const groove = (d, w, depth) => -depth * Math.exp(-((d / w) ** 2));
+
+  // ---------- 大脑半球（以左半球为模板） ----------
+  const TA = 0.16, TC = [4.1, -1.4, -0.4], TR = [2.4, 1.68, 4.0];
+  const C = new Float64Array(5);
+  function comps(x, y, z) {
+    C[0] = ell(x - 3.0, y - 1.9, z + 0.3, 3.7, 3.45, 7.0);       // 背侧大脑
+    C[1] = ell(x - 2.9, y - 1.2, z - 3.6, 3.2, 2.9, 3.9);        // 额叶下部
+    const wy = y - TC[1], wz = z - TC[2];
+    const ly = Math.sin(TA) * wz + Math.cos(TA) * wy, lz = Math.cos(TA) * wz - Math.sin(TA) * wy;
+    C[2] = ell(x - TC[0], ly, lz, TR[0], TR[1], TR[2]);           // 颞叶
+    C[3] = ell(x - 2.6, y - 1.1, z + 4.6, 2.9, 2.7, 3.3);        // 枕叶
+    C[4] = smin(smin(C[0], C[1], 1.2), C[3], 1.2);               // 除颞叶外
+    return C;
+  }
+  function hemi(x, y, z) { const c = comps(x, y, z); return smax(smin(c[4], c[2], 0.4), 0.15 - x, 0.5); }
+  const tLocal = (y, z) => { const wy = y - TC[1], wz = z - TC[2]; return [Math.sin(TA) * wz + Math.cos(TA) * wy, Math.cos(TA) * wz - Math.sin(TA) * wy]; };
+
+  // 解剖标志线
+  const zcs = y => -0.9 + 0.36 * (5.3 - y);                 // 中央沟
+  const zpo = y => -3.4 - 0.27 * (y - 0.5);                 // 顶枕沟（内侧）
+  const zocc = y => -4.6 - 0.12 * (4.5 - y);                // 枕叶外侧界
+  const ycal = z => 0.5 - (z + 3.5) * 0.1;                  // 距状沟
+  const CCP = [[2.2, 0.15], [2.85, 0.75], [2.6, 1.75], [1.4, 2.3], [-0.5, 2.45], [-2.2, 2.25], [-3.15, 1.6], [-3.05, 0.95]];
+  const CCS = [];
+  for (let i = 0; i < CCP.length - 1; i++) for (let t = 0; t < 1; t += 0.08) CCS.push([mix(CCP[i][0], CCP[i + 1][0], t), mix(CCP[i][1], CCP[i + 1][1], t)]);
+  function ccDist(z, y) { let m = 1e9; for (const p of CCS) { const d = (z - p[0]) ** 2 + (y - p[1]) ** 2; if (d < m) m = d; } return Math.sqrt(m); }
+
+  const LOBES = ['frontal', 'parietal', 'temporal', 'occipital', 'limbic', 'cc', 'thalamus', 'hypoth'];
+  const FUNCS = ['', 'm1', 's1', 'para', 'sma', 'fef', 'pfc', 'ofc', 'broca', 'wernicke', 'a1', 'v1', 'ipl', 'spl', 'fusi'];
+  const TERRS = ['', 'aca', 'mca', 'pca'];
+
+  function lobeOf(x, y, z, nx, ny, c) {
+    const med = x < 0.8 && nx < -0.55;
+    if (med) {
+      const cd = ccDist(z, y);
+      if (cd < 0.42) return 'cc';
+      if (((z + 0.2) / 2.75) ** 2 + ((y - 0.25) / 1.75) ** 2 < 1) return y > -0.25 ? 'thalamus' : 'hypoth';
+      if (cd < 1.45 && y > -0.6 && z > -3.6) return 'limbic';
+      if (z < zpo(y)) return 'occipital';
+      return z > zcs(y) ? 'frontal' : 'parietal';
+    }
+    if (c[2] < c[4]) {                                   // 属于颞叶团块
+      if (z < zocc(y) - 0.3) return 'occipital';
+      if (nx < -0.35 && x < 3.4) return 'limbic';        // 海马旁回
+      return 'temporal';
+    }
+    if (z < zocc(y)) return 'occipital';
+    return z > zcs(y) ? 'frontal' : 'parietal';
+  }
+  function funcOf(x, y, z, nx, ny, lobe, left) {
+    const dcs = z - zcs(y), med = x < 0.8 && nx < -0.55;
+    if (lobe === 'frontal' || lobe === 'parietal') {
+      if (med && y > 2.3 && Math.abs(dcs) < 1.15) return 'para';
+      if (lobe === 'frontal') {
+        if (!med && dcs < 1.05 && y > 0.2) return 'm1';
+        if (med && y > 2.3 && dcs < 3.1) return 'sma';
+        if (ny < -0.45 && z > 1.2) return 'ofc';
+        if (left && !med && dcs < 3.3 && y > -0.8 && y < 1.55 && x > 2.4) return 'broca';
+        if (!med && dcs < 2.25 && y > 2.5 && y < 4.2) return 'fef';
+        return med && y < 2.3 ? '' : 'pfc';
+      }
+      if (med) return '';
+      if (dcs > -1.1) return 's1';
+      return y < 3.0 ? 'ipl' : 'spl';
+    }
+    if (lobe === 'temporal') {
+      const t = tLocal(y, z), lyN = t[0] / TR[1];
+      if (ny < -0.5 && x < 5.2) return 'fusi';
+      if (lyN > 0.4 && t[1] > -1.4 && t[1] < 0.7) return 'a1';
+      if (left && lyN > 0.15 && t[1] <= -1.4 && t[1] > -3.7) return 'wernicke';
+      return '';
+    }
+    if (lobe === 'occipital') {
+      if ((med && y > -0.9 && y < 2.1) || z < -7.15) return 'v1';
+      if (ny < -0.5) return 'fusi';
+    }
+    return '';
+  }
+  function terrOf(x, y, z, nx, ny, lobe) {
+    const med = x < 0.8 && nx < -0.55;
+    if (lobe === 'thalamus' || lobe === 'hypoth') return '';
+    if (lobe === 'occipital' || (lobe === 'temporal' && (ny < -0.45 || nx < -0.3)) || (lobe === 'limbic' && !med) || (lobe === 'cc' && z < -2.5)) return 'pca';
+    if (med || lobe === 'cc' || (y > 3.2 && x < 2.0 && z > -4.5) || (ny < -0.5 && x < 1.4 && z > 1)) return 'aca';
+    return 'mca';
+  }
+  function sulci(x, y, z, nx, c, lobe) {
+    const med = x < 0.8 && nx < -0.55;
+    if (med && (lobe === 'cc' || lobe === 'thalamus' || lobe === 'hypoth')) return 0;
+    let d = -0.27 * (1 - ss(0, 0.2, Math.abs(noise(x * 0.55 + 1.7, y * 0.55, z * 0.55))))
+      - 0.13 * (1 - ss(0, 0.14, Math.abs(noise(x * 1.25 + 9.1, y * 1.25, z * 1.25))));
+    if (y > 0.4) d += groove(z - zcs(y), 0.2, 0.5) * ss(0.4, 1.0, y);
+    if (!med && y > 1.4) { d += groove(z - zcs(y) - 1.3, 0.16, 0.25); d += groove(z - zcs(y) + 1.3, 0.16, 0.25); }
+    if (x > 2.2) d += groove(c[2] - c[4], 0.28, 0.6) * ss(2.2, 3.2, x);   // 外侧沟
+    if (lobe === 'temporal') { const t = tLocal(y, z); d += groove(t[0] / TR[1] - 0.15, 0.13, 0.3); }
+    if (med) {
+      const cd = ccDist(z, y);
+      d += groove(cd - 1.5, 0.17, 0.38) * ss(-0.6, 0.3, y);
+      d += groove(z - zpo(y), 0.2, 0.45) * ss(0, 0.6, y);
+      if (z < -3.4) d += groove(y - ycal(z), 0.2, 0.45);
+      if (cd < 1.45) d *= 0.4;
+    }
+    return d + 0.05;
+  }
+
+  // ---------- Surface Nets 等值面提取 ----------
+  function nets(f, mn, mx, h) {
+    const nx = Math.ceil((mx[0] - mn[0]) / h) + 1, ny = Math.ceil((mx[1] - mn[1]) / h) + 1, nz = Math.ceil((mx[2] - mn[2]) / h) + 1;
+    const F = new Float32Array(nx * ny * nz); let n = 0;
+    for (let k = 0; k < nz; k++) { const z = mn[2] + k * h; for (let j = 0; j < ny; j++) { const y = mn[1] + j * h; for (let i = 0; i < nx; i++) F[n++] = f(mn[0] + i * h, y, z); } }
+    const cx = nx - 1, cy = ny - 1, cz = nz - 1, sy = nx, sz = nx * ny;
+    const V = new Int32Array(cx * cy * cz).fill(-1), pos = [], g = new Float32Array(8);
+    const co = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 1], [1, 0, 1], [0, 1, 1], [1, 1, 1]];
+    const ed = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]];
+    for (let k = 0; k < cz; k++) for (let j = 0; j < cy; j++) for (let i = 0; i < cx; i++) {
+      const b = i + j * sy + k * sz; let m = 0;
+      for (let c = 0; c < 8; c++) { const o = co[c]; const v = F[b + o[0] + o[1] * sy + o[2] * sz]; g[c] = v; if (v < 0) m |= 1 << c; }
+      if (m === 0 || m === 255) continue;
+      let ax = 0, ay = 0, az = 0, cnt = 0;
+      for (const e of ed) { const ga = g[e[0]], gb = g[e[1]]; if ((ga < 0) !== (gb < 0)) { const t = ga / (ga - gb), A = co[e[0]], B = co[e[1]]; ax += A[0] + t * (B[0] - A[0]); ay += A[1] + t * (B[1] - A[1]); az += A[2] + t * (B[2] - A[2]); cnt++; } }
+      V[i + j * cx + k * cx * cy] = pos.length / 3;
+      pos.push(mn[0] + (i + ax / cnt) * h, mn[1] + (j + ay / cnt) * h, mn[2] + (k + az / cnt) * h);
+    }
+    const idx = [], cid = (i, j, k) => V[i + j * cx + k * cx * cy];
+    const quad = (a, b, c, d, flip) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (flip) idx.push(a, c, b, a, d, c); else idx.push(a, b, c, a, c, d); };
+    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const v0 = F[i + j * sy + k * sz] < 0;
+      if (i < cx && j > 0 && j < cy && k > 0 && k < cz && v0 !== (F[i + 1 + j * sy + k * sz] < 0))
+        quad(cid(i, j - 1, k - 1), cid(i, j, k - 1), cid(i, j, k), cid(i, j - 1, k), !v0);
+      if (j < cy && i > 0 && i < cx && k > 0 && k < cz && v0 !== (F[i + (j + 1) * sy + k * sz] < 0))
+        quad(cid(i - 1, j, k - 1), cid(i - 1, j, k), cid(i, j, k), cid(i, j, k - 1), !v0);
+      if (k < cz && i > 0 && i < cx && j > 0 && j < cy && v0 !== (F[i + j * sy + (k + 1) * sz] < 0))
+        quad(cid(i - 1, j - 1, k), cid(i, j - 1, k), cid(i, j, k), cid(i - 1, j, k), !v0);
+    }
+    return { pos: new Float32Array(pos), idx: new Uint32Array(idx) };
+  }
+  function geoOf(m) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
+    g.setIndex(new THREE.BufferAttribute(m.idx, 1));
+    g.computeVertexNormals(); return g;
+  }
+  function mirror(geo) {
+    const g = geo.clone(), p = g.attributes.position.array, ix = g.index.array;
+    for (let i = 0; i < p.length; i += 3) p[i] = -p[i];
+    for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; }
+    g.computeVertexNormals(); return g;
+  }
+
+  function buildHemis() {
+    const geo = geoOf(nets(hemi, [0, -3.4, -8.5], [7.1, 5.8, 8.1], 0.1));
+    const p = geo.attributes.position.array, nr = geo.attributes.normal.array, n = p.length / 3;
+    const L = { lobe: new Uint8Array(n), func: new Uint8Array(n), terr: new Uint8Array(n) };
+    const R = { lobe: L.lobe, func: new Uint8Array(n), terr: L.terr };
+    for (let i = 0; i < n; i++) {
+      const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2], nx = nr[i * 3], ny = nr[i * 3 + 1];
+      const c = comps(x, y, z), lobe = lobeOf(x, y, z, nx, ny, c);
+      L.lobe[i] = LOBES.indexOf(lobe);
+      L.func[i] = FUNCS.indexOf(funcOf(x, y, z, nx, ny, lobe, true));
+      R.func[i] = FUNCS.indexOf(funcOf(x, y, z, nx, ny, lobe, false));
+      L.terr[i] = TERRS.indexOf(terrOf(x, y, z, nx, ny, lobe));
+      const d = sulci(x, y, z, nx, c, lobe);
+      p[i * 3] += nr[i * 3] * d; p[i * 3 + 1] += ny * d; p[i * 3 + 2] += nr[i * 3 + 2] * d;
+      if (p[i * 3] < 0.12) p[i * 3] = 0.12;
+    }
+    geo.computeVertexNormals();
+    L.geo = geo; R.geo = mirror(geo);
+    return { L, R };
+  }
+
+  // ---------- 小脑 ----------
+  function cb(x, y, z) {
+    const ax = Math.abs(x);
+    let d = ell(ax - 2.25, y + 3.65, z + 5.0, 2.6, 1.85, 2.55);
+    d = smin(d, ell(x, y + 3.5, z + 4.75, 1.15, 1.75, 2.35), 0.7);
+    d = smin(d, cap(ax, y, z, 1.0, -2.85, -1.7, 2.0, -3.3, -3.1, 0.62), 0.5);
+    return smax(d, y + 1.55, 0.6);
+  }
+  function buildCerebellum() {
+    const geo = geoOf(nets(cb, [-5.2, -6.0, -8.0], [5.2, -1.2, -1.0], 0.085));
+    const p = geo.attributes.position.array, nr = geo.attributes.normal.array, n = p.length / 3, part = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2], ax = Math.abs(x);
+      part[i] = ax < 1.05 ? 1 : 0;
+      const ph = Math.atan2(y + 3.65, z + 5.0);
+      let d = -0.09 * (1 - Math.abs(Math.sin(ph * 17 + ax * 0.35)));
+      const dh = Math.atan2(Math.sin(ph - Math.PI), Math.cos(ph - Math.PI));
+      d += groove(dh, 0.07, 0.32) * ss(0.9, 1.6, ax);
+      d += groove(ax - 1.08, 0.16, 0.18) * ss(-2.4, -3.2, z);
+      if (z > -2.6) d *= 0.3;
+      p[i * 3] += nr[i * 3] * d; p[i * 3 + 1] += nr[i * 3 + 1] * d; p[i * 3 + 2] += nr[i * 3 + 2] * d;
+    }
+    geo.computeVertexNormals();
+    return { geo, part };
+  }
+
+  // 把控制点贴到皮层表面（血管走行用）
+  function toSurf(pt, off) {
+    let [x, y, z] = pt; const e = 0.02;
+    for (let i = 0; i < 14; i++) {
+      const d = hemi(x, y, z) - off;
+      const gx = (hemi(x + e, y, z) - hemi(x - e, y, z)) / (2 * e), gy = (hemi(x, y + e, z) - hemi(x, y - e, z)) / (2 * e), gz = (hemi(x, y, z + e) - hemi(x, y, z - e)) / (2 * e);
+      const gl = Math.hypot(gx, gy, gz) || 1; x -= gx / gl * d; y -= gy / gl * d; z -= gz / gl * d;
+    }
+    return [x, y, z];
+  }
+
+  window.BR = { buildHemis, buildCerebellum, toSurf, LOBES, FUNCS, TERRS };
+})();
+
+</script>
+<script>
+// 深部结构、脑干、脑室、血管与视觉通路（Three.js 基本体）
+(function () {
+  const V = a => new THREE.Vector3(a[0], a[1], a[2]);
+  const flip = pts => pts.map(p => [-p[0], p[1], p[2]]);
+  const radAt = (r, t) => { if (typeof r === 'number') return r; const f = t * (r.length - 1), i = Math.min(r.length - 2, Math.floor(f)); return r[i] + (r[i + 1] - r[i]) * (f - i); };
+  function mat(col, o) { return new THREE.MeshStandardMaterial(Object.assign({ color: col, roughness: 0.5, metalness: 0.02, side: THREE.DoubleSide }, o || {})); }
+
+  function tubeGeo(pts, radii, seg, rs) {
+    seg = seg || 64; rs = rs || 14;
+    const curve = new THREE.CatmullRomCurve3(pts.map(V));
+    const g = new THREE.TubeGeometry(curve, seg, 1, rs, false), p = g.attributes.position, n = rs + 1;
+    for (let i = 0; i <= seg; i++) {
+      const t = i / seg, c = curve.getPointAt(t), r = radAt(radii, t);
+      for (let j = 0; j < n; j++) { const k = i * n + j; p.setXYZ(k, c.x + (p.getX(k) - c.x) * r, c.y + (p.getY(k) - c.y) * r, c.z + (p.getZ(k) - c.z) * r); }
+    }
+    g.computeVertexNormals();
+    return { g, curve };
+  }
+
+  function build(S, toSurf) {
+    const out = [];
+    const add = (mesh, id, layer) => { mesh.userData.id = id; mesh.userData.layer = layer; out.push(mesh); return mesh; };
+    const col = id => S[id].c;
+    const ellM = (id, c, r, rot, layer, o) => {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(1, 36, 24), mat(col(id), o));
+      m.scale.set(r[0], r[1], r[2]); m.position.set(c[0], c[1], c[2]);
+      if (rot) m.rotation.set(rot[0] || 0, rot[1] || 0, rot[2] || 0);
+      return add(m, id, layer || 'deep');
+    };
+    const tube = (id, pts, radii, layer, o, seg) => {
+      const { g, curve } = tubeGeo(pts, radii, seg);
+      const m = add(new THREE.Mesh(g, mat(col(id), o)), id, layer || 'deep'); m.userData.curve = curve;
+      [0, 1].forEach(t => { const r = radAt(radii, t); if (r < 0.06) return; const s = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), m.material); s.position.copy(curve.getPointAt(t)); add(s, id, layer || 'deep'); });
+      return m;
+    };
+    const slab = (id, a, b, h, t) => {
+      const len = Math.hypot(b[0] - a[0], b[2] - a[2]);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(t, h, len), mat(col(id), { roughness: 0.7 }));
+      m.position.set((a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2); m.rotation.y = Math.atan2(b[0] - a[0], b[2] - a[2]);
+      return add(m, id, 'deep');
+    };
+    const csf = { transparent: true, opacity: 0.82, roughness: 0.2 };
+    const art = { roughness: 0.32, emissiveIntensity: 0.25 };
+    const proj = pts => pts.map(p => toSurf(p, 0.24));
+
+    for (const s of [1, -1]) {
+      const m = pts => (s > 0 ? pts : flip(pts)), P = p => [p[0] * s, p[1], p[2]], R = r => r && [r[0] || 0, (r[1] || 0) * s, (r[2] || 0) * s];
+      // 基底节、丘脑、边缘系统
+      ellM('thalamus', P([0.85, 0.55, -0.95]), [0.68, 0.7, 1.45], R([0, -0.15, 0]));
+      ellM('putamen', P([2.6, 0.5, 0.8]), [0.5, 1.0, 1.6], R([0, 0.12, 0]));
+      ellM('gp', P([2.0, 0.35, 0.55]), [0.33, 0.72, 0.88], R([0, 0.1, 0]));
+      ellM('amyg', P([2.6, -1.35, 1.75]), [0.5, 0.45, 0.55]);
+      ellM('insula', P([3.85, 0.15, 0.3]), [0.22, 1.05, 1.8], R([0.15, 0, 0]));
+      ellM('hypoth', P([0.18, -0.95, 0.05]), [0.14, 0.14, 0.14]);
+      tube('caudate', m([[1.3, 0.95, 2.6], [1.4, 1.5, 1.6], [1.5, 1.85, 0.2], [1.7, 1.85, -1.2], [2.1, 1.45, -2.4], [2.6, 0.6, -2.7], [2.9, -0.3, -2.0], [3.0, -0.75, -0.9]]), [0.7, 0.6, 0.42, 0.3, 0.22, 0.17, 0.13, 0.1]);
+      tube('hippo', m([[2.7, -1.7, 1.05], [2.75, -1.55, 0.0], [2.55, -1.3, -1.1], [2.1, -0.8, -2.2], [1.55, -0.1, -2.6]]), [0.48, 0.38, 0.3, 0.24, 0.16]);
+      tube('fornix', m([[1.55, -0.1, -2.6], [1.0, 1.0, -2.3], [0.45, 1.45, -1.2], [0.2, 1.4, 0.3], [0.2, 0.6, 1.0], [0.2, -0.4, 0.6], [0.18, -0.9, 0.1]]), 0.11);
+      slab('ic', P([1.6, 0.45, 0.7]), P([2.05, 0.45, 2.3]), 2.0, 0.2);
+      slab('ic', P([1.6, 0.45, 0.7]), P([2.2, 0.45, -1.45]), 2.0, 0.2);
+      // 脑室
+      tube('latv', m([[0.55, 0.85, 3.0], [0.6, 1.35, 2.2], [0.7, 1.7, 0.6], [0.9, 1.68, -1.0], [1.5, 1.35, -2.6], [2.3, 0.6, -2.85], [2.8, -0.5, -2.0], [3.0, -0.95, -0.6], [2.9, -1.05, 0.5]]), [0.3, 0.42, 0.36, 0.33, 0.42, 0.3, 0.24, 0.2, 0.14], 'vent', csf, 96);
+      tube('latv', m([[1.5, 1.35, -2.6], [1.4, 1.1, -3.6], [1.0, 0.9, -4.6]]), [0.38, 0.25, 0.1], 'vent', csf);
+      // 视觉通路
+      tube('on', m([[1.25, -1.75, 4.8], [0.95, -1.45, 3.4], [0.35, -1.22, 2.35]]), 0.17, 'visual');
+      tube('ot', m([[0.35, -1.18, 1.95], [1.0, -1.05, 1.0], [1.5, -0.8, -0.2], [1.65, -0.55, -0.95]]), 0.13, 'visual');
+      ellM('lgn', P([1.7, -0.45, -1.15]), [0.28, 0.22, 0.32], null, 'visual');
+      tube('or', m([[1.85, -0.45, -1.25], [2.45, -0.65, -0.3], [2.95, -0.75, 0.25], [3.25, -0.45, -0.8], [3.05, -0.15, -2.6], [2.5, 0.1, -4.2], [1.4, 0.35, -5.8], [0.55, 0.5, -6.9]]), 0.12, 'visual', null, 96);
+      tube('or', m([[1.85, -0.35, -1.35], [2.35, 0.6, -2.0], [2.65, 1.3, -3.4], [2.05, 1.25, -5.0], [0.9, 1.0, -6.6]]), 0.12, 'visual');
+      // 动脉（Willis 环与主要分支）
+      const A = (id, pts, r) => tube(id, m(pts), r, 'vessel', art, 48);
+      A('ica', [[1.6, -3.8, 1.4], [1.55, -2.7, 2.2], [1.4, -1.9, 1.85], [1.35, -1.3, 2.0]], 0.2);
+      A('mca', [[1.35, -1.3, 2.0], [2.4, -1.2, 2.1], [3.3, -0.85, 2.0], [3.9, -0.3, 1.3], [4.15, 0.15, 0.3], [4.25, 0.5, -1.0], [4.3, 0.85, -2.3]], [0.17, 0.15, 0.13, 0.11, 0.1, 0.09, 0.08]);
+      [[[3.9, -0.3, 1.3], [5.6, 0.8, 2.6], [6.0, 2.6, 1.6], [5.2, 4.2, 0.9]], [[4.15, 0.15, 0.3], [6.2, 1.4, -0.2], [6.1, 3.0, -1.0], [5.0, 4.5, -1.6]],
+       [[4.25, 0.5, -1.0], [6.3, 0.4, -2.6], [5.8, 1.8, -4.2], [4.6, 2.8, -5.4]], [[3.9, -0.3, 1.3], [6.0, -1.0, 0.6], [6.3, -1.2, -1.4], [6.0, -1.3, -3.0]],
+       [[3.3, -0.85, 2.0], [4.9, 0.0, 3.8], [4.6, 1.8, 5.0], [3.6, 3.4, 5.4]]].forEach(b => A('mca', [b[0]].concat(proj(b.slice(1))), [0.09, 0.075, 0.065, 0.05]));
+      A('aca', [[1.35, -1.3, 2.0], [0.7, -1.15, 2.45], [0.2, -1.0, 2.7]], 0.12);
+      A('aca', [[0.2, -1.0, 2.7], [0.12, -0.1, 3.5], [0.12, 1.2, 4.1], [0.12, 2.75, 3.25], [0.12, 3.05, 1.2], [0.12, 3.15, -1.2], [0.12, 2.7, -2.9]], [0.11, 0.1, 0.09, 0.08, 0.07, 0.06]);
+      A('aca', [[0.12, 1.6, 4.2], [0.12, 3.6, 3.6], [0.12, 4.6, 1.6], [0.12, 4.9, -0.8], [0.12, 4.4, -2.8]], [0.08, 0.06]);
+      A('aca', [[0.2, 4.8, 2.0]].concat(proj([[1.4, 5.3, 1.8], [2.4, 5.2, 1.2]])), [0.06, 0.045]);
+      A('aca', [[0.2, 4.9, -0.5]].concat(proj([[1.3, 5.4, -0.8], [2.3, 5.3, -1.2]])), [0.06, 0.045]);
+      A('pcom', [[1.35, -1.35, 1.9], [1.15, -1.5, 0.9], [0.8, -1.55, -0.2]], 0.07);
+      A('vert', [[1.3, -7.6, -2.4], [1.1, -6.4, -1.75], [0.7, -5.0, -1.15], [0.1, -3.8, -0.7]], 0.15);
+      A('pca', [[0, -1.55, -0.2], [0.8, -1.55, -0.2], [1.6, -1.45, -1.0], [2.15, -1.35, -2.2], [2.1, -1.15, -3.5], [1.4, -0.6, -4.9], [0.4, 0.1, -6.3]], [0.13, 0.12, 0.11, 0.1, 0.09, 0.08, 0.06]);
+      A('pca', [[2.15, -1.35, -2.2]].concat(proj([[3.3, -2.7, -1.6], [3.6, -2.6, -3.2]])), [0.07, 0.05]);
+      A('pca', [[1.4, -0.6, -4.9], [0.12, 0.6, -5.6], [0.12, 0.85, -7.0]], [0.07, 0.05]);
+      A('pca', [[1.4, -0.6, -4.9], [0.12, 1.8, -4.8], [0.12, 3.0, -4.6]], [0.07, 0.05]);
+      A('sca', [[0, -1.8, -0.25], [0.9, -1.85, -0.35], [1.6, -1.8, -1.3], [2.1, -1.6, -2.7], [2.5, -1.45, -4.2]], 0.07);
+      A('aica', [[0, -3.3, -0.25], [1.2, -3.45, -0.55], [2.3, -3.75, -1.8], [3.0, -4.1, -2.6]], 0.065);
+      A('pica', [[0.7, -5.0, -1.15], [1.25, -5.25, -1.7], [1.45, -5.45, -2.6], [1.0, -5.6, -3.6], [1.7, -5.6, -4.9]], 0.065);
+      [[[1.9, -1.2, 2.05], [1.85, -0.4, 1.8], [1.9, 0.7, 1.5]], [[2.3, -1.2, 2.08], [2.35, -0.3, 1.5], [2.4, 0.9, 0.9]], [[2.7, -1.1, 2.06], [2.8, -0.2, 1.3], [2.9, 1.0, 0.2]]]
+        .forEach(p => A('lsa', p, 0.035));
+    }
+    // 中线结构
+    ellM('hypoth', [0, -0.55, 0.55], [0.45, 0.38, 0.62]);
+    ellM('pit', [0, -2.05, 1.55], [0.42, 0.3, 0.36]);
+    tube('pit', [[0, -0.9, 0.95], [0, -1.5, 1.3], [0, -1.85, 1.5]], 0.07);
+    ellM('pineal', [0, 0.35, -2.6], [0.15, 0.14, 0.26], [-0.5, 0, 0]);
+    ellM('chiasm', [0, -1.2, 2.1], [0.75, 0.15, 0.42], null, 'visual');
+    ellM('v3', [0, 0.15, -0.5], [0.13, 0.75, 1.1], null, 'vent', csf);
+    const cc = tubeGeo([[0, 0.15, 2.2], [0, 0.85, 2.95], [0, 1.85, 2.6], [0, 2.35, 1.2], [0, 2.45, -0.6], [0, 2.25, -2.2], [0, 1.55, -3.2], [0, 0.95, -3.0]], [0.16, 0.38, 0.32, 0.27, 0.27, 0.3, 0.45, 0.22], 96);
+    cc.g.scale(3.2, 1, 1);
+    add(new THREE.Mesh(cc.g, mat(col('cc'), { roughness: 0.75 })), 'cc', 'deep');
+    tube('acom', [[0.2, -1.0, 2.7], [0, -1.02, 2.72], [-0.2, -1.0, 2.7]], 0.08, 'vessel', art);
+    tube('basilar', [[0, -3.8, -0.7], [0, -2.7, 0.12], [0, -1.55, -0.2]], 0.18, 'vessel', art);
+
+    // 脑干（整体略向后下倾斜）
+    const bs = new THREE.Group(); bs.position.set(0, -0.15, -0.95); bs.rotation.x = 0.2;
+    const lathe = (id, prof, dz) => {
+      const g = new THREE.LatheGeometry(prof.map(p => new THREE.Vector2(p[0], p[1])), 48);
+      const mm = new THREE.Mesh(g, mat(col(id), { roughness: 0.62 })); mm.scale.z = 0.85; mm.position.z = dz || 0;
+      bs.add(mm); return add(mm, id, 'stem');
+    };
+    lathe('midbrain', [[0, 0], [0.9, 0], [1.0, -0.3], [1.05, -0.8], [0.98, -1.25], [0.95, -1.5], [0, -1.5]]);
+    lathe('pons', [[0, -1.45], [0.95, -1.45], [1.3, -1.8], [1.48, -2.5], [1.4, -3.2], [1.0, -3.65], [0, -3.7]], 0.15);
+    lathe('medulla', [[0, -3.65], [0.97, -3.65], [0.9, -4.4], [0.78, -5.3], [0.62, -6.3], [0.55, -7.6], [0, -7.6]]);
+    for (const s of [1, -1]) {
+      const sn = ellM('sn', [0.5 * s, -0.75, 0.3], [0.45, 0.5, 0.15], [0, 0.5 * s, 0], 'stem'); bs.add(sn);
+      const rn = ellM('rn', [0.3 * s, -0.6, -0.12], [0.22, 0.22, 0.22], null, 'stem'); bs.add(rn);
+    }
+    const n0 = out.length;
+    tube('v4', [[0, 0.05, -0.5], [0, -0.8, -0.55], [0, -1.5, -0.66]], 0.09, 'vent', csf);
+    for (let i = n0; i < out.length; i++) bs.add(out[i]);
+    const v4 = new THREE.Mesh(new THREE.OctahedronGeometry(1), mat(col('v4'), csf));
+    v4.scale.set(0.8, 1.0, 0.3); v4.position.set(0, -2.95, -1.15); bs.add(v4); add(v4, 'v4', 'vent');
+    // 脑神经（左右对称）：出脑点用脑干局部坐标换算到世界坐标
+    bs.updateMatrixWorld(true);
+    const W = p => { const v = new THREE.Vector3(p[0], p[1], p[2]).applyMatrix4(bs.matrixWorld); return [v.x, v.y, v.z]; };
+    const olf = [[0.7, -2.6, 5.9], [0.85, -2.6, 4.6], [1.05, -2.6, 3.3]].map(p => toSurf(p, 0.1));
+    for (const s of [1, -1]) {
+      const m = pts => (s > 0 ? pts : flip(pts));
+      const N = (id, pts, r) => tube(id, m(pts), r, 'cn', { roughness: 0.45 }, 48);
+      N('cn1', olf, [0.1, 0.09, 0.07]);
+      ellM('cn1', [olf[0][0] * s, olf[0][1] - 0.05, olf[0][2]], [0.22, 0.16, 0.48], null, 'cn');
+      N('cn3', [W([0.38, -1.35, 0.8]), [0.75, -1.7, -0.1], [1.15, -1.78, 0.8], [1.65, -1.88, 1.9], [1.9, -1.92, 2.9], [1.85, -1.88, 4.1]], 0.085);
+      N('cn4', [W([0.3, -1.45, -0.78]), [0.85, -1.5, -2.15], [1.3, -1.55, -1.5], [1.5, -1.68, -0.4], [1.78, -1.85, 0.9], [2.0, -1.95, 2.1], [2.05, -1.98, 3.0], [1.95, -1.95, 4.0]], 0.045);
+      N('cn5', [W([1.46, -2.5, 0.15]), [1.9, -2.75, -0.6], [2.3, -2.85, 0.25]], 0.17);
+      ellM('cn5', [2.45 * s, -2.9, 0.55], [0.3, 0.22, 0.45], [0, 0.5 * s, 0], 'cn');
+      N('cn5', [[2.35, -2.75, 0.85], [2.15, -2.25, 2.0], [2.05, -2.05, 3.1], [1.95, -2.0, 4.2]], 0.07);
+      N('cn5', [[2.5, -2.95, 0.95], [2.45, -3.1, 2.1], [2.35, -3.2, 3.4]], 0.07);
+      N('cn5', [[2.6, -3.05, 0.6], [2.7, -3.6, 0.95], [2.8, -4.4, 1.2]], 0.08);
+      N('cn6', [W([0.3, -3.68, 0.8]), [0.45, -3.5, -0.35], [0.7, -2.95, 0.45], [1.05, -2.5, 1.1], [1.75, -2.3, 2.0], [1.85, -2.15, 3.0], [1.8, -2.05, 4.1]], 0.06);
+      N('cn7', [W([0.95, -3.62, 0.1]), [1.8, -3.62, -1.25], [2.6, -3.5, -1.0], [3.05, -3.55, -0.9], [3.4, -3.95, -1.35], [3.5, -4.7, -1.6]], 0.07);
+      N('cn8', [W([0.95, -3.7, -0.2]), [1.85, -3.72, -1.55], [2.7, -3.62, -1.25], [3.0, -3.6, -1.2]], 0.09);
+      N('cn9', [W([0.85, -4.25, -0.3]), [1.6, -4.3, -1.95], [2.4, -4.4, -1.8], [2.6, -5.1, -1.5], [2.55, -5.9, -1.0]], 0.055);
+      N('cn10', [W([0.82, -4.6, -0.32]), [1.6, -4.62, -2.05], [2.45, -4.62, -1.92], [2.65, -5.4, -1.65], [2.6, -6.9, -1.5]], 0.075);
+      N('cn11', [W([0.5, -7.2, -0.2]), W([0.72, -6.0, -0.3]), W([0.8, -5.0, -0.38]), [1.6, -4.82, -2.15], [2.45, -4.75, -1.98], [2.75, -5.5, -2.2], [2.95, -6.8, -2.6]], 0.06);
+      N('cn12', [W([0.38, -4.9, 0.56]), [0.9, -5.2, -1.35], [1.5, -5.3, -1.2], [2.0, -5.6, -0.45], [2.2, -6.3, 0.4]], 0.07);
+    }
+    const done = new Set(), deep = new THREE.Color('#6a0012');
+    out.forEach(o => { const mt = o.material; if (o.userData.layer !== 'vessel' || done.has(mt)) return; done.add(mt); mt.color.lerp(deep, 0.32); mt.emissive = mt.color.clone().multiplyScalar(0.3); });
+    return { meshes: out, stem: bs };
+  }
+  window.PARTS = { build };
+})();
+
+</script>
+<script>
+// 3D 场景：网格、着色、选择、透视、剖切、标签与相机
+window.APP = (function () {
+  const S = window.S, BR = window.BR, $ = s => document.querySelector(s);
+  const st = { mode: 'anat', sel: null, side: '', hideName: false, xray: false, labels: true, slice: 'none', sliceV: 50,
+    layers: { hemiL: true, hemiR: true, cb: true, stem: true, deep: true, vent: true, vessel: false, visual: false, cn: false } };
+  try { const sv = JSON.parse(localStorage.getItem('brain3d') || '{}'); if (sv.layers) Object.assign(st.layers, sv.layers); if (sv.mode) st.mode = sv.mode; } catch (e) { }
+  const save = () => { try { localStorage.setItem('brain3d', JSON.stringify({ layers: st.layers, mode: st.mode })); } catch (e) { } };
+  const api = { st, onSelect: null, onLayers: null, onMode: null };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const stage = $('#stage'), canvas = $('#c');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.localClippingEnabled = true;
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(34, 1, 0.5, 300);
+  cam.position.set(27, 6, 8); scene.add(cam);
+  const ctl = new THREE.OrbitControls(cam, canvas);
+  ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 6; ctl.maxDistance = 80; ctl.autoRotateSpeed = 1.2;
+  ctl.target.set(0, -0.6, -0.3);
+  scene.add(new THREE.HemisphereLight(0xfff4ee, 0x2a2426, 0.72));
+  const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(6, 9, 6); cam.add(key);
+  const rim = new THREE.DirectionalLight(0xa8d8ff, 0.3); rim.position.set(-8, -5, -10); cam.add(rim);
+  const clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+  const SL = { axial: { n: [0, 1, 0], k: -1, min: -6, max: 6 }, coronal: { n: [0, 0, -1], k: 1, min: -8.5, max: 8.5 }, sagittal: { n: [-1, 0, 0], k: 1, min: -7, max: 7 } };
+
+  const CORTEX_MODE = { frontal: 'anat', parietal: 'anat', temporal: 'anat', occipital: 'anat', limbic: 'anat', aca: 'vasc', mca: 'vasc', pca: 'vasc' };
+  BR.FUNCS.forEach(f => { if (f) CORTEX_MODE[f] = 'func'; });
+  const modeOf = id => CORTEX_MODE[id] || null;
+  const XRAY_IDS = new Set(['sn', 'rn', 'lsa', 'ica', 'pcom', 'acom', 'v4', 'insula']);
+  const cache = {}, colorOf = id => cache[id] || (cache[id] = new THREE.Color(S[id].c));
+  const tissue = new THREE.Color('#d3bdb2'), white = new THREE.Color('#ffffff'), tmp = new THREE.Color();
+  const cortex = [], pick = [], byId = {}, anchors = {}, allMats = new Set();
+  let cbMesh = null, CB = null, anim = null, labelList = [];
+
+  function reg(m) {
+    pick.push(m); allMats.add(m.material);
+    if (m.material.emissive) m.userData.em = m.material.emissive.clone();
+    const id = m.userData.id; if (id) (byId[id] = byId[id] || []).push(m);
+  }
+  const tick = () => new Promise(r => setTimeout(r, 20));
+
+  async function init(step) {
+    step('正在生成大脑半球…'); await tick();
+    const H = BR.buildHemis();
+    for (const [side, h] of [['L', H.L], ['R', H.R]]) {
+      const g = h.geo; g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.66, metalness: 0, side: THREE.DoubleSide }));
+      m.userData = { cortex: true, side, d: h, layer: side === 'L' ? 'hemiL' : 'hemiR' };
+      scene.add(m); cortex.push(m); reg(m);
+    }
+    step('正在生成小脑、脑干与深部结构…'); await tick();
+    CB = BR.buildCerebellum();
+    CB.geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(CB.geo.attributes.position.count * 3), 3));
+    cbMesh = new THREE.Mesh(CB.geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: THREE.DoubleSide }));
+    cbMesh.userData = { cb: true, layer: 'cb' }; scene.add(cbMesh); reg(cbMesh);
+    const parts = PARTS.build(S, BR.toSurf);
+    scene.add(parts.stem);
+    parts.meshes.forEach(m => { if (!m.parent) scene.add(m); reg(m); });
+    scene.updateMatrixWorld(true);
+    computeAnchors();
+    applyLayers(); applySlice(); refresh();
+    resize();
+    cam.position.copy(ctl.target).add(new THREE.Vector3(1, 0.24, 0.32).normalize().multiplyScalar(fitDist()));
+    loop();
+  }
+
+  // ---------- 区域与着色 ----------
+  function regionAt(m, i, strict) {
+    const d = m.userData.d;
+    if (st.mode === 'func') { const f = BR.FUNCS[d.func[i]]; if (f) return f; }
+    else if (st.mode === 'vasc') { const t = BR.TERRS[d.terr[i]]; if (t) return t; }
+    else return BR.LOBES[d.lobe[i]];
+    return strict ? '' : BR.LOBES[d.lobe[i]];
+  }
+  function recolor() {
+    const sel = st.sel;
+    for (const m of cortex) {
+      const col = m.geometry.attributes.color, n = col.count;
+      for (let i = 0; i < n; i++) {
+        const r = regionAt(m, i, true);
+        if (r) tmp.copy(colorOf(r)); else tmp.copy(tissue);
+        if (sel) { if (r === sel || (!r && regionAt(m, i, false) === sel)) tmp.lerp(white, 0.16); else tmp.multiplyScalar(0.5); }
+        col.setXYZ(i, tmp.r, tmp.g, tmp.b);
+      }
+      col.needsUpdate = true;
+    }
+    if (cbMesh) {
+      const col = cbMesh.geometry.attributes.color;
+      for (let i = 0; i < col.count; i++) {
+        const id = CB.part[i] ? 'verm' : 'cbh'; tmp.copy(colorOf(id));
+        if (sel) { if (id === sel) tmp.lerp(white, 0.3); else tmp.multiplyScalar(0.6); }
+        col.setXYZ(i, tmp.r, tmp.g, tmp.b);
+      }
+      col.needsUpdate = true;
+    }
+  }
+  function applyHL() {
+    for (const m of pick) {
+      if (!m.userData.id || !m.material.emissive) continue;
+      if (m.userData.id === st.sel) m.material.emissive.copy(colorOf(st.sel)).multiplyScalar(0.55);
+      else m.material.emissive.copy(m.userData.em);
+    }
+  }
+  function wantX() {
+    if (st.xray) return 2;
+    const s = st.sel; if (!s || !byId[s]) return 0;
+    const L = byId[s][0].userData.layer;
+    return (L === 'deep' || L === 'vent' || L === 'visual' || L === 'cn' || XRAY_IDS.has(s)) ? 1 : 0;
+  }
+  function setShell(m, op) {
+    const mt = m.material, tr = op < 1;
+    if (mt.transparent !== tr) { mt.transparent = tr; mt.depthWrite = !tr; mt.needsUpdate = true; }
+    mt.opacity = op;
+  }
+  function applyX() {
+    const x = wantX(), inStem = ['sn', 'rn', 'v4'].includes(st.sel);
+    cortex.forEach(m => setShell(m, x ? 0.13 : 1));
+    if (cbMesh) setShell(cbMesh, x ? 0.18 : 1);
+    ['midbrain', 'pons', 'medulla'].forEach(id => (byId[id] || []).forEach(m => setShell(m, (x === 2 || inStem) ? 0.3 : 1)));
+  }
+  function applyLayers() { for (const m of pick) m.visible = !!st.layers[m.userData.layer]; }
+  function applySlice() {
+    const on = st.slice !== 'none';
+    for (const mt of allMats) {
+      const had = !!(mt.clippingPlanes && mt.clippingPlanes.length);
+      mt.clippingPlanes = on ? [clip] : null; if (had !== on) mt.needsUpdate = true;
+    }
+    if (on) { const c = SL[st.slice], v = c.min + (c.max - c.min) * st.sliceV / 100; clip.normal.set(c.n[0], c.n[1], c.n[2]); clip.constant = c.k * v; }
+  }
+  function refresh() { recolor(); applyHL(); applyX(); buildLabels(); }
+
+  // ---------- 标签锚点 ----------
+  function computeAnchors() {
+    for (const m of cortex) {
+      const d = m.userData.d, pos = m.geometry.attributes.position, nor = m.geometry.attributes.normal, sg = m.userData.side === 'L' ? 1 : -1;
+      for (const [mode, arr, names] of [['anat', d.lobe, BR.LOBES], ['func', d.func, BR.FUNCS], ['vasc', d.terr, BR.TERRS]]) {
+        const acc = {};
+        for (let pass = 0; pass < 2; pass++) for (let i = 0; i < arr.length; i++) {
+          const id = names[arr[i]]; if (!id) continue;
+          const a = acc[id] || (acc[id] = [{ x: 0, y: 0, z: 0, n: 0 }, { x: 0, y: 0, z: 0, n: 0 }]);
+          if (pass === 0 && nor.getX(i) * sg < 0.35) continue;
+          const b = a[pass]; b.x += pos.getX(i); b.y += pos.getY(i); b.z += pos.getZ(i); b.n++;
+        }
+        for (const id in acc) {
+          const a = acc[id][0].n > 40 ? acc[id][0] : acc[id][1], cx = a.x / a.n, cy = a.y / a.n, cz = a.z / a.n;
+          let best = -1, bd = 1e9;
+          for (let i = 0; i < arr.length; i++) {
+            if (names[arr[i]] !== id) continue;
+            const dd = (pos.getX(i) - cx) ** 2 + (pos.getY(i) - cy) ** 2 + (pos.getZ(i) - cz) ** 2;
+            if (dd < bd) { bd = dd; best = i; }
+          }
+          anchors[mode + '|' + id + '|' + m.userData.side] = { id, mode, side: m.userData.side, med: nor.getX(best) * sg < -0.5,
+            p: new THREE.Vector3(pos.getX(best), pos.getY(best), pos.getZ(best)), n: new THREE.Vector3(nor.getX(best), nor.getY(best), nor.getZ(best)) };
+        }
+      }
+    }
+    const pos = cbMesh.geometry.attributes.position, nor = cbMesh.geometry.attributes.normal;
+    const best = { cbh: [-1e9, 0], verm: [-1e9, 0] };
+    for (let i = 0; i < pos.count; i++) {
+      const id = CB.part[i] ? 'verm' : 'cbh';
+      const sc = id === 'cbh' ? pos.getX(i) * 0.6 - pos.getZ(i) * 0.5 - Math.abs(pos.getY(i) + 3.7) : -pos.getZ(i) - Math.abs(pos.getY(i) + 3.0) * 0.8;
+      if (sc > best[id][0]) best[id] = [sc, i];
+    }
+    for (const id in best) { const i = best[id][1]; anchors['all|' + id + '|C'] = { id, mode: 'all', p: new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)), n: new THREE.Vector3(nor.getX(i), nor.getY(i), nor.getZ(i)) }; }
+  }
+  function meshAnchor(m) {
+    const p = m.geometry.attributes.position, i = Math.floor(p.count / 2);
+    const v = new THREE.Vector3(p.getX(i), p.getY(i), p.getZ(i)).applyMatrix4(m.matrixWorld);
+    return { p: v, n: null };
+  }
+  function anchorOf(id) {
+    const md = modeOf(id);
+    if (md) return anchors[md + '|' + id + '|' + (st.layers.hemiL ? 'L' : 'R')] || anchors[md + '|' + id + '|R'] || anchors[md + '|' + id + '|L'];
+    if (anchors['all|' + id + '|C']) return anchors['all|' + id + '|C'];
+    if (byId[id]) return meshAnchor(byId[id][0]);
+    return null;
+  }
+  const short = id => S[id].zh.split('（')[0];
+  const CN_T = { cn1: 0.4, cn3: 0.55, cn4: 0.3, cn5: 0.75, cn6: 0.12, cn7: 0.95, cn8: 0.75, cn9: 0.7, cn10: 1, cn11: 0.08, cn12: 0.9 };
+  const LBL_DEEP = ['thalamus', 'caudate', 'putamen', 'gp', 'ic', 'insula', 'hippo', 'amyg', 'cc', 'latv', 'hypoth', 'chiasm', 'or'];
+  function buildLabels() {
+    const box = $('#labels'); box.textContent = ''; labelList = [];
+    const addL = (id, a, sel, cn) => {
+      if (!a) return; const el = document.createElement('span');
+      el.textContent = sel && st.hideName ? '？' : (cn ? S[id].num + ' ' : '') + short(id); if (sel) el.className = 'sel';
+      box.appendChild(el); labelList.push({ el, p: a.p, n: a.n, sel, side: a.side, med: a.med, cn });
+    };
+    if (st.labels) {
+      if (!wantX()) {
+        for (const k in anchors) {
+          const a = anchors[k];
+          if (a.mode === 'all') { if (st.layers.cb) addL(a.id, a); continue; }
+          if (a.mode !== st.mode || !st.layers[a.side === 'L' ? 'hemiL' : 'hemiR'] || a.id === st.sel) continue;
+          if (st.mode === 'anat' && ['cc', 'thalamus', 'hypoth'].includes(a.id)) continue;
+          if (a.med && st.layers[a.side === 'L' ? 'hemiR' : 'hemiL'] && st.slice !== 'sagittal') continue;
+          addL(a.id, a);
+        }
+      } else {
+        LBL_DEEP.forEach(id => { const m = byId[id] && byId[id][0]; if (m && m.visible && id !== st.sel) addL(id, meshAnchor(m)); });
+      }
+      if (st.layers.cn) Object.keys(S).forEach(id => {
+        if (!S[id].nerve || id === st.sel || !byId[id]) return;
+        const cv = byId[id][0].userData.curve;
+        addL(id, cv ? { p: cv.getPointAt(CN_T[id] || 0.5) } : meshAnchor(byId[id][0]), false, true);
+      });
+    }
+    if (st.sel) { const a = st.selP ? { p: st.selP, n: null } : anchorOf(st.sel); addL(st.sel, a, true); }
+  }
+  const pv = new THREE.Vector3(), tv = new THREE.Vector3();
+  function updateLabels() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    for (const L of labelList) {
+      let show = true;
+      if (L.n && !L.sel) { tv.copy(cam.position).sub(L.p); show = tv.dot(L.n) > 0; if (L.side === 'L' || L.side === 'R') { const sg = (L.side === 'L' ? 1 : -1) * (L.med ? -1 : 1); if (sg * cam.position.x < -3) show = false; } }
+      if (show && L.cn && !wantX() && cam.position.y > ctl.target.y + 3) show = false;
+      if (show && !L.sel && st.slice !== 'none' && clip.distanceToPoint(L.p) < -0.2) show = false;
+      if (show) { pv.copy(L.p).project(cam); if (pv.z > 1) show = false; }
+      if (!show) { L.el.style.display = 'none'; continue; }
+      L.el.style.display = ''; L.el.style.left = ((pv.x + 1) / 2 * w) + 'px'; L.el.style.top = ((1 - pv.y) / 2 * h) + 'px';
+    }
+  }
+
+  // ---------- 选择、模式、图层 ----------
+  function ensureVisible(id) {
+    let ch = false;
+    if (modeOf(id) && !st.layers.hemiL && !st.layers.hemiR) { st.layers.hemiL = true; ch = true; }
+    if ((id === 'cbh' || id === 'verm') && !st.layers.cb) { st.layers.cb = true; ch = true; }
+    (byId[id] || []).forEach(m => { const L = m.userData.layer; if (!st.layers[L]) { st.layers[L] = true; ch = true; } });
+    if (ch) { applyLayers(); save(); api.onLayers && api.onLayers(); }
+  }
+  function select(id, o) {
+    o = o || {};
+    if (id && !S[id]) id = null;
+    st.sel = id; st.hideName = !!o.hideName; st.side = o.side || ''; st.selP = o.p || null;
+    if (id) { const md = modeOf(id); if (md && md !== st.mode) setMode(md, true); ensureVisible(id); }
+    refresh();
+    if (id && o.focus) focus(id);
+    api.onSelect && api.onSelect(id, o);
+  }
+  function setMode(m, quiet) {
+    st.mode = m; save();
+    if (m === 'vasc' && !st.layers.vessel) { st.layers.vessel = true; applyLayers(); api.onLayers && api.onLayers(); }
+    if (!quiet) { if (st.sel && modeOf(st.sel) && modeOf(st.sel) !== m) { st.sel = null; api.onSelect && api.onSelect(null, {}); } refresh(); }
+    api.onMode && api.onMode(m);
+  }
+  function setLayer(k, v) { st.layers[k] = v; applyLayers(); save(); buildLabels(); }
+  function setX(v) { st.xray = v; applyX(); buildLabels(); }
+  function setLabels(v) { st.labels = v; buildLabels(); }
+  function setSlice(s, v) {
+    st.slice = s; if (v != null) st.sliceV = v; applySlice(); buildLabels();
+    const dir = { axial: [0.001, -1, 0.12], coronal: [0.06, 0.12, 1], sagittal: [1, 0.12, 0.04] }[s];
+    if (dir) flyTo(new THREE.Vector3(0, -0.6, -0.3), new THREE.Vector3(...dir), fitDist());
+  }
+  function setSliceV(v) { st.sliceV = v; applySlice(); }
+
+  // ---------- 相机 ----------
+  function flyTo(target, dir, dist) {
+    const toP = target.clone().add(dir.clone().normalize().multiplyScalar(dist));
+    if (reduce) { ctl.target.copy(target); cam.position.copy(toP); return; }
+    anim = { fp: cam.position.clone(), ft: ctl.target.clone(), tp: toP, tt: target.clone(), t0: performance.now(), dur: 750 };
+  }
+  function focus(id) {
+    const a = anchorOf(id); if (!a) return;
+    const p = st.selP || a.p;
+    const dir = a.n ? a.n.clone() : S[id].nerve ? new THREE.Vector3(p.x >= 0 ? 0.75 : -0.75, -0.7, 0.55) : new THREE.Vector3(p.x >= 0 ? 1 : -1, 0.55, 0.6);
+    if (Math.abs(p.x) < 0.3 && !a.n) dir.set(1, 0.35, 0.25);
+    flyTo(p.clone().multiplyScalar(0.5).add(new THREE.Vector3(0, -0.3, 0)), dir, fitDist() * 0.82);
+  }
+  const VIEWS = { left: [1, 0.15, 0.04], right: [-1, 0.15, 0.04], top: [0.001, 1, -0.1], bottom: [0.001, -1, 0.1], front: [0.04, 0.12, 1], back: [0.04, 0.2, -1] };
+  const fitDist = () => Math.max(30, 21 / (0.61 * Math.min(cam.aspect || 1, 1.6)));
+  function view(name) { flyTo(new THREE.Vector3(0, -0.6, -0.3), new THREE.Vector3(...VIEWS[name]), fitDist()); }
+
+  // ---------- 拾取 ----------
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  function hit(ev) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set((ev.clientX - r.left) / r.width * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    const c = pick.filter(m => m.visible && !(m.material.transparent && m.material.opacity < 0.5));
+    for (const h of ray.intersectObjects(c, false)) {
+      if (st.slice !== 'none' && clip.distanceToPoint(h.point) < 0) continue;
+      const m = h.object; let id;
+      if (m.userData.cortex) id = regionAt(m, h.face.a, false);
+      else if (m.userData.cb) id = CB.part[h.face.a] ? 'verm' : 'cbh';
+      else id = m.userData.id;
+      if (!id || !S[id]) continue;
+      const side = m.userData.cortex ? m.userData.side : (h.point.x > 0.3 ? 'L' : h.point.x < -0.3 ? 'R' : 'M');
+      return { id, p: h.point.clone(), side };
+    }
+    return null;
+  }
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  }
+  const ro = new ResizeObserver(resize); ro.observe(stage);
+  function loop() {
+    requestAnimationFrame(loop);
+    if (anim) {
+      let t = Math.min(1, (performance.now() - anim.t0) / anim.dur); const e = t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2;
+      cam.position.lerpVectors(anim.fp, anim.tp, e); ctl.target.lerpVectors(anim.ft, anim.tt, e);
+      if (t >= 1) anim = null;
+    }
+    ctl.update(); renderer.render(scene, cam); updateLabels();
+  }
+
+  Object.assign(api, { init, select, setMode, setLayer, setX, setLabels, setSlice, setSliceV, view, focus, hit, modeOf, ctl, cam, canvas });
+  return api;
+})();
+
+</script>
+<script>
+// 界面：工具栏、目录检索、结构详情、病例测验
+(function () {
+  const A = window.APP, S = window.S, CASES = window.CASES, BR = window.BR, st = A.st;
+  const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const short = id => S[id].zh.split('（')[0];
+  const EMPTY = $('#info').innerHTML;
+
+  // ---------- 面板标签页 ----------
+  let curTab = 'info';
+  function tab(t) {
+    curTab = t;
+    $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    $$('.pane').forEach(p => p.classList.toggle('on', p.id === t));
+    if (t === 'quiz' && !Q.cur) nextQ();
+  }
+  $('#tabs').onclick = e => { const b = e.target.closest('button'); if (b) tab(b.dataset.t); };
+
+  // ---------- 图层与工具 ----------
+  const LAYERS = [['hemiL', '左半球', '#f2a65a'], ['hemiR', '右半球', '#5fb3d9'], ['cb', '小脑', '#e39a8f'], ['stem', '脑干', '#d4a073'],
+    ['deep', '深部核团', '#7fd1b9'], ['vent', '脑室', '#4aa8ff'], ['vessel', '动脉', '#ff5a5f'], ['visual', '视觉通路', '#ffd43b'], ['cn', '脑神经', '#8fe388']];
+  function drawTools() {
+    $('#tools').innerHTML = LAYERS.map(([k, n, c]) => `<button class="chip" data-l="${k}" aria-pressed="${!!st.layers[k]}" style="--c:${c}"><i></i>${n}</button>`).join('') +
+      `<button class="chip" data-x aria-pressed="${st.xray}">透视皮质</button><button class="chip" data-lb aria-pressed="${st.labels}">名称标签</button><button class="chip" data-rot aria-pressed="${A.ctl.autoRotate}">自动旋转</button>`;
+  }
+  $('#tools').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.l) { A.setLayer(b.dataset.l, !st.layers[b.dataset.l]); if (b.dataset.l === 'cn' && st.layers.cn) A.view('bottom'); }
+    else if ('x' in b.dataset) A.setX(!st.xray);
+    else if ('lb' in b.dataset) A.setLabels(!st.labels);
+    else if ('rot' in b.dataset) A.ctl.autoRotate = !A.ctl.autoRotate;
+    drawTools();
+  };
+  A.onLayers = drawTools;
+
+  $('#views').insertAdjacentHTML('beforeend', [['left', '左侧'], ['right', '右侧'], ['top', '上面'], ['bottom', '底面'], ['front', '前面'], ['back', '后面']]
+    .map(([k, n]) => `<button data-v="${k}">${n}</button>`).join(''));
+  $('#views').onclick = e => { const b = e.target.closest('button'); if (b) A.view(b.dataset.v); };
+
+  const sl = $('#sl');
+  sl.insertAdjacentHTML('beforebegin', [['none', '无'], ['axial', '水平'], ['coronal', '冠状'], ['sagittal', '矢状']].map(([k, n]) => `<button data-s="${k}">${n}</button>`).join(''));
+  function drawSlice() { $$('#slice button').forEach(b => b.classList.toggle('on', b.dataset.s === st.slice)); sl.disabled = st.slice === 'none'; sl.style.opacity = st.slice === 'none' ? 0.4 : 1; }
+  $('#slice').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const s = b.dataset.s, def = { axial: 55, coronal: 53, sagittal: 50 }[s];
+    if (def != null) sl.value = def;
+    A.setSlice(s, def); drawSlice();
+  };
+  sl.oninput = () => A.setSliceV(+sl.value);
+
+  const LEG = { anat: ['frontal', 'parietal', 'temporal', 'occipital', 'limbic', 'insula'], func: BR.FUNCS.filter(Boolean), vasc: ['aca', 'mca', 'pca'] };
+  function drawLegend() { $('#legend').innerHTML = LEG[st.mode].map(id => `<button data-id="${id}" style="--c:${S[id].c}"><i></i>${esc(short(id))}</button>`).join(''); }
+  $('#legend').onclick = e => { const b = e.target.closest('button'); if (b && !st.hideName) { A.select(b.dataset.id, { focus: true }); if (curTab === 'list') tab('info'); } };
+  $('#modes').onclick = e => { const b = e.target.closest('button'); if (b) A.setMode(b.dataset.m); };
+  A.onMode = m => { $$('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); drawLegend(); };
+
+  // ---------- 结构详情 ----------
+  const SIDE = { L: '左侧', R: '右侧', M: '中线' };
+  function info(id, o) {
+    const box = $('#info');
+    if (!id) { box.innerHTML = EMPTY; return; }
+    if (st.hideName) { box.innerHTML = '<div class="empty"><h2>答题中</h2><p>作答后即可查看这个结构的详情。</p></div>'; return; }
+    const d = S[id], v = !!d.vessel, side = o && SIDE[o.side];
+    const T = v ? ['走行', '供血范围', '来源与侧支'] : d.nerve ? ['出脑与出颅', '纤维成分与功能', '相关核团'] : ['位置', '主要功能', '血液供应'];
+    const rel = CASES.map((c, i) => c.a === id ? i : -1).filter(i => i >= 0);
+    box.innerHTML = `<div class="hd" style="--c:${d.c}"><i></i><div><h2>${esc(d.zh)}</h2><p class="en">${esc(d.en)}</p></div></div>
+      <span class="grp">${esc(d.g)}</span> ${d.kind ? `<span class="grp">${esc(d.kind)}</span>` : ''} ${side ? `<span class="grp">点选位置：${side}</span>` : ''}
+      <dl><dt>${T[0]}</dt><dd>${esc(d.loc)}</dd><dt>${T[1]}</dt><dd>${esc(d.fn)}</dd><dt>${T[2]}</dt><dd>${esc(d.nerve ? d.nuc : d.blood)}</dd></dl>
+      <h3>${v ? '闭塞或病变表现' : '损伤表现'}</h3><ul>${d.lesion.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>相关疾病</h3><p style="margin:0">${esc(d.dz)}</p>
+      <p class="tip"><b>记忆要点</b>${esc(d.tip)}</p>
+      <div class="acts"><button class="pri" data-a="focus">在模型中定位</button>${rel.length ? `<button data-a="case" data-i="${rel[0]}">练习相关病例（${rel.length}）</button>` : ''}</div>
+      <div class="acts"><button data-a="md">复制 Markdown 笔记</button><a class="obs" href="${esc(MD.obsidianUrl(id))}">在 Obsidian 中打开</a></div>`;
+  }
+  $('#info').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.a === 'focus' && st.sel) A.focus(st.sel);
+    if (b.dataset.a === 'case') { setKind('case'); startCase(+b.dataset.i); tab('quiz'); }
+    if (b.dataset.a === 'md' && st.sel) {
+      const t = b.textContent, done = m => { b.textContent = m; setTimeout(() => { b.textContent = t; }, 1800); };
+      (navigator.clipboard ? navigator.clipboard.writeText(MD.note(st.sel)) : Promise.reject()).then(() => done('已复制，可粘贴到 Obsidian'), () => done('复制失败'));
+    }
+  };
+
+  // ---------- 目录与搜索 ----------
+  const GROUPS = ['脑叶', '功能区', '脑血管', '基底节与间脑', '边缘系统', '白质与脑室', '脑干与小脑', '脑神经', '视觉通路'];
+  const CN_ORDER = ['cn1', 'on', 'cn3', 'cn4', 'cn5', 'cn6', 'cn7', 'cn8', 'cn9', 'cn10', 'cn11', 'cn12'];
+  const hay = {}; for (const id in S) hay[id] = [S[id].zh, S[id].en, S[id].loc, S[id].fn, S[id].nuc || '', S[id].dz, S[id].lesion.join(' ')].join(' ').toLowerCase();
+  function drawList() {
+    const q = $('#q').value.trim().toLowerCase(); let html = '';
+    for (const g of GROUPS) {
+      const ids = (g === '脑神经' ? CN_ORDER : Object.keys(S).filter(id => S[id].g === g)).filter(id => !q || hay[id].includes(q));
+      if (!ids.length) continue;
+      html += `<div class="gl"><h4>${g}</h4>${ids.map(id => `<button class="it${id === st.sel ? ' on' : ''}" data-id="${id}" style="--c:${S[id].c}"><i></i><span>${esc(S[id].zh)}</span><small>${esc(S[id].en)}</small></button>`).join('')}</div>`;
+    }
+    $('#gl').innerHTML = html || `<p class="empty">没有找到与“${esc(q)}”相关的结构。</p>`;
+  }
+  $('#q').oninput = drawList;
+  $('#gl').onclick = e => { const b = e.target.closest('button'); if (b && !st.hideName) { A.select(b.dataset.id, { focus: true }); tab('info'); } };
+
+  let ready = false;
+  A.onSelect = (id, o) => {
+    info(id, o); $$('#gl .it').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+    if (ready && id && !st.hideName && location.hash.slice(1) !== id) { try { location.replace('#' + id); } catch (er) { } }
+  };
+  const hashId = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (er) { return ''; } };
+  window.addEventListener('hashchange', () => { const id = hashId(); if (ready && S[id] && id !== st.sel && !st.hideName) { A.select(id, { focus: true }); tab('info'); } });
+
+  // ---------- 模型上的点击与悬停 ----------
+  let down = null, last = 0;
+  const tip = $('#tip');
+  A.canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; tip.style.display = 'none'; });
+  A.canvas.addEventListener('pointerup', e => {
+    if (!down) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
+    if (moved > 6 || st.hideName) return;
+    const h = A.hit(e);
+    if (h) { A.select(h.id, { p: h.p, side: h.side }); if (curTab === 'list') tab('info'); }
+    else A.select(null);
+  });
+  A.canvas.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || e.buttons) { tip.style.display = 'none'; return; }
+    const now = performance.now(); if (now - last < 60) return; last = now;
+    const h = A.hit(e);
+    if (h && !(st.hideName && h.id === st.sel)) {
+      const r = $('#stage').getBoundingClientRect();
+      tip.textContent = S[h.id].zh; tip.style.display = 'block';
+      tip.style.left = (e.clientX - r.left + 14) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px';
+    } else tip.style.display = 'none';
+  });
+  A.canvas.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+
+  // ---------- 测验 ----------
+  const Q = { kind: 'case', cur: null, ok: 0, n: 0, streak: 0, best: 0, done: false };
+  try { Q.best = JSON.parse(localStorage.getItem('brain3d-quiz') || '{}').best || 0; } catch (e) { }
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  function setKind(k) { Q.kind = k; $$('.qk button').forEach(x => x.classList.toggle('on', x.dataset.k === k)); }
+  function nextQ() { if (Q.kind === 'case') startCase(Math.floor(Math.random() * CASES.length)); else startId(); }
+  function startCase(i) {
+    const c = CASES[i];
+    Q.cur = { type: 'case', a: c.a, opts: shuffle([c.a].concat(c.o)), q: c.q, why: c.why }; Q.done = false;
+    $('#legend').style.visibility = ''; A.select(null); drawQ();
+  }
+  function startId() {
+    const ids = Object.keys(S).filter(id => !['acom', 'pcom', 'lsa', 'fornix'].includes(id));
+    const a = ids[Math.floor(Math.random() * ids.length)];
+    const same = shuffle(ids.filter(x => x !== a && S[x].g === S[a].g)), other = shuffle(ids.filter(x => x !== a && S[x].g !== S[a].g));
+    Q.cur = { type: 'id', a, opts: shuffle([a].concat(same.concat(other).slice(0, 3))), q: '模型中标为“？”并高亮的是哪个结构？可以旋转模型观察它的位置。' }; Q.done = false;
+    $('#legend').style.visibility = 'hidden';
+    A.select(a, { hideName: true, focus: true }); drawQ();
+  }
+  function drawScore() { $('#score').textContent = `本次答对 ${Q.ok} / ${Q.n}` + (Q.best ? ` · 最高连对 ${Q.best} 题` : ''); }
+  function drawQ() {
+    const c = Q.cur; drawScore();
+    $('#qbox').innerHTML = `<p class="qt">${esc(c.q)}</p><div class="opts">${c.opts.map(id => `<button data-id="${id}">${esc(S[id].zh)}</button>`).join('')}</div><div id="fb"></div>`;
+  }
+  $('.qk').onclick = e => { const b = e.target.closest('button'); if (b) { setKind(b.dataset.k); nextQ(); } };
+  $('#qbox').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if ('next' in b.dataset) { nextQ(); return; }
+    if ('view' in b.dataset) { tab('info'); return; }
+    if (Q.done || !b.dataset.id) return;
+    Q.done = true; const c = Q.cur, ok = b.dataset.id === c.a; Q.n++;
+    if (ok) { Q.ok++; Q.streak++; if (Q.streak > Q.best) { Q.best = Q.streak; try { localStorage.setItem('brain3d-quiz', JSON.stringify({ best: Q.best })); } catch (er) { } } } else Q.streak = 0;
+    $$('#qbox .opts button').forEach(x => { if (x.dataset.id === c.a) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
+    const why = c.type === 'case' ? c.why : S[c.a].loc;
+    $('#fb').innerHTML = `<div class="why"><b>${ok ? '回答正确' : '正确答案：' + esc(S[c.a].zh)}</b><p style="margin:6px 0 0">${esc(why)}</p></div><div class="acts"><button class="pri" data-next>下一题</button><button data-view>查看结构详情</button></div>`;
+    $('#legend').style.visibility = '';
+    A.select(c.a, { focus: true }); drawScore();
+  };
+
+  // ---------- 启动 ----------
+  drawTools(); drawSlice(); drawLegend(); drawList();
+  $$('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === st.mode));
+  const ld = $('#load');
+  A.init(t => { ld.textContent = t; }).then(() => {
+    ld.remove(); ready = true;
+    const h = hashId();
+    if (S[h]) A.select(h, { focus: true }); else A.select({ anat: 'frontal', func: 'broca', vasc: 'mca' }[st.mode], { side: 'L' });
+  }).catch(err => { ld.textContent = '模型生成失败：' + err.message; console.error(err); });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>运动系统与瘫痪定位图解</title>
+<meta name="description" content="锥体束全程动画、中央前回倒人状排列与 MCA/ACA 瘫痪差异、上下运动神经元瘫痪（膝反射动画）、瘫痪类型定位、脊髓休克、肌力 0–5 级、折刀样/铅管样/齿轮样肌张力、反射节段、Babinski 征及等位征。">
+<link rel="stylesheet" href="../_shared/base.css">
+<style>
+.pc{fill:var(--pan2);stroke:var(--line)}
+.brain{fill:var(--wm);stroke:var(--gm);stroke-width:7;stroke-linejoin:round}
+.hemi{fill:var(--wm);stroke:var(--gm);stroke-width:3;stroke-linejoin:round}
+.fis{fill:none;stroke:var(--edge);stroke-width:1.4}
+.vent{fill:var(--csf);stroke:var(--csf-edge)}
+.nuc{fill:var(--gm);opacity:.7}
+.capb{fill:var(--mot);opacity:.12}
+.stem{fill:var(--tis);stroke:var(--edge);stroke-width:1.4}
+.gmf{fill:var(--gm)}
+.limb{fill:none;stroke:var(--skin);stroke-linecap:round}
+.limbE{fill:none;stroke:var(--skin-edge);stroke-linecap:round}
+.mus{fill:color-mix(in srgb,var(--mot) 32%,var(--skin));stroke:var(--skin-edge)}
+.tr-u0{fill:none;stroke:var(--mot);stroke-opacity:.22;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tr-u{fill:none;stroke:var(--mot);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tr-l0{fill:none;stroke:#e8962e;stroke-opacity:.25;stroke-width:5;stroke-linecap:round}
+.tr-l{fill:none;stroke:#e8962e;stroke-width:5;stroke-linecap:round}
+.tr-a{fill:none;stroke:var(--mot);stroke-width:2;stroke-dasharray:4 4;opacity:.75}
+.rowhl{fill:var(--acc2);stroke:color-mix(in srgb,var(--acc) 35%,transparent)}
+.seg{fill:none;stroke-width:15}
+.cell{fill:var(--pan2);stroke:var(--line);stroke-width:1.2}
+.cell.on{stroke:var(--acc);stroke-width:3}
+.brainS{fill:var(--wm);stroke:var(--gm);stroke-width:4}
+.cbS{fill:var(--gm);opacity:.6}
+.cordx{fill:var(--wm);stroke:var(--edge)}
+.dsc{fill:none;stroke:var(--mot);stroke-width:3}
+.aff{fill:none;stroke:var(--stt);stroke-width:2.6}
+.eff{fill:none;stroke:#e8962e;stroke-width:2.6}
+.chair{fill:none;stroke:var(--mut);stroke-width:3;stroke-linecap:round}
+.quad{fill:color-mix(in srgb,var(--mot) 28%,var(--skin));stroke:var(--skin-edge)}
+.pat{fill:var(--skin2);stroke:var(--skin-edge)}
+.xx{fill:none;stroke:var(--lesion);stroke-width:4;stroke-linecap:round}
+.ax{stroke:var(--mut);stroke-width:1.2}
+.gridl{stroke:var(--line);stroke-dasharray:4 4}
+.shockbg{fill:var(--stt);opacity:.1}
+.recbg{fill:var(--mot);opacity:.09}
+.bed{fill:var(--pan);stroke:var(--mut)}
+.hand{fill:var(--skin2);stroke:var(--skin-edge)}
+.arr{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.toe2{fill:var(--skin2);stroke:var(--skin-edge)}
+.nail{fill:#fff;opacity:.75}
+.ham{fill:#9aa7ad;stroke:#5c686d}
+.curve{fill:none;stroke-width:3;stroke-linejoin:round}
+.mk{fill:var(--pan);stroke:var(--mut);stroke-width:1.5}
+.mk.on{fill:var(--lesion);stroke:var(--lesion)}
+</style>
+<script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="../_shared/shell.js"></script>
+<script src="../_shared/body.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

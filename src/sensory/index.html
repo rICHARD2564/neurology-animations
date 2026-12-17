@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>感觉系统与感觉障碍定位图解</title>
+<meta name="description" content="脊髓丘脑束与后索-内侧丘系的交叉部位动画；末梢型、神经干型、后根型、脊髓型、脑干交叉型、丘脑型、内囊型、皮质型感觉障碍；脊髓内 7 种感觉障碍；分离性与交叉性感觉障碍；丘脑痛与感觉过度；复合感觉；感觉过敏、倒错、放射痛与牵涉痛。">
+<link rel="stylesheet" href="../_shared/base.css">
+<style>
+.pc{fill:var(--pan2);stroke:var(--line)}
+.cell{fill:var(--pan2);stroke:var(--line);stroke-width:1.2}
+.cell.on{stroke:var(--acc);stroke-width:3}
+.brain{fill:var(--wm);stroke:var(--gm);stroke-width:6;stroke-linejoin:round}
+.brainS{fill:var(--wm);stroke:var(--gm);stroke-width:4}
+.cbS{fill:var(--gm);opacity:.6}
+.stem{fill:var(--tis);stroke:var(--edge);stroke-width:1.4}
+.nuc{fill:var(--gm);opacity:.7}
+.vent{fill:var(--csf);stroke:var(--csf-edge)}
+.fis{fill:none;stroke:var(--edge);stroke-width:1.4}
+.sect{fill:var(--tis);stroke:var(--edge);stroke-width:1.3}
+.gmf{fill:var(--gm);opacity:.85}
+.mk{fill:var(--pan);stroke:var(--mut);stroke-width:1.5}
+.mk.on{fill:var(--lesion);stroke:var(--lesion)}
+.pp0{fill:none;stroke:var(--stt);stroke-width:4;stroke-opacity:.2;stroke-linecap:round;stroke-linejoin:round}
+.pp1{fill:none;stroke:var(--stt);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pd0{fill:none;stroke:var(--dcml);stroke-width:4;stroke-opacity:.2;stroke-linecap:round;stroke-linejoin:round}
+.pd1{fill:none;stroke:var(--dcml);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.syn{fill:#ffd54a;stroke:var(--pan);stroke-width:1.5}
+.rowhl{fill:var(--acc2);stroke:color-mix(in srgb,var(--acc) 35%,transparent)}
+.limb{fill:none;stroke:var(--skin);stroke-linecap:round}
+.zap{fill:none;stroke:#ffb400;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ax{stroke:var(--mut);stroke-width:1.2}
+.curve{fill:none;stroke-width:3;stroke-linejoin:round}
+.arr{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round}
+.bar0{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 3}
+.medv{fill:var(--cn);fill-opacity:.35;stroke:var(--cn);stroke-width:1.5}
+.medst{fill:var(--stt);fill-opacity:.35;stroke:var(--stt);stroke-width:1.5}
+.medml{fill:var(--dcml);fill-opacity:.3;stroke:var(--dcml);stroke-width:1.2}
+.medpy{fill:var(--mot);fill-opacity:.25;stroke:var(--mot);stroke-width:1.2}
+.medo{fill:var(--gm);opacity:.6}
+.lesw{fill:var(--lesion);fill-opacity:.3;stroke:var(--lesion);stroke-width:2;stroke-dasharray:5 3}
+.gyr{fill:var(--dcml);fill-opacity:.35;stroke:var(--dcml);stroke-width:1.5}
+.sulc{fill:none;stroke:var(--edge);stroke-width:2}
+/* 复用脊髓横断面 */
+.st{fill:var(--c);fill-opacity:.2;stroke:var(--c);stroke-opacity:.5;stroke-width:1}
+.st.keep{fill:var(--ok);fill-opacity:.35;stroke:var(--ok);stroke-opacity:1;stroke-width:2;stroke-dasharray:4 3}
+.cgray{fill:var(--gm);opacity:.75;stroke:var(--edge);stroke-width:.8}
+.awc{fill:none;stroke:var(--stt);stroke-width:5;opacity:.35;stroke-linecap:round}
+.awc.hl{opacity:1;stroke-width:6}
+.canal{fill:var(--csf);stroke:var(--csf-edge)}
+.root{fill:none;stroke:var(--edge);stroke-width:6;stroke-linecap:round;opacity:.6}
+.drg{fill:var(--tis2);stroke:var(--edge)}
+.fiss{fill:var(--pan);stroke:var(--edge);stroke-width:1}
+.sec-mid{stroke:var(--edge);stroke-width:1;opacity:.5}
+.artz{fill:var(--lesion);fill-opacity:.13}
+.les.syr{fill:var(--csf);fill-opacity:.9}
+.cauda{fill:none;stroke:var(--edge);stroke-width:1.3;opacity:.8}
+</style>
+<script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="../_shared/shell.js"></script>
+<script src="../_shared/body.js"></script>
+<script src="../spinal/cord.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

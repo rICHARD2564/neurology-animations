@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>头痛图解</title>
+<meta name="description" content="偏头痛发作四期动画（皮层扩散性抑制、闪光锯齿暗点、三叉神经血管激活），典型视觉先兆与视网膜性偏头痛，急性期分层用药与预防、药物过度使用性头痛，偏头痛、紧张型、丛集性头痛鉴别，继发性头痛红旗征，低颅压性头痛。">
+<style>
+/* 神经病学图解 · 共用样式（所有页面打包时内联） */
+:root{
+  color-scheme:light dark;
+  --bg:#f6f4ef;--pan:#ffffff;--pan2:#f1eee7;--line:#ddd6ca;--ink:#1c2326;--mut:#5c686d;
+  --acc:#c8372d;--acc-ink:#fff;--acc2:#fbe7e3;
+  --skin:#f3dcc8;--skin2:#e8c4a6;--skin-edge:#b98d6d;
+  --tis:#f1e6da;--tis2:#e4d3c1;--gm:#cdb7a0;--wm:#faf4ec;--edge:#8c735c;--csf:#cfe5f1;--csf-edge:#7fb0c9;
+  --mot:#d8432e;--stt:#2b6fc4;--dcml:#178f62;--cn:#7a4cc8;--sym:#bf7f0a;--cb:#b13f86;--vis:#0b8794;--bg2:#6d7b80;
+  --lesion:#e0352b;--ok:#23874f;--okbg:#e3f3e9;--nobg:#fbe5e2;--warn:#a65f00;--warnbg:#fff3dc;--tipbg:#eef4fb;--tipline:#9cbbe0;
+  --font:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1416;--pan:#151c1f;--pan2:#1d262a;--line:#2c3a3f;--ink:#e6ecee;--mut:#9aa9ae;
+    --acc:#ff6a5c;--acc-ink:#1b0d0b;--acc2:#3a1d1a;
+    --skin:#7a5e4b;--skin2:#8b6c57;--skin-edge:#b3937c;
+    --tis:#2c2723;--tis2:#3a332d;--gm:#6a5b4e;--wm:#4d463f;--edge:#a48c76;--csf:#1b3442;--csf-edge:#4f88a6;
+    --mot:#ff6b52;--stt:#5ea3ff;--dcml:#3ccb91;--cn:#ab8cff;--sym:#f2b33d;--cb:#e37dbd;--vis:#3ccbd6;--bg2:#8fa0a6;
+    --lesion:#ff5045;--ok:#4cc985;--okbg:#173527;--nobg:#3d1f1c;--warn:#f0b35a;--warnbg:#33270f;--tipbg:#16242f;--tipline:#335e86;
+  }
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--font);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+#app{max-width:1320px;margin:0 auto;padding:12px 16px 28px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px;padding:4px 2px 12px}
+header.top h1{font-size:24px;line-height:1.2;margin:0;font-weight:700;letter-spacing:.01em}
+header.top h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:5px;letter-spacing:0}
+header.top .home{margin-left:auto;font-size:13px;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--pan)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:14px;align-items:start}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}
+.chips .g{font-size:12px;color:var(--mut);margin:0 0 0 8px}
+.chips .g:first-child{margin-left:0}
+.chip{border:1px solid var(--line);background:var(--pan2);border-radius:999px;padding:2px 11px;font-size:13px;min-height:30px;line-height:1.3}
+.chip:hover{border-color:var(--mut)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+.stage{position:relative;background:var(--pan)}
+.stage svg.main{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.cap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);background:var(--pan2);font-size:14px;min-height:40px}
+.cap b{font-size:15px}
+.cap span{color:var(--mut)}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);align-items:center}
+.ctrl button,.btn{border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:3px 11px;min-height:32px;font-size:13px}
+.ctrl button:hover,.btn:hover{border-color:var(--mut)}
+.ctrl button.on{background:var(--ink);color:var(--pan);border-color:var(--ink)}
+.ctrl .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.ctrl .lbl{font-size:12px;color:var(--mut)}
+.ctrl input[type=range]{accent-color:var(--acc);width:160px}
+#full{display:none}
+.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:4px 8px 0;background:var(--pan)}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:8px 12px;color:var(--mut);font-size:14px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.pane{display:none;padding:14px 16px 18px;overflow:auto;min-height:0}
+.pane.on{display:block}
+.pane h2{font-size:20px;line-height:1.3;margin:0 0 2px}
+.pane .en{color:var(--mut);font-size:13px;margin:0 0 10px}
+.pane h3{font-size:14px;margin:16px 0 6px;color:var(--acc)}
+.pane p{margin:6px 0}
+.pane ul,.pane ol{margin:4px 0;padding-left:1.3em}
+.pane li{margin:3px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:14px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0}
+.box{margin:12px 0;padding:9px 12px;border-radius:10px;font-size:14px}
+.box b.t{display:block;font-size:12px;margin-bottom:2px;letter-spacing:.02em}
+.box.tip{background:var(--tipbg);border:1px solid var(--tipline)}
+.box.tip b.t{color:var(--stt)}
+.box.warn{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent)}
+.box.warn b.t{color:var(--warn)}
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:0 7px;border-radius:6px;background:var(--pan2);border:1px solid var(--line);color:var(--mut);margin-right:4px;white-space:nowrap}
+.tag.ipsi{background:color-mix(in srgb,var(--cn) 14%,var(--pan));border-color:color-mix(in srgb,var(--cn) 45%,transparent);color:var(--cn)}
+.tag.contra{background:color-mix(in srgb,var(--mot) 12%,var(--pan));border-color:color-mix(in srgb,var(--mot) 45%,transparent);color:var(--mot)}
+.tag.exam{background:var(--acc2);border-color:color-mix(in srgb,var(--acc) 40%,transparent);color:var(--acc)}
+.tw{overflow-x:auto;margin:8px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--pan2);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.hl{background:var(--acc2)}
+.signs{list-style:none;padding:0!important;margin:6px 0}
+.signs li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 4px;border-bottom:1px dashed var(--line);cursor:default}
+.signs li:last-child{border-bottom:0}
+.signs .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--c,var(--acc))}
+.signs .s{font-size:12px;color:var(--mut)}
+.signs li.hot{background:var(--pan2);border-radius:8px}
+/* 自测 */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:8px}
+.qt{font-size:16px;line-height:1.7;margin:0 0 12px}
+.opts{display:grid;gap:7px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--pan2);border-radius:10px;padding:8px 12px;min-height:42px;line-height:1.5}
+.opts button:hover{border-color:var(--mut)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok)}
+.opts button.no{background:var(--nobg);border-color:var(--acc)}
+.opts button:disabled{cursor:default}
+.why{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--pan2);font-size:14px}
+.why .go{margin-top:6px}
+.qnav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+footer.note{color:var(--mut);font-size:12px;margin:14px 2px 0;line-height:1.6}
+/* SVG 通用 */
+svg text{font-family:var(--font)}
+svg text:not([fill]){fill:var(--ink)}
+svg .t-mut{fill:var(--mut)}
+svg .t-acc{fill:var(--acc)}
+svg .t-w{fill:#fff}
+svg .t-b{font-weight:700}
+svg .halo{paint-order:stroke;stroke:var(--pan);stroke-width:3.5px;stroke-linejoin:round}
+svg .lead{stroke:var(--mut);stroke-width:1;fill:none}
+svg .tis{fill:var(--tis);stroke:var(--edge);stroke-width:1.4}
+svg .gm{fill:var(--gm)}
+svg .wm{fill:var(--wm)}
+svg .csf{fill:var(--csf);stroke:var(--csf-edge);stroke-width:1}
+svg .les{fill:var(--lesion);fill-opacity:.22;stroke:var(--lesion);stroke-width:2;stroke-dasharray:5 3}
+svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
+/* 示意人形 */
+.bodyfig .b-limb{fill:none;stroke:var(--skin);stroke-linecap:round}
+.bodyfig .b-limbedge{fill:none;stroke:var(--skin-edge);stroke-linecap:round}
+.bodyfig .b-hair{fill:#5b4638}
+.bodyfig .b-line{fill:none;stroke:var(--skin-edge);stroke-width:1.3;stroke-linecap:round}
+.bodyfig .b-brow{fill:none;stroke:#5b4638;stroke-width:2.4;stroke-linecap:round}
+.bodyfig .b-sclera{fill:#fff;stroke:var(--skin-edge);stroke-width:.9}
+.bodyfig .b-iris{fill:#6a4a2c}
+.bodyfig .b-pupil{fill:#111}
+.bodyfig .b-lid{fill:var(--skin2)}
+.bodyfig .b-lash{fill:none;stroke:#3b2c22;stroke-width:1.4}
+.bodyfig .b-mouth{fill:#b5544a;stroke:#7d332b;stroke-width:1}
+.bodyfig .b-tongue{fill:#e58a8a;stroke:#a24c4c;stroke-width:1}
+.bodyfig .b-ptl{fill:var(--stt)}
+.bodyfig .b-dpd{fill:var(--dcml)}
+.bodyfig .b-motor rect,.bodyfig .b-motor circle,.bodyfig .b-motor ellipse{fill:var(--mot);fill-opacity:.5}
+.bodyfig .b-motor path{stroke:var(--mot);stroke-opacity:.5}
+.bodyfig .b-cnf rect{fill:var(--cn);fill-opacity:.3}
+.bodyfig .b-lmn rect,.bodyfig .b-lmn circle,.bodyfig .b-lmn ellipse{fill:#e8962e;fill-opacity:.6}
+.bodyfig .b-lmn path{stroke:#e8962e;stroke-opacity:.6}
+.bodyfig .b-blind{fill:#000;fill-opacity:.72}
+.bodyfig .b-blindx{stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+.bodyfig .b-target{fill:none;stroke:var(--cb);stroke-width:1.6}
+.bodyfig .b-zig{fill:none;stroke:var(--cb);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bodyfig .b-markline{stroke:var(--mut);stroke-width:.8}
+@media (prefers-color-scheme:dark){.bodyfig .b-sclera{fill:#e9e4de}.bodyfig .b-hair,.bodyfig .b-brow{fill:#2a1f19;stroke:#2a1f19}.bodyfig .b-brow{fill:none}}
+/* 视野小图、清单 */
+.vf .vf-bg,.vf .vf-mac{fill:#eef3f5}
+.vf .vf-def{fill:#161616}
+.vf .vf-ax{stroke:#9aa7ad;stroke-width:.6}
+.vf .vf-rim{fill:none;stroke:var(--mut);stroke-width:1}
+@media (prefers-color-scheme:dark){.vf .vf-bg,.vf .vf-mac{fill:#cdd6da}.vf .vf-def{fill:#0b0b0b}}
+.sl{cursor:default}
+.sl.hot circle{stroke:var(--ink);stroke-width:2}
+.bubble rect{fill:var(--pan);stroke:var(--mut);stroke-width:1.2}
+.bubble path{fill:var(--pan);stroke:var(--mut);stroke-width:1.2}
+/* 嵌入 / 截图 / 巡演模式：只留主画面 */
+.embed body{background:var(--pan)}
+.embed #app{max-width:none;padding:0}
+.embed header.top,.embed .panel,.embed .chips,.embed footer.note{display:none}
+.embed .layout{display:block}
+.embed .card{border:0;border-radius:0}
+.embed #full{display:block;position:absolute;top:8px;right:10px;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--pan) 88%,transparent);border:1px solid var(--line);color:var(--ink);font-size:13px;text-decoration:none;z-index:3}
+.embed .stagecard{height:100vh;display:flex;flex-direction:column}
+.embed .stage{flex:1;min-height:0}
+.embed .stage svg.main{height:100%}
+.shot #full,.shot .ctrl{display:none}
+.shot .cap{font-size:18px;padding:10px 20px;min-height:52px}
+.shot .cap b{font-size:20px}
+.shottitle{display:none}
+.shot .shottitle{display:block;position:absolute;top:8px;right:16px;font-size:14px;color:var(--mut);z-index:3}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .panel{position:static;max-height:none}
+  .pane{overflow:visible}
+}
+@media (max-width:560px){
+  #app{padding:8px 8px 20px}
+  header.top h1{font-size:20px}
+  .chip{font-size:12px;padding:2px 9px;min-height:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+.pc{fill:var(--pan2);stroke:var(--line)}
+.vfb{fill:#eef3f5;stroke:var(--line)}
+.zig{fill:none;stroke-width:3.4;stroke-linejoin:round}
+.scot{fill:#9aa3a8;stroke:none}
+.scotd{fill:#1a1a1a}
+.brainp{fill:var(--gm);stroke:var(--edge);stroke-width:1.4}
+.csd{fill:none;stroke:#6ab7ff;stroke-width:10;stroke-linecap:round;filter:blur(2px)}
+.hd{fill:var(--skin);stroke:var(--skin-edge);stroke-width:2}
+.hair{fill:#3a2b22}
+.day{fill:var(--pan2);stroke:var(--line)}
+.limb{stroke:var(--skin-edge);stroke-width:22;stroke-linecap:round}
+</style>
+<script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* 神经病学图解 · 共用外壳：布局、#代号路由、嵌入/截图/巡演模式、统一时钟、淡入淡出、自测题 */
+(function () {
+  'use strict';
+  var H = document.documentElement;
+  var Q = new URLSearchParams(location.search);
+  var MODE = Q.has('shot') ? 'shot' : (Q.has('embed') ? 'embed' : 'full');
+  if (MODE !== 'full') H.classList.add('embed');
+  if (MODE === 'shot') H.classList.add('shot');
+  var TOUR = Q.has('tour');
+  var NS = 'http://www.w3.org/2000/svg';
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 小工具 ---------- */
+  function S(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function E(tag, attrs, parent, html) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (html != null) e.innerHTML = html;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function T(parent, x, y, str, attrs) {
+    var a = { x: x, y: y };
+    for (var k in attrs || {}) a[k] = attrs[k];
+    var t = S('text', a, parent);
+    t.textContent = str;
+    return t;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Catmull-Rom 平滑曲线：pts=[[x,y],...]
+  function smooth(pts, closed, k) {
+    k = k == null ? 1 : k;
+    var n = pts.length, d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    var last = closed ? n : n - 1;
+    for (var i = 0; i < last; i++) {
+      var p0 = pts[closed ? (i - 1 + n) % n : Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[closed ? (i + 2) % n : Math.min(i + 2, n - 1)];
+      var c1x = p1[0] + (p2[0] - p0[0]) / 6 * k, c1y = p1[1] + (p2[1] - p0[1]) / 6 * k;
+      var c2x = p2[0] - (p3[0] - p1[0]) / 6 * k, c2y = p2[1] - (p3[1] - p1[1]) / 6 * k;
+      d += 'C' + c1x.toFixed(1) + ',' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ',' + c2y.toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
+    }
+    return d + (closed ? 'Z' : '');
+  }
+  function mirror(pts, cx) { return pts.map(function (p) { return [2 * cx - p[0], p[1]]; }); }
+  // 按“全角字宽”折行；标点不放行首。first/rest 为每行可容纳的全角字数
+  // 按中文字宽折行：英文/数字连写（如 IVIg、10%–15%、0.4 g/kg）不拆开，行首不放标点，行尾不留左括号
+  function tw(s) { var n = 0; for (var i = 0; i < s.length; i++) n += /[\x00-\xff]/.test(s[i]) ? 0.56 : 1; return n; }
+  function wrap(str, first, rest) {
+    var lines = [], cur = '', w = 0, cap = first;
+    rest = rest || first;
+    var toks = String(str).match(/\n|[\x21-\x7e²³⁺⁻₀-₉–]+|[\s\S]/g) || [];
+    function brk() {
+      var m = cur.match(/[（“(《【]+$/), carry = '';
+      if (m && m[0].length < cur.length) { carry = m[0]; cur = cur.slice(0, -carry.length); }
+      lines.push(cur.replace(/\s+$/, '')); cur = carry; w = tw(carry); cap = rest;
+    }
+    toks.forEach(function (tk) {
+      if (tk === '\n') { lines.push(cur); cur = ''; w = 0; cap = rest; return; }
+      var k = tw(tk);
+      if (w + k > cap && cur && !/^[，。、；：）！？”,.;:)%]/.test(tk)) {
+        if (k > rest) {   // 超长英文串：逐字拆
+          for (var i = 0; i < tk.length; i++) { var c = tk[i], cw = tw(c); if (w + cw > cap && cur) brk(); cur += c; w += cw; }
+          return;
+        }
+        brk();
+        if (tk === ' ') return;
+      }
+      cur += tk; w += k;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  // 多行文字块：返回下一行的 y
+  function block(parent, x, y, str, o) {
+    o = o || {};
+    var size = o.size || 14, lh = o.lh || Math.round(size * 1.42), width = o.width || 240;
+    var lines = wrap(str, o.first || width / size, width / size);
+    lines.forEach(function (ln, i) {
+      var a = { 'font-size': size };
+      for (var k in o.attrs || {}) a[k] = o.attrs[k];
+      T(parent, i === 0 && o.indent ? x + o.indent : x, y + i * lh, ln, a);
+    });
+    return y + lines.length * lh;
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(t) { t = clamp(t, 0, 1); return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  /* ---------- 统一时钟（截图录像时可手动步进） ---------- */
+  var clock = { t: 0, playing: !REDUCED, manual: false, speed: 1 };
+  var subs = [], tweens = new Map(), last = 0;
+  function fire(dt) {
+    tweens.forEach(function (tw, el) {
+      var d = tw.to - tw.cur, step = dt / tw.ms;
+      if (Math.abs(d) <= step) { tw.cur = tw.to; tweens.delete(el); } else tw.cur += (d > 0 ? 1 : -1) * step;
+      el.setAttribute(tw.attr, tw.cur.toFixed(3));
+    });
+    for (var i = 0; i < subs.length; i++) { try { subs[i](clock.t, dt); } catch (e) { console.error(e); } }
+  }
+  function loop(ts) {
+    if (!clock.manual) {
+      var dt = last ? Math.min(64, ts - last) : 0; last = ts;
+      if (clock.playing && dt > 0) { clock.t += dt * clock.speed; fire(dt * clock.speed); }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  window.__manualClock = function () { clock.manual = true; clock.playing = true; return true; };
+  window.__advance = function (ms) { clock.t += ms; fire(ms); return clock.t; };
+  // 淡入淡出：暂停时立即生效
+  function fade(el, to, ms, attr) {
+    if (!el) return;
+    attr = attr || 'opacity';
+    if (!clock.playing || ms === 0) { tweens.delete(el); el.setAttribute(attr, to); return; }
+    var tw = tweens.get(el);
+    var cur = tw ? tw.cur : parseFloat(el.getAttribute(attr));
+    if (isNaN(cur)) cur = 1;
+    if (Math.abs(cur - to) < 1e-3) { tweens.delete(el); el.setAttribute(attr, to); return; }
+    tweens.set(el, { cur: cur, to: to, ms: ms || 300, attr: attr });
+  }
+  function settle() { tweens.forEach(function (tw, el) { el.setAttribute(tw.attr, tw.to); }); tweens.clear(); }
+
+  /* ---------- 页面挂载 ---------- */
+  var cfg, cur = null, byId = {}, chips = [], ui = {}, tourList = null, tourIdx = 0;
+  function mount(c) {
+    cfg = c;
+    c.items.forEach(function (it) { byId[it.id] = it; });
+    window.__items = c.items.map(function (it) { return { id: it.id, name: it.name, tourMs: it.tourMs || c.tourMs || 9000 }; });
+    var app = document.getElementById('app');
+    app.innerHTML = '';
+    var hd = E('header', { class: 'top' }, app);
+    E('h1', null, hd, esc(c.title) + (c.sub ? '<small>' + esc(c.sub) + '</small>' : ''));
+    E('a', { class: 'home', href: './' }, hd, '全部图解');
+    var lay = E('div', { class: 'layout' }, app);
+    var card = E('section', { class: 'card stagecard' }, lay);
+    var nav = E('nav', { class: 'chips', 'aria-label': '内容列表' }, card);
+    var lastGroup = null;
+    c.items.forEach(function (it) {
+      if (it.group && it.group !== lastGroup) { E('span', { class: 'g' }, nav, esc(it.group)); lastGroup = it.group; }
+      var b = E('button', { class: 'chip', 'data-id': it.id, type: 'button' }, nav, esc(it.short || it.name));
+      b.addEventListener('click', function () { go(it.id); });
+      chips.push(b);
+    });
+    var stage = E('div', { class: 'stage', id: 'stage' }, card);
+    ui.shottitle = E('div', { class: 'shottitle' }, stage, esc(c.title));
+    ui.full = E('a', { id: 'full', href: '#', target: '_blank', rel: 'noopener' }, stage, '完整版 ↗');
+    ui.svg = S('svg', { class: 'main', viewBox: c.viewBox || '0 0 960 540', role: 'img', 'aria-label': c.title, preserveAspectRatio: 'xMidYMid meet' }, stage);
+    ui.cap = E('div', { class: 'cap', 'aria-live': 'polite' }, card);
+    ui.ctrl = E('div', { class: 'ctrl' }, card);
+    ui.play = E('button', { type: 'button', title: '暂停/播放动画' }, ui.ctrl, '');
+    ui.play.addEventListener('click', function () { setPlaying(!clock.playing); });
+    ui.replay = E('button', { type: 'button', title: '从头播放' }, ui.ctrl, '↺ 重播');
+    ui.replay.addEventListener('click', function () { replay(); });
+    ui.extra = E('span', { style: 'display:contents' }, ui.ctrl);
+    syncPlay();
+
+    var panel = E('aside', { class: 'card panel' }, lay);
+    var tabs = E('div', { class: 'tabs', role: 'tablist' }, panel);
+    ui.panes = {};
+    var tabDefs = [['info', '要点']];
+    if (c.table) tabDefs.push(['table', c.tableName || '对照表']);
+    if (c.quiz && c.quiz.length) tabDefs.push(['quiz', '自测（' + c.quiz.length + '题）']);
+    ui.tabBtns = {};
+    tabDefs.forEach(function (td) {
+      var b = E('button', { type: 'button', role: 'tab' }, tabs, td[1]);
+      b.addEventListener('click', function () { showTab(td[0]); });
+      ui.tabBtns[td[0]] = b;
+      ui.panes[td[0]] = E('div', { class: 'pane', role: 'tabpanel' }, panel);
+    });
+    if (c.table) ui.panes.table.innerHTML = typeof c.table === 'function' ? c.table() : c.table;
+    if (c.quiz && c.quiz.length) quiz(ui.panes.quiz, c.quiz);
+    showTab('info');
+    E('footer', { class: 'note' }, app, c.note || '示意图为教学简化，结构位置和比例为近似；临床要点依据人卫《神经病学》第 9 版常见考点整理，请以所用教材为准。');
+
+    if (c.init) c.init(ui.svg, api);
+    var ids = c.items.map(function (i) { return i.id; });
+    if (TOUR) {
+      var tl = Q.get('tour');
+      tourList = tl && tl !== '1' ? tl.split(',').filter(function (x) { return byId[x]; }) : (c.tour || ids);
+      tourIdx = 0;
+      select(tourList[0]);
+    } else select(idFromHash() || c.defaultId || ids[0]);
+    window.addEventListener('hashchange', function () { var id = idFromHash(); if (id && id !== cur) select(id); });
+    subs.push(function (t) {
+      if (!tourList) return;
+      var it = byId[cur], dur = (it && it.tourMs) || cfg.tourMs || 9000;
+      if (t > dur) { tourIdx = (tourIdx + 1) % tourList.length; select(tourList[tourIdx]); }
+    });
+  }
+  function idFromHash() { var h = decodeURIComponent(location.hash.slice(1)); return byId[h] ? h : null; }
+  function go(id) {
+    if (id === cur) { replay(); return; }
+    history.replaceState(null, '', location.pathname + location.search + '#' + id);
+    select(id);
+  }
+  function select(id) {
+    if (!byId[id]) id = cfg.defaultId || cfg.items[0].id;
+    cur = id;
+    settle();
+    clock.t = 0;
+    chips.forEach(function (b) { var on = b.getAttribute('data-id') === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    var it = byId[id];
+    var r = cfg.render(id, api) || {};
+    ui.panes.info.innerHTML = r.html || '';
+    ui.cap.innerHTML = '<b>' + esc(it.name) + '</b>' + (r.cap || it.cap ? '<span>' + esc(r.cap || it.cap) + '</span>' : '');
+    ui.full.href = location.pathname + '#' + id;
+    if (cfg.afterRender) cfg.afterRender(id, ui.panes.info);
+    document.title = it.name + ' · ' + cfg.title;
+  }
+  function replay() { settle(); clock.t = 0; if (cfg.onReplay) cfg.onReplay(cur); else select(cur); if (!clock.playing) setPlaying(true); }
+  function setPlaying(p) { clock.playing = p; if (!p) settle(); syncPlay(); }
+  function syncPlay() { if (ui.play) ui.play.textContent = clock.playing ? '❚❚ 暂停' : '▶ 播放'; }
+  function showTab(k) {
+    for (var key in ui.panes) {
+      ui.panes[key].classList.toggle('on', key === k);
+      ui.tabBtns[key].classList.toggle('on', key === k);
+      ui.tabBtns[key].setAttribute('aria-selected', key === k);
+    }
+  }
+
+  /* ---------- 自测题 ---------- */
+  function quiz(box, qs) {
+    var order = qs.map(function (_, i) { return i; });
+    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+    var k = 0, right = 0, done = 0;
+    function draw() {
+      var q = qs[order[k]];
+      box.innerHTML = '';
+      E('div', { class: 'qhead' }, box, '<span>第 ' + (k + 1) + ' / ' + qs.length + ' 题' + (q.src ? ' · ' + esc(q.src) : '') + '</span><span>答对 ' + right + ' / ' + done + '</span>');
+      E('p', { class: 'qt' }, box, esc(q.q));
+      var opts = E('div', { class: 'opts' }, box);
+      var answered = false;
+      q.o.forEach(function (o, oi) {
+        var b = E('button', { type: 'button' }, opts, String.fromCharCode(65 + oi) + '. ' + esc(o));
+        b.addEventListener('click', function () {
+          if (answered) return;
+          answered = true; done++;
+          if (oi === q.a) right++;
+          [].forEach.call(opts.children, function (bb, bi) { bb.disabled = true; if (bi === q.a) bb.classList.add('ok'); else if (bi === oi) bb.classList.add('no'); });
+          var w = E('div', { class: 'why' }, box, '<b>' + (oi === q.a ? '✓ 答对了' : '✗ 正确答案：' + String.fromCharCode(65 + q.a)) + '</b><br>' + esc(q.why || ''));
+          if (q.id && byId[q.id]) {
+            var g = E('button', { type: 'button', class: 'btn go' }, w, '看图解：' + esc(byId[q.id].name) + ' →');
+            g.addEventListener('click', function () { go(q.id); showTab('info'); });
+          }
+          box.querySelector('.qhead span:last-child').textContent = '答对 ' + right + ' / ' + done;
+          nav.style.display = '';
+        });
+      });
+      var nav = E('div', { class: 'qnav' }, box);
+      nav.style.display = 'none';
+      var nx = E('button', { type: 'button', class: 'btn' }, nav, k + 1 < qs.length ? '下一题 →' : '再做一遍');
+      nx.addEventListener('click', function () { if (k + 1 < qs.length) k++; else { k = 0; right = 0; done = 0; } draw(); });
+    }
+    draw();
+  }
+
+  var api = {
+    S: S, E: E, T: T, esc: esc, smooth: smooth, mirror: mirror, clamp: clamp, ease: ease, lerp: lerp, wrap: wrap, block: block,
+    fade: fade, settle: settle, clock: clock, mode: MODE, tour: TOUR, reduced: REDUCED, ui: ui,
+    onTick: function (f) { subs.push(f); },
+    go: go, select: select, current: function () { return cur; }, item: function (id) { return byId[id]; },
+    setPlaying: setPlaying, showTab: showTab,
+    addControl: function (html, attrs) { var b = E('button', Object.assign({ type: 'button' }, attrs || {}), ui.extra, html); return b; },
+    addCtrlLabel: function (text) { return E('span', { class: 'lbl' }, ui.extra, esc(text)); },
+    addSep: function () { return E('span', { class: 'sep' }, ui.extra); },
+    clearControls: function () { ui.extra.innerHTML = ''; }
+  };
+  api.mount = mount;
+  window.Shell = api;
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var Sh = window.Shell, S = Sh.S, T = Sh.T, esc = Sh.esc;
+  var ITEMS = [
+    { id: 'migraine', name: '偏头痛发作四期：先兆从哪来', short: '偏头痛发作', group: '偏头痛', cap: '前驱期 → 先兆期（5–60 min）→ 头痛期（4–72 h，搏动性，伴恶心、畏光畏声）→ 恢复期', tourMs: 17000 },
+    { id: 'aura', name: '典型视觉先兆 vs 视网膜性偏头痛', short: '视觉先兆', group: '偏头痛', cap: '典型先兆：双眼同向闪光暗点（枕叶皮层）；视网膜性：单眼可逆视觉障碍（25.12 仁济）', tourMs: 12000 },
+    { id: 'treat', name: '偏头痛用药：急性期分层与预防', short: '偏头痛用药', group: '偏头痛', cap: '轻中度先用 NSAIDs/对乙酰氨基酚（散利痛）；中重度或无效用曲普坦；预防“普氟托丙阿”', tourMs: 15000 },
+    { id: 'compare', name: '三大原发性头痛鉴别', short: '三大头痛鉴别', group: '原发性头痛', cap: '女 + 搏动 + 恶心畏光 = 偏头痛；双侧紧箍不恶心 = 紧张型；男 + 单侧眼眶剧痛 + 流泪充血 = 丛集性', tourMs: 12000 },
+    { id: 'cluster', name: '丛集性头痛：定时成串发作', short: '丛集性头痛', group: '原发性头痛', cap: '每天同一时刻、持续 15–180 min；急性期吸 100% 纯氧；预防首选维拉帕米', tourMs: 12000 },
+    { id: 'redflag', name: '继发性头痛的危险信号', short: '红旗征', group: '继发性头痛', cap: '雷击样、发热颈强、50 岁后新发、视乳头水肿、局灶体征、体位性 → 先找病因', tourMs: 13000 },
+    { id: 'lowicp', name: '低颅压性头痛：体位性', short: '低颅压头痛', group: '继发性头痛', cap: '直立 15 min 内加重、平卧缓解；CSF 压力 <60 mmH₂O；MRI 硬脑膜弥漫强化', tourMs: 11000 }
+  ];
+  var QUIZ = [
+    { q: '偏头痛最常见的类型是', o: ['有先兆偏头痛', '无先兆偏头痛', '慢性偏头痛', '视网膜性偏头痛', '偏瘫性偏头痛'], a: 1, why: '无先兆偏头痛约占 80%。', id: 'migraine' },
+    { q: '典型偏头痛视觉先兆通常持续', o: ['数秒', '5–60 分钟', '4–72 小时', '数天', '15–180 分钟'], a: 1, why: '先兆 5–60 min，随后 60 min 内出现头痛；头痛期 4–72 h。', id: 'migraine' },
+    { q: '轻、中度偏头痛急性发作，首选', o: ['舒马普坦', '散利痛（复方对乙酰氨基酚）', '麦角胺', '吗啡', '氟桂利嗪'], a: 1, why: '分层治疗：轻中度先用 NSAIDs/对乙酰氨基酚；中重度或无效才用曲普坦（25.12 商品名坑）。', id: 'treat', src: '25.12 临床' },
+    { q: '曲普坦类药物禁用于', o: ['青年女性', '冠心病患者', '有先兆偏头痛', '丛集性头痛', '月经期偏头痛'], a: 1, why: '5-HT₁B/1D 激动剂可收缩血管：冠心病、未控制的高血压、缺血性卒中禁用。', id: 'treat' },
+    { q: '以下不属于偏头痛预防用药的是', o: ['普萘洛尔', '氟桂利嗪', '托吡酯', '舒马普坦', '阿米替林'], a: 3, why: '舒马普坦是急性期药；预防“普氟托丙阿”。', id: 'treat' },
+    { q: '反复发作单眼可逆性视觉障碍伴偏头痛，诊断为', o: ['典型先兆偏头痛', '视网膜性偏头痛', '一过性黑矇（TIA）', '视神经炎', '枕叶癫痫'], a: 1, why: '视网膜性偏头痛：单眼；典型视觉先兆是双眼同向（皮层源）。', id: 'aura', src: '25.12 仁济' },
+    { q: '最常见的原发性头痛是', o: ['偏头痛', '紧张型头痛', '丛集性头痛', '三叉神经痛', '药物过度使用性头痛'], a: 1, why: '紧张型头痛：双侧紧箍感，不伴恶心，日常活动不加重。', id: 'compare' },
+    { q: '中年男性，每天凌晨固定时间右眼眶剧痛 1 h，伴右眼流泪、结膜充血、鼻塞，急性期首选', o: ['吸入 100% 纯氧', '布洛芬', '普萘洛尔', '卡马西平', '泼尼松长期口服'], a: 0, why: '丛集性头痛：高流量纯氧 7–15 L/min 或皮下舒马普坦；预防首选维拉帕米。', id: 'cluster' },
+    { q: '丛集性头痛预防首选', o: ['普萘洛尔', '维拉帕米', '托吡酯', '阿米替林', '卡马西平'], a: 1, id: 'cluster', why: '维拉帕米一线；泼尼松短期过渡。' },
+    { q: '腰穿后站立时头痛加重、平卧后缓解，最可能是', o: ['偏头痛', '低颅压性头痛', '紧张型头痛', '颅内压增高', 'SAH'], a: 1, why: 'CSF 压力 <60 mmH₂O；平卧、补液、咖啡因，顽固者硬膜外自体血贴片。', id: 'lowicp' },
+    { q: '药物过度使用性头痛治疗的关键是', o: ['加量止痛药', '换用阿片类', '撤除过度使用的急性止痛药并启动预防', '手术', '长期激素'], a: 2, id: 'treat', why: '复方镇痛/曲普坦 ≥10 天/月或单纯 NSAIDs ≥15 天/月，>3 个月。' },
+    { q: '突发“一生中最剧烈”的雷击样头痛，首选检查', o: ['头颅 MRI', '头颅 CT 平扫', '脑电图', '腰穿', 'DSA'], a: 1, why: '首先排除 SAH：CT 平扫；阴性仍怀疑 → 腰穿。', id: 'redflag' }
+  ];
+  var L = {}, seq = null;
+  function render(id) { L.root.innerHTML = ''; seq = { id: id }; ({ migraine: rMig, aura: rAura, treat: rTreat, compare: rCmp, cluster: rCluster, redflag: rRed, lowicp: rLow })[id](); return { html: HTML[id], cap: Sh.item(id).cap }; }
+  function tick(t) { if (seq && seq.tick) seq.tick(t); }
+  function fadeIn(list, t, t0, gap) { list.forEach(function (r, i) { if (t > t0 + i * gap && !r.__on) { r.__on = 1; Sh.fade(r, 1, 350); } }); }
+  // 闪光锯齿暗点：以 (cx,cy) 为注视点，向 side 侧展开
+  function zig(cx, cy, r, side, t) {
+    var d = '', n = 0;
+    for (var a = -70; a <= 70; a += 6, n++) {
+      var rr = r + (n % 2 ? 9 : -9), ang = a * Math.PI / 180;
+      d += (n ? 'L' : 'M') + (cx + side * rr * Math.cos(ang)).toFixed(1) + ',' + (cy + rr * Math.sin(ang)).toFixed(1);
+    }
+    return d;
+  }
+  function headFront(g, x, y, s) {
+    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (s || 1) + ')' }, g);
+    S('ellipse', { cx: 0, cy: 0, rx: 58, ry: 72, class: 'hd' }, G);
+    S('path', { d: 'M-58,-10 C-60,-70 60,-70 58,-10 C50,-46 -50,-46 -58,-10 Z', class: 'hair' }, G);
+    var eyes = [-22, 22].map(function (ex) { S('ellipse', { cx: ex, cy: 4, rx: 11, ry: 6, fill: '#f4efe8' }, G); return S('circle', { cx: ex, cy: 4, r: 4, fill: '#222' }, G); });
+    S('path', { d: 'M-3,10 L-6,30 L4,30', fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': 2 }, G);
+    var mouth = S('path', { d: 'M-16,46 Q0,52 16,46', fill: 'none', stroke: '#a44', 'stroke-width': 2.4 }, G);
+    return { g: G, eyes: eyes, mouth: mouth };
+  }
+  /* ---------- 偏头痛发作 ---------- */
+  function rMig() {
+    var g = L.root;
+    T(g, 24, 36, '偏头痛发作四期', { 'font-size': 18, class: 't-b' });
+    // 视野
+    S('rect', { x: 24, y: 56, width: 300, height: 240, rx: 14, class: 'vfb' }, g);
+    T(g, 36, 78, '患者看到的（双眼同向）', { 'font-size': 12.5, fill: '#445' });
+    S('circle', { cx: 174, cy: 180, r: 3.5, fill: '#333' }, g);
+    seq.scot = S('path', { class: 'scot', opacity: 0 }, g);
+    seq.zig = S('path', { class: 'zig', opacity: 0 }, g);
+    // 大脑与扩散性抑制
+    S('path', { d: 'M360,190 C356,110 430,66 520,66 C600,66 654,110 650,170 C646,220 610,244 560,246 C530,262 470,262 430,246 C390,240 362,226 360,190 Z', class: 'brainp' }, g);
+    T(g, 640, 236, '枕叶', { 'font-size': 12, class: 't-mut' });
+    seq.csd = S('path', { class: 'csd', opacity: 0 }, g);
+    seq.csdT = T(g, 372, 290, '', { 'font-size': 12.5, fill: '#6ab7ff' });
+    seq.vas = S('g', { opacity: 0 }, g);
+    S('path', { d: 'M420,108 C460,90 520,88 560,104', fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 5, 'stroke-linecap': 'round' }, seq.vas);
+    for (var i = 0; i < 8; i++) S('circle', { cx: 430 + i * 17, cy: 92 + (i % 2) * 8, r: 3, fill: '#ffb341' }, seq.vas);
+    T(seq.vas, 380, 56, '三叉神经血管激活 → CGRP 释放、脑膜血管扩张', { 'font-size': 12, fill: '#ffb341' });
+    // 头
+    seq.head = headFront(g, 800, 170, 1.05);
+    seq.throb = S('g', { opacity: 0 }, g);
+    [0, 1, 2].forEach(function (k) { S('path', { d: 'M' + (742 - k * 12) + ',' + (120 - k * 8) + ' q-14,22 0,44', fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 3, class: 'pulse' + k }, seq.throb); });
+    seq.icons = T(g, 800, 278, '', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
+    // 分期条
+    var PH = [['前驱期', '数小时–2 天：疲乏、打哈欠、颈部发紧、情绪改变', 0, 3000], ['先兆期', '5–60 min：视觉先兆最常见（闪光暗点、锯齿状折线），也可感觉、言语先兆', 3000, 9000], ['头痛期', '4–72 h：单侧或双侧搏动性中重度头痛，活动加重；恶心、呕吐、畏光、畏声', 9000, 14500], ['恢复期', '疲乏、注意力差，可持续 1–2 天', 14500, 17000]];
+    seq.bars = PH.map(function (p, i) {
+      var x = 24 + i * 230, G = S('g', { opacity: .35 }, g);
+      S('rect', { x: x, y: 320, width: 220, height: 40, rx: 10, class: 'pc' }, G);
+      T(G, x + 110, 346, p[0], { 'font-size': 16, 'text-anchor': 'middle', class: 't-b' });
+      return G;
+    });
+    seq.desc = S('g', null, g);
+    T(g, 24, 512, '无先兆偏头痛最常见（约 80%）；中青年女性多见；诱因：红酒、奶酪、巧克力、腌制品、睡眠不足、月经期', { 'font-size': 13, class: 't-mut' });
+    seq.tick = function (t) {
+      var k = 0; PH.forEach(function (p, i) { if (t >= p[2]) k = i; });
+      if (seq.k !== k) { seq.k = k; seq.bars.forEach(function (b, i) { b.setAttribute('opacity', i === k ? 1 : .35); }); seq.desc.innerHTML = ''; Sh.block(seq.desc, 24, 400, PH[k][0] + '：' + PH[k][1], { size: 16, width: 910 }); }
+      var au = k === 1 ? (t - 3000) / 6000 : 0, r = 12 + 150 * au;
+      seq.zig.setAttribute('opacity', k === 1 ? 1 : 0); seq.scot.setAttribute('opacity', k === 1 ? .9 : 0);
+      if (k === 1) {
+        seq.zig.setAttribute('d', zig(174, 180, r, 1, t));
+        seq.zig.setAttribute('stroke', 'hsl(' + ((t / 8) % 360).toFixed(0) + ',90%,60%)');
+        seq.scot.setAttribute('d', 'M174,180 ' + zig(174, 180, Math.max(4, r - 14), 1, t).replace(/^M/, 'L') + ' Z');
+      }
+      // 扩散性抑制：从枕叶向前
+      seq.csd.setAttribute('opacity', k === 1 ? .85 : 0);
+      if (k === 1) { var x = 640 - 240 * au; seq.csd.setAttribute('d', 'M' + x + ',84 C' + (x - 30) + ',140 ' + (x - 30) + ',200 ' + x + ',254'); seq.csdT.textContent = '皮层扩散性抑制：自枕叶向前约 3 mm/min'; } else seq.csdT.textContent = '';
+      seq.vas.setAttribute('opacity', k === 2 ? 1 : 0);
+      var thr = k === 2 ? .5 + .5 * Math.max(0, Math.sin(t / 130)) : 0;
+      seq.throb.setAttribute('opacity', thr.toFixed(2));
+      seq.icons.textContent = k === 2 ? '搏动痛 · 恶心呕吐 · 畏光畏声' : k === 0 ? '打哈欠、疲乏' : '';
+      seq.head.mouth.setAttribute('d', k === 2 ? 'M-16,50 Q0,42 16,50' : 'M-16,46 Q0,52 16,46');
+    };
+  }
+  /* ---------- 视觉先兆 ---------- */
+  function rAura() {
+    var g = L.root;
+    T(g, 24, 36, '遮住一只眼还看得到吗？', { 'font-size': 18, class: 't-b' });
+    var rows = [['典型视觉先兆（有先兆偏头痛）', '双眼同向、同侧视野：闪光暗点、锯齿状折线，逐渐扩大，5–60 min → 来自对侧枕叶皮层', 'both'], ['视网膜性偏头痛', '只有一只眼：反复发作、完全可逆的单眼视觉障碍（闪光、暗点或黑矇）+ 偏头痛 → 来自视网膜/视神经', 'one']];
+    seq.f = [];
+    rows.forEach(function (r, j) {
+      var y0 = 52 + j * 226;
+      S('rect', { x: 20, y: y0, width: 920, height: 212, rx: 14, class: 'pc' }, g);
+      T(g, 40, y0 + 30, r[0], { 'font-size': 17, class: 't-b', fill: j ? '#8e63d6' : 'var(--acc)' });
+      Sh.block(g, 520, y0 + 70, r[1], { size: 15, width: 400 });
+      ['左眼', '右眼'].forEach(function (eN, i) {
+        var cx = 130 + i * 220, cy = y0 + 120;
+        S('ellipse', { cx: cx, cy: cy, rx: 92, ry: 70, class: 'vfb' }, g);
+        S('circle', { cx: cx, cy: cy, r: 3, fill: '#333' }, g);
+        T(g, cx, y0 + 204, eN, { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
+        var show = r[2] === 'both' || i === 1;
+        var z = S('path', { class: j ? 'scotd' : 'zig', opacity: 0 }, g);
+        seq.f.push({ el: z, cx: cx, cy: cy, show: show, kind: j });
+      });
+    });
+    T(g, 40, 520, '注意与一过性黑矇鉴别：老年、有动脉硬化危险因素的单眼黑矇 → 颈内动脉系统 TIA', { 'font-size': 13, class: 't-mut' });
+    seq.tick = function (t) {
+      var au = (t % 6000) / 6000, r = 8 + 62 * au;
+      seq.f.forEach(function (o) {
+        o.el.setAttribute('opacity', o.show ? 1 : 0);
+        if (!o.show) return;
+        if (o.kind === 0) { o.el.setAttribute('d', zig(o.cx, o.cy, r, 1, t)); o.el.setAttribute('stroke', 'hsl(' + ((t / 8) % 360).toFixed(0) + ',90%,60%)'); }
+        else { o.el.setAttribute('d', 'M' + (o.cx - 90) + ',' + o.cy + ' a90,68 0 1,0 180,0 a90,68 0 1,0 -180,0'); o.el.setAttribute('opacity', (.25 + .7 * Math.sin(au * Math.PI)).toFixed(2)); }
+      });
+    };
+  }
+  /* ---------- 用药 ---------- */
+  function rTreat() {
+    var g = L.root;
+    T(g, 24, 36, '急性期按严重程度分层', { 'font-size': 18, class: 't-b' });
+    var steps = [['轻–中度', 'NSAIDs 或对乙酰氨基酚：布洛芬、萘普生、阿司匹林、散利痛（复方对乙酰氨基酚）', 'var(--ok)'], ['中–重度 / NSAIDs 无效', '曲普坦类（5-HT₁B/1D 激动剂）：舒马普坦、佐米曲普坦；CGRP 受体拮抗剂', '#ef8f2f'], ['禁忌', '曲普坦缩血管：冠心病、未控制的高血压、缺血性卒中禁用', 'var(--lesion)']];
+    seq.st = steps.map(function (s, i) {
+      var y = 60 + i * 88, G = S('g', { opacity: 0 }, g);
+      S('rect', { x: 24, y: y, width: 440, height: 76, rx: 12, class: 'pc' }, G);
+      S('rect', { x: 24, y: y, width: 8, height: 76, rx: 4, fill: s[2] }, G);
+      T(G, 46, y + 26, s[0], { 'font-size': 16, class: 't-b', fill: s[2] });
+      Sh.block(G, 46, y + 50, s[1], { size: 13.5, width: 404 });
+      return G;
+    });
+    var pv = S('g', { opacity: 0 }, g); seq.pv = pv;
+    S('rect', { x: 24, y: 330, width: 440, height: 186, rx: 12, class: 'pc' }, pv);
+    T(pv, 40, 358, '预防：普氟托丙阿', { 'font-size': 16, class: 't-b', fill: 'var(--acc)' });
+    var y = 386; ['普萘洛尔（β 受体阻滞剂）', '氟桂利嗪（钙通道阻滞剂）', '托吡酯、丙戊酸钠（抗癫痫药）', '阿米替林（抗抑郁药）', '指征：每月 ≥2 次、严重影响生活、急性药无效或过度使用'].forEach(function (s, i) { T(pv, 40, y + i * 25, '• ' + s, { 'font-size': 14, class: i === 4 ? 't-mut' : '' }); });
+    // 药物过度使用：日历
+    T(g, 500, 74, '药物过度使用性头痛（MOH）', { 'font-size': 16, class: 't-b' });
+    T(g, 500, 98, '一个月里吃止痛药的天数', { 'font-size': 13, class: 't-mut' });
+    seq.days = [];
+    for (var d = 0; d < 30; d++) {
+      var cx = 500 + (d % 7) * 62, cy = 116 + Math.floor(d / 7) * 56;
+      S('rect', { x: cx, y: cy, width: 54, height: 48, rx: 8, class: 'day' }, g);
+      T(g, cx + 6, cy + 16, String(d + 1), { 'font-size': 11, class: 't-mut' });
+      seq.days.push(S('text', { x: cx + 27, y: cy + 38, 'font-size': 18, 'text-anchor': 'middle', opacity: 0 }, g));
+      seq.days[d].textContent = '💊';
+    }
+    seq.cnt = T(g, 500, 424, '', { 'font-size': 18, class: 't-b' });
+    seq.moh = S('g', { opacity: 0 }, g);
+    Sh.block(seq.moh, 500, 452, '复方镇痛药/曲普坦 ≥10 天/月，或单纯 NSAIDs ≥15 天/月，持续 >3 个月 → 头痛反而慢性化。治疗：撤药 + 启动预防。', { size: 14, width: 440, attrs: { fill: 'var(--warn)' } });
+    var order = [2, 5, 9, 12, 13, 16, 19, 20, 22, 23, 25, 26, 27, 28, 29, 1, 4, 7];
+    seq.tick = function (t) {
+      fadeIn(seq.st, t, 200, 900);
+      if (t > 3000 && !seq.pv.__on) { seq.pv.__on = 1; Sh.fade(seq.pv, 1, 400); }
+      var n = Math.max(0, Math.min(order.length, Math.floor((t - 4000) / 450)));
+      seq.days.forEach(function (e, i) { e.setAttribute('opacity', order.indexOf(i) > -1 && order.indexOf(i) < n ? 1 : 0); });
+      seq.cnt.textContent = n ? '本月 ' + n + ' 天' : '';
+      seq.cnt.setAttribute('fill', n >= 15 ? 'var(--lesion)' : n >= 10 ? '#ef8f2f' : 'var(--ink)');
+      if (n >= 15 && !seq.moh.__on) { seq.moh.__on = 1; Sh.fade(seq.moh, 1, 400); }
+    };
+  }
+  /* ---------- 三大头痛鉴别 ---------- */
+  function rCmp() {
+    var g = L.root, cols = [['偏头痛', 'var(--acc)'], ['紧张型头痛', 'var(--ok)'], ['丛集性头痛', 'var(--lesion)']];
+    T(g, 24, 36, '三大原发性头痛', { 'font-size': 18, class: 't-b' });
+    seq.h = cols.map(function (c, i) {
+      var x = 170 + i * 310;
+      T(g, x, 70, c[0], { 'font-size': 17, 'text-anchor': 'middle', class: 't-b', fill: c[1] });
+      var h = headFront(g, x, 150, .82);
+      return h;
+    });
+    var mg = S('g', null, g); [0, 1, 2].forEach(function (k) { S('path', { d: 'M' + (116 - k * 10) + ',' + (106 - k * 6) + ' q-12,18 0,36', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3 }, mg); }); seq.mg = mg;
+    seq.band = S('rect', { x: 422, y: 104, width: 116, height: 22, rx: 11, fill: 'none', stroke: 'var(--ok)', 'stroke-width': 6 }, g);
+    seq.cl = S('g', null, g);
+    S('circle', { cx: 772, cy: 153, r: 16, fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 4 }, seq.cl);
+    seq.tear = S('path', { d: 'M774,166 q-4,8 0,12 q4,-4 0,-12', fill: '#5fb0ff' }, g);
+    T(g, 700, 230, '流泪 · 结膜充血 · 鼻塞 · Horner', { 'font-size': 12, class: 't-mut' });
+    // 时长（对数轴）
+    var X0 = 130, W = 780, lg = function (m) { return X0 + W * (Math.log(m) - Math.log(10)) / (Math.log(10080) - Math.log(10)); };
+    S('line', { x1: X0, y1: 300, x2: X0 + W, y2: 300, stroke: 'var(--mut)' }, g);
+    [[15, '15 min'], [60, '1 h'], [240, '4 h'], [1440, '1 d'], [4320, '3 d'], [10080, '7 d']].forEach(function (a) { var x = lg(a[0]); S('line', { x1: x, y1: 296, x2: x, y2: 304, stroke: 'var(--mut)' }, g); T(g, x, 320, a[1], { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-mut' }); });
+    T(g, 24, 304, '每次持续', { 'font-size': 13, class: 't-b' });
+    seq.dur = [[240, 4320, 0], [30, 10080, 1], [15, 180, 2]].map(function (d, i) { var y = 336 + i * 22; T(g, 24, y + 12, cols[d[2]][0], { 'font-size': 12.5, fill: cols[d[2]][1] }); return { el: S('rect', { x: lg(d[0]), y: y, width: 0, height: 14, rx: 7, fill: cols[d[2]][1] }, g), w: lg(d[1]) - lg(d[0]) }; });
+    var rows = [['人群', '中青年女性', '各年龄，最常见', '中青年男性'], ['部位/性质', '单侧多见，搏动性', '双侧，紧箍、压迫感', '单侧眼眶，钻痛、极剧烈'], ['伴随', '恶心呕吐、畏光畏声', '无恶心，活动不加重', '同侧流泪、充血、鼻塞、Horner，躁动']];
+    rows.forEach(function (r, j) { var y = 420 + j * 34; T(g, 24, y, r[0], { 'font-size': 13.5, class: 't-b' }); for (var i = 1; i < 4; i++) T(g, 170 + (i - 1) * 310, y, r[i], { 'font-size': 13.5, 'text-anchor': 'middle' }); });
+    seq.tick = function (t) {
+      seq.mg.setAttribute('opacity', (.4 + .6 * Math.max(0, Math.sin(t / 130))).toFixed(2));
+      var b = 1 + .08 * Math.sin(t / 600); seq.band.setAttribute('transform', 'translate(480,115) scale(' + b + ',1) translate(-480,-115)');
+      seq.cl.setAttribute('opacity', (.5 + .5 * Math.abs(Math.sin(t / 220))).toFixed(2));
+      var ty = (t % 1200) / 1200 * 40; seq.tear.setAttribute('transform', 'translate(0,' + ty.toFixed(1) + ')'); seq.tear.setAttribute('opacity', (1 - ty / 40).toFixed(2));
+      seq.dur.forEach(function (d, i) { var f = Math.max(0, Math.min(1, (t - 600 - i * 700) / 900)); d.el.setAttribute('width', (d.w * f).toFixed(1)); });
+    };
+  }
+  /* ---------- 丛集性 ---------- */
+  function rCluster() {
+    var g = L.root;
+    T(g, 24, 36, '“闹钟样”定时发作', { 'font-size': 18, class: 't-b' });
+    var c = [170, 220], R = 120;
+    S('circle', { cx: c[0], cy: c[1], r: R, class: 'pc' }, g);
+    for (var h = 0; h < 24; h++) { var a = (h / 24) * 2 * Math.PI - Math.PI / 2; S('line', { x1: c[0] + (R - 8) * Math.cos(a), y1: c[1] + (R - 8) * Math.sin(a), x2: c[0] + R * Math.cos(a), y2: c[1] + R * Math.sin(a), stroke: 'var(--mut)' }, g); if (h % 6 === 0) T(g, c[0] + (R - 24) * Math.cos(a), c[1] + (R - 24) * Math.sin(a) + 5, String(h), { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' }); }
+    var a1 = (1.5 / 24) * 2 * Math.PI - Math.PI / 2, a2 = (3 / 24) * 2 * Math.PI - Math.PI / 2;
+    S('path', { d: 'M' + c[0] + ',' + c[1] + ' L' + (c[0] + (R - 10) * Math.cos(a1)) + ',' + (c[1] + (R - 10) * Math.sin(a1)) + ' A' + (R - 10) + ',' + (R - 10) + ' 0 0 1 ' + (c[0] + (R - 10) * Math.cos(a2)) + ',' + (c[1] + (R - 10) * Math.sin(a2)) + ' Z', fill: 'var(--lesion)', opacity: .45 }, g);
+    seq.hand = S('line', { x1: c[0], y1: c[1], stroke: 'var(--ink)', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
+    T(g, 170, 370, '24 小时钟：每天凌晨同一时刻', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
+    seq.pain = T(g, 170, 400, '', { 'font-size': 16, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
+    // 丛集期日历
+    T(g, 330, 90, '丛集期（数周–数月）每天发作，随后长时间缓解', { 'font-size': 14, class: 't-b' });
+    seq.cells = [];
+    for (var d = 0; d < 56; d++) { var x = 330 + (d % 28) * 21, y = 104 + Math.floor(d / 28) * 26; seq.cells.push(S('rect', { x: x, y: y, width: 17, height: 20, rx: 3, class: 'day' }, g)); }
+    seq.head = headFront(g, 420, 300, .9);
+    S('circle', { cx: 400, cy: 304, r: 15, fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 4, class: 'clorb' }, g);
+    var pts = ['单侧眼眶、眶上、颞部极剧烈疼痛，15–180 min', '同侧流泪、结膜充血、鼻塞流涕、眼睑水肿、Horner 征', '发作时坐立不安、来回踱步（偏头痛患者喜静卧暗室）', '急性期：100% 纯氧 7–15 L/min；皮下或鼻喷舒马普坦', '预防：维拉帕米首选；泼尼松短期过渡', '饮酒可诱发；男 : 女约 3–4 : 1'];
+    var y = 230; pts.forEach(function (s, i) { y = Sh.block(g, 520, y, '• ' + s, { size: 14, width: 420, attrs: i === 3 || i === 4 ? { class: 't-b' } : {} }) + 4; });
+    seq.tick = function (t) {
+      var hr = (t / 500) % 24, a = (hr / 24) * 2 * Math.PI - Math.PI / 2;
+      seq.hand.setAttribute('x2', (c[0] + (R - 30) * Math.cos(a)).toFixed(1)); seq.hand.setAttribute('y2', (c[1] + (R - 30) * Math.sin(a)).toFixed(1));
+      var on = hr >= 1.5 && hr <= 3; seq.pain.textContent = on ? '发作！' : '';
+      var day = Math.floor(t / 12000 * 56);
+      seq.cells.forEach(function (e, i) { var on = i <= day && i < 34; e.style.fill = on ? 'var(--lesion)' : ''; e.style.fillOpacity = on ? .75 : ''; });
+    };
+  }
+  /* ---------- 红旗征 ---------- */
+  function rRed() {
+    var g = L.root;
+    T(g, 24, 36, '头痛伴这些表现 → 先查继发性病因', { 'font-size': 18, class: 't-b' });
+    var F = [['雷击样，“一生最剧烈”', 'SAH', '头颅 CT 平扫 → 阴性做腰穿'], ['发热 + 颈强直', '脑膜炎/脑炎', '腰穿脑脊液'], ['50 岁后新发、颞部痛、咀嚼痛、视力下降', '巨细胞（颞）动脉炎', '血沉/CRP，尽早激素'], ['晨起重、喷射性呕吐、视乳头水肿', '颅内压增高（占位）', '头颅 CT/MRI，禁贸然腰穿'], ['局灶体征、意识改变、癫痫', '卒中、肿瘤、脓肿', 'CT/MRI'], ['直立加重、平卧缓解', '低颅压', '腰穿压力 <60 mmH₂O'], ['咳嗽/用力诱发、进行性加重', '后颅窝病变、Chiari 畸形', 'MRI'], ['妊娠/产后、口服避孕药 + 头痛抽搐', '静脉窦血栓', 'MRV/CTV']];
+    seq.rows = F.map(function (f, i) {
+      var y = 56 + i * 58, G = S('g', { opacity: 0 }, g);
+      S('rect', { x: 20, y: y, width: 920, height: 50, rx: 10, class: 'pc' }, G);
+      T(G, 36, y + 31, '⚑', { 'font-size': 18, fill: 'var(--lesion)' });
+      T(G, 64, y + 31, f[0], { 'font-size': 15, class: 't-b' });
+      T(G, 520, y + 31, '→ ' + f[1], { 'font-size': 15, class: 't-b', fill: 'var(--acc)' });
+      T(G, 730, y + 31, f[2], { 'font-size': 13, class: 't-mut' });
+      return G;
+    });
+    seq.tick = function (t) { fadeIn(seq.rows, t, 200, 1100); };
+  }
+  /* ---------- 低颅压 ---------- */
+  function rLow() {
+    var g = L.root;
+    T(g, 24, 36, '低颅压性头痛：一站就痛，一躺就好', { 'font-size': 18, class: 't-b' });
+    S('rect', { x: 40, y: 400, width: 420, height: 14, rx: 6, class: 'day' }, g);
+    seq.fig = S('g', null, g);
+    seq.figHead = S('circle', { r: 26, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 2 }, seq.fig);
+    seq.figBody = S('line', { class: 'limb' }, seq.fig);
+    seq.figLeg = S('line', { class: 'limb' }, seq.fig);
+    seq.pain = S('g', null, g);
+    [0, 1, 2].forEach(function (k) { S('path', { d: 'M' + (-30 - k * 10) + ',' + (-18 - k * 6) + ' q-10,16 0,32', fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 3 }, seq.pain); });
+    seq.state = T(g, 250, 450, '', { 'font-size': 18, 'text-anchor': 'middle', class: 't-b' });
+    S('rect', { x: 40, y: 470, width: 420, height: 18, rx: 9, class: 'day' }, g);
+    seq.meter = S('rect', { x: 40, y: 470, width: 0, height: 18, rx: 9, fill: 'var(--lesion)' }, g);
+    T(g, 40, 510, '头痛程度', { 'font-size': 12.5, class: 't-mut' });
+    var pts = ['原因：腰穿后（最常见）、自发性脑脊液漏、脱水', '直立 15 min 内出现或加重，平卧后迅速减轻或消失', 'CSF 压力 <60 mmH₂O', 'MRI 增强：硬脑膜弥漫性增厚强化，脑下垂', '治疗：平卧、补液、咖啡因；顽固者硬膜外自体血贴片（EBP）', '腰穿后去枕平卧 4–6 h 可预防'];
+    var y = 96; pts.forEach(function (s, i) { y = Sh.block(g, 520, y, '• ' + s, { size: 15, width: 410, attrs: i === 1 || i === 2 ? { class: 't-b' } : {} }) + 8; });
+    seq.tick = function (t) {
+      var ph = (t % 7000) / 7000, up = ph < .5, f = up ? Math.min(1, ph / .15) : Math.max(0, 1 - (ph - .5) / .15);
+      // f=1 站立；f=0 平卧
+      var hip = [250, 300 + 80 * (1 - f)], ang = (90 * f) * Math.PI / 180;
+      var sh = [hip[0] - 150 * Math.cos(ang) * (1 - f) - 0, hip[1] - 150 * Math.sin(ang)];
+      if (f < .05) sh = [hip[0] - 150, hip[1]];
+      var hd = [sh[0] - 34 * (1 - f) , sh[1] - 34 * f];
+      var foot = [hip[0] + 150 * (1 - f), hip[1] + 150 * f > 400 ? 400 : hip[1] + 150 * f];
+      if (f > .95) { sh = [250, 150]; hip = [250, 260]; hd = [250, 118]; foot = [250, 396]; }
+      else if (f < .05) { hip = [250, 384]; sh = [100, 384]; hd = [66, 380]; foot = [400, 384]; }
+      else { hip = [250, 384 - 124 * f]; sh = [250 - 150 * (1 - f), hip[1] - 110 * f]; hd = [sh[0] - 34 * (1 - f), sh[1] - 32 * f]; foot = [250 + 150 * (1 - f), 396]; }
+      seq.figHead.setAttribute('cx', hd[0].toFixed(1)); seq.figHead.setAttribute('cy', hd[1].toFixed(1));
+      seq.figBody.setAttribute('x1', sh[0].toFixed(1)); seq.figBody.setAttribute('y1', sh[1].toFixed(1)); seq.figBody.setAttribute('x2', hip[0].toFixed(1)); seq.figBody.setAttribute('y2', hip[1].toFixed(1));
+      seq.figLeg.setAttribute('x1', hip[0].toFixed(1)); seq.figLeg.setAttribute('y1', hip[1].toFixed(1)); seq.figLeg.setAttribute('x2', foot[0].toFixed(1)); seq.figLeg.setAttribute('y2', foot[1].toFixed(1));
+      var pain = up ? Math.min(1, Math.max(0, (ph - .1) / .3)) : Math.max(0, 1 - (ph - .5) / .2);
+      seq.pain.setAttribute('transform', 'translate(' + hd[0].toFixed(1) + ',' + hd[1].toFixed(1) + ')'); seq.pain.setAttribute('opacity', (pain * (.5 + .5 * Math.abs(Math.sin(t / 150)))).toFixed(2));
+      seq.meter.setAttribute('width', (420 * pain).toFixed(1));
+      seq.state.textContent = up ? '直立：头痛出现/加重' : '平卧：头痛减轻'; seq.state.setAttribute('fill', up ? 'var(--lesion)' : 'var(--ok)');
+    };
+  }
+  var TABLE = '<h2>三大原发性头痛鉴别</h2><div class="tw"><table><tr><th></th><th>偏头痛</th><th>紧张型</th><th>丛集性</th></tr>' +
+    '<tr><td>人群</td><td>中青年女性</td><td>各年龄（最常见）</td><td>中青年男性</td></tr>' +
+    '<tr><td>部位</td><td>单侧多见，可双侧</td><td>双侧</td><td>严格单侧眼眶/颞部</td></tr>' +
+    '<tr><td>性质</td><td>搏动性，中重度</td><td>紧箍、压迫，轻中度</td><td>钻痛，极剧烈</td></tr>' +
+    '<tr><td>持续</td><td>4–72 h</td><td>30 min–7 d</td><td>15–180 min，定时成串</td></tr>' +
+    '<tr><td>伴随</td><td>恶心呕吐、畏光畏声</td><td>无恶心</td><td>同侧自主神经症状、躁动</td></tr>' +
+    '<tr><td>急性期</td><td>轻中度 NSAIDs；中重度曲普坦</td><td>NSAIDs/对乙酰氨基酚</td><td>100% 纯氧、舒马普坦</td></tr>' +
+    '<tr><td>预防</td><td>普萘洛尔、氟桂利嗪、托吡酯、丙戊酸、阿米替林</td><td>阿米替林</td><td>维拉帕米</td></tr></table></div>';
+  var HTML = {
+    migraine: '<h2>偏头痛</h2><ul><li>中青年女性多见；反复发作的搏动性中重度头痛，4–72 h，活动加重</li><li>伴恶心、呕吐、畏光、畏声</li><li>先兆：视觉最常见，5–60 min，随后 60 min 内头痛</li><li>机制：皮层扩散性抑制 + 三叉神经血管系统激活（CGRP）</li></ul><div class="box tip"><b class="t">五类（24.01 简答）</b>无先兆（约 80%）、有先兆（含视网膜性）、慢性偏头痛（≥15 天/月，>3 个月）、并发症（持续状态 >72 h、偏头痛性脑梗死）、相关周期性综合征（儿童）。</div>',
+    aura: '<h2>视觉先兆</h2><div class="tw"><table><tr><th></th><th>典型视觉先兆</th><th>视网膜性偏头痛</th></tr><tr><td>眼</td><td>双眼同向</td><td>单眼</td></tr><tr><td>表现</td><td>闪光暗点、锯齿状折线，逐渐扩展</td><td>闪光、暗点或黑矇，完全可逆</td></tr><tr><td>起源</td><td>枕叶皮层</td><td>视网膜/视神经</td></tr></table></div><div class="box warn"><b class="t">25.12 仁济</b>反复发作单眼可逆视觉障碍 + 偏头痛 → 视网膜性偏头痛。</div>',
+    treat: '<h2>偏头痛治疗</h2><ul><li>轻–中度：NSAIDs/对乙酰氨基酚（布洛芬、萘普生、阿司匹林、散利痛）</li><li>中–重度或无效：曲普坦（舒马普坦、佐米曲普坦）</li><li>曲普坦禁忌：冠心病、未控制高血压、缺血性卒中</li><li>预防：普萘洛尔、氟桂利嗪、托吡酯/丙戊酸钠、阿米替林</li></ul><div class="box warn"><b class="t">25.12 商品名坑</b>轻中度急性期同时给“散利痛”和“舒马普坦”，选散利痛。</div>',
+    compare: TABLE,
+    cluster: '<h2>丛集性头痛</h2><ul><li>中青年男性；单侧眼眶剧痛 15–180 min，每天定时，丛集期数周–数月</li><li>同侧流泪、结膜充血、鼻塞、Horner 征；坐立不安</li><li>急性期：100% 纯氧 7–15 L/min；舒马普坦皮下/鼻喷</li><li>预防：维拉帕米</li></ul>',
+    redflag: '<h2>继发性头痛红旗征</h2><p>雷击样（SAH）、发热颈强（脑膜炎）、50 岁后新发（颞动脉炎）、视乳头水肿（颅高压）、局灶体征、体位性（低颅压）、用力诱发、妊娠产后（静脉窦血栓）。</p>',
+    lowicp: '<h2>低颅压性头痛</h2><ul><li>直立 15 min 内出现或加重，平卧缓解</li><li>CSF 压力 &lt;60 mmH₂O</li><li>MRI：硬脑膜弥漫强化</li><li>平卧、补液、咖啡因；硬膜外自体血贴片</li></ul>'
+  };
+  Sh.mount({
+    title: '头痛',
+    sub: '偏头痛发作四期与视觉先兆的来源；视网膜性偏头痛；急性期分层用药、预防与药物过度使用；三大原发性头痛与丛集性头痛；继发性头痛红旗征与低颅压头痛',
+    items: ITEMS, defaultId: 'migraine', viewBox: '0 0 960 540',
+    init: function (svg) { L.root = S('g', null, svg); Sh.onTick(tick); }, render: render, quiz: QUIZ,
+    table: TABLE, tableName: '三大头痛'
+  });
+})();
+
+</script>
+</body>
+</html>

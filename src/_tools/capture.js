@@ -66,7 +66,44 @@ async function main() {
       fs.writeFileSync(j.out, Buffer.from(shot.data, 'base64'));
       const uniq = [...new Set(errors.map(e => e.split('\n')[0]))].slice(0, 5);
       console.log('shot', j.out, uniq.length ? '\n  ' + uniq.join('\n  ') : '(no errors)');
-    } else if (j.type === 'video') {
+    } else if (j.type === 'allshots') {
+      // 每个条目一张图：url 应含 ?shot=1；按 tourMs 的 85% 推进时钟后截图
+      const items = await evalJS('JSON.stringify(window.__items||[])').then(s => JSON.parse(s));
+      await evalJS('__manualClock()');
+      fs.mkdirSync(j.outDir, { recursive: true });
+      for (const it of items) {
+        await evalJS('location.hash=' + JSON.stringify('#' + it.id));
+        await sleep(120);
+        const adv = Math.min(j.max || 13000, Math.round(it.tourMs * (j.frac || 0.85)));
+        for (let a = 0; a < adv; a += 250) await evalJS('__advance(250)');
+        await sleep(80);
+        const shot = await send('Page.captureScreenshot', { format: 'png' });
+        const out = path.join(j.outDir, j.prefix + '-' + it.id + '.png');
+        fs.writeFileSync(out, Buffer.from(shot.data, 'base64'));
+      }
+      const uniq = [...new Set(errors.map(e => e.split('\n')[0]))].slice(0, 5);
+      console.log('allshots', j.prefix, items.length + ' images', uniq.length ? '\n  ' + uniq.join('\n  ') : '(no errors)');
+      fs.writeFileSync(path.join(j.outDir, j.prefix + '-items.json'), JSON.stringify(items, null, 1));
+    } else if (j.type === 'hashcheck') {
+      // 每个条目单独用 网址#代号 重新打开，确认直达时不报错
+      const items = await evalJS('JSON.stringify(window.__items||[])').then(s => JSON.parse(s));
+      let bad = 0;
+      for (let i = 0; i < items.length; i++) {
+        errors.length = 0;
+        await load(j.url + (j.url.includes('?') ? '&' : '?') + 'n=' + i + '#' + items[i].id, w, h);
+        await evalJS('window.__manualClock&&__manualClock()');
+        for (let a = 0; a < (j.advance || 4000); a += 250) await evalJS('__advance(250)');
+        const cur = await evalJS('window.Shell&&Shell.current&&Shell.current()');
+        const uniq = [...new Set(errors.map(e => e.split('\n')[0]))].slice(0, 3);
+        if (uniq.length || (cur && cur !== items[i].id)) { bad++; console.log('  ERR', items[i].id, 'current=' + cur, uniq.join(' | ')); }
+      }
+      console.log('hashcheck', j.url.split('/').pop(), items.length + ' items', bad ? bad + ' bad' : 'all ok');
+    } else if (j.type === 'tourvideo') {
+      const items = await evalJS('JSON.stringify(window.__items||[])').then(s => JSON.parse(s));
+      j.dur = items.reduce((s, it) => s + it.tourMs, 0) - 200;
+      j.type = 'video';
+    }
+    if (j.type === 'video') {
       const fps = j.fps || 30, n = Math.round((j.dur || 30000) / 1000 * fps);
       await evalJS('__manualClock()');
       fs.mkdirSync(path.dirname(j.out), { recursive: true });

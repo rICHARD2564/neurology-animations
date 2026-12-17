@@ -7,12 +7,6 @@
     if (OCC[it.id]) it.tourMs = T0 + OCC[it.id].signs.length * STEP + 3800;
     if (it.id === 'willis') it.tourMs = 1000 + WILLIS.length * 1800 + 4000;
   });
-  Sh.mount({
-    title: '脑动脉供血区与卒中定位',
-    sub: '选一条血管：看它的供血区如何缺血变红，再看患者身上的偏瘫、感觉、视野和语言改变（病灶默认在左侧优势半球）',
-    items: ITEMS, defaultId: 'mca-sup', viewBox: '0 0 960 540',
-    init: init, render: render, afterRender: bindPanel, table: tableHtml, quiz: QUIZ
-  });
 
   function init(svg) {
     var defs = S('defs', null, svg);
@@ -196,4 +190,10 @@
     rows.forEach(function (r) { h += '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
     return h + '</table></div><p><a href="brainstem.html#wallenberg">→ Wallenberg 综合征在脑干图解里</a></p>';
   }
+  Sh.mount({
+    title: '脑动脉供血区与卒中定位',
+    sub: '选一条血管：看它的供血区如何缺血变红，再看患者身上的偏瘫、感觉、视野和语言改变（病灶默认在左侧优势半球）',
+    items: ITEMS, defaultId: 'mca-sup', viewBox: '0 0 960 540',
+    init: init, render: render, afterRender: bindPanel, table: tableHtml, quiz: QUIZ
+  });
 })();

@@ -4,12 +4,6 @@
   var L = {}, body, seq = null, itemCtrls = [];
   var STEP = 1700, T0 = 900;
   ITEMS.forEach(function (it) { if (CS[it.id]) it.tourMs = T0 + CS[it.id].signs.length * STEP + 3600; if (it.id === 'tracts') it.tourMs = 19000; });
-  Sh.mount({
-    title: '脊髓横断面与节段定位',
-    sub: '横断面上哪几条传导束受损 → 患者身上的瘫痪（红=硬瘫、橙=软瘫）、痛温觉（蓝斜线）和深感觉（绿点）分布',
-    items: ITEMS, defaultId: 'hemisection', viewBox: '0 0 960 540',
-    init: init, render: render, table: tableHtml, quiz: QUIZ
-  });
   function init(svg) {
     L.view = S('g', null, svg); L.bodyG = S('g', null, svg); L.over = S('g', null, svg); L.list = S('g', null, svg);
     S('line', { x1: 476, y1: 30, x2: 476, y2: 524, stroke: 'var(--line)' }, svg);
@@ -233,4 +227,10 @@
     [['横贯性（急性脊髓炎）', '全部', '截瘫（休克期软瘫→硬瘫）', '平面以下全部消失 + 尿潴留'], ['半切', '一侧', '同侧硬瘫', '同侧深感觉↓，对侧痛温觉↓'], ['前动脉综合征', '前 2/3', '截瘫', '痛温觉↓，深感觉保留'], ['后索', '后索', '正常', '深感觉↓、Romberg+'], ['亚急性联合变性', '后索 + 侧索 + 周围神经', '痉挛性瘫', '深感觉↓ + 手套袜套样'], ['脊髓空洞症', '白质前连合 + 前角', '手肌萎缩', '披肩样痛温觉↓，触觉保留'], ['ALS', '前角 + 侧索', '上下运动神经元并存', '无感觉障碍']].forEach(function (r) { h += '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
     return h + '</table></div>';
   }
+  Sh.mount({
+    title: '脊髓横断面与节段定位',
+    sub: '横断面上哪几条传导束受损 → 患者身上的瘫痪（红=硬瘫、橙=软瘫）、痛温觉（蓝斜线）和深感觉（绿点）分布',
+    items: ITEMS, defaultId: 'hemisection', viewBox: '0 0 960 540',
+    init: init, render: render, table: tableHtml, quiz: QUIZ
+  });
 })();

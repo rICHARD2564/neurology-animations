@@ -1,0 +1,415 @@
+(function () {
+  'use strict';
+  var Sh = window.Shell, S = Sh.S, T = Sh.T, esc = Sh.esc;
+  var ITEMS = [
+    { id: 'compare', name: '四种脑膜炎脑脊液鉴别', short: '脑脊液鉴别', group: '脑脊液', cap: '化脑浑浊中性多、糖大降；结脑薄膜淋巴多、氯大降；病脑清亮糖氯正常；隐球极高压、墨汁染色', tourMs: 16000 },
+    { id: 'flow', name: '脑脊液循环与脑积水', short: '循环与脑积水', group: '脑脊液', cap: '侧脑室 → 室间孔 → 第三脑室 → 中脑导水管 → 第四脑室 → 正中孔/外侧孔 → 蛛网膜下腔 → 蛛网膜颗粒 → 上矢状窦', tourMs: 21000 },
+    { id: 'lp', name: '腰椎穿刺：部位、正常值、禁忌证', short: '腰穿', group: '脑脊液', cap: '成人 L3–4 或 L4–5 间隙（圆锥止于 L1 下缘）；侧卧位压力 80–180 mmH₂O', tourMs: 12000 },
+    { id: 'tubes', name: '三管试验：SAH 与穿刺损伤', short: '三管试验', group: '脑脊液', cap: 'SAH：三管均匀血性、离心后上清黄变；穿刺损伤：逐管变淡、上清无色', tourMs: 11000 },
+    { id: 'signs', name: '脑膜刺激征：颈强直、Kernig、Brudzinski', short: '脑膜刺激征', group: '感染', cap: '见于脑膜炎、SAH、颅内压增高；深昏迷时可消失', tourMs: 15500 },
+    { id: 'hse', name: '单纯疱疹病毒性脑炎（HSE）', short: 'HSE', group: '感染', cap: '发热 + 精神行为异常/癫痫 + 颞叶内侧、额叶眶面 FLAIR 高信号 → 立即阿昔洛韦', tourMs: 11000 },
+    { id: 'nmdar', name: '自身免疫性脑炎：抗 NMDAR 与抗 LGI1', short: '自免脑炎', group: '感染', cap: '青年女性 + 精神症状 + 口面部不自主运动 + 低通气 → 查 CSF 抗体与卵巢畸胎瘤', tourMs: 13000 },
+    { id: 'clues', name: '题眼速认：神经梅毒、CJD、脑囊虫', short: '题眼速认', group: '感染', cap: '阿-罗瞳孔；快速痴呆 + 肌阵挛 + 三相波；多发囊性灶 + 头节', tourMs: 12000 }
+  ];
+  var QUIZ = [
+    { q: '成人侧卧位腰椎穿刺脑脊液压力正常值是', o: ['50–100 mmH₂O', '70–200 mmH₂O', '80–180 mmH₂O', '100–250 mmH₂O', '200–300 mmH₂O'], a: 2, why: '神经病学教材为 80–180 mmH₂O；外科常写 70–200，勿混。', id: 'lp', src: '2014 期末 → 25.12 重考' },
+    { q: '脑脊液氯化物显著降低最具特征性的是', o: ['化脓性脑膜炎', '结核性脑膜炎', '病毒性脑膜炎', '隐球菌性脑膜炎', 'GBS'], a: 1, why: '结脑：毛玻璃样、薄膜形成、淋巴为主、氯化物显著降低。', id: 'compare' },
+    { q: '脑脊液浑浊、白细胞 2000×10⁶/L 以中性粒为主、糖 0.8 mmol/L，最可能是', o: ['病毒性脑膜炎', '结核性脑膜炎', '化脓性脑膜炎', '隐球菌性脑膜炎', '自身免疫性脑炎'], a: 2, why: '化脑：浑浊米汤样，白细胞 >1000 中性粒为主，糖明显降低。', id: 'compare' },
+    { q: '脑脊液清亮、淋巴细胞轻度增多、糖和氯化物正常，最符合', o: ['化脓性脑膜炎', '结核性脑膜炎', '病毒性脑膜炎', '隐球菌性脑膜炎', '脑脓肿'], a: 2, why: '病毒性：糖、氯化物都正常是关键。', id: 'compare' },
+    { q: 'HIV 感染者剧烈头痛，腰穿压力 >300 mmH₂O，确诊首选', o: ['抗酸染色', '墨汁染色', '革兰染色', '病毒 PCR', '14-3-3 蛋白'], a: 1, why: '隐球菌性脑膜炎：颅压极高，墨汁染色见带荚膜酵母菌，荚膜抗原阳性。', id: 'compare' },
+    { q: '单纯疱疹病毒性脑炎最常受累的部位是', o: ['枕叶', '颞叶内侧和额叶眶面', '基底节', '小脑', '脑干'], a: 1, why: 'HSV-1 出血坏死性脑炎，好发颞叶内侧、额叶眶面、岛叶。', id: 'hse' },
+    { q: '疑似单纯疱疹病毒性脑炎，应立即', o: ['等待 PCR 结果再治疗', '静脉阿昔洛韦', '大剂量激素', '两性霉素 B', '青霉素 G'], a: 1, why: '怀疑即用，10 mg/kg q8h，14–21 天；越早病死率越低。', id: 'hse' },
+    { q: '年轻女性，精神行为异常、癫痫、口面部不自主运动、低通气，应首先筛查', o: ['卵巢畸胎瘤', '小细胞肺癌', '胸腺瘤', '甲状腺癌', '乳腺癌'], a: 0, why: '抗 NMDAR 脑炎常合并卵巢畸胎瘤；CSF 抗体比血清敏感。', id: 'nmdar' },
+    { q: '快速进展性痴呆 + 肌阵挛，EEG 周期性三相波，MRI DWI 皮质“飘带征”，最可能是', o: ['阿尔茨海默病', '克-雅病', '路易体痴呆', '额颞叶痴呆', '血管性痴呆'], a: 1, why: 'CJD：CSF 14-3-3 蛋白阳性。', id: 'clues' },
+    { q: '阿-罗瞳孔的特点是', o: ['对光反射存在、调节反射消失', '对光反射消失、调节反射存在', '两者均消失', '瞳孔散大固定', '单侧瞳孔缩小伴上睑下垂'], a: 1, why: '神经梅毒的典型体征；首选大剂量青霉素 G。', id: 'clues' },
+    { q: '怀疑 SAH 首选头颅 CT，若 CT 阴性下一步应', o: ['腰椎穿刺', '头颅 MRI', 'DSA', '脑电图', '观察'], a: 0, why: '腰穿见均匀血性、离心上清黄变可确诊；病因找动脉瘤用 DSA。', id: 'tubes', src: '25.12 仁济 A3' },
+    { q: '下列哪项不是腰椎穿刺的禁忌证', o: ['颅内压明显增高伴视乳头水肿', '后颅窝占位', '穿刺部位皮肤感染', '凝血功能障碍', '怀疑脑膜炎'], a: 4, why: '怀疑中枢感染正是腰穿的适应证；颅高压尤其后颅窝占位易诱发枕骨大孔疝。', id: 'lp' },
+    { q: '被动屈颈时双侧髋、膝关节不自主屈曲，称为', o: ['Kernig 征', 'Brudzinski 征', 'Lasègue 征', 'Babinski 征', 'Hoffmann 征'], a: 1, why: 'Kernig：屈髋屈膝 90° 后伸膝受限；Lasègue 是直腿抬高（神经根）。', id: 'signs' },
+    { q: '正常压力脑积水的三联征是', o: ['头痛、呕吐、视乳头水肿', '步态障碍、痴呆、尿失禁', '眼震、共济失调、意向性震颤', '发热、头痛、颈强直', '静止性震颤、强直、运动迟缓'], a: 1, why: 'Hakim 三联征；CSF 压力正常，脑室扩大，分流术可改善（可治性痴呆）。', id: 'flow' }
+  ];
+  var L = {}, seq = null;
+  function render(id) { L.root.innerHTML = ''; seq = { id: id }; ({ compare: rCompare, flow: rFlow, lp: rLp, tubes: rTubes, signs: rSigns, hse: rHse, nmdar: rNmdar, clues: rClues })[id](); return { html: HTML[id], cap: Sh.item(id).cap }; }
+  function tick(t, dt) { if (seq && seq.tick) seq.tick(t, dt); }
+  function fadeIn(list, t, t0, gap) { list.forEach(function (r, i) { if (t > t0 + i * gap && !r.__on) { r.__on = 1; Sh.fade(r, 1, 350); } }); }
+  function tube(g, x, y, w, h, fill, op) {
+    var G = S('g', null, g);
+    var d = 'M' + x + ',' + y + ' L' + x + ',' + (y + h - w / 2) + ' A' + (w / 2) + ',' + (w / 2) + ' 0 0 0 ' + (x + w) + ',' + (y + h - w / 2) + ' L' + (x + w) + ',' + y;
+    var liq = S('path', { d: 'M' + x + ',' + (y + 18) + ' L' + x + ',' + (y + h - w / 2) + ' A' + (w / 2) + ',' + (w / 2) + ' 0 0 0 ' + (x + w) + ',' + (y + h - w / 2) + ' L' + (x + w) + ',' + (y + 18) + ' Z', fill: fill, opacity: op }, G);
+    S('path', { d: d, class: 'tube' }, G);
+    return { g: G, liq: liq };
+  }
+  /* ---------- 脑脊液鉴别 ---------- */
+  var COLS = [
+    { n: '正常', c: 'var(--ok)', tube: ['#cfe6ff', .12], app: '无色透明' },
+    { n: '化脓性', c: '#ef8f2f', tube: ['#e8d9a8', .95], app: '浑浊、米汤样' },
+    { n: '结核性', c: 'var(--lesion)', tube: ['#d9d4c3', .45], app: '毛玻璃、薄膜', film: 1 },
+    { n: '病毒性', c: 'var(--stt)', tube: ['#cfe6ff', .14], app: '无色清亮' },
+    { n: '隐球菌', c: '#8e63d6', tube: ['#ddd6c6', .28], app: '透明或微混' }
+  ];
+  var ROWS = [
+    ['压力', ['80–180 mmH₂O', 'n'], ['↑↑', 'u'], ['↑↑', 'u'], ['正常/轻↑', 'n'], ['↑↑↑ 常 >300', 'u']],
+    ['白细胞', ['(0–5)×10⁶/L', 'n'], ['↑↑↑ >1000', 'u'], ['↑↑ 50–500', 'u'], ['轻↑ <500', 'u'], ['↑ 10–500', 'u']],
+    ['细胞分类', ['单核', 'n'], ['中性粒为主', 'k'], ['淋巴为主', 'k'], ['淋巴为主', 'k'], ['淋巴为主', 'k']],
+    ['蛋白', ['0.15–0.45 g/L', 'n'], ['↑↑', 'u'], ['↑↑ 1–3 g/L', 'u'], ['正常/轻↑', 'n'], ['↑', 'u']],
+    ['葡萄糖', ['2.5–4.4 mmol/L', 'n'], ['↓↓', 'd'], ['↓', 'd'], ['正常', 'ok'], ['↓↓', 'd']],
+    ['氯化物', ['120–130 mmol/L', 'n'], ['↓', 'd'], ['↓↓ 最显著', 'd'], ['正常', 'ok'], ['↓', 'd']],
+    ['确诊', ['—', 'n'], ['革兰染色、培养', 'k'], ['抗酸染色、PCR', 'k'], ['病毒 PCR', 'k'], ['墨汁染色、荚膜抗原', 'k']]
+  ];
+  var RHYME = ['化脑：浑浊、中性多、糖大降', '结脑：薄膜、淋巴多、氯大降', '病脑：清亮、糖氯都正常', '隐球：压力极高、墨汁染色'];
+  function rCompare() {
+    var g = L.root, X0 = 150, CW = 162;
+    T(g, 24, 36, '四种脑膜炎脑脊液一眼分', { 'font-size': 18, class: 't-b' });
+    seq.hl = S('rect', { x: 0, y: 46, width: CW - 8, height: 452, rx: 12, class: 'colhl', opacity: 0 }, g);
+    seq.cols = COLS.map(function (c, i) {
+      var cx = X0 + CW * i + CW / 2, G = S('g', { opacity: 0 }, g);
+      var tb = tube(G, cx - 16, 58, 32, 84, c.tube[0], c.tube[1]);
+      if (c.film) S('path', { d: 'M' + (cx - 14) + ',80 q8,10 14,2 q6,-8 14,4', fill: 'none', stroke: '#b8ad8e', 'stroke-width': 1.6 }, G);
+      T(G, cx, 166, c.n, { 'font-size': 16, 'text-anchor': 'middle', class: 't-b', fill: c.c });
+      T(G, cx, 186, c.app, { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
+      ROWS.forEach(function (r, j) {
+        var v = r[i + 1], y = 226 + j * 38, a = { 'font-size': j === 6 ? 12.5 : 14, 'text-anchor': 'middle' };
+        if (v[1] === 'u') a.fill = 'var(--lesion)'; else if (v[1] === 'd') a.fill = '#3f86d8'; else if (v[1] === 'ok') a.fill = 'var(--ok)'; else if (v[1] === 'k') a.class = 't-b'; else a.class = 't-mut';
+        T(G, cx, y, v[0], a);
+      });
+      return G;
+    });
+    ROWS.forEach(function (r, j) { var y = 226 + j * 38; T(g, 24, y, r[0], { 'font-size': 14, class: 't-b' }); S('line', { x1: 20, y1: y + 14, x2: 940, y2: y + 14, stroke: 'var(--line)', 'stroke-width': .8 }, g); });
+    seq.rhyme = T(g, 480, 522, '', { 'font-size': 17, 'text-anchor': 'middle', class: 't-b' });
+    seq.tick = function (t) {
+      fadeIn(seq.cols, t, 200, 650);
+      if (t > 3600) {
+        var k = Math.floor((t - 3600) / 3000) % 4;
+        seq.hl.setAttribute('x', X0 + CW * (k + 1) + 4); seq.hl.setAttribute('opacity', 1);
+        seq.rhyme.textContent = RHYME[k]; seq.rhyme.setAttribute('fill', COLS[k + 1].c);
+      }
+    };
+  }
+  /* ---------- 脑脊液循环 ---------- */
+  function rFlow() {
+    var g = L.root;
+    var title = T(g, 24, 36, '脑脊液循环', { 'font-size': 18, class: 't-b' });
+    S('ellipse', { cx: 300, cy: 268, rx: 262, ry: 200, class: 'skull' }, g);
+    S('ellipse', { cx: 300, cy: 272, rx: 236, ry: 176, class: 'sas' }, g);
+    S('path', { d: 'M286,70 L314,70 L300,90 Z', class: 'sinus' }, g);
+    T(g, 330, 64, '上矢状窦', { 'font-size': 12, class: 't-mut' });
+    var brain = S('path', { d: 'M90,270 C90,140 200,104 300,104 C420,104 512,160 512,250 C512,300 492,330 460,340 C440,345 420,345 400,330 C380,345 360,350 340,350 C300,350 250,340 210,345 C150,350 90,330 90,270 Z', class: 'brainp' }, g);
+    S('ellipse', { cx: 438, cy: 392, rx: 70, ry: 44, class: 'brainp' }, g);
+    T(g, 470, 432, '小脑', { 'font-size': 12, class: 't-mut' });
+    S('path', { d: 'M326,330 C326,380 330,430 336,470 L362,470 C362,430 364,380 366,340 Z', class: 'brainp' }, g);
+    var vG = S('g', null, g);
+    seq.lv = S('path', { d: 'M190,232 C188,170 300,150 402,190 C432,204 424,240 392,240 C350,226 300,218 254,240 C232,252 200,258 190,232 Z', class: 'vent' }, vG);
+    seq.v3 = S('path', { d: 'M298,236 C298,236 318,236 318,240 L320,296 C316,304 302,304 300,296 Z', class: 'vent' }, vG);
+    seq.aq = S('path', { d: 'M316,298 L348,338', class: 'aq' }, vG);
+    seq.v4 = S('path', { d: 'M346,336 L392,350 L374,392 L344,374 Z', class: 'vent' }, vG);
+    [['侧脑室', 250, 196], ['第三脑室', 268, 318], ['导水管', 352, 320], ['第四脑室', 396, 372]].forEach(function (l) { T(g, l[1], l[2], l[0], { 'font-size': 12, class: 't-mut' }); });
+    S('circle', { cx: 300, cy: 84, r: 7, class: 'gran' }, g); S('circle', { cx: 270, cy: 88, r: 5, class: 'gran' }, g); S('circle', { cx: 330, cy: 88, r: 5, class: 'gran' }, g);
+    var P = [[236, 214], [292, 232], [308, 262], [320, 300], [346, 336], [372, 366], [384, 410], [420, 452], [500, 430], [548, 330], [540, 200], [470, 112], [380, 82], [304, 82]];
+    var path = S('path', { d: Sh.smooth(P, false), fill: 'none', stroke: 'none' }, g);
+    var len = path.getTotalLength();
+    seq.dots = []; for (var i = 0; i < 26; i++) seq.dots.push(S('circle', { r: 4.2, class: 'csfp' }, g));
+    seq.block = S('g', { opacity: 0 }, g);
+    seq.x1 = T(seq.block, 334, 326, '✕', { 'font-size': 26, 'text-anchor': 'middle', fill: 'var(--lesion)', class: 't-b' });
+    seq.x2 = T(g, 300, 76, '✕', { 'font-size': 26, 'text-anchor': 'middle', fill: 'var(--lesion)', class: 't-b', opacity: 0 });
+    var steps = ['① 侧脑室脉络丛产生', '② 室间孔 → 第三脑室', '③ 中脑导水管（最窄处）', '④ 第四脑室 → 正中孔、外侧孔', '⑤ 蛛网膜下腔（小脑延髓池等）', '⑥ 蛛网膜颗粒 → 上矢状窦'];
+    var y = 96; seq.steps = steps.map(function (s) { var e = T(g, 600, y, s, { 'font-size': 14.5 }); y += 28; return e; });
+    seq.card = S('g', null, g);
+    var phases = [
+      ['正常循环', '成人总量约 150 mL，每日分泌约 500 mL，更新 3–4 次'],
+      ['梗阻性（非交通性）脑积水', '导水管狭窄、肿瘤等阻塞脑室系统 → 梗阻以上脑室扩大（导水管梗阻：侧脑室 + 第三脑室大，第四脑室正常）'],
+      ['交通性脑积水', '脑室系统通畅，蛛网膜下腔或蛛网膜颗粒吸收障碍（SAH、脑膜炎后）→ 全部脑室扩大；正常压力脑积水：步态障碍 + 痴呆 + 尿失禁，分流术可改善']
+    ];
+    seq.tick = function (t) {
+      var ph = t < 8000 ? 0 : t < 14500 ? 1 : 2, pt = ph === 0 ? t : ph === 1 ? t - 8000 : t - 14500;
+      if (seq.ph !== ph) {
+        seq.ph = ph; seq.card.innerHTML = '';
+        S('rect', { x: 590, y: 284, width: 350, height: 190, rx: 12, class: 'pc' + (ph ? ' warnc' : '') }, seq.card);
+        T(seq.card, 606, 312, phases[ph][0], { 'font-size': 16, class: 't-b', fill: ph ? 'var(--warn)' : 'var(--ok)' });
+        Sh.block(seq.card, 606, 340, phases[ph][1], { size: 14, width: 320 });
+        title.textContent = ph ? phases[ph][0] : '脑脊液循环';
+      }
+      var grow = Math.min(1, pt / 3000);
+      var sUp = ph === 1 ? 1 + .35 * grow : ph === 2 ? 1 + .3 * grow : 1, s4 = ph === 2 ? 1 + .3 * grow : 1;
+      seq.lv.setAttribute('transform', 'translate(296,212) scale(' + sUp + ') translate(-296,-212)');
+      seq.v3.setAttribute('transform', 'translate(309,268) scale(' + sUp + ',1) translate(-309,-268)');
+      seq.v4.setAttribute('transform', 'translate(366,362) scale(' + s4 + ') translate(-366,-362)');
+      seq.block.setAttribute('opacity', ph === 1 ? 1 : 0); seq.x2.setAttribute('opacity', ph === 2 ? 1 : 0);
+      var stopAt = ph === 1 ? .28 : ph === 2 ? .97 : 1.01;
+      seq.dots.forEach(function (d, i) {
+        var u = ((t / 9000) + i / seq.dots.length) % 1;
+        if (u > stopAt) u = stopAt - (i % 5) * .012;
+        var q = path.getPointAtLength(len * u);
+        d.setAttribute('cx', q.x.toFixed(1)); d.setAttribute('cy', q.y.toFixed(1));
+      });
+      var k = Math.floor(((t / 9000) % 1) * 6);
+      seq.steps.forEach(function (e, i) { e.setAttribute('class', ph === 0 && i === k ? 't-b' : ''); e.setAttribute('fill', ph === 0 && i === k ? 'var(--acc)' : (ph === 1 && i === 2) || (ph === 2 && i === 5) ? 'var(--lesion)' : 'var(--ink)'); });
+    };
+  }
+  /* ---------- 腰穿 ---------- */
+  function rLp() {
+    var g = L.root;
+    T(g, 24, 36, '腰椎穿刺', { 'font-size': 18, class: 't-b' });
+    var names = ['T12', 'L1', 'L2', 'L3', 'L4', 'L5', 'S1'];
+    names.forEach(function (n, i) {
+      var y = 70 + i * 62;
+      S('rect', { x: 70, y: y, width: 86, height: 46, rx: 8, class: 'vert' }, g);
+      S('path', { d: 'M196,' + (y + 6) + ' l40,10 l0,22 l-40,6 Z', class: 'vert' }, g);
+      T(g, 113, y + 29, n, { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' });
+    });
+    S('path', { d: 'M162,60 L192,60 L192,170 C192,186 177,196 177,196 C177,196 162,186 162,170 Z', class: 'cord' }, g);
+    for (var i = 0; i < 6; i++) S('path', { d: 'M' + (168 + i * 3) + ',190 L' + (166 + i * 4.5) + ',500', class: 'cauda' }, g);
+    T(g, 246, 186, '圆锥止于 L1 下缘', { 'font-size': 12.5, fill: 'var(--mot)' });
+    T(g, 246, 330, '马尾（可避开）', { 'font-size': 12.5, class: 't-mut' });
+    seq.needle = S('g', null, g);
+    S('line', { x1: 0, y1: 0, x2: 150, y2: 0, class: 'needle' }, seq.needle);
+    S('rect', { x: 150, y: -7, width: 26, height: 14, rx: 3, fill: '#8aa', stroke: 'var(--edge)' }, seq.needle);
+    T(g, 246, 282, 'L3–4 间隙进针', { 'font-size': 14, class: 't-b', fill: 'var(--acc)' });
+    // 测压管
+    var mx = 420; S('rect', { x: mx, y: 80, width: 22, height: 360, rx: 11, class: 'mano' }, g);
+    seq.fluid = S('rect', { x: mx + 4, y: 436, width: 14, height: 0, rx: 7, fill: '#5fb0ff' }, g);
+    [0, 60, 80, 180, 200, 300].forEach(function (v) { var y = 436 - v * 1.15; S('line', { x1: mx + 26, y1: y, x2: mx + 36, y2: y, stroke: 'var(--mut)' }, g); T(g, mx + 40, y + 4, v + (v === 300 ? ' mmH₂O' : ''), { 'font-size': 11.5, class: 't-mut' }); });
+    S('rect', { x: mx - 6, y: 436 - 180 * 1.15, width: 4, height: 100 * 1.15, fill: 'var(--ok)' }, g);
+    seq.pr = T(g, mx - 10, 470, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' });
+    var vals = [['压力（侧卧）', '80–180 mmH₂O', '>200 颅内压增高；<60 低颅压'], ['外观', '无色透明', ''], ['白细胞', '(0–5)×10⁶/L', '单核细胞为主'], ['蛋白', '0.15–0.45 g/L', ''], ['葡萄糖', '2.5–4.4 mmol/L', '约为血糖 1/2–2/3'], ['氯化物', '120–130 mmol/L', '']];
+    seq.rows = vals.map(function (v, i) { var y = 80 + i * 40, G = S('g', { opacity: 0 }, g); T(G, 540, y, v[0], { 'font-size': 14, class: 't-mut' }); T(G, 648, y, v[1], { 'font-size': 15, class: 't-b' }); if (v[2]) T(G, 790, y, v[2], { 'font-size': 12, class: 't-mut' }); return G; });
+    var box = S('g', { opacity: 0 }, g); seq.box = box;
+    S('rect', { x: 530, y: 330, width: 410, height: 170, rx: 12, class: 'pc warnc' }, box);
+    T(box, 546, 356, '禁忌证', { 'font-size': 15, class: 't-b', fill: 'var(--warn)' });
+    var y = 382; ['颅内压明显增高（视乳头水肿）或已有脑疝征象', '后颅窝占位（易诱发枕骨大孔疝）', '穿刺部位感染、凝血障碍、休克/濒危', '术后去枕平卧 4–6 h，防低颅压头痛'].forEach(function (s) { y = Sh.block(box, 546, y, '• ' + s, { size: 13.5, width: 380 }) + 2; });
+    seq.tick = function (t) {
+      var f = Math.min(1, t / 1800), nx = 340 - 120 * Sh.ease(f), ny = 70 + 3 * 62 + 54;
+      seq.needle.setAttribute('transform', 'translate(' + nx + ',' + ny + ') rotate(-6)');
+      var p = Math.min(150, Math.max(0, (t - 1800) / 2500 * 150));
+      seq.fluid.setAttribute('y', 436 - p * 1.15); seq.fluid.setAttribute('height', p * 1.15);
+      seq.pr.textContent = t > 1800 ? Math.round(p) + ' mmH₂O' : '';
+      fadeIn(seq.rows, t, 2400, 600);
+      if (t > 6400 && !seq.box.__on) { seq.box.__on = 1; Sh.fade(seq.box, 1, 400); }
+    };
+  }
+  /* ---------- 三管试验 ---------- */
+  function rTubes() {
+    var g = L.root;
+    T(g, 24, 36, 'CT 阴性而疑 SAH → 腰穿：三管试验', { 'font-size': 18, class: 't-b' });
+    var sets = [['SAH', [.9, .9, .9], '#f2c94c', '三管均匀血性，离心后上清黄变（出血 >12 h）'], ['穿刺损伤', [.9, .45, .12], null, '逐管变淡，离心后上清无色']];
+    seq.sets = sets.map(function (s, j) {
+      var x0 = 60 + j * 460, G = S('g', null, g);
+      S('rect', { x: x0 - 20, y: 60, width: 420, height: 420, rx: 12, class: 'pc' }, G);
+      T(G, x0, 92, s[0], { 'font-size': 18, class: 't-b', fill: j ? 'var(--mut)' : 'var(--lesion)' });
+      var tbs = s[1].map(function (v, i) { var tb = tube(G, x0 + 20 + i * 70, 120, 40, 150, '#c0262d', 0); T(G, x0 + 40 + i * 70, 300, (i + 1) + ' 管', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' }); return { tb: tb, v: v }; });
+      var spin = tube(G, x0 + 260, 120, 40, 150, '#c0262d', 0);
+      var sup = S('rect', { x: x0 + 262, y: 140, width: 36, height: 70, fill: s[2] || '#cfe6ff', opacity: 0 }, G);
+      T(G, x0 + 280, 300, '离心后', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
+      var txt = S('g', { opacity: 0 }, G); Sh.block(txt, x0, 350, s[3], { size: 15, width: 380, attrs: { class: 't-b' } });
+      return { tbs: tbs, spin: spin, sup: sup, txt: txt, yellow: !!s[2] };
+    });
+    T(g, 40, 512, 'CT 在 24 h 内敏感度 >90%，阴性仍高度怀疑 → 腰穿；找病因（动脉瘤）首选 DSA', { 'font-size': 13.5, class: 't-mut' });
+    seq.tick = function (t) {
+      seq.sets.forEach(function (s) {
+        s.tbs.forEach(function (o, i) { var f = Math.max(0, Math.min(1, (t - 300 - i * 1100) / 900)); o.tb.liq.setAttribute('opacity', (o.v * f).toFixed(2)); });
+        var f2 = Math.max(0, Math.min(1, (t - 4200) / 1200));
+        s.spin.liq.setAttribute('opacity', (.9 * f2).toFixed(2));
+        s.sup.setAttribute('opacity', t > 5800 ? (s.yellow ? .95 : .25) : 0);
+        if (t > 5800) s.spin.liq.setAttribute('d', s.spin.liq.getAttribute('d'));
+        if (t > 6400 && !s.txt.__on) { s.txt.__on = 1; Sh.fade(s.txt, 1, 400); }
+      });
+    };
+  }
+  /* ---------- 脑膜刺激征 ---------- */
+  function rSigns() {
+    var g = L.root;
+    seq.title = T(g, 24, 36, '', { 'font-size': 18, class: 't-b' });
+    S('rect', { x: 150, y: 352, width: 700, height: 16, rx: 6, class: 'bed' }, g);
+    var body = S('g', null, g);
+    seq.trunk = S('line', { class: 'limb' }, body); seq.arm = S('line', { class: 'limb thin' }, body);
+    seq.thigh = S('line', { class: 'limb' }, body); seq.shank = S('line', { class: 'limb' }, body);
+    seq.thigh2 = S('line', { class: 'limb far' }, body); seq.shank2 = S('line', { class: 'limb far' }, body);
+    seq.neck = S('line', { class: 'limb' }, body);
+    seq.head = S('circle', { r: 30, class: 'headc' }, body);
+    seq.hand = S('circle', { r: 11, class: 'hand', opacity: 0 }, g);
+    seq.warn = T(g, 0, 0, '', { 'font-size': 15, class: 't-b', fill: 'var(--lesion)' });
+    seq.arc = S('path', { fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, g);
+    seq.txt = S('g', null, g);
+    var D = Math.PI / 180;
+    function pose(th, phi, ka) {
+      var Sx = 300, Sy = 330, Hx = 520, Hy = 330;
+      var nb = [Sx - 22, Sy], hc = [nb[0] - 50 * Math.cos(th * D), nb[1] - 50 * Math.sin(th * D)];
+      seq.trunk.setAttribute('x1', Sx); seq.trunk.setAttribute('y1', Sy); seq.trunk.setAttribute('x2', Hx); seq.trunk.setAttribute('y2', Hy);
+      seq.arm.setAttribute('x1', Sx + 4); seq.arm.setAttribute('y1', Sy + 4); seq.arm.setAttribute('x2', Sx + 150); seq.arm.setAttribute('y2', Sy + 14);
+      seq.neck.setAttribute('x1', Sx); seq.neck.setAttribute('y1', Sy); seq.neck.setAttribute('x2', nb[0] - 22 * Math.cos(th * D)); seq.neck.setAttribute('y2', nb[1] - 22 * Math.sin(th * D));
+      seq.head.setAttribute('cx', hc[0].toFixed(1)); seq.head.setAttribute('cy', hc[1].toFixed(1));
+      function leg(a, b, ph, k, dx) {
+        var K = [Hx + dx + 160 * Math.cos(ph * D), Hy - 160 * Math.sin(ph * D)], ps = ph - (180 - k), F = [K[0] + 150 * Math.cos(ps * D), K[1] - 150 * Math.sin(ps * D)];
+        a.setAttribute('x1', Hx + dx); a.setAttribute('y1', Hy); a.setAttribute('x2', K[0].toFixed(1)); a.setAttribute('y2', K[1].toFixed(1));
+        b.setAttribute('x1', K[0].toFixed(1)); b.setAttribute('y1', K[1].toFixed(1)); b.setAttribute('x2', F[0].toFixed(1)); b.setAttribute('y2', F[1].toFixed(1));
+        return { K: K, F: F };
+      }
+      return { head: hc, leg: leg(seq.thigh, seq.shank, phi, ka, 0), leg2: leg(seq.thigh2, seq.shank2, seq.brud ? phi : 0, seq.brud ? ka : 180, 6) };
+    }
+    var PH = [
+      ['颈强直', '被动屈颈有抵抗，下颏不能贴近胸骨（颈项强直）', '检查者托起枕部'],
+      ['Kernig 征', '仰卧，屈髋、屈膝各 90°，再被动伸膝：伸膝受限（<135°）并有疼痛、屈肌痉挛', '检查者抬小腿'],
+      ['Brudzinski 征', '被动屈颈时，双侧髋、膝关节不自主屈曲', '检查者只托头，下肢自己屈曲']
+    ];
+    seq.tick = function (t) {
+      var k = Math.min(2, Math.floor(t / 5200)), pt = t - k * 5200, e = function (a, b) { return Sh.ease(Math.max(0, Math.min(1, (pt - a) / (b - a)))); };
+      if (seq.k !== k) {
+        seq.k = k; seq.title.textContent = '脑膜刺激征 · ' + PH[k][0]; seq.txt.innerHTML = '';
+        var y = Sh.block(seq.txt, 60, 430, PH[k][1], { size: 16, width: 840, attrs: { class: 't-b' } });
+        Sh.block(seq.txt, 60, y + 6, PH[k][2] + '。见于脑膜炎、SAH、颅内压增高；深昏迷时可消失。', { size: 13.5, width: 840, attrs: { class: 't-mut' } });
+        seq.brud = k === 2;
+      }
+      var th = 0, phi = 0, ka = 180, warn = '', wpos = null, P;
+      if (k === 0) { th = 16 * e(500, 2200); P = pose(th, 0, 180); seq.hand.setAttribute('cx', P.head[0] - 6); seq.hand.setAttribute('cy', P.head[1] + 30); if (pt > 2200) { warn = '抵抗！'; wpos = [P.head[0] - 40, P.head[1] - 46]; } }
+      else if (k === 1) { phi = 90 * e(300, 1600); ka = 180 - 90 * e(300, 1600) + 34 * e(1900, 3400); P = pose(0, phi, ka); seq.hand.setAttribute('cx', P.leg.F[0]); seq.hand.setAttribute('cy', P.leg.F[1]); if (pt > 3400) { warn = '伸膝受限、疼痛'; wpos = [P.leg.K[0] + 20, P.leg.K[1] - 10]; } }
+      else { th = 42 * e(300, 1800); phi = 40 * e(900, 2400); ka = 180 - 80 * e(900, 2400); P = pose(th, phi, ka); seq.hand.setAttribute('cx', P.head[0] - 6); seq.hand.setAttribute('cy', P.head[1] + 30); if (pt > 2400) { warn = '双髋、膝自动屈曲'; wpos = [P.leg.K[0] - 40, P.leg.K[1] - 24]; } }
+      seq.hand.setAttribute('opacity', 1);
+      seq.warn.textContent = warn; if (wpos) { seq.warn.setAttribute('x', wpos[0]); seq.warn.setAttribute('y', wpos[1]); }
+      if (k === 1 && pt > 1900) { var K = P.leg.K; seq.arc.setAttribute('d', 'M' + (K[0] + 50) + ',' + K[1] + ' A50,50 0 0 0 ' + (K[0] + 50 * Math.cos((ka - 90) * D)).toFixed(1) + ',' + (K[1] - 50 * Math.sin((ka - 90) * D)).toFixed(1)); } else seq.arc.setAttribute('d', '');
+    };
+  }
+  /* ---------- HSE ---------- */
+  function rHse() {
+    var g = L.root, df = S('defs', null, g), rg = S('radialGradient', { id: 'lesg' }, df);
+    S('stop', { offset: '0', 'stop-color': '#ffffff', 'stop-opacity': 1 }, rg); S('stop', { offset: '.6', 'stop-color': '#f0f0f0', 'stop-opacity': .85 }, rg); S('stop', { offset: '1', 'stop-color': '#e0e0e0', 'stop-opacity': 0 }, rg);
+    T(g, 24, 36, 'HSV-1 出血坏死性脑炎', { 'font-size': 18, class: 't-b' });
+    var c = [230, 290];
+    S('ellipse', { cx: c[0], cy: c[1], rx: 176, ry: 220, fill: '#d9d9d9' }, g);
+    S('ellipse', { cx: c[0], cy: c[1], rx: 164, ry: 207, fill: '#0c0c0c' }, g);
+    S('path', { d: 'M110,240 C100,150 160,96 230,96 C300,96 360,150 350,240 C330,250 300,236 262,250 L198,250 C160,236 130,250 110,240 Z', class: 'mrgm' }, g);
+    S('ellipse', { cx: 140, cy: 322, rx: 60, ry: 88, class: 'mrgm' }, g); S('ellipse', { cx: 320, cy: 322, rx: 60, ry: 88, class: 'mrgm' }, g);
+    S('path', { d: 'M196,300 C196,276 264,276 264,300 C270,330 252,356 230,356 C208,356 190,330 196,300 Z', class: 'mrgm' }, g);
+    S('ellipse', { cx: 230, cy: 444, rx: 96, ry: 44, class: 'mrgm' }, g);
+    S('path', { d: 'M110,250 C140,256 160,262 176,276 M350,250 C320,256 300,262 284,276', fill: 'none', stroke: '#0c0c0c', 'stroke-width': 4 }, g);
+    seq.les = [
+      S('ellipse', { cx: 172, cy: 330, rx: 30, ry: 56, class: 'hsel' }, g),
+      S('ellipse', { cx: 178, cy: 268, rx: 26, ry: 18, class: 'hsel' }, g),
+      S('ellipse', { cx: 200, cy: 222, rx: 30, ry: 18, class: 'hsel' }, g),
+      S('ellipse', { cx: 292, cy: 334, rx: 18, ry: 34, class: 'hsel' }, g)
+    ];
+    T(g, 60, 112, '右', { 'font-size': 14, class: 't-b' }); T(g, 390, 112, '左', { 'font-size': 14, class: 't-b' });
+    [['额叶眶面', 200, 222, 40, 150], ['岛叶', 178, 268, 40, 196], ['颞叶内侧', 172, 330, 30, 500]].forEach(function (l) { S('line', { x1: l[1], y1: l[2], x2: l[3] + 52, y2: l[4] - 6, stroke: '#ffd36b', 'stroke-width': 1.2 }, g); T(g, l[3], l[4], l[0], { 'font-size': 13, fill: '#ffd36b', class: 't-b' }); });
+    T(g, 230, 530, 'FLAIR 轴位示意：不对称分布', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
+    // EEG
+    S('rect', { x: 450, y: 56, width: 490, height: 150, rx: 10, class: 'eegbg' }, g);
+    T(g, 462, 80, 'EEG：周期性单侧癫痫样放电（PLEDs）', { 'font-size': 12.5, fill: '#9fd' });
+    T(g, 462, 130, '右颞', { 'font-size': 11.5, fill: '#9fd' }); T(g, 462, 180, '左颞', { 'font-size': 11.5, fill: '#9fd' });
+    seq.e1 = S('path', { class: 'eeg' }, g); seq.e2 = S('path', { class: 'eeg' }, g);
+    var pts = ['急性起病：发热、头痛 + 突出的精神行为异常、人格改变、记忆减退', '癫痫发作、意识障碍；部分口唇疱疹', 'CSF：压力↑，白细胞轻中度↑（淋巴为主），可有红细胞；糖、氯化物正常', '确诊：CSF HSV-PCR 阳性', '治疗：怀疑即静脉阿昔洛韦 10 mg/kg q8h，14–21 d'];
+    var y = 236; pts.forEach(function (s, i) { y = Sh.block(g, 456, y, '• ' + s, { size: 14, width: 480, attrs: i >= 3 ? { class: 't-b' } : {} }) + 6; });
+    seq.tick = function (t) {
+      var f = Math.min(1, t / 4000);
+      seq.les.forEach(function (e, i) { e.setAttribute('opacity', (Math.min(1, f * (i === 3 ? .6 : 1.1)) * (.75 + .25 * Math.sin(t / 400))).toFixed(2)); });
+      var d1 = '', d2 = '';
+      for (var x = 0; x <= 430; x += 2) {
+        var tt = (x * 6 + t) / 1000, p = tt % 1.1, v1 = 4 * Math.sin(x * .5 + t / 60) + 3 * Math.sin(x * .13);
+        if (p < .08) v1 += -34 * Math.sin(p / .08 * Math.PI); else if (p < .2) v1 += 12 * Math.sin((p - .08) / .12 * Math.PI);
+        var v2 = 5 * Math.sin(x * .37 + t / 90) + 3 * Math.sin(x * .11 + 1);
+        d1 += (x ? 'L' : 'M') + (500 + x) + ',' + (130 + v1).toFixed(1); d2 += (x ? 'L' : 'M') + (500 + x) + ',' + (180 + v2).toFixed(1);
+      }
+      seq.e1.setAttribute('d', d1); seq.e2.setAttribute('d', d2);
+    };
+  }
+  /* ---------- 自免脑炎 ---------- */
+  function rNmdar() {
+    var g = L.root;
+    T(g, 24, 36, '抗 NMDAR 脑炎：典型病程', { 'font-size': 18, class: 't-b' });
+    var st = [['前驱期', '发热、头痛、类“感冒”'], ['精神症状期', '焦虑、幻觉、妄想、激越（常先到精神科）'], ['无反应期', '缄默、紧张症、意识下降'], ['运动过多期', '口-面部不自主运动、癫痫、自主神经不稳、中枢性低通气'], ['恢复期', '数月，逐渐好转']];
+    seq.st = st.map(function (s, i) {
+      var x = 24 + i * 186, G = S('g', { opacity: .3 }, g);
+      S('rect', { x: x, y: 60, width: 172, height: 150, rx: 12, class: 'pc' }, G);
+      T(G, x + 14, 88, (i + 1) + '. ' + s[0], { 'font-size': 15.5, class: 't-b', fill: i === 3 ? 'var(--lesion)' : 'var(--acc)' });
+      Sh.block(G, x + 14, 116, s[1], { size: 13.5, width: 150 });
+      if (i < 4) T(g, x + 180, 140, '›', { 'font-size': 22, class: 't-mut', 'text-anchor': 'middle' });
+      return G;
+    });
+    var c1 = S('g', null, g);
+    S('rect', { x: 24, y: 232, width: 440, height: 270, rx: 12, class: 'pc' }, c1);
+    T(c1, 40, 260, '抗 NMDAR 脑炎（最常见）', { 'font-size': 16, class: 't-b' });
+    var y = 288; ['青年女性多见，常合并卵巢畸胎瘤 → 盆腔超声/MRI', '确诊：CSF 抗 NMDAR 抗体阳性（比血清敏感）', '一线：大剂量激素 + IVIg 或血浆置换；有肿瘤尽早切除', '二线：利妥昔单抗、环磷酰胺', 'MRI 常正常或轻微异常；EEG 可见 δ 刷'].forEach(function (s) { y = Sh.block(c1, 40, y, '• ' + s, { size: 14, width: 410 }) + 6; });
+    var c2 = S('g', null, g);
+    S('rect', { x: 490, y: 232, width: 450, height: 270, rx: 12, class: 'pc' }, c2);
+    T(c2, 506, 260, '抗 LGI1 脑炎', { 'font-size': 16, class: 't-b' });
+    y = 288; ['中老年男性多见', '面-臂肌张力障碍发作（FBDS）：同侧面部与上肢短暂抽动，每日数十次', '顽固性低钠血症（SIADH）', '近事记忆障碍为主的边缘性脑炎'].forEach(function (s) { y = Sh.block(c2, 506, y, '• ' + s, { size: 14, width: 420 }) + 6; });
+    seq.face = S('g', { transform: 'translate(820,450)' }, g);
+    S('circle', { cx: 0, cy: 0, r: 22, fill: 'var(--skin)', stroke: 'var(--skin-edge)' }, seq.face);
+    seq.arm = S('path', { d: 'M18,14 L60,30 L84,10', fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': 8, 'stroke-linecap': 'round' }, seq.face);
+    seq.mouth = S('path', { d: 'M-8,8 Q0,12 8,8', fill: 'none', stroke: '#a33', 'stroke-width': 2 }, seq.face);
+    seq.tick = function (t) {
+      var k = Math.min(4, Math.floor(t / 2000));
+      seq.st.forEach(function (e, i) { e.setAttribute('opacity', i <= k ? (i === k ? 1 : .7) : .3); });
+      var jerk = (t % 1800) < 260;
+      seq.arm.setAttribute('d', jerk ? 'M18,14 L56,0 L70,-24' : 'M18,14 L60,30 L84,10');
+      seq.mouth.setAttribute('d', jerk ? 'M-8,4 Q6,2 12,-2' : 'M-8,8 Q0,12 8,8');
+    };
+  }
+  /* ---------- 题眼速认 ---------- */
+  function rClues() {
+    var g = L.root;
+    T(g, 24, 36, '看到这些，直接认出来', { 'font-size': 18, class: 't-b' });
+    var cards = [['神经梅毒：阿-罗瞳孔', '对光反射消失、调节反射存在；瞳孔小、不等大 → 大剂量青霉素 G'], ['克-雅病（CJD）', '快速进展痴呆 + 肌阵挛；EEG 周期性三相波；DWI 皮质“飘带征”；CSF 14-3-3'], ['脑囊虫病', '吃米猪肉史；最常见症状为癫痫；CT/MRI 多发囊性灶 + 点状头节、钙化 → 阿苯达唑 + 激素']];
+    cards.forEach(function (c, i) { var x = 24 + i * 310; S('rect', { x: x, y: 56, width: 292, height: 456, rx: 12, class: 'pc' }, g); T(g, x + 16, 86, c[0], { 'font-size': 16, class: 't-b' }); Sh.block(g, x + 16, 404, c[1], { size: 14, width: 262 }); });
+    // 1 瞳孔
+    var e = S('g', { transform: 'translate(170,220)' }, g);
+    S('ellipse', { cx: 0, cy: 0, rx: 92, ry: 50, class: 'scl' }, e);
+    S('circle', { cx: 0, cy: 0, r: 40, class: 'irisw' }, e);
+    seq.pupil = S('circle', { cx: 0, cy: 0, r: 13, fill: '#0b0b0b' }, e);
+    seq.sun = T(g, 64, 150, '☀ 光照', { 'font-size': 15, fill: '#ffd36b', class: 't-b', opacity: 0 });
+    seq.pen = S('g', { opacity: 0 }, g); S('line', { x1: 0, y1: 0, x2: 0, y2: -60, stroke: 'var(--ink)', 'stroke-width': 4 }, seq.pen); T(seq.pen, 10, -30, '看近处', { 'font-size': 14, class: 't-b' });
+    seq.res = T(g, 170, 318, '', { 'font-size': 15, 'text-anchor': 'middle', class: 't-b' });
+    // 2 EEG
+    S('rect', { x: 352, y: 110, width: 264, height: 110, rx: 8, class: 'eegbg' }, g);
+    seq.eeg = S('path', { class: 'eeg' }, g);
+    var dwi = S('g', { transform: 'translate(484,290)' }, g);
+    S('ellipse', { cx: 0, cy: 0, rx: 74, ry: 52, fill: '#1a1a1a' }, dwi);
+    S('ellipse', { cx: 0, cy: 0, rx: 66, ry: 46, fill: '#6a6a6a' }, dwi);
+    S('ellipse', { cx: 0, cy: 0, rx: 52, ry: 34, fill: '#4a4a4a' }, dwi);
+    S('path', { d: 'M-64,-8 C-62,-30 -40,-44 -8,-46 M20,-45 C40,-42 58,-30 64,-10 M-60,16 C-54,32 -38,42 -18,45', fill: 'none', stroke: '#fafafa', 'stroke-width': 5, class: 'ribbon' }, dwi);
+    T(g, 484, 364, 'DWI：皮质飘带征', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
+    // 3 囊虫
+    var ct = S('g', { transform: 'translate(790,222)' }, g);
+    S('ellipse', { cx: 0, cy: 0, rx: 100, ry: 116, fill: '#e9e9e9' }, ct);
+    S('ellipse', { cx: 0, cy: 0, rx: 92, ry: 108, fill: '#6d6d6d' }, ct);
+    [[-50, -60], [30, -40], [-20, 20], [50, 40], [-60, 50], [10, 80], [60, -80]].forEach(function (p, i) { S('circle', { cx: p[0], cy: p[1], r: 12, fill: '#2a2a2a', stroke: '#444' }, ct); S('circle', { cx: p[0] + 4, cy: p[1] - 3, r: 3, fill: '#f4f4f4' }, ct); });
+    [[-80, -10], [80, 0], [-30, -90]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 4, fill: '#fff' }, ct); });
+    T(g, 790, 364, 'CT：多发囊性灶 + 头节、钙化点', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
+    seq.tick = function (t) {
+      var ph = (t % 6000) / 6000, light = ph < .45, near = ph >= .5 && ph < .95;
+      seq.sun.setAttribute('opacity', light ? (.6 + .4 * Math.sin(t / 120)) : 0);
+      seq.pen.setAttribute('opacity', near ? 1 : 0);
+      var np = near ? Math.min(1, (ph - .5) / .2) : 0;
+      seq.pen.setAttribute('transform', 'translate(' + (290 - 70 * np) + ',' + (176 - 10 * np) + ')');
+      var r = near ? 13 - 7 * np : 13; seq.pupil.setAttribute('r', r.toFixed(1));
+      seq.res.textContent = light ? '光照：瞳孔不缩' : near ? '看近：瞳孔缩小' : '';
+      seq.res.setAttribute('fill', light ? 'var(--lesion)' : 'var(--ok)');
+      var d = '';
+      for (var x = 0; x <= 244; x += 2) { var tt = (x * 5 + t) / 1000, p = tt % 1, v = 3 * Math.sin(x * .7 + t / 70); if (p < .06) v -= 30 * Math.sin(p / .06 * Math.PI); else if (p < .14) v += 22 * Math.sin((p - .06) / .08 * Math.PI); else if (p < .2) v -= 8 * Math.sin((p - .14) / .06 * Math.PI); d += (x ? 'L' : 'M') + (362 + x) + ',' + (165 + v).toFixed(1); }
+      seq.eeg.setAttribute('d', d);
+    };
+  }
+  var TABLE = '<h2>四种脑膜炎脑脊液鉴别</h2><div class="tw"><table><tr><th></th><th>化脓性</th><th>结核性</th><th>病毒性</th><th>隐球菌</th></tr>' +
+    '<tr><td>压力</td><td>↑↑</td><td>↑↑</td><td>正常/轻↑</td><td>↑↑↑（常 &gt;300）</td></tr>' +
+    '<tr><td>外观</td><td>浑浊、米汤样</td><td>毛玻璃、薄膜</td><td>清亮</td><td>透明/微混</td></tr>' +
+    '<tr><td>白细胞</td><td>&gt;1000，中性粒</td><td>50–500，淋巴</td><td>&lt;500，淋巴</td><td>10–500，淋巴</td></tr>' +
+    '<tr><td>蛋白</td><td>↑↑</td><td>↑↑（1–3 g/L）</td><td>正常/轻↑</td><td>↑</td></tr>' +
+    '<tr><td>糖</td><td>↓↓</td><td>↓</td><td>正常</td><td>↓↓</td></tr>' +
+    '<tr><td>氯化物</td><td>↓</td><td><b>↓↓</b></td><td>正常</td><td>↓</td></tr>' +
+    '<tr><td>确诊</td><td>革兰染色、培养</td><td>抗酸染色、PCR</td><td>病毒 PCR/抗体</td><td>墨汁染色、荚膜抗原</td></tr>' +
+    '<tr><td>治疗</td><td>三代头孢 + 万古霉素</td><td>HRZE + 激素</td><td>对症（HSV 用阿昔洛韦）</td><td>两性霉素 B + 氟胞嘧啶 → 氟康唑</td></tr></table></div>' +
+    '<p>正常值：压力 80–180 mmH₂O；白细胞 (0–5)×10⁶/L；蛋白 0.15–0.45 g/L；糖 2.5–4.4 mmol/L；氯化物 120–130 mmol/L。</p>';
+  var HTML = {
+    compare: TABLE + '<div class="box tip"><b class="t">口诀</b>化脑浑浊中性多糖大降；结脑薄膜淋巴多氯大降；病脑清亮糖氯都正常；隐球极高压墨汁染色亮。</div>',
+    flow: '<h2>脑脊液循环</h2><p>侧脑室脉络丛 → 室间孔 → 第三脑室 → 中脑导水管 → 第四脑室 → 正中孔、外侧孔 → 蛛网膜下腔 → 蛛网膜颗粒 → 上矢状窦。</p><div class="tw"><table><tr><th>类型</th><th>机制</th><th>脑室</th></tr><tr><td>梗阻性（非交通性）</td><td>脑室系统内梗阻（导水管狭窄、肿瘤）</td><td>梗阻以上扩大</td></tr><tr><td>交通性</td><td>蛛网膜下腔/颗粒吸收障碍（SAH、脑膜炎后）</td><td>全部扩大</td></tr></table></div><div class="box tip"><b class="t">正常压力脑积水</b>步态障碍（磁性步态）+ 认知障碍 + 尿失禁；CSF 压力正常；分流术可改善，属“可治性痴呆”。</div>',
+    lp: '<h2>腰椎穿刺</h2><ul><li>部位：成人 L3–4 或 L4–5 间隙（脊髓圆锥止于 L1 下缘）</li><li>体位：侧卧，屈颈抱膝</li><li>侧卧位压力 80–180 mmH₂O；&gt;200 颅内压增高，&lt;60 低颅压</li></ul><div class="box warn"><b class="t">禁忌证</b>颅内压明显增高（视乳头水肿）或脑疝先兆、后颅窝占位、穿刺部位感染、凝血障碍、休克濒危。脑出血、枕骨大孔疝严禁常规腰穿。</div><p>术后去枕平卧 4–6 h；腰穿后头痛属低颅压性头痛：直立加重、平卧减轻。</p>',
+    tubes: '<h2>三管试验</h2><div class="tw"><table><tr><th></th><th>SAH</th><th>穿刺损伤</th></tr><tr><td>三管颜色</td><td>均匀一致血性</td><td>逐管变淡</td></tr><tr><td>离心上清</td><td>黄变（12 h 后）</td><td>无色</td></tr><tr><td>凝固</td><td>不凝</td><td>可凝</td></tr></table></div><p>SAH 首选头颅 CT 平扫；CT 阴性仍高度怀疑 → 腰穿；病因（动脉瘤）首选 DSA。</p>',
+    signs: '<h2>脑膜刺激征</h2><ul><li><b>颈强直</b>：被动屈颈有抵抗</li><li><b>Kernig 征</b>：屈髋屈膝 90° 后被动伸膝受限（&lt;135°）伴疼痛</li><li><b>Brudzinski 征</b>：被动屈颈时双髋、膝不自主屈曲</li></ul><div class="box warn"><b class="t">易混</b>Lasègue 征（直腿抬高试验）是神经根刺激征，见于腰椎间盘突出、坐骨神经痛，不属于脑膜刺激征。</div>',
+    hse: '<h2>单纯疱疹病毒性脑炎</h2><ul><li>HSV-1（约 90%），最常见的散发性病毒性脑炎</li><li>额叶眶面、颞叶内侧、岛叶出血坏死</li><li>精神行为异常、癫痫、意识障碍</li><li>MRI：颞叶内侧/额叶眶面 T2/FLAIR 高信号；EEG：额颞区慢波、PLEDs</li><li>CSF：可有红细胞，糖氯正常；HSV-PCR 金标准</li><li><b>阿昔洛韦</b> 10 mg/kg q8h × 14–21 d</li></ul>',
+    nmdar: '<h2>自身免疫性脑炎</h2><div class="tw"><table><tr><th></th><th>抗 NMDAR</th><th>抗 LGI1</th></tr><tr><td>人群</td><td>青年女性</td><td>中老年男性</td></tr><tr><td>题眼</td><td>精神症状 + 口面部不自主运动 + 低通气</td><td>FBDS + 低钠血症</td></tr><tr><td>肿瘤</td><td>卵巢畸胎瘤</td><td>少见</td></tr><tr><td>治疗</td><td colspan="2">激素 + IVIg/PE；二线利妥昔单抗、环磷酰胺</td></tr></table></div>',
+    clues: '<h2>题眼速认</h2><ul><li><b>阿-罗瞳孔</b>：对光反射消失、调节反射存在 → 神经梅毒，青霉素 G</li><li><b>CJD</b>：快速进展痴呆 + 肌阵挛 + 周期性三相波 + DWI 飘带征 + 14-3-3</li><li><b>脑囊虫</b>：癫痫 + 多发囊性灶（头节）→ 阿苯达唑/吡喹酮 + 激素</li></ul>'
+  };
+  Sh.mount({
+    title: '脑脊液与中枢神经系统感染',
+    sub: '四种脑膜炎脑脊液怎么分；脑脊液循环与脑积水；腰穿正常值与禁忌；SAH 三管试验；脑膜刺激征；HSE、自身免疫性脑炎与题眼速认',
+    items: ITEMS, defaultId: 'compare', viewBox: '0 0 960 540',
+    init: function (svg) { L.root = S('g', null, svg); Sh.onTick(tick); }, render: render, quiz: QUIZ,
+    table: TABLE, tableName: '脑脊液总表'
+  });
+})();

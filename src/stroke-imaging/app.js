@@ -3,12 +3,6 @@
   var Sh = window.Shell, S = Sh.S, T = Sh.T, esc = Sh.esc, g2c = SLICES.g2c;
   var L = {}, seq = null, eyes, itemCtrls = [];
   ITEMS.forEach(function (it) { if (SITE[it.id]) it.tourMs = 1200 + SITE[it.id].signs.length * 1500 + 3500; });
-  Sh.mount({
-    title: '脑出血与脑梗死读片',
-    sub: '示意性头颅轴位片：先认 CT / MRI 序列，再看出血部位、眼征和手术阈值；梗死的 CT 与 DWI、出血的 MRI 信号随时间变化',
-    items: ITEMS, defaultId: 'putamen', viewBox: '0 0 960 540',
-    init: init, render: render, table: tableHtml, quiz: QUIZ
-  });
   function init(svg) {
     L.view = S('g', null, svg); L.badge = S('g', null, svg); L.eyesG = S('g', null, svg); L.list = S('g', null, svg); L.over = S('g', null, svg);
     S('line', { x1: 572, y1: 30, x2: 572, y2: 524, stroke: 'var(--line)' }, svg);
@@ -249,4 +243,10 @@
     h += '</table></div><p>脑出血急诊首选头颅 CT 平扫，禁止常规腰穿。</p>';
     return h;
   }
+  Sh.mount({
+    title: '脑出血与脑梗死读片',
+    sub: '示意性头颅轴位片：先认 CT / MRI 序列，再看出血部位、眼征和手术阈值；梗死的 CT 与 DWI、出血的 MRI 信号随时间变化',
+    items: ITEMS, defaultId: 'putamen', viewBox: '0 0 960 540',
+    init: init, render: render, table: tableHtml, quiz: QUIZ
+  });
 })();

@@ -253,15 +253,30 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
   }
   function mirror(pts, cx) { return pts.map(function (p) { return [2 * cx - p[0], p[1]]; }); }
   // 按“全角字宽”折行；标点不放行首。first/rest 为每行可容纳的全角字数
+  // 按中文字宽折行：英文/数字连写（如 IVIg、10%–15%、0.4 g/kg）不拆开，行首不放标点，行尾不留左括号
+  function tw(s) { var n = 0; for (var i = 0; i < s.length; i++) n += /[\x00-\xff]/.test(s[i]) ? 0.56 : 1; return n; }
   function wrap(str, first, rest) {
     var lines = [], cur = '', w = 0, cap = first;
     rest = rest || first;
-    for (var i = 0; i < str.length; i++) {
-      var ch = str[i], cw = /[\x00-\xff]/.test(ch) ? 0.56 : 1;
-      if (ch === '\n') { lines.push(cur); cur = ''; w = 0; cap = rest; continue; }
-      if (w + cw > cap && cur && !/[，。、；：）！？”,.;:)%]/.test(ch)) { lines.push(cur); cur = ''; w = 0; cap = rest; }
-      cur += ch; w += cw;
+    var toks = String(str).match(/\n|[\x21-\x7e²³⁺⁻₀-₉–]+|[\s\S]/g) || [];
+    function brk() {
+      var m = cur.match(/[（“(《【]+$/), carry = '';
+      if (m && m[0].length < cur.length) { carry = m[0]; cur = cur.slice(0, -carry.length); }
+      lines.push(cur.replace(/\s+$/, '')); cur = carry; w = tw(carry); cap = rest;
     }
+    toks.forEach(function (tk) {
+      if (tk === '\n') { lines.push(cur); cur = ''; w = 0; cap = rest; return; }
+      var k = tw(tk);
+      if (w + k > cap && cur && !/^[，。、；：）！？”,.;:)%]/.test(tk)) {
+        if (k > rest) {   // 超长英文串：逐字拆
+          for (var i = 0; i < tk.length; i++) { var c = tk[i], cw = tw(c); if (w + cw > cap && cur) brk(); cur += c; w += cw; }
+          return;
+        }
+        brk();
+        if (tk === ' ') return;
+      }
+      cur += tk; w += k;
+    });
     if (cur) lines.push(cur);
     return lines;
   }
@@ -320,6 +335,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
   function mount(c) {
     cfg = c;
     c.items.forEach(function (it) { byId[it.id] = it; });
+    window.__items = c.items.map(function (it) { return { id: it.id, name: it.name, tourMs: it.tourMs || c.tourMs || 9000 }; });
     var app = document.getElementById('app');
     app.innerHTML = '';
     var hd = E('header', { class: 'top' }, app);

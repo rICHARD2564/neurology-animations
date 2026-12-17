@@ -12,12 +12,6 @@
     if (it.id === 'rule') it.tourMs = RULE.length * 4500;
   });
 
-  Sh.mount({
-    title: '脑干交叉综合征图解',
-    sub: '看病灶在横断面上的位置，再看患者身上“病灶侧脑神经 + 对侧肢体”的表现；可切换病灶在左侧或右侧',
-    items: ITEMS, defaultId: 'rule', viewBox: '0 0 960 540',
-    init: init, render: render, afterRender: bindPanel, table: tableHtml, quiz: QUIZ
-  });
 
   function init(svg) {
     var defs = S('defs', null, svg);
@@ -377,4 +371,10 @@
     rows.forEach(function (r) { h += '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
     return h + '</table></div>';
   }
+  Sh.mount({
+    title: '脑干交叉综合征图解',
+    sub: '看病灶在横断面上的位置，再看患者身上“病灶侧脑神经 + 对侧肢体”的表现；可切换病灶在左侧或右侧',
+    items: ITEMS, defaultId: 'rule', viewBox: '0 0 960 540',
+    init: init, render: render, afterRender: bindPanel, table: tableHtml, quiz: QUIZ
+  });
 })();

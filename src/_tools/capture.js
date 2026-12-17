@@ -112,6 +112,7 @@ async function main() {
             else if (t === 'table') out += table(c);
             else if (t === 'dl') { c.querySelectorAll('dt').forEach(function (dt) { var dd = dt.nextElementSibling; out += '- **' + dt.textContent.trim() + '**：' + (dd ? inl(dd).trim() : '') + '\\n'; }); out += '\\n'; }
             else if (t === 'div' && c.classList.contains('box')) { var tt = c.querySelector('b.t'), title = tt ? tt.textContent.trim() : ''; var cl = c.cloneNode(true); var x = cl.querySelector('b.t'); if (x) x.remove(); out += '> [!' + (c.classList.contains('warn') ? 'warning' : 'tip') + '] ' + title + '\\n> ' + inl(cl).trim() + '\\n\\n'; }
+            else if (t === 'details') { var sm = c.querySelector('summary'), dc = c.cloneNode(true), sx = dc.querySelector('summary'); if (sx) sx.remove(); out += '> [!success]- ' + (sm ? sm.textContent.trim() : '答案') + '\\n' + md(dc, skipH).trim().split('\\n').map(function (l) { return '> ' + l; }).join('\\n') + '\\n\\n'; }
             else if (t === 'div') out += md(c, skipH);
             else { var s = inl(c).trim(); if (s) out += s + '\\n\\n'; }
           });

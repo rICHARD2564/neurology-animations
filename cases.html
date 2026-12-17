@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定位诊断病例训练</title>
+<meta name="description" content="17 道考试风格的神经定位病例：Wallenberg、Weber、Millard-Gubler、大脑中动脉上干、内囊、大脑前动脉、钩回疝、共同偏视、核间性眼肌麻痹、脊髓横贯与半切、亚急性联合变性、ALS、多发性神经病、重症肌无力、桡神经、DMD。点选答案后在神经轴示意图上标出病灶，并链接到对应的动画图解。">
+<style>
+/* 神经病学图解 · 共用样式（所有页面打包时内联） */
+:root{
+  color-scheme:light dark;
+  --bg:#f6f4ef;--pan:#ffffff;--pan2:#f1eee7;--line:#ddd6ca;--ink:#1c2326;--mut:#5c686d;
+  --acc:#c8372d;--acc-ink:#fff;--acc2:#fbe7e3;
+  --skin:#f3dcc8;--skin2:#e8c4a6;--skin-edge:#b98d6d;
+  --tis:#f1e6da;--tis2:#e4d3c1;--gm:#cdb7a0;--wm:#faf4ec;--edge:#8c735c;--csf:#cfe5f1;--csf-edge:#7fb0c9;
+  --mot:#d8432e;--stt:#2b6fc4;--dcml:#178f62;--cn:#7a4cc8;--sym:#bf7f0a;--cb:#b13f86;--vis:#0b8794;--bg2:#6d7b80;
+  --lesion:#e0352b;--ok:#23874f;--okbg:#e3f3e9;--nobg:#fbe5e2;--warn:#a65f00;--warnbg:#fff3dc;--tipbg:#eef4fb;--tipline:#9cbbe0;
+  --font:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1416;--pan:#151c1f;--pan2:#1d262a;--line:#2c3a3f;--ink:#e6ecee;--mut:#9aa9ae;
+    --acc:#ff6a5c;--acc-ink:#1b0d0b;--acc2:#3a1d1a;
+    --skin:#7a5e4b;--skin2:#8b6c57;--skin-edge:#b3937c;
+    --tis:#2c2723;--tis2:#3a332d;--gm:#6a5b4e;--wm:#4d463f;--edge:#a48c76;--csf:#1b3442;--csf-edge:#4f88a6;
+    --mot:#ff6b52;--stt:#5ea3ff;--dcml:#3ccb91;--cn:#ab8cff;--sym:#f2b33d;--cb:#e37dbd;--vis:#3ccbd6;--bg2:#8fa0a6;
+    --lesion:#ff5045;--ok:#4cc985;--okbg:#173527;--nobg:#3d1f1c;--warn:#f0b35a;--warnbg:#33270f;--tipbg:#16242f;--tipline:#335e86;
+  }
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--font);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+#app{max-width:1320px;margin:0 auto;padding:12px 16px 28px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px;padding:4px 2px 12px}
+header.top h1{font-size:24px;line-height:1.2;margin:0;font-weight:700;letter-spacing:.01em}
+header.top h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:5px;letter-spacing:0}
+header.top .home{margin-left:auto;font-size:13px;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--pan)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:14px;align-items:start}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}
+.chips .g{font-size:12px;color:var(--mut);margin:0 0 0 8px}
+.chips .g:first-child{margin-left:0}
+.chip{border:1px solid var(--line);background:var(--pan2);border-radius:999px;padding:2px 11px;font-size:13px;min-height:30px;line-height:1.3}
+.chip:hover{border-color:var(--mut)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+.stage{position:relative;background:var(--pan)}
+.stage svg.main{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.cap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);background:var(--pan2);font-size:14px;min-height:40px}
+.cap b{font-size:15px}
+.cap span{color:var(--mut)}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);align-items:center}
+.ctrl button,.btn{border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:3px 11px;min-height:32px;font-size:13px}
+.ctrl button:hover,.btn:hover{border-color:var(--mut)}
+.ctrl button.on{background:var(--ink);color:var(--pan);border-color:var(--ink)}
+.ctrl .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.ctrl .lbl{font-size:12px;color:var(--mut)}
+.ctrl input[type=range]{accent-color:var(--acc);width:160px}
+#full{display:none}
+.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:4px 8px 0;background:var(--pan)}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:8px 12px;color:var(--mut);font-size:14px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.pane{display:none;padding:14px 16px 18px;overflow:auto;min-height:0}
+.pane.on{display:block}
+.pane h2{font-size:20px;line-height:1.3;margin:0 0 2px}
+.pane .en{color:var(--mut);font-size:13px;margin:0 0 10px}
+.pane h3{font-size:14px;margin:16px 0 6px;color:var(--acc)}
+.pane p{margin:6px 0}
+.pane ul,.pane ol{margin:4px 0;padding-left:1.3em}
+.pane li{margin:3px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:14px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0}
+.box{margin:12px 0;padding:9px 12px;border-radius:10px;font-size:14px}
+.box b.t{display:block;font-size:12px;margin-bottom:2px;letter-spacing:.02em}
+.box.tip{background:var(--tipbg);border:1px solid var(--tipline)}
+.box.tip b.t{color:var(--stt)}
+.box.warn{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent)}
+.box.warn b.t{color:var(--warn)}
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:0 7px;border-radius:6px;background:var(--pan2);border:1px solid var(--line);color:var(--mut);margin-right:4px;white-space:nowrap}
+.tag.ipsi{background:color-mix(in srgb,var(--cn) 14%,var(--pan));border-color:color-mix(in srgb,var(--cn) 45%,transparent);color:var(--cn)}
+.tag.contra{background:color-mix(in srgb,var(--mot) 12%,var(--pan));border-color:color-mix(in srgb,var(--mot) 45%,transparent);color:var(--mot)}
+.tag.exam{background:var(--acc2);border-color:color-mix(in srgb,var(--acc) 40%,transparent);color:var(--acc)}
+.tw{overflow-x:auto;margin:8px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--pan2);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.hl{background:var(--acc2)}
+.signs{list-style:none;padding:0!important;margin:6px 0}
+.signs li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 4px;border-bottom:1px dashed var(--line);cursor:default}
+.signs li:last-child{border-bottom:0}
+.signs .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--c,var(--acc))}
+.signs .s{font-size:12px;color:var(--mut)}
+.signs li.hot{background:var(--pan2);border-radius:8px}
+/* 自测 */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:8px}
+.qt{font-size:16px;line-height:1.7;margin:0 0 12px}
+.opts{display:grid;gap:7px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--pan2);border-radius:10px;padding:8px 12px;min-height:42px;line-height:1.5}
+.opts button:hover{border-color:var(--mut)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok)}
+.opts button.no{background:var(--nobg);border-color:var(--acc)}
+.opts button:disabled{cursor:default}
+.why{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--pan2);font-size:14px}
+.why .go{margin-top:6px}
+.qnav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+footer.note{color:var(--mut);font-size:12px;margin:14px 2px 0;line-height:1.6}
+/* SVG 通用 */
+svg text{font-family:var(--font)}
+svg text:not([fill]){fill:var(--ink)}
+svg .t-mut{fill:var(--mut)}
+svg .t-acc{fill:var(--acc)}
+svg .t-w{fill:#fff}
+svg .t-b{font-weight:700}
+svg .halo{paint-order:stroke;stroke:var(--pan);stroke-width:3.5px;stroke-linejoin:round}
+svg .lead{stroke:var(--mut);stroke-width:1;fill:none}
+svg .tis{fill:var(--tis);stroke:var(--edge);stroke-width:1.4}
+svg .gm{fill:var(--gm)}
+svg .wm{fill:var(--wm)}
+svg .csf{fill:var(--csf);stroke:var(--csf-edge);stroke-width:1}
+svg .les{fill:var(--lesion);fill-opacity:.22;stroke:var(--lesion);stroke-width:2;stroke-dasharray:5 3}
+svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
+/* 示意人形 */
+.bodyfig .b-limb{fill:none;stroke:var(--skin);stroke-linecap:round}
+.bodyfig .b-limbedge{fill:none;stroke:var(--skin-edge);stroke-linecap:round}
+.bodyfig .b-hair{fill:#5b4638}
+.bodyfig .b-line{fill:none;stroke:var(--skin-edge);stroke-width:1.3;stroke-linecap:round}
+.bodyfig .b-brow{fill:none;stroke:#5b4638;stroke-width:2.4;stroke-linecap:round}
+.bodyfig .b-sclera{fill:#fff;stroke:var(--skin-edge);stroke-width:.9}
+.bodyfig .b-iris{fill:#6a4a2c}
+.bodyfig .b-pupil{fill:#111}
+.bodyfig .b-lid{fill:var(--skin2)}
+.bodyfig .b-lash{fill:none;stroke:#3b2c22;stroke-width:1.4}
+.bodyfig .b-mouth{fill:#b5544a;stroke:#7d332b;stroke-width:1}
+.bodyfig .b-tongue{fill:#e58a8a;stroke:#a24c4c;stroke-width:1}
+.bodyfig .b-ptl{fill:var(--stt)}
+.bodyfig .b-dpd{fill:var(--dcml)}
+.bodyfig .b-motor rect,.bodyfig .b-motor circle,.bodyfig .b-motor ellipse{fill:var(--mot);fill-opacity:.5}
+.bodyfig .b-motor path{stroke:var(--mot);stroke-opacity:.5}
+.bodyfig .b-cnf rect{fill:var(--cn);fill-opacity:.3}
+.bodyfig .b-lmn rect,.bodyfig .b-lmn circle,.bodyfig .b-lmn ellipse{fill:#e8962e;fill-opacity:.6}
+.bodyfig .b-lmn path{stroke:#e8962e;stroke-opacity:.6}
+.bodyfig .b-blind{fill:#000;fill-opacity:.72}
+.bodyfig .b-blindx{stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+.bodyfig .b-target{fill:none;stroke:var(--cb);stroke-width:1.6}
+.bodyfig .b-zig{fill:none;stroke:var(--cb);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bodyfig .b-markline{stroke:var(--mut);stroke-width:.8}
+@media (prefers-color-scheme:dark){.bodyfig .b-sclera{fill:#e9e4de}.bodyfig .b-hair,.bodyfig .b-brow{fill:#2a1f19;stroke:#2a1f19}.bodyfig .b-brow{fill:none}}
+/* 视野小图、清单 */
+.vf .vf-bg,.vf .vf-mac{fill:#eef3f5}
+.vf .vf-def{fill:#161616}
+.vf .vf-ax{stroke:#9aa7ad;stroke-width:.6}
+.vf .vf-rim{fill:none;stroke:var(--mut);stroke-width:1}
+@media (prefers-color-scheme:dark){.vf .vf-bg,.vf .vf-mac{fill:#cdd6da}.vf .vf-def{fill:#0b0b0b}}
+.sl{cursor:default}
+.sl.hot circle{stroke:var(--ink);stroke-width:2}
+.bubble rect{fill:var(--pan);stroke:var(--mut);stroke-width:1.2}
+.bubble path{fill:var(--pan);stroke:var(--mut);stroke-width:1.2}
+/* 嵌入 / 截图 / 巡演模式：只留主画面 */
+.embed body{background:var(--pan)}
+.embed #app{max-width:none;padding:0}
+.embed header.top,.embed .panel,.embed .chips,.embed footer.note{display:none}
+.embed .layout{display:block}
+.embed .card{border:0;border-radius:0}
+.embed #full{display:block;position:absolute;top:8px;right:10px;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--pan) 88%,transparent);border:1px solid var(--line);color:var(--ink);font-size:13px;text-decoration:none;z-index:3}
+.embed .stagecard{height:100vh;display:flex;flex-direction:column}
+.embed .stage{flex:1;min-height:0}
+.embed .stage svg.main{height:100%}
+.shot #full,.shot .ctrl{display:none}
+.shot .cap{font-size:18px;padding:10px 20px;min-height:52px}
+.shot .cap b{font-size:20px}
+.shottitle{display:none}
+.shot .shottitle{display:block;position:absolute;top:8px;right:16px;font-size:14px;color:var(--mut);z-index:3}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .panel{position:static;max-height:none}
+  .pane{overflow:visible}
+}
+@media (max-width:560px){
+  #app{padding:8px 8px 20px}
+  header.top h1{font-size:20px}
+  .chip{font-size:12px;padding:2px 9px;min-height:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+.pc{fill:var(--pan2);stroke:var(--line)}
+.brainS{fill:var(--wm);stroke:var(--gm);stroke-width:4}
+.stem{fill:var(--tis);stroke:var(--edge);stroke-width:1.3}
+.cbS{fill:var(--gm);opacity:.6}
+.nrv{fill:none;stroke:#e8962e;stroke-width:2.2}
+.mus{fill:color-mix(in srgb,var(--mot) 25%,var(--pan));stroke:var(--mot);stroke-width:1.2}
+.opt{fill:var(--pan);stroke:var(--line);stroke-width:1.4;cursor:pointer}
+.opt:hover{stroke:var(--mut)}
+.opt.ok{fill:var(--okbg);stroke:var(--ok);stroke-width:2.4}
+.opt.no{fill:var(--nobg);stroke:var(--acc);stroke-width:2.4}
+.lmk{fill:var(--lesion);fill-opacity:.35;stroke:var(--lesion);stroke-width:2.5}
+.ring{fill:none;stroke:var(--lesion);stroke-width:2}
+.ansbox{fill:var(--tipbg);stroke:var(--tipline)}
+.golink{cursor:pointer}
+.golink text{text-decoration:underline}
+.pane details{margin:12px 0;padding:8px 12px;border:1px solid var(--tipline);border-radius:10px;background:var(--tipbg)}
+.pane summary{cursor:pointer;font-weight:700;color:var(--ok)}
+</style>
+<script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* 神经病学图解 · 共用外壳：布局、#代号路由、嵌入/截图/巡演模式、统一时钟、淡入淡出、自测题 */
+(function () {
+  'use strict';
+  var H = document.documentElement;
+  var Q = new URLSearchParams(location.search);
+  var MODE = Q.has('shot') ? 'shot' : (Q.has('embed') ? 'embed' : 'full');
+  if (MODE !== 'full') H.classList.add('embed');
+  if (MODE === 'shot') H.classList.add('shot');
+  var TOUR = Q.has('tour');
+  var NS = 'http://www.w3.org/2000/svg';
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 小工具 ---------- */
+  function S(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function E(tag, attrs, parent, html) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (html != null) e.innerHTML = html;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function T(parent, x, y, str, attrs) {
+    var a = { x: x, y: y };
+    for (var k in attrs || {}) a[k] = attrs[k];
+    var t = S('text', a, parent);
+    t.textContent = str;
+    return t;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Catmull-Rom 平滑曲线：pts=[[x,y],...]
+  function smooth(pts, closed, k) {
+    k = k == null ? 1 : k;
+    var n = pts.length, d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    var last = closed ? n : n - 1;
+    for (var i = 0; i < last; i++) {
+      var p0 = pts[closed ? (i - 1 + n) % n : Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[closed ? (i + 2) % n : Math.min(i + 2, n - 1)];
+      var c1x = p1[0] + (p2[0] - p0[0]) / 6 * k, c1y = p1[1] + (p2[1] - p0[1]) / 6 * k;
+      var c2x = p2[0] - (p3[0] - p1[0]) / 6 * k, c2y = p2[1] - (p3[1] - p1[1]) / 6 * k;
+      d += 'C' + c1x.toFixed(1) + ',' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ',' + c2y.toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
+    }
+    return d + (closed ? 'Z' : '');
+  }
+  function mirror(pts, cx) { return pts.map(function (p) { return [2 * cx - p[0], p[1]]; }); }
+  // 按“全角字宽”折行；标点不放行首。first/rest 为每行可容纳的全角字数
+  // 按中文字宽折行：英文/数字连写（如 IVIg、10%–15%、0.4 g/kg）不拆开，行首不放标点，行尾不留左括号
+  function tw(s) { var n = 0; for (var i = 0; i < s.length; i++) n += /[\x00-\xff]/.test(s[i]) ? 0.56 : 1; return n; }
+  function wrap(str, first, rest) {
+    var lines = [], cur = '', w = 0, cap = first;
+    rest = rest || first;
+    var toks = String(str).match(/\n|[\x21-\x7e²³⁺⁻₀-₉–]+|[\s\S]/g) || [];
+    function brk() {
+      var m = cur.match(/[（“(《【]+$/), carry = '';
+      if (m && m[0].length < cur.length) { carry = m[0]; cur = cur.slice(0, -carry.length); }
+      lines.push(cur.replace(/\s+$/, '')); cur = carry; w = tw(carry); cap = rest;
+    }
+    toks.forEach(function (tk) {
+      if (tk === '\n') { lines.push(cur); cur = ''; w = 0; cap = rest; return; }
+      var k = tw(tk);
+      if (w + k > cap && cur && !/^[，。、；：）！？”,.;:)%]/.test(tk)) {
+        if (k > rest) {   // 超长英文串：逐字拆
+          for (var i = 0; i < tk.length; i++) { var c = tk[i], cw = tw(c); if (w + cw > cap && cur) brk(); cur += c; w += cw; }
+          return;
+        }
+        brk();
+        if (tk === ' ') return;
+      }
+      cur += tk; w += k;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  // 多行文字块：返回下一行的 y
+  function block(parent, x, y, str, o) {
+    o = o || {};
+    var size = o.size || 14, lh = o.lh || Math.round(size * 1.42), width = o.width || 240;
+    var lines = wrap(str, o.first || width / size, width / size);
+    lines.forEach(function (ln, i) {
+      var a = { 'font-size': size };
+      for (var k in o.attrs || {}) a[k] = o.attrs[k];
+      T(parent, i === 0 && o.indent ? x + o.indent : x, y + i * lh, ln, a);
+    });
+    return y + lines.length * lh;
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(t) { t = clamp(t, 0, 1); return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  /* ---------- 统一时钟（截图录像时可手动步进） ---------- */
+  var clock = { t: 0, playing: !REDUCED, manual: false, speed: 1 };
+  var subs = [], tweens = new Map(), last = 0;
+  function fire(dt) {
+    tweens.forEach(function (tw, el) {
+      var d = tw.to - tw.cur, step = dt / tw.ms;
+      if (Math.abs(d) <= step) { tw.cur = tw.to; tweens.delete(el); } else tw.cur += (d > 0 ? 1 : -1) * step;
+      el.setAttribute(tw.attr, tw.cur.toFixed(3));
+    });
+    for (var i = 0; i < subs.length; i++) { try { subs[i](clock.t, dt); } catch (e) { console.error(e); } }
+  }
+  function loop(ts) {
+    if (!clock.manual) {
+      var dt = last ? Math.min(64, ts - last) : 0; last = ts;
+      if (clock.playing && dt > 0) { clock.t += dt * clock.speed; fire(dt * clock.speed); }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  window.__manualClock = function () { clock.manual = true; clock.playing = true; return true; };
+  window.__advance = function (ms) { clock.t += ms; fire(ms); return clock.t; };
+  // 淡入淡出：暂停时立即生效
+  function fade(el, to, ms, attr) {
+    if (!el) return;
+    attr = attr || 'opacity';
+    if (!clock.playing || ms === 0) { tweens.delete(el); el.setAttribute(attr, to); return; }
+    var tw = tweens.get(el);
+    var cur = tw ? tw.cur : parseFloat(el.getAttribute(attr));
+    if (isNaN(cur)) cur = 1;
+    if (Math.abs(cur - to) < 1e-3) { tweens.delete(el); el.setAttribute(attr, to); return; }
+    tweens.set(el, { cur: cur, to: to, ms: ms || 300, attr: attr });
+  }
+  function settle() { tweens.forEach(function (tw, el) { el.setAttribute(tw.attr, tw.to); }); tweens.clear(); }
+
+  /* ---------- 页面挂载 ---------- */
+  var cfg, cur = null, byId = {}, chips = [], ui = {}, tourList = null, tourIdx = 0;
+  function mount(c) {
+    cfg = c;
+    c.items.forEach(function (it) { byId[it.id] = it; });
+    window.__items = c.items.map(function (it) { return { id: it.id, name: it.name, group: it.group || '', cap: it.cap || '', tourMs: it.tourMs || c.tourMs || 9000 }; });
+    window.__meta = { title: c.title, sub: c.sub || '', tableName: c.tableName || '', quiz: c.quiz || [] };
+    var app = document.getElementById('app');
+    app.innerHTML = '';
+    var hd = E('header', { class: 'top' }, app);
+    E('h1', null, hd, esc(c.title) + (c.sub ? '<small>' + esc(c.sub) + '</small>' : ''));
+    E('a', { class: 'home', href: './' }, hd, '全部图解');
+    var lay = E('div', { class: 'layout' }, app);
+    var card = E('section', { class: 'card stagecard' }, lay);
+    var nav = E('nav', { class: 'chips', 'aria-label': '内容列表' }, card);
+    var lastGroup = null;
+    c.items.forEach(function (it) {
+      if (it.group && it.group !== lastGroup) { E('span', { class: 'g' }, nav, esc(it.group)); lastGroup = it.group; }
+      var b = E('button', { class: 'chip', 'data-id': it.id, type: 'button' }, nav, esc(it.short || it.name));
+      b.addEventListener('click', function () { go(it.id); });
+      chips.push(b);
+    });
+    var stage = E('div', { class: 'stage', id: 'stage' }, card);
+    ui.shottitle = E('div', { class: 'shottitle' }, stage, esc(c.title));
+    ui.full = E('a', { id: 'full', href: '#', target: '_blank', rel: 'noopener' }, stage, '完整版 ↗');
+    ui.svg = S('svg', { class: 'main', viewBox: c.viewBox || '0 0 960 540', role: 'img', 'aria-label': c.title, preserveAspectRatio: 'xMidYMid meet' }, stage);
+    ui.cap = E('div', { class: 'cap', 'aria-live': 'polite' }, card);
+    ui.ctrl = E('div', { class: 'ctrl' }, card);
+    ui.play = E('button', { type: 'button', title: '暂停/播放动画' }, ui.ctrl, '');
+    ui.play.addEventListener('click', function () { setPlaying(!clock.playing); });
+    ui.replay = E('button', { type: 'button', title: '从头播放' }, ui.ctrl, '↺ 重播');
+    ui.replay.addEventListener('click', function () { replay(); });
+    ui.extra = E('span', { style: 'display:contents' }, ui.ctrl);
+    syncPlay();
+
+    var panel = E('aside', { class: 'card panel' }, lay);
+    var tabs = E('div', { class: 'tabs', role: 'tablist' }, panel);
+    ui.panes = {};
+    var tabDefs = [['info', '要点']];
+    if (c.table) tabDefs.push(['table', c.tableName || '对照表']);
+    if (c.quiz && c.quiz.length) tabDefs.push(['quiz', '自测（' + c.quiz.length + '题）']);
+    ui.tabBtns = {};
+    tabDefs.forEach(function (td) {
+      var b = E('button', { type: 'button', role: 'tab' }, tabs, td[1]);
+      b.addEventListener('click', function () { showTab(td[0]); });
+      ui.tabBtns[td[0]] = b;
+      ui.panes[td[0]] = E('div', { class: 'pane', role: 'tabpanel' }, panel);
+    });
+    if (c.table) ui.panes.table.innerHTML = typeof c.table === 'function' ? c.table() : c.table;
+    if (c.quiz && c.quiz.length) quiz(ui.panes.quiz, c.quiz);
+    showTab('info');
+    E('footer', { class: 'note' }, app, c.note || '示意图为教学简化，结构位置和比例为近似；临床要点依据人卫《神经病学》第 9 版常见考点整理，请以所用教材为准。');
+
+    if (c.init) c.init(ui.svg, api);
+    var ids = c.items.map(function (i) { return i.id; });
+    if (TOUR) {
+      var tl = Q.get('tour');
+      tourList = tl && tl !== '1' ? tl.split(',').filter(function (x) { return byId[x]; }) : (c.tour || ids);
+      tourIdx = 0;
+      select(tourList[0]);
+    } else select(idFromHash() || c.defaultId || ids[0]);
+    window.addEventListener('hashchange', function () { var id = idFromHash(); if (id && id !== cur) select(id); });
+    subs.push(function (t) {
+      if (!tourList) return;
+      var it = byId[cur], dur = (it && it.tourMs) || cfg.tourMs || 9000;
+      if (t > dur) { tourIdx = (tourIdx + 1) % tourList.length; select(tourList[tourIdx]); }
+    });
+  }
+  function idFromHash() { var h = decodeURIComponent(location.hash.slice(1)); return byId[h] ? h : null; }
+  function go(id) {
+    if (id === cur) { replay(); return; }
+    history.replaceState(null, '', location.pathname + location.search + '#' + id);
+    select(id);
+  }
+  function select(id) {
+    if (!byId[id]) id = cfg.defaultId || cfg.items[0].id;
+    cur = id;
+    settle();
+    clock.t = 0;
+    chips.forEach(function (b) { var on = b.getAttribute('data-id') === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    var it = byId[id];
+    var r = cfg.render(id, api) || {};
+    ui.panes.info.innerHTML = r.html || '';
+    ui.cap.innerHTML = '<b>' + esc(it.name) + '</b>' + (r.cap || it.cap ? '<span>' + esc(r.cap || it.cap) + '</span>' : '');
+    ui.full.href = location.pathname + '#' + id;
+    if (cfg.afterRender) cfg.afterRender(id, ui.panes.info);
+    document.title = it.name + ' · ' + cfg.title;
+  }
+  function replay() { settle(); clock.t = 0; if (cfg.onReplay) cfg.onReplay(cur); else select(cur); if (!clock.playing) setPlaying(true); }
+  function setPlaying(p) { clock.playing = p; if (!p) settle(); syncPlay(); }
+  function syncPlay() { if (ui.play) ui.play.textContent = clock.playing ? '❚❚ 暂停' : '▶ 播放'; }
+  function showTab(k) {
+    for (var key in ui.panes) {
+      ui.panes[key].classList.toggle('on', key === k);
+      ui.tabBtns[key].classList.toggle('on', key === k);
+      ui.tabBtns[key].setAttribute('aria-selected', key === k);
+    }
+  }
+
+  /* ---------- 自测题 ---------- */
+  function quiz(box, qs) {
+    var order = qs.map(function (_, i) { return i; });
+    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+    var k = 0, right = 0, done = 0;
+    function draw() {
+      var q = qs[order[k]];
+      box.innerHTML = '';
+      E('div', { class: 'qhead' }, box, '<span>第 ' + (k + 1) + ' / ' + qs.length + ' 题' + (q.src ? ' · ' + esc(q.src) : '') + '</span><span>答对 ' + right + ' / ' + done + '</span>');
+      E('p', { class: 'qt' }, box, esc(q.q));
+      var opts = E('div', { class: 'opts' }, box);
+      var answered = false;
+      q.o.forEach(function (o, oi) {
+        var b = E('button', { type: 'button' }, opts, String.fromCharCode(65 + oi) + '. ' + esc(o));
+        b.addEventListener('click', function () {
+          if (answered) return;
+          answered = true; done++;
+          if (oi === q.a) right++;
+          [].forEach.call(opts.children, function (bb, bi) { bb.disabled = true; if (bi === q.a) bb.classList.add('ok'); else if (bi === oi) bb.classList.add('no'); });
+          var w = E('div', { class: 'why' }, box, '<b>' + (oi === q.a ? '✓ 答对了' : '✗ 正确答案：' + String.fromCharCode(65 + q.a)) + '</b><br>' + esc(q.why || ''));
+          if (q.id && byId[q.id]) {
+            var g = E('button', { type: 'button', class: 'btn go' }, w, '看图解：' + esc(byId[q.id].name) + ' →');
+            g.addEventListener('click', function () { go(q.id); showTab('info'); });
+          }
+          box.querySelector('.qhead span:last-child').textContent = '答对 ' + right + ' / ' + done;
+          nav.style.display = '';
+        });
+      });
+      var nav = E('div', { class: 'qnav' }, box);
+      nav.style.display = 'none';
+      var nx = E('button', { type: 'button', class: 'btn' }, nav, k + 1 < qs.length ? '下一题 →' : '再做一遍');
+      nx.addEventListener('click', function () { if (k + 1 < qs.length) k++; else { k = 0; right = 0; done = 0; } draw(); });
+    }
+    draw();
+  }
+
+  var api = {
+    S: S, E: E, T: T, esc: esc, smooth: smooth, mirror: mirror, clamp: clamp, ease: ease, lerp: lerp, wrap: wrap, block: block,
+    fade: fade, settle: settle, clock: clock, mode: MODE, tour: TOUR, reduced: REDUCED, ui: ui,
+    onTick: function (f) { subs.push(f); },
+    go: go, select: select, current: function () { return cur; }, item: function (id) { return byId[id]; },
+    setPlaying: setPlaying, showTab: showTab,
+    addControl: function (html, attrs) { var b = E('button', Object.assign({ type: 'button' }, attrs || {}), ui.extra, html); return b; },
+    addCtrlLabel: function (text) { return E('span', { class: 'lbl' }, ui.extra, esc(text)); },
+    addSep: function () { return E('span', { class: 'sep' }, ui.extra); },
+    clearControls: function () { ui.extra.innerHTML = ''; }
+  };
+  api.mount = mount;
+  window.Shell = api;
+})();
+
+</script>
+<script>
+/* 共用“患者”示意人形：面对患者绘制（患者右侧在画面左边）。
+   区域：faceUpR/faceLoR/faceUpL/faceLoL、armR/armL、legR/legL、trunkR/trunkL
+   叠加层：motor（红，瘫痪）、pt（蓝斜线，痛温觉障碍）、deep（绿点，深感觉障碍） */
+(function () {
+  'use strict';
+  var uid = 0;
+  var REG = ['faceUpR', 'faceLoR', 'faceUpL', 'faceLoL', 'armR', 'armL', 'legR', 'legL', 'trunkR', 'trunkL'];
+  var MACRO = {
+    faceR: ['faceUpR', 'faceLoR'], faceL: ['faceUpL', 'faceLoL'],
+    bodyR: ['armR', 'trunkR', 'legR'], bodyL: ['armL', 'trunkL', 'legL'],
+    limbsR: ['armR', 'legR'], limbsL: ['armL', 'legL'],
+    halfR: ['faceUpR', 'faceLoR', 'armR', 'trunkR', 'legR'], halfL: ['faceUpL', 'faceLoL', 'armL', 'trunkL', 'legL'],
+    legs: ['legR', 'legL'], arms: ['armR', 'armL'], all: REG.slice()
+  };
+  var ARM = { R: 'M76,138 C62,172 56,210 53,248 C51,268 49,285 47,300', L: 'M164,138 C178,172 184,210 187,248 C189,268 191,285 193,300' };
+  var LEG = { R: 'M100,272 C99,330 97,385 95,440', L: 'M140,272 C141,330 143,385 145,440' };
+  var TRUNK = 'M72,128 C95,121 145,121 168,128 L164,205 C162,235 160,255 158,276 L82,276 C80,255 78,235 76,205 Z';
+  var ANCH = {
+    top: [120, 4], foreheadR: [104, 31], foreheadL: [136, 31], eyeR: [104, 51], eyeL: [136, 51],
+    faceR: [97, 72], faceL: [143, 72], earR: [80, 64], earL: [160, 64], mouth: [120, 88], throat: [120, 116],
+    shoulderR: [74, 132], shoulderL: [166, 132], armR: [56, 215], armL: [184, 215], handR: [46, 309], handL: [194, 309],
+    trunkR: [100, 200], trunkL: [140, 200], legR: [98, 365], legL: [142, 365], footR: [90, 452], footL: [150, 452]
+  };
+  function expand(list) {
+    var out = [];
+    (list || []).forEach(function (r) { (MACRO[r] || [r]).forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); }); });
+    return out;
+  }
+
+  function create(parent, o) {
+    var Sh = window.Shell, S = Sh.S;
+    var id = 'bd' + (++uid);
+    var g = S('g', { class: 'bodyfig', transform: 'translate(' + (o.x || 0) + ',' + (o.y || 0) + ') scale(' + (o.s || 1) + ')' }, parent);
+    var defs = S('defs', null, g);
+    var pt = S('pattern', { id: id + 'pt', width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+    S('rect', { x: 0, y: 0, width: 2.6, height: 7, class: 'b-ptl' }, pt);
+    var dp = S('pattern', { id: id + 'dp', width: 7, height: 7, patternUnits: 'userSpaceOnUse' }, defs);
+    S('circle', { cx: 3.5, cy: 3.5, r: 1.7, class: 'b-dpd' }, dp);
+    var ch = S('clipPath', { id: id + 'head' }, defs); S('ellipse', { cx: 120, cy: 62, rx: 38, ry: 47 }, ch);
+    var ct = S('clipPath', { id: id + 'trunk' }, defs); S('path', { d: TRUNK }, ct);
+    var eyeClip = {};
+    ['R', 'L'].forEach(function (s) { var c = S('clipPath', { id: id + 'eye' + s }, defs); S('ellipse', { cx: s === 'R' ? 104 : 136, cy: 51, rx: 8.6, ry: 5.3 }, c); eyeClip[s] = 'url(#' + id + 'eye' + s + ')'; });
+
+    // 底层：皮肤
+    var base = S('g', null, g);
+    ['R', 'L'].forEach(function (s) {
+      S('path', { d: LEG[s], class: 'b-limbedge', 'stroke-width': 27.4 }, base);
+      S('path', { d: LEG[s], class: 'b-limb', 'stroke-width': 25 }, base);
+      S('ellipse', { cx: s === 'R' ? 90 : 150, cy: 452, rx: 15, ry: 7, class: 'skin' }, base);
+    });
+    S('path', { d: TRUNK, class: 'skin' }, base);
+    S('path', { d: 'M110,106 L130,106 L132,126 L108,126 Z', class: 'skin' }, base);
+    ['R', 'L'].forEach(function (s) {
+      S('path', { d: ARM[s], class: 'b-limbedge', 'stroke-width': 21.4 }, base);
+      S('path', { d: ARM[s], class: 'b-limb', 'stroke-width': 19 }, base);
+    });
+    var hands = {};
+    hands.R = S('circle', { cx: 46, cy: 309, r: 10, class: 'skin' }, base);
+    hands.L = S('circle', { cx: 194, cy: 309, r: 10, class: 'skin' }, base);
+    S('ellipse', { cx: 81, cy: 64, rx: 6, ry: 11, class: 'skin' }, base);
+    S('ellipse', { cx: 159, cy: 64, rx: 6, ry: 11, class: 'skin' }, base);
+    S('ellipse', { cx: 120, cy: 62, rx: 38, ry: 47, class: 'skin' }, base);
+    S('path', { d: 'M83,47 C82,22 102,13 120,13 C138,13 158,22 157,47 C151,31 137,24 120,24 C103,24 89,31 83,47 Z', class: 'b-hair' }, base);
+
+    // 叠加层
+    var ov = { motor: {}, lmn: {}, pt: {}, deep: {} };
+    var band = {};
+    var lay = {};
+    ['motor', 'lmn', 'pt', 'deep'].forEach(function (k) {
+      var L = lay[k] = S('g', { class: 'b-ov b-' + k }, g);
+      var paint = (k === 'motor' || k === 'lmn') ? null : 'url(#' + id + (k === 'pt' ? 'pt' : 'dp') + ')';
+      function shp(name, el) { el.setAttribute('opacity', 0); ov[k][name] = el; return el; }
+      ['R', 'L'].forEach(function (s) {
+        var x0 = s === 'R' ? 76 : 120;
+        var fu = S('rect', { x: x0, y: 10, width: 44, height: 56, 'clip-path': 'url(#' + id + 'head)' }, L);
+        var fl = S('rect', { x: x0, y: 66, width: 44, height: 46, 'clip-path': 'url(#' + id + 'head)' }, L);
+        var tr = S('rect', { x: s === 'R' ? 60 : 120, y: 118, width: 60, height: 162, 'clip-path': 'url(#' + id + 'trunk)' }, L);
+        var ag = S('g', null, L);
+        var ap = S('path', { d: ARM[s], 'stroke-width': 19, 'stroke-linecap': 'round', fill: 'none' }, ag);
+        var ah = S('circle', { cx: s === 'R' ? 46 : 194, cy: 309, r: 10 }, ag);
+        var lgg = S('g', null, L);
+        var lp = S('path', { d: LEG[s], 'stroke-width': 25, 'stroke-linecap': 'round', fill: 'none' }, lgg);
+        var lf = S('ellipse', { cx: s === 'R' ? 90 : 150, cy: 452, rx: 15, ry: 7 }, lgg);
+        [fu, fl, tr, ah, lf].forEach(function (e) { if (paint) e.setAttribute('fill', paint); });
+        [ap, lp].forEach(function (e) { if (paint) e.setAttribute('stroke', paint); });
+        shp('faceUp' + s, fu); shp('faceLo' + s, fl); shp('trunk' + s, tr); shp('arm' + s, ag); shp('leg' + s, lgg);
+        // 躯干横带（感觉平面）与鞍区
+        var bd = S('rect', { x: s === 'R' ? 60 : 120, y: 200, width: 60, height: 80, 'clip-path': 'url(#' + id + 'trunk)', opacity: 0 }, L);
+        if (paint) bd.setAttribute('fill', paint);
+        band[k + s] = bd;
+        var sd = S('path', { d: s === 'R' ? 'M120,270 L104,270 L101,292 L110,304 L120,308 Z' : 'M120,270 L136,270 L139,292 L130,304 L120,308 Z', opacity: 0 }, L);
+        if (paint) sd.setAttribute('fill', paint); else { sd.setAttribute('fill', k === 'motor' ? 'var(--mot)' : '#e8962e'); sd.setAttribute('fill-opacity', .55); sd.setAttribute('style', 'stroke:none'); }
+        ov[k]['saddle' + s] = sd;
+        // 手、足单独区域（手套袜套样、手部小肌萎缩）
+        var hd = S('circle', { cx: s === 'R' ? 46 : 194, cy: 309, r: 11, opacity: 0 }, L);
+        var ft = S('path', { d: s === 'R' ? 'M84,410 L106,410 L106,446 C106,456 98,460 88,459 C78,458 74,452 78,446 Z' : 'M156,410 L134,410 L134,446 C134,456 142,460 152,459 C162,458 166,452 162,446 Z', opacity: 0 }, L);
+        if (paint) { hd.setAttribute('fill', paint); ft.setAttribute('fill', paint); } else { ft.setAttribute('style', 'stroke:none'); ft.setAttribute('fill', k === 'motor' ? 'var(--mot)' : '#e8962e'); ft.setAttribute('fill-opacity', .55); }
+        ov[k]['hand' + s] = hd; ov[k]['foot' + s] = ft;
+      });
+    });
+
+    // 面瘫半脸淡紫色（周围性=整半脸，中枢性=下半脸）
+    var cnf = {};
+    var CL = S('g', { class: 'b-ov b-cnf' }, g);
+    ['R', 'L'].forEach(function (s) {
+      var x0 = s === 'R' ? 76 : 120;
+      cnf['up' + s] = S('rect', { x: x0, y: 10, width: 44, height: 56, 'clip-path': 'url(#' + id + 'head)', opacity: 0 }, CL);
+      cnf['lo' + s] = S('rect', { x: x0, y: 66, width: 44, height: 46, 'clip-path': 'url(#' + id + 'head)', opacity: 0 }, CL);
+    });
+    // 面部特征
+    var F = S('g', { class: 'b-face' }, g);
+    var fh = { R: [], L: [] };
+    [0, 1, 2].forEach(function (i) {
+      fh.R.push(S('path', { d: 'M96,' + (29 + 4 * i) + ' Q104,' + (27 + 4 * i) + ' 112,' + (29 + 4 * i), class: 'b-line' }, F));
+      fh.L.push(S('path', { d: 'M128,' + (29 + 4 * i) + ' Q136,' + (27 + 4 * i) + ' 144,' + (29 + 4 * i), class: 'b-line' }, F));
+    });
+    var brow = { R: S('path', { class: 'b-brow' }, F), L: S('path', { class: 'b-brow' }, F) };
+    var eyes = {};
+    ['R', 'L'].forEach(function (s) {
+      var cx = s === 'R' ? 104 : 136, cy = 51;
+      var eg = S('g', null, F);
+      S('ellipse', { cx: cx, cy: cy, rx: 8.6, ry: 5.3, class: 'b-sclera' }, eg);
+      var inner = S('g', { 'clip-path': eyeClip[s] }, eg);
+      var iris = S('circle', { cx: cx, cy: cy, r: 4.1, class: 'b-iris' }, inner);
+      var pupil = S('circle', { cx: cx, cy: cy, r: 1.7, class: 'b-pupil' }, inner);
+      var lid = S('rect', { x: cx - 10, y: cy - 7, width: 20, height: 1, class: 'b-lid' }, inner);
+      var lash = S('path', { class: 'b-lash' }, eg);
+      var blind = S('g', { opacity: 0 }, eg);
+      S('ellipse', { cx: cx, cy: cy, rx: 10, ry: 7, class: 'b-blind' }, blind);
+      S('path', { d: 'M' + (cx - 6) + ',' + (cy - 5) + ' L' + (cx + 6) + ',' + (cy + 5) + ' M' + (cx + 6) + ',' + (cy - 5) + ' L' + (cx - 6) + ',' + (cy + 5), class: 'b-blindx' }, blind);
+      eyes[s] = { cx: cx, cy: cy, iris: iris, pupil: pupil, lid: lid, lash: lash, blind: blind, st: { dx: 0, dy: 0, pupil: 1.7, ptosis: 0, close: 0 } };
+    });
+    S('path', { d: 'M120,56 L115.5,70 Q120,73.5 124.5,70', class: 'b-line' }, F);
+    var nlf = { R: S('path', { d: 'M113,70 Q107,77 106,85', class: 'b-line' }, F), L: S('path', { d: 'M127,70 Q133,77 134,85', class: 'b-line' }, F) };
+    var mouth = S('path', { class: 'b-mouth' }, F);
+    var tongue = S('path', { class: 'b-tongue', opacity: 0 }, F);
+    var tongueAt = S('path', { class: 'b-line', opacity: 0 }, F);
+
+    // 共济失调 / 震颤图标
+    var icons = {};
+    ['R', 'L'].forEach(function (s) {
+      var x = s === 'R' ? 20 : 220;
+      var ig = S('g', { opacity: 0, class: 'b-icon' }, g);
+      S('circle', { cx: x, cy: 282, r: 5, class: 'b-target' }, ig);
+      var zz = S('path', { class: 'b-zig' }, ig);
+      icons['atx' + s] = { g: ig, zz: zz, x: x };
+      var tg = S('g', { opacity: 0, class: 'b-icon' }, g);
+      var hx = s === 'R' ? 46 : 194;
+      S('path', { d: 'M' + (hx - 16) + ',300 q-3,4 0,8 q3,4 0,8 M' + (hx + 16) + ',300 q3,4 0,8 q-3,4 0,8', class: 'b-zig' }, tg);
+      icons['trm' + s] = { g: tg };
+    });
+    var marks = S('g', { class: 'b-marks' }, g);
+    S('text', { x: 20, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '右';
+    S('text', { x: 220, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '左';
+
+    var st = { face: {}, tongue: null, nyst: false, tremor: {}, ataxia: {}, smile: 0, browUp: 0, closeTry: 0 };
+
+    function drawFace() {
+      ['R', 'L'].forEach(function (s) {
+        var f = st.face[s];
+        var peri = f === 'peri', cent = f === 'cent';
+        var raise = peri ? 0 : st.browUp;
+        fh[s].forEach(function (p, i) { p.setAttribute('opacity', peri ? 0.06 : (0.55 + 0.45 * raise)); });
+        var y = 40 - 3 * raise + (peri ? 2.5 : 0);
+        brow[s].setAttribute('d', s === 'R' ? 'M95,' + (y + 1) + ' Q104,' + (y - 3) + ' 113,' + y : 'M127,' + y + ' Q136,' + (y - 3) + ' 145,' + (y + 1));
+        nlf[s].setAttribute('opacity', (peri || cent) ? 0.12 : 1);
+      });
+      // 口角：瘫痪侧下垂，口被拉向健侧
+      var dR = (st.face.R ? 1 : 0), dL = (st.face.L ? 1 : 0);
+      var shift = (dR - dL) * 2.5 * (0.6 + st.smile);
+      var yR = 87 + dR * 3.5 - (1 - dR) * 3 * st.smile, yL = 87 + dL * 3.5 - (1 - dL) * 3 * st.smile;
+      var xR = 107 + shift - (1 - dR) * 2 * st.smile, xL = 133 + shift + (1 - dL) * 2 * st.smile;
+      var cx = 120 + shift;
+      mouth.setAttribute('d', 'M' + xR.toFixed(1) + ',' + yR.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + (84 + 0.5 * (yR + yL - 174)).toFixed(1) + ' ' + xL.toFixed(1) + ',' + yL.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + (93 + st.smile * 2).toFixed(1) + ' ' + xR.toFixed(1) + ',' + yR.toFixed(1) + 'Z');
+      // 伸舌
+      var tg = st.tongue;
+      if (tg) {
+        var ang = tg.dev === 'R' ? 24 : tg.dev === 'L' ? -24 : 0;
+        var tx = 120 + shift;
+        tongue.setAttribute('d', 'M' + (tx - 6) + ',89 C' + (tx - 7) + ',101 ' + (tx + 7) + ',101 ' + (tx + 6) + ',89 Z');
+        tongue.setAttribute('transform', 'rotate(' + ang + ' ' + tx + ' 89)');
+        tongue.setAttribute('opacity', 1);
+        if (tg.atrophy) {
+          var sx = tg.atrophy === 'R' ? -1 : 1;
+          tongueAt.setAttribute('d', 'M' + (tx + sx * 2) + ',92 l' + (sx * 2.5) + ',1.5 M' + (tx + sx * 2) + ',95 l' + (sx * 2.5) + ',1.5');
+          tongueAt.setAttribute('transform', 'rotate(' + ang + ' ' + tx + ' 89)');
+          tongueAt.setAttribute('opacity', 1);
+        } else tongueAt.setAttribute('opacity', 0);
+      } else { tongue.setAttribute('opacity', 0); tongueAt.setAttribute('opacity', 0); }
+    }
+    function drawEye(s, t) {
+      var e = eyes[s], q = e.st;
+      var nx = 0;
+      if (st.nyst) { var ph = ((t || 0) / 520) % 1; nx = ph < 0.8 ? -1.6 + 2.0 * (ph / 0.8) : 0.4 - 2.0 * ((ph - 0.8) / 0.2); nx *= st.nystDir || 1; }
+      var close = Math.max(q.close, st.face[s] === 'peri' ? 0 : st.closeTry);
+      var bellUp = st.face[s] === 'peri' ? st.closeTry * 3.2 : 0;
+      var ix = e.cx + q.dx + nx, iy = e.cy + q.dy - bellUp;
+      e.iris.setAttribute('cx', ix.toFixed(2)); e.iris.setAttribute('cy', iy.toFixed(2));
+      e.pupil.setAttribute('cx', ix.toFixed(2)); e.pupil.setAttribute('cy', iy.toFixed(2));
+      e.pupil.setAttribute('r', q.pupil);
+      var cover = Math.max(q.ptosis, close);
+      var h = 1 + 11 * cover;
+      e.lid.setAttribute('height', h.toFixed(2));
+      var ly = e.cy - 7 + h;
+      e.lash.setAttribute('d', 'M' + (e.cx - 8.6) + ',' + (e.cy) + ' Q' + e.cx + ',' + (Math.min(ly, e.cy + 5) - (cover > 0.9 ? -1 : 0)).toFixed(2) + ' ' + (e.cx + 8.6) + ',' + e.cy);
+      e.lash.setAttribute('opacity', cover > 0.05 ? 1 : 0);
+    }
+    function drawIcons(t) {
+      ['R', 'L'].forEach(function (s) {
+        var a = icons['atx' + s];
+        if (st.ataxia[s]) {
+          var x = a.x, d = 'M' + x + ',318', n = 7;
+          for (var i = 1; i <= n; i++) { var yy = 318 - i * 4.6, amp = (i / n) * 6 * Math.sin((t || 0) / 140 + i * 1.7); d += ' L' + (x + amp).toFixed(1) + ',' + yy.toFixed(1); }
+          a.zz.setAttribute('d', d);
+        }
+        if (st.tremor[s]) {
+          var hx = s === 'R' ? 46 : 194, j = Math.sin((t || 0) / 38) * 2.2;
+          hands[s].setAttribute('cx', hx + j);
+        } else hands[s].setAttribute('cx', s === 'R' ? 46 : 194);
+      });
+    }
+
+    var api = {
+      g: g, anchors: ANCH,
+      reset: function (instant) {
+        REG.concat(['saddleR', 'saddleL', 'handR', 'handL', 'footR', 'footL']).forEach(function (r) { ['motor', 'lmn', 'pt', 'deep'].forEach(function (k) { Sh.fade(ov[k][r], 0, instant ? 0 : 250); }); });
+        for (var bk in band) Sh.fade(band[bk], 0, 0);
+        for (var ck in cnf) Sh.fade(cnf[ck], 0, 0);
+        st.face = {}; st.tongue = null; st.nyst = false; st.tremor = {}; st.ataxia = {}; st.smile = 0; st.browUp = 0; st.closeTry = 0;
+        ['R', 'L'].forEach(function (s) { eyes[s].st = { dx: 0, dy: 0, pupil: 1.7, ptosis: 0, close: 0 }; Sh.fade(icons['atx' + s].g, 0, 0); Sh.fade(icons['trm' + s].g, 0, 0); Sh.fade(eyes[s].blind, 0, 0); });
+        marks.innerHTML = '';
+        drawFace(); drawEye('R'); drawEye('L'); drawIcons(0);
+      },
+      set: function (k, regions, v, ms) { expand(regions).forEach(function (r) { Sh.fade(ov[k][r], v == null ? 1 : v, ms == null ? 350 : ms); }); },
+      // 躯干横带：y1–y2（局部坐标，T2≈140 T4≈165 T6≈188 T8≈208 T10≈232 T12≈268）
+      band: function (k, s, y1, y2, v) { var r = band[k + s]; r.setAttribute('y', y1); r.setAttribute('height', Math.max(0, y2 - y1)); Sh.fade(r, v == null ? 1 : v, 350); },
+      face: function (s, kind, noTint) {
+        st.face[s] = kind || null; drawFace();
+        Sh.fade(cnf['up' + s], kind === 'peri' && !noTint ? 1 : 0, 350);
+        Sh.fade(cnf['lo' + s], kind && !noTint ? 1 : 0, 350);
+      },
+      pose: function (p) { if ('smile' in p) st.smile = p.smile; if ('browUp' in p) st.browUp = p.browUp; if ('closeTry' in p) st.closeTry = p.closeTry; drawFace(); drawEye('R'); drawEye('L'); },
+      eye: function (s, p) { var q = eyes[s].st; for (var k in p) q[k] = p[k]; drawEye(s); },
+      eyeState: function (s) { return eyes[s].st; },
+      blind: function (s, on) { Sh.fade(eyes[s].blind, on ? 1 : 0, 400); },
+      tongue: function (tg) { st.tongue = tg; drawFace(); },
+      nyst: function (on, dir) { st.nyst = !!on; st.nystDir = dir || 1; },
+      tremor: function (s, on) { st.tremor[s] = !!on; Sh.fade(icons['trm' + s].g, on ? 1 : 0, 300); },
+      ataxia: function (s, on) { st.ataxia[s] = !!on; Sh.fade(icons['atx' + s].g, on ? 1 : 0, 300); },
+      clearMarks: function () { marks.innerHTML = ''; },
+      mark: function (n, at, color, idx) {
+        var a = ANCH[at] || ANCH.top, side = /R$/.test(at) ? -1 : /L$/.test(at) ? 1 : 0;
+        var off = idx || 0, x, y = a[1];
+        if (at === 'top') { x = a[0] + 18 * off; y = a[1] - 4; }
+        else if (a[1] < 112) { x = 120 + (side || 1) * (54 + 18 * off); }   // 头面部：标在头外侧
+        else if (side === 0) { x = a[0] + 46 + 17 * off; }
+        else { x = a[0] + side * (16 + 15 * off); }
+        var mg = S('g', { class: 'b-mark', opacity: 0 }, marks);
+        S('line', { x1: a[0], y1: a[1], x2: x, y2: y, class: 'b-markline' }, mg);
+        S('circle', { cx: x, cy: y, r: 8.5, fill: color || 'var(--acc)' }, mg);
+        var tt = S('text', { x: x, y: y + 4, 'text-anchor': 'middle', 'font-size': 11, class: 't-w t-b' }, mg); tt.textContent = n;
+        Sh.fade(mg, 1, 300);
+        return mg;
+      },
+      tick: function (t) { drawEye('R', t); drawEye('L', t); drawIcons(t); }
+    };
+    Sh.onTick(function (t) { if (st.nyst || st.tremor.R || st.tremor.L || st.ataxia.R || st.ataxia.L) api.tick(t); });
+    api.reset(true);
+    return api;
+  }
+  window.Body = { create: create, expand: expand, REG: REG };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var Sh = window.Shell, S = Sh.S, T = Sh.T;
+  // 每例：选项第一个为正确答案（显示时按固定顺序打乱）
+  var C = [
+    { id: 'mca', g: '大脑与血管', n: '偏瘫 + 失语，上肢重', v: '68 岁男性，右利手，晨起发现右上肢无力、说话费力：能听懂，但只能说出单字。右侧鼻唇沟变浅、伸舌右偏，右上肢肌力 2 级，右下肢 4 级。', o: ['左侧大脑中动脉上干（皮层支）', '左侧大脑前动脉', '左侧内囊（豆纹动脉）', '左侧脑桥基底部', '右侧大脑中动脉'], why: '面、上肢重于下肢 + 运动性失语 → 优势半球额叶外侧面，大脑中动脉上干供血；内囊病变上下肢均等，一般无失语。', les: [['cortex', 'L']], link: ['stroke-territory.html#mca-sup', '大脑中动脉上干'], body: function (b) { b.face('R', 'cent', true); b.set('motor', ['faceLoR', 'armR'], 1, 0); b.set('motor', ['legR'], .35, 0); } },
+    { id: 'capsule', g: '大脑与血管', n: '三偏，上下肢均等', v: '高血压 20 年，活动中突发右侧肢体无力、麻木，右侧视物不见。右侧中枢性面舌瘫，右上、下肢肌力均 2 级，右侧偏身感觉减退，右侧同向偏盲，语言正常。', o: ['左侧内囊', '左侧大脑中动脉上干', '左侧丘脑', '左侧脑桥', '右侧内囊'], why: '偏瘫、偏身感觉障碍、偏盲（三偏），上下肢程度相近 → 对侧内囊；高血压、活动中起病首先想壳核-内囊出血。', les: [['capsule', 'L']], link: ['stroke-territory.html#lsa', '豆纹动脉与内囊'], body: function (b) { b.face('R', 'cent', true); b.set('motor', ['faceLoR', 'armR', 'trunkR', 'legR'], 1, 0); b.set('pt', ['armR', 'trunkR', 'legR'], .9, 0); } },
+    { id: 'aca', g: '大脑与血管', n: '下肢重 + 尿失禁', v: '72 岁女性，突发左下肢无力，左上肢仅轻度无力（以近端为主），伴尿失禁、反应迟钝，左手出现强握反射。', o: ['右侧大脑前动脉', '左侧大脑前动脉', '右侧大脑中动脉', '右侧内囊', '胸髓'], why: '下肢、足和膀胱括约肌代表区在内侧面旁中央小叶，由大脑前动脉供血；下肢重于上肢 + 尿失禁 + 额叶症状 → 对侧（右侧）大脑前动脉。', les: [['aca', 'R']], link: ['motor.html#homunculus', '倒人状排列'], body: function (b) { b.set('motor', ['legL', 'footL'], 1, 0); b.set('motor', ['armL'], .3, 0); } },
+    { id: 'gaze', g: '大脑与血管', n: '双眼凝视 + 偏瘫', v: '右侧基底节-额叶大量出血，昏迷。双眼持续向右侧凝视，左侧肢体瘫痪。', o: ['右侧大脑半球（额叶侧视中枢）', '右侧脑桥', '左侧脑桥', '左侧大脑半球', '中脑背侧'], why: '大脑半球破坏性病灶：双眼看向病灶侧（背离偏瘫侧）；若双眼看向偏瘫侧，则想到对侧脑桥。', les: [['cortex', 'R']], link: ['eye.html#gaze', '共同偏视'], body: function (b) { b.eye('R', { dx: -2.6 }); b.eye('L', { dx: -2.6 }); b.set('motor', ['faceLoL', 'armL', 'trunkL', 'legL'], 1, 0); b.face('L', 'cent', true); } },
+    { id: 'uncal', g: '大脑与血管', n: '一侧瞳孔散大 + 昏迷', v: '右侧颞叶大量出血，剧烈头痛、喷射性呕吐，随后由嗜睡转为昏迷；右侧瞳孔散大、对光反射消失，左侧肢体瘫痪。', o: ['右侧小脑幕裂孔疝（钩回疝）', '枕骨大孔疝', '左侧钩回疝', '脑桥出血', '右侧动眼神经炎'], why: '颞叶钩回疝入小脑幕裂孔：先压同侧动眼神经（同侧瞳孔散大）和大脑脚（对侧偏瘫），再压迫中脑网状结构 → 昏迷。', les: [['temporal', 'R'], ['midbrain', 'R']], link: ['icp.html#uncal', '钩回疝'], body: function (b) { b.eye('R', { pupil: 3, ptosis: .25 }); b.set('motor', ['faceLoL', 'armL', 'trunkL', 'legL'], 1, 0); } },
+    { id: 'wallenberg', g: '脑干', n: '交叉性感觉 + 声嘶', v: '55 岁男性，突发眩晕、呕吐、声音嘶哑、饮水呛咳。左侧面部痛温觉减退，右侧躯干和肢体痛温觉减退，左侧 Horner 征，左侧指鼻不准，四肢肌力正常。', o: ['左侧延髓背外侧', '右侧延髓背外侧', '左侧延髓内侧', '左侧脑桥', '右侧丘脑'], why: '同侧面 + 对侧身痛温觉障碍 + 疑核（声嘶、呛咳）+ 交感（Horner）+ 绳状体（同侧共济失调），无肢体瘫 → 同侧延髓背外侧（Wallenberg，椎动脉或小脑后下动脉）。', les: [['medulla', 'L']], link: ['brainstem.html#wallenberg', 'Wallenberg 综合征'], body: function (b) { b.set('pt', ['faceUpL', 'faceLoL', 'armR', 'trunkR', 'legR'], 1, 0); b.eye('L', { ptosis: .3, pupil: 1.1 }); b.ataxia('L', true); b.nyst(true, 1); } },
+    { id: 'weber', g: '脑干', n: '动眼神经麻痹 + 对侧偏瘫', v: '62 岁女性，突发右眼睑下垂、复视。右眼外下斜视、瞳孔散大；左侧中枢性面舌瘫，左侧上下肢肌力 3 级，左侧病理征阳性。', o: ['右侧中脑大脑脚', '左侧中脑', '右侧脑桥', '右侧内囊', '右侧后交通动脉瘤'], why: '病灶侧动眼神经麻痹 + 对侧偏瘫（含中枢性面舌瘫）→ 同侧中脑大脑脚（Weber）。后交通动脉瘤只压动眼神经，不伴偏瘫。', les: [['midbrain', 'R']], link: ['brainstem.html#weber', 'Weber 综合征'], body: function (b) { b.eye('R', { ptosis: .75, pupil: 3, dx: -2.2, dy: 1.6 }); b.face('L', 'cent', true); b.set('motor', ['faceLoL', 'armL', 'trunkL', 'legL'], 1, 0); } },
+    { id: 'millard', g: '脑干', n: 'Ⅵ、Ⅶ周围性瘫 + 对侧偏瘫', v: '左眼内斜视、向左看时复视；左侧额纹消失、闭眼不全、口角右歪；右侧上下肢肌力 3 级，右侧 Babinski 征阳性。', o: ['左侧脑桥基底部（腹外侧）', '右侧脑桥', '左侧内囊', '左侧中脑', '左侧延髓'], why: '同侧展神经 + 面神经周围性瘫 + 对侧偏瘫 → 同侧脑桥腹外侧（Millard-Gubler）；再加向病灶侧凝视麻痹为 Foville。', les: [['pons', 'L']], link: ['brainstem.html#millard', 'Millard-Gubler 综合征'], body: function (b) { b.face('L', 'peri'); b.eye('L', { dx: -2.2 }); b.set('motor', ['armR', 'trunkR', 'legR'], 1, 0); } },
+    { id: 'ino', g: '脑干', n: '一眼不能内收，辐辏好', v: '28 岁女性，复视。向左注视时右眼不能内收、左眼外展伴水平眼震；向右看正常；辐辏反射正常。半年前曾有一过性视力下降。', o: ['右侧内侧纵束', '左侧内侧纵束', '右侧动眼神经', '左侧展神经', '右侧额叶'], why: '内收不能的一侧就是病灶侧内侧纵束；辐辏保留排除动眼神经和内直肌病变；青年 + 视神经炎病史 → 多发性硬化。', les: [['pons', 'R']], link: ['eye.html#ino', '核间性眼肌麻痹'], body: function (b) { b.eye('R', { dx: 0 }); b.eye('L', { dx: 2.6 }); b.nyst(true, 1); } },
+    { id: 'transverse', g: '脊髓', n: '截瘫 + 感觉平面 + 尿潴留', v: '25 岁男性，感冒后 1 周突发双下肢无力，2 天内完全瘫痪。双下肢肌张力低、腱反射消失、病理征阴性，脐平面以下各种感觉消失，尿潴留。', o: ['胸髓 T10 横贯性损害（脊髓休克期）', '腰膨大', '马尾', '吉兰-巴雷综合征', '双侧大脑前动脉'], why: '感觉平面（脐 = T10）+ 截瘫 + 括约肌障碍 → 脊髓横贯性损害（急性脊髓炎）；急性期软瘫、反射消失是脊髓休克。GBS 没有感觉平面。', les: [['thoracic', 'B']], link: ['spinal.html#transverse', '脊髓横贯性损害'], body: function (b) { b.set('lmn', ['legR', 'legL'], 1, 0); ['R', 'L'].forEach(function (s) { b.band('pt', s, 232, 280); b.band('deep', s, 232, 280); }); b.set('pt', ['legR', 'legL'], 1, 0); } },
+    { id: 'hemisection', g: '脊髓', n: '同侧瘫 + 对侧痛温觉', v: '右胸背部刀刺伤后：右下肢肌力 2 级、腱反射亢进、Babinski 征阳性，右下肢位置觉、振动觉消失；左侧肋缘以下痛温觉消失。', o: ['右侧胸髓半切', '左侧胸髓半切', '胸髓横贯', '右侧坐骨神经', '左侧内囊'], why: '同侧上运动神经元瘫 + 同侧深感觉障碍 + 对侧痛温觉障碍（平面低 1–2 节）→ 同侧脊髓半切（Brown-Séquard）。', les: [['thoracic', 'R']], link: ['spinal.html#hemisection', '脊髓半切'], body: function (b) { b.set('motor', ['legR'], 1, 0); b.band('deep', 'R', 214, 280); b.set('deep', ['legR'], 1, 0); b.band('pt', 'L', 232, 280); b.set('pt', ['legL'], 1, 0); } },
+    { id: 'scd', g: '脊髓', n: '踩棉花 + 病理征 + B12↓', v: '胃大部切除术后 5 年，双足麻木、踩棉花感，夜间走路不稳。双下肢位置觉、振动觉减退，Romberg 征阳性，双下肢腱反射亢进、Babinski 征阳性；血清维生素 B₁₂ 降低。', o: ['脊髓后索 + 侧索（亚急性联合变性）', '小脑蚓部', '双侧内囊', '单纯多发性神经病', '马尾'], why: '深感觉障碍（后索）+ 锥体束征（侧索）+ 维生素 B₁₂ 缺乏 → 亚急性联合变性；常合并周围神经损害。', les: [['post', 'B']], link: ['spinal.html#scd', '亚急性联合变性'], body: function (b) { b.set('deep', ['legR', 'legL'], 1, 0); b.band('deep', 'R', 232, 280); b.band('deep', 'L', 232, 280); b.set('motor', ['legR', 'legL'], .5, 0); } },
+    { id: 'als', g: '周围神经与肌肉', n: '萎缩束颤 + 病理征', v: '58 岁男性，双手无力 1 年，渐累及下肢。双手大小鱼际、骨间肌萎缩，可见肌束颤动；四肢腱反射亢进，双侧 Babinski 征阳性；感觉正常，二便正常。', o: ['上、下运动神经元同时受累（ALS）', '颈椎病', '多发性神经病', '重症肌无力', '脊髓空洞症'], why: '萎缩 + 束颤（下运动神经元）与腱反射亢进 + 病理征（上运动神经元）并存，无感觉、括约肌障碍 → 肌萎缩侧索硬化。', les: [['cortex', 'B'], ['cervical', 'B']], link: ['dementia.html#als', '肌萎缩侧索硬化'], body: function (b) { b.set('lmn', ['handR', 'handL', 'armR', 'armL'], .9, 0); b.set('motor', ['legR', 'legL'], .8, 0); b.tongue({ atrophy: true }); } },
+    { id: 'poly', g: '周围神经与肌肉', n: '手套-袜套', v: '糖尿病 10 年，双足麻木、针刺感 1 年，逐渐上升至小腿，双手指尖也麻。四肢远端痛觉减退呈手套-袜套样分布，双侧踝反射消失。', o: ['周围神经（多发性神经病）', '胸髓', '双侧丘脑', '马尾', '肌肉'], why: '四肢远端对称性感觉障碍 + 腱反射减弱 → 多发性神经病（末梢型），糖尿病最常见。', les: [['nerve', 'B']], link: ['nerve.html#poly', '多发性神经病'], body: function (b) { b.set('pt', ['handR', 'handL', 'footR', 'footL'], 1, 0); b.set('lmn', ['footR', 'footL'], .6, 0); } },
+    { id: 'radial', g: '周围神经与肌肉', n: '垂腕', v: '肱骨中段骨折后，左手腕不能背伸，手指不能伸直，左手背虎口区麻木；伸肘正常。', o: ['左侧桡神经（桡神经沟处）', '左侧正中神经', '左侧尺神经', 'C7 神经根', '左侧臂丛下干'], why: '垂腕 + 虎口背侧感觉减退 → 桡神经；伸肘保留说明损伤在肱三头肌分支以下（肱骨中段）。', les: [['armnerve', 'L']], link: ['nerve.html#radial', '桡神经麻痹'], body: function (b) { b.set('lmn', ['handL'], 1, 0); b.set('pt', ['handL'], .8, 0); } },
+    { id: 'mg', g: '周围神经与肌肉', n: '晨轻暮重的眼睑下垂', v: '30 岁女性，双眼睑下垂、复视 3 个月，晨轻暮重，休息后好转；瞳孔正常，四肢腱反射正常，感觉正常。新斯的明试验阳性。', o: ['神经肌肉接头（重症肌无力）', '动眼神经', '中脑', '眼咽型肌营养不良', '海绵窦'], why: '波动性、易疲劳的眼外肌无力，瞳孔不受累，新斯的明试验阳性 → 神经肌肉接头（突触后膜 AChR 抗体）。', les: [['nmj', 'B']], link: ['nmj.html#mg', '重症肌无力'], body: function (b) { b.eye('R', { ptosis: .5 }); b.eye('L', { ptosis: .35, dx: .8 }); } },
+    { id: 'dmd', g: '周围神经与肌肉', n: '男孩 + Gowers 征', v: '6 岁男孩，走路摇摆、易跌倒、上楼困难；从地上站起需双手撑膝、扶大腿；双侧小腿粗大发硬；CK 为正常的 60 倍。', o: ['肌肉（Duchenne 肌营养不良）', '周围神经', '神经肌肉接头', '脊髓前角', '小脑'], why: '近端无力 + Gowers 征 + 腓肠肌假性肥大 + CK 极高 → 肌源性，X 连锁隐性的 DMD。', les: [['muscle', 'B']], link: ['muscle.html#dmd', 'Gowers 征'], body: function (b) { b.set('lmn', ['legR', 'legL'], .9, 0); b.set('lmn', ['armR', 'armL'], .45, 0); } }
+  ];
+  var PERM = [[0, 1, 2, 3, 4], [1, 0, 2, 3, 4], [2, 1, 0, 3, 4], [3, 1, 2, 0, 4], [4, 1, 2, 3, 0]];
+  C.forEach(function (c, i) { var p = PERM[(i * 3 + 1) % 5], opts = p.map(function (k) { return c.o[k]; }); c.opts = opts; c.a = opts.indexOf(c.o[0]); });
+  var ITEMS = C.map(function (c, i) { return { id: c.id, name: '病例 ' + (i + 1) + '：' + c.n, short: (i + 1) + ' ' + c.n, group: c.g, cap: '先自己判断病变部位，再点选项看答案', tourMs: 9000 }; });
+  var QUIZ = C.map(function (c) { return { q: c.v + ' 病变最可能位于', o: c.opts, a: c.a, why: c.why, id: c.id }; });
+  var L = {}, seq = null;
+  function byId(id) { return C.filter(function (c) { return c.id === id; })[0]; }
+  function render(id) { L.root.innerHTML = ''; seq = { id: id }; draw(byId(id)); return { html: html(byId(id)), cap: '先自己判断，再点右侧选项' }; }
+  function tick(t) { if (seq && seq.tick) seq.tick(t); }
+  // 神经轴示意：患者右侧在画面左边
+  var MKP = {
+    cortex: { R: [430, 84], L: [610, 84] }, capsule: { R: [494, 122], L: [546, 122] }, aca: { R: [508, 58], L: [532, 58] }, temporal: { R: [420, 140], L: [620, 140] },
+    midbrain: { R: [508, 193], L: [532, 193] }, pons: { R: [503, 223], L: [537, 223] }, medulla: { R: [510, 255], L: [530, 255] },
+    cervical: { R: [513, 312], L: [527, 312], B: [520, 312] }, thoracic: { R: [513, 362], L: [527, 362], B: [520, 362] }, post: { B: [520, 350] },
+    nerve: { R: [478, 456], L: [562, 459] }, armnerve: { R: [444, 324], L: [596, 324] }, nmj: { B: [606, 492] }, muscle: { B: [640, 500] }
+  };
+  function axisDraw(g) {
+    var G = S('g', null, g);
+    S('ellipse', { cx: 520, cy: 112, rx: 118, ry: 66, class: 'brainS' }, G); S('line', { x1: 520, y1: 46, x2: 520, y2: 150, stroke: 'var(--edge)', 'stroke-width': 1.4 }, G);
+    S('ellipse', { cx: 494, cy: 122, rx: 9, ry: 16, fill: 'var(--gm)', opacity: .6 }, G); S('ellipse', { cx: 546, cy: 122, rx: 9, ry: 16, fill: 'var(--gm)', opacity: .6 }, G);
+    S('ellipse', { cx: 520, cy: 252, rx: 56, ry: 22, class: 'cbS' }, G);
+    S('path', { d: 'M498,176 L542,176 L544,206 L496,206 Z', class: 'stem' }, G);
+    S('path', { d: 'M496,206 L544,206 C556,214 556,234 544,242 L496,242 C484,234 484,214 496,206 Z', class: 'stem' }, G);
+    S('path', { d: 'M500,242 L540,242 L534,272 L506,272 Z', class: 'stem' }, G);
+    S('path', { d: 'M508,272 L532,272 L530,444 L510,444 Z', class: 'stem' }, G);
+    S('path', { d: 'M512,310 C490,316 466,320 440,326 M528,310 C550,316 574,320 600,326', class: 'nrv' }, G);
+    S('path', { d: 'M514,430 C500,446 478,458 456,470 M526,430 C540,446 562,458 600,488', class: 'nrv' }, G);
+    S('rect', { x: 600, y: 484, width: 8, height: 14, rx: 2, fill: 'var(--cn)' }, G);
+    S('ellipse', { cx: 640, cy: 500, rx: 22, ry: 10, class: 'mus' }, G);
+    [['大脑', 404, 112, 'end'], ['中脑', 490, 196, 'end'], ['脑桥', 480, 228, 'end'], ['延髓', 494, 262, 'end'], ['小脑', 584, 262, 'start'], ['颈髓', 502, 300, 'end'], ['胸髓', 502, 380, 'end'], ['腰骶髓', 502, 430, 'end'], ['周围神经', 440, 486, 'end'], ['接头', 604, 476, 'middle'], ['肌肉', 640, 528, 'middle']].forEach(function (l) { T(G, l[1], l[2], l[0], { 'font-size': 11.5, 'text-anchor': l[3], class: 't-mut' }); });
+    T(G, 418, 40, '右', { 'font-size': 12, class: 't-mut' }); T(G, 614, 40, '左', { 'font-size': 12, class: 't-mut' });
+    return G;
+  }
+  function draw(c) {
+    var g = L.root, idx = C.indexOf(c);
+    S('rect', { x: 20, y: 18, width: 352, height: 512, rx: 12, class: 'pc' }, g);
+    T(g, 36, 46, '病例 ' + (idx + 1), { 'font-size': 18, class: 't-b', fill: 'var(--acc)' });
+    var y = Sh.block(g, 36, 76, c.v, { size: 14, width: 322, lh: 21 });
+    var b = Body.create(g, { x: 196 - 120 * .5, y: Math.max(y + 4, 272), s: .5 });
+    c.body(b);
+    axisDraw(g);
+    var marks = [];
+    c.les.forEach(function (l) {
+      var pos = MKP[l[0]], pts = l[1] === 'B' ? (pos.B ? [pos.B] : [pos.R, pos.L]) : [pos[l[1]]];
+      pts.forEach(function (p) { var G = S('g', { opacity: 0 }, g); S('circle', { cx: p[0], cy: p[1], r: l[0] === 'thoracic' && l[1] === 'B' ? 14 : 10, class: 'lmk' }, G); var ring = S('circle', { cx: p[0], cy: p[1], r: 10, class: 'ring' }, G); marks.push({ G: G, ring: ring }); });
+    });
+    T(g, 684, 46, '病变最可能在哪里？', { 'font-size': 16, class: 't-b' });
+    var boxes = c.opts.map(function (o, i) {
+      var G = S('g', { style: 'cursor:pointer' }, g), yy = 62 + i * 50;
+      var r = S('rect', { x: 676, y: yy, width: 264, height: 42, rx: 9, class: 'opt' }, G);
+      T(G, 690, yy + 26, String.fromCharCode(65 + i) + '.', { 'font-size': 14, class: 't-b' });
+      var lines = Sh.wrap(o, 15.5, 15.5);
+      lines.slice(0, 2).forEach(function (ln, k) { T(G, 712, yy + (lines.length > 1 ? 18 + k * 17 : 26), ln, { 'font-size': 13.5 }); });
+      G.addEventListener('click', function () { reveal(i); });
+      return r;
+    });
+    var ans = S('g', { opacity: 0 }, g);
+    S('rect', { x: 676, y: 320, width: 264, height: 210, rx: 10, class: 'ansbox' }, ans);
+    T(ans, 690, 344, '答案：' + String.fromCharCode(65 + c.a), { 'font-size': 16, class: 't-b', fill: 'var(--ok)' });
+    var yb = Sh.block(ans, 690, 368, c.why, { size: 13, width: 238, lh: 18 });
+    var go = S('a', { href: c.link[0], target: '_blank', class: 'golink' }, ans);
+    T(go, 690, Math.min(yb + 10, 518), '看图解：' + c.link[1] + ' →', { 'font-size': 13.5, class: 't-b', fill: 'var(--acc)' });
+    var hint = T(g, 808, 352, '点选一个选项查看答案', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
+    var done = false;
+    function reveal(k) {
+      if (done) return; done = true;
+      boxes.forEach(function (r, i) { r.setAttribute('class', 'opt' + (i === c.a ? ' ok' : i === k ? ' no' : '')); });
+      Sh.fade(ans, 1, 400); hint.setAttribute('opacity', 0);
+      marks.forEach(function (m) { Sh.fade(m.G, 1, 400); });
+      seq.rt = seq.t || 0;
+      var d = document.querySelector('.pane details'); if (d) d.open = true;
+      if (Sh.ui && Sh.ui.cap) Sh.ui.cap.innerHTML = '<b>病例 ' + (idx + 1) + '：' + c.n + '</b><span>答案：' + c.o[0] + '</span>';
+    }
+    var auto = (Sh.tour || Sh.mode === 'shot') ? 4200 : Infinity;
+    seq.tick = function (t) {
+      seq.t = t;
+      if (!done && t > auto) reveal(c.a);
+      if (done) marks.forEach(function (m) { var w = ((t - seq.rt) % 1400) / 1400; m.ring.setAttribute('r', (10 + w * 16).toFixed(1)); m.ring.setAttribute('opacity', (1 - w).toFixed(2)); });
+    };
+  }
+  function html(c) {
+    var i = C.indexOf(c), A = function (k) { return String.fromCharCode(65 + k); };
+    return '<h2>病例 ' + (i + 1) + '：' + c.n + '</h2><p>' + c.v + '</p><p><b>病变最可能位于：</b></p><ul style="list-style:none;padding-left:0">' + c.opts.map(function (o, k) { return '<li>' + A(k) + '. ' + o + '</li>'; }).join('') + '</ul>' +
+      '<details><summary>答案</summary><p><b>' + A(c.a) + '. ' + c.o[0] + '</b></p><p>' + c.why + '</p><p>动画复习：<a href="' + c.link[0] + '">' + c.link[1] + '</a></p></details>';
+  }
+  var TABLE = '<h2>定位关键词速查</h2><div class="tw"><table><tr><th>看到</th><th>想到</th></tr>' +
+    '<tr><td>面、上肢重 + 失语</td><td>优势半球大脑中动脉皮层支</td></tr><tr><td>三偏、上下肢均等</td><td>内囊</td></tr><tr><td>下肢重 + 尿失禁</td><td>大脑前动脉</td></tr>' +
+    '<tr><td>同侧脑神经 + 对侧肢体</td><td>脑干（Ⅲ中脑、Ⅵ/Ⅶ脑桥、Ⅸ/Ⅹ/Ⅻ延髓）</td></tr><tr><td>同侧面 + 对侧身痛温觉</td><td>延髓背外侧</td></tr>' +
+    '<tr><td>感觉平面 + 截瘫 + 括约肌</td><td>脊髓横贯</td></tr><tr><td>同侧瘫、深感觉 + 对侧痛温</td><td>脊髓半切</td></tr><tr><td>深感觉 + 锥体束征 + B₁₂↓</td><td>亚急性联合变性</td></tr>' +
+    '<tr><td>萎缩束颤 + 病理征，无感觉障碍</td><td>ALS</td></tr><tr><td>手套-袜套</td><td>多发性神经病</td></tr><tr><td>波动性无力、眼睑下垂</td><td>神经肌肉接头</td></tr><tr><td>近端无力 + CK↑</td><td>肌肉</td></tr></table></div>';
+  Sh.mount({
+    title: '定位诊断病例训练',
+    sub: '17 道考试风格病例：先自己判断，点选答案后在神经轴上标出病灶，并跳到对应的动画图解复习',
+    items: ITEMS, defaultId: 'wallenberg', viewBox: '0 0 960 540',
+    init: function (svg) { L.root = S('g', null, svg); Sh.onTick(tick); },
+    render: render, quiz: QUIZ, table: TABLE, tableName: '定位关键词'
+  });
+})();
+
+</script>
+</body>
+</html>

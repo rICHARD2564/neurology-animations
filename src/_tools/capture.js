@@ -84,6 +84,45 @@ async function main() {
       const uniq = [...new Set(errors.map(e => e.split('\n')[0]))].slice(0, 5);
       console.log('allshots', j.prefix, items.length + ' images', uniq.length ? '\n  ' + uniq.join('\n  ') : '(no errors)');
       fs.writeFileSync(path.join(j.outDir, j.prefix + '-items.json'), JSON.stringify(items, null, 1));
+    } else if (j.type === 'dump') {
+      // 导出条目、要点（转 Markdown）、对照表与自测题，供生成笔记
+      const data = await evalJS(`(function () {
+        function inl(n) { var s = ''; n.childNodes.forEach(function (c) {
+          if (c.nodeType === 3) { s += c.textContent; return; } if (c.nodeType !== 1) return;
+          var t = c.tagName.toLowerCase(), x = inl(c), cl = c.classList;
+          if (t === 'span' && cl.contains('n')) return;
+          if (t === 'span' && cl.contains('tag')) { s += '【' + x.trim() + '】'; return; }
+          if (t === 'div' && cl.contains('s')) { s += '（' + x.trim() + '）'; return; }
+          if (t === 'div' || t === 'p' || t === 'li') { s += ' ' + x.trim() + ' '; return; }
+          if (t === 'a' && c.getAttribute('href')) { var h = c.getAttribute('href'), me = location.pathname.split('/').pop(); if (!/^https?:/.test(h)) h = 'https://richard2564.github.io/neurology-animations/' + (h.charAt(0) === '#' ? me + h : h.replace(/^\\.\\//, '')); s += '[' + x.trim() + '](' + h + ')'; return; }
+          if (t === 'button') return;
+          if (t === 'b' || t === 'strong') s += x.trim() ? '**' + x.trim() + '**' : ''; else if (t === 'i' || t === 'em') s += '*' + x + '*'; else if (t === 'br') s += ' '; else if (t === 'code') s += '\\x60' + x + '\\x60'; else s += x; });
+          return s.replace(/\\s+/g, ' '); }
+        function table(tb) { var rows = [].slice.call(tb.querySelectorAll('tr')), out = '', w = 0;
+          var cells = rows.map(function (r) { var a = []; [].slice.call(r.children).forEach(function (c) { var v = inl(c).trim().replace(/\\|/g, '／'); a.push(v || ' '); for (var k = 1; k < (c.colSpan || 1); k++) a.push(' '); }); w = Math.max(w, a.length); return a; });
+          cells.forEach(function (a, i) { while (a.length < w) a.push(' '); out += '| ' + a.join(' | ') + ' |\\n'; if (i === 0) out += '|' + a.map(function () { return ' --- '; }).join('|') + '|\\n'; });
+          return out + '\\n'; }
+        function md(node, skipH) { var out = '';
+          node.childNodes.forEach(function (c) {
+            if (c.nodeType === 3) { if (c.textContent.trim()) out += c.textContent.trim() + '\\n\\n'; return; } if (c.nodeType !== 1) return;
+            var t = c.tagName.toLowerCase();
+            if (t === 'h2' || t === 'h3') { var h = inl(c).trim(); if (h !== skipH) out += '**' + h + '**\\n\\n'; }
+            else if (t === 'p') out += (c.classList.contains('en') ? '*' + inl(c).trim() + '*' : inl(c).trim()) + '\\n\\n';
+            else if (t === 'ul' || t === 'ol') { [].slice.call(c.children).forEach(function (li, i) { out += (t === 'ol' ? (i + 1) + '. ' : '- ') + inl(li).trim() + '\\n'; }); out += '\\n'; }
+            else if (t === 'table') out += table(c);
+            else if (t === 'dl') { c.querySelectorAll('dt').forEach(function (dt) { var dd = dt.nextElementSibling; out += '- **' + dt.textContent.trim() + '**：' + (dd ? inl(dd).trim() : '') + '\\n'; }); out += '\\n'; }
+            else if (t === 'div' && c.classList.contains('box')) { var tt = c.querySelector('b.t'), title = tt ? tt.textContent.trim() : ''; var cl = c.cloneNode(true); var x = cl.querySelector('b.t'); if (x) x.remove(); out += '> [!' + (c.classList.contains('warn') ? 'warning' : 'tip') + '] ' + title + '\\n> ' + inl(cl).trim() + '\\n\\n'; }
+            else if (t === 'div') out += md(c, skipH);
+            else { var s = inl(c).trim(); if (s) out += s + '\\n\\n'; }
+          });
+          return out; }
+        var panes = document.querySelectorAll('.pane'), info = panes[0], tab = null;
+        panes.forEach(function (p) { if (p !== info && p.querySelector('table') && !tab) tab = p; });
+        var items = (window.__items || []).map(function (it) { Shell.go(it.id); return { id: it.id, name: it.name, group: it.group, cap: it.cap, md: md(info, it.name).trim() }; });
+        return JSON.stringify({ meta: window.__meta, items: items, table: tab ? md(tab, '').trim() : '' });
+      })()`);
+      fs.writeFileSync(j.out, data);
+      console.log('dump', j.out, (JSON.parse(data).items || []).length + ' items');
     } else if (j.type === 'hashcheck') {
       // 每个条目单独用 网址#代号 重新打开，确认直达时不报错
       const items = await evalJS('JSON.stringify(window.__items||[])').then(s => JSON.parse(s));

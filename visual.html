@@ -346,7 +346,8 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
   function mount(c) {
     cfg = c;
     c.items.forEach(function (it) { byId[it.id] = it; });
-    window.__items = c.items.map(function (it) { return { id: it.id, name: it.name, tourMs: it.tourMs || c.tourMs || 9000 }; });
+    window.__items = c.items.map(function (it) { return { id: it.id, name: it.name, group: it.group || '', cap: it.cap || '', tourMs: it.tourMs || c.tourMs || 9000 }; });
+    window.__meta = { title: c.title, sub: c.sub || '', tableName: c.tableName || '', quiz: c.quiz || [] };
     var app = document.getElementById('app');
     app.innerHTML = '';
     var hd = E('header', { class: 'top' }, app);

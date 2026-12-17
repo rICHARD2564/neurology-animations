@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脊髓横断面与节段定位</title>
+<meta name="description" content="脊髓定位诊断动画：三条传导束的交叉位置，横贯性损害、脊髓半切、脊髓前动脉综合征、后索、亚急性联合变性、空洞症、ALS 的横断面病灶与体征分布；颈膨大、腰膨大、圆锥、马尾的节段定位，皮节标志，髓内与髓外压迫鉴别。">
+<link rel="stylesheet" href="../_shared/base.css">
+<style>
+.st{fill:var(--c);fill-opacity:.2;stroke:var(--c);stroke-opacity:.5;stroke-width:1;transition:fill-opacity .35s,stroke-width .35s}
+.st.hl{fill-opacity:.85;stroke-opacity:1;stroke-width:2}
+.st.keep{fill:var(--ok);fill-opacity:.35;stroke:var(--ok);stroke-opacity:1;stroke-width:2;stroke-dasharray:4 3}
+.cgray{fill:var(--gm);opacity:.75;stroke:var(--edge);stroke-width:.8}
+.awc{fill:none;stroke:var(--stt);stroke-width:5;opacity:.35;stroke-linecap:round}
+.awc.hl{opacity:1;stroke-width:6}
+.canal{fill:var(--csf);stroke:var(--csf-edge)}
+.root{fill:none;stroke:var(--edge);stroke-width:6;stroke-linecap:round;opacity:.6}
+.drg{fill:var(--tis2);stroke:var(--edge)}
+.fiss{fill:var(--pan);stroke:var(--edge);stroke-width:1}
+.sec-mid{stroke:var(--edge);stroke-width:1;opacity:.5}
+.artz{fill:var(--lesion);fill-opacity:.13}
+.les.syr{fill:var(--csf);fill-opacity:.9}
+.tpath{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-dasharray:4 4;opacity:.45}
+.tpath.on{opacity:1;stroke-width:2.2}
+.tp-dc.on{stroke:var(--dcml)} .tp-stt.on{stroke:var(--stt)} .tp-cst.on{stroke:var(--mot)}
+.tdot{stroke:#fff;stroke-width:1.5}
+.tsyn{fill:none;stroke:#ffd54a;stroke-width:3}
+.tumor{fill:#9c6ad6;fill-opacity:.45;stroke:#9c6ad6;stroke-width:2}
+.lam{fill:var(--stt)}
+.segl{stroke:var(--edge);stroke-width:.7;opacity:.6}
+.brk{fill:none;stroke:var(--mut);stroke-width:1.2}
+.cauda{fill:none;stroke:var(--edge);stroke-width:1.3;opacity:.8}
+.seg-hl{fill:var(--lesion);fill-opacity:.25;stroke:var(--lesion);stroke-width:2}
+.derm{stroke:var(--ink);stroke-width:.9;stroke-dasharray:3 3;opacity:.55}
+.derm-t{fill:var(--mut);font-weight:600}
+</style>
+<script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="../_shared/shell.js"></script>
+<script src="../_shared/body.js"></script>
+<script src="../_shared/signs.js"></script>
+<script src="cord.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

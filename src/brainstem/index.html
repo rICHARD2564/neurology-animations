@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脑干交叉综合征图解</title>
+<meta name="description" content="神经病学定位诊断：脑干横断面上的病灶、受损结构与患者体征联动动画，含 Weber、Benedikt、Millard-Gubler、Foville、一个半、闭锁、延髓内侧、Wallenberg 综合征与自测题。">
+<link rel="stylesheet" href="../_shared/base.css">
+<style>
+.sec .st{fill:var(--c);fill-opacity:.2;stroke:var(--c);stroke-opacity:.5;stroke-width:1;transition:fill-opacity .35s,stroke-width .35s,stroke-opacity .35s}
+.sec .st-line{fill:none;stroke-width:3;stroke-opacity:.42;stroke-linecap:round}
+.sec .st.hl{fill-opacity:.88;stroke-opacity:1;stroke-width:2;filter:url(#glow)}
+.sec .st-line.hl{fill:none;stroke-width:4.6;stroke-opacity:1}
+.sec .st.dim{fill-opacity:.1;stroke-opacity:.25;filter:none}
+.sec .st-line.dim{stroke-opacity:.15}
+.sec .st-csf{fill:var(--csf);fill-opacity:1;stroke:var(--csf-edge)}
+.sec-line{fill:none;stroke:var(--edge);stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+.sec-fib{fill:none;stroke:var(--edge);stroke-width:.7;opacity:.22}
+.sec-mid{stroke:var(--edge);stroke-width:.8;stroke-dasharray:2 4;opacity:.45}
+.col-cb{fill:var(--tis2);stroke:var(--edge);stroke-width:1;opacity:.75}
+.col-gm{fill:var(--gm);opacity:.65}
+.col-pyr{fill:var(--mot);fill-opacity:.1;stroke:var(--mot);stroke-opacity:.3}
+.col-ol{fill:var(--tis2);stroke:var(--edge);stroke-width:.8}
+.col-n{fill:none;stroke:var(--cn);stroke-width:2.4;stroke-linecap:round;opacity:.55}
+.col-n5{stroke-width:4}
+.col-n.hot{opacity:1;stroke-width:3.4}
+.col-n.cut{stroke:var(--bg2);stroke-dasharray:3 3;opacity:.8}
+.col-nt{fill:var(--cn);font-weight:600}
+.col-nt.hot{font-size:15.5px}
+.col-nuc{fill:var(--cn);stroke:var(--pan);stroke-width:1.2}
+.col-cst{fill:none;stroke:var(--mot);stroke-width:4;opacity:.5;stroke-linecap:round}
+.col-cst-dead{fill:none;stroke:var(--bg2);stroke-width:5.5;stroke-linecap:round}
+.col-dot{fill:var(--mot)}
+.col-lvt.hot{fill:var(--cn);font-weight:700;font-size:16px}
+.sec-lab.faint text{fill:var(--mut);font-size:13px}
+.sec-lab.faint line{opacity:.5}
+.sl{cursor:default}
+.sl.hot circle{stroke:var(--ink);stroke-width:2}
+.nuc-box{fill:var(--pan2);stroke:var(--line)}
+</style>
+<script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="../_shared/shell.js"></script>
+<script src="../_shared/body.js"></script>
+<script src="sections.js"></script>
+<script src="column.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

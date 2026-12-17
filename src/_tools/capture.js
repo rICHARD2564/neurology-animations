@@ -51,7 +51,7 @@ async function main() {
     errors.length = 0;
     await load(j.url, w, h);
     if (j.type === 'shot' || j.type === 'check') {
-      if (j.advance) { await evalJS('window.__manualClock&&__manualClock()'); const steps = Math.ceil(j.advance / 100); for (let i = 0; i < steps; i++) await evalJS('__advance(100)'); }
+      if (j.advance) { await evalJS('window.__manualClock&&__manualClock()'); const st = j.step || 250, steps = Math.ceil(j.advance / st); for (let i = 0; i < steps; i++) await evalJS('__advance(' + st + ')'); }
       if (j.eval) await evalJS(j.eval);
       await sleep(j.wait || 200);
       let params = { format: 'png' };
@@ -64,7 +64,8 @@ async function main() {
       const shot = await send('Page.captureScreenshot', params);
       fs.mkdirSync(path.dirname(j.out), { recursive: true });
       fs.writeFileSync(j.out, Buffer.from(shot.data, 'base64'));
-      console.log('shot', j.out, errors.length ? '\n  ' + errors.join('\n  ') : '(no errors)');
+      const uniq = [...new Set(errors.map(e => e.split('\n')[0]))].slice(0, 5);
+      console.log('shot', j.out, uniq.length ? '\n  ' + uniq.join('\n  ') : '(no errors)');
     } else if (j.type === 'video') {
       const fps = j.fps || 30, n = Math.round((j.dur || 30000) / 1000 * fps);
       await evalJS('__manualClock()');

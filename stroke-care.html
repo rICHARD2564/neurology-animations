@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>急性卒中处理流程</title>
+<meta name="description" content="急性缺血性卒中时间窗动画、rt-PA 静脉溶栓 6 条适应证与剂量、20 分案例答题模板、TIA 与 ABCD2 评分、高血压脑出血治疗 6 步与手术阈值、蛛网膜下腔出血诊断三步与并发症时间线。">
+<style>
+/* 神经病学图解 · 共用样式（所有页面打包时内联） */
+:root{
+  color-scheme:light dark;
+  --bg:#f6f4ef;--pan:#ffffff;--pan2:#f1eee7;--line:#ddd6ca;--ink:#1c2326;--mut:#5c686d;
+  --acc:#c8372d;--acc-ink:#fff;--acc2:#fbe7e3;
+  --skin:#f3dcc8;--skin2:#e8c4a6;--skin-edge:#b98d6d;
+  --tis:#f1e6da;--tis2:#e4d3c1;--gm:#cdb7a0;--wm:#faf4ec;--edge:#8c735c;--csf:#cfe5f1;--csf-edge:#7fb0c9;
+  --mot:#d8432e;--stt:#2b6fc4;--dcml:#178f62;--cn:#7a4cc8;--sym:#bf7f0a;--cb:#b13f86;--vis:#0b8794;--bg2:#6d7b80;
+  --lesion:#e0352b;--ok:#23874f;--okbg:#e3f3e9;--nobg:#fbe5e2;--warn:#a65f00;--warnbg:#fff3dc;--tipbg:#eef4fb;--tipline:#9cbbe0;
+  --font:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB","Source Han Sans SC",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1416;--pan:#151c1f;--pan2:#1d262a;--line:#2c3a3f;--ink:#e6ecee;--mut:#9aa9ae;
+    --acc:#ff6a5c;--acc-ink:#1b0d0b;--acc2:#3a1d1a;
+    --skin:#7a5e4b;--skin2:#8b6c57;--skin-edge:#b3937c;
+    --tis:#2c2723;--tis2:#3a332d;--gm:#6a5b4e;--wm:#4d463f;--edge:#a48c76;--csf:#1b3442;--csf-edge:#4f88a6;
+    --mot:#ff6b52;--stt:#5ea3ff;--dcml:#3ccb91;--cn:#ab8cff;--sym:#f2b33d;--cb:#e37dbd;--vis:#3ccbd6;--bg2:#8fa0a6;
+    --lesion:#ff5045;--ok:#4cc985;--okbg:#173527;--nobg:#3d1f1c;--warn:#f0b35a;--warnbg:#33270f;--tipbg:#16242f;--tipline:#335e86;
+  }
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 var(--font);-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+#app{max-width:1320px;margin:0 auto;padding:12px 16px 28px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px;padding:4px 2px 12px}
+header.top h1{font-size:24px;line-height:1.2;margin:0;font-weight:700;letter-spacing:.01em}
+header.top h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:5px;letter-spacing:0}
+header.top .home{margin-left:auto;font-size:13px;color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--pan)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:14px;align-items:start}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}
+.chips .g{font-size:12px;color:var(--mut);margin:0 0 0 8px}
+.chips .g:first-child{margin-left:0}
+.chip{border:1px solid var(--line);background:var(--pan2);border-radius:999px;padding:2px 11px;font-size:13px;min-height:30px;line-height:1.3}
+.chip:hover{border-color:var(--mut)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+.stage{position:relative;background:var(--pan)}
+.stage svg.main{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.cap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);background:var(--pan2);font-size:14px;min-height:40px}
+.cap b{font-size:15px}
+.cap span{color:var(--mut)}
+.ctrl{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);align-items:center}
+.ctrl button,.btn{border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:3px 11px;min-height:32px;font-size:13px}
+.ctrl button:hover,.btn:hover{border-color:var(--mut)}
+.ctrl button.on{background:var(--ink);color:var(--pan);border-color:var(--ink)}
+.ctrl .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.ctrl .lbl{font-size:12px;color:var(--mut)}
+.ctrl input[type=range]{accent-color:var(--acc);width:160px}
+#full{display:none}
+.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:4px 8px 0;background:var(--pan)}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:8px 12px;color:var(--mut);font-size:14px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.pane{display:none;padding:14px 16px 18px;overflow:auto;min-height:0}
+.pane.on{display:block}
+.pane h2{font-size:20px;line-height:1.3;margin:0 0 2px}
+.pane .en{color:var(--mut);font-size:13px;margin:0 0 10px}
+.pane h3{font-size:14px;margin:16px 0 6px;color:var(--acc)}
+.pane p{margin:6px 0}
+.pane ul,.pane ol{margin:4px 0;padding-left:1.3em}
+.pane li{margin:3px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:14px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0}
+.box{margin:12px 0;padding:9px 12px;border-radius:10px;font-size:14px}
+.box b.t{display:block;font-size:12px;margin-bottom:2px;letter-spacing:.02em}
+.box.tip{background:var(--tipbg);border:1px solid var(--tipline)}
+.box.tip b.t{color:var(--stt)}
+.box.warn{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent)}
+.box.warn b.t{color:var(--warn)}
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:0 7px;border-radius:6px;background:var(--pan2);border:1px solid var(--line);color:var(--mut);margin-right:4px;white-space:nowrap}
+.tag.ipsi{background:color-mix(in srgb,var(--cn) 14%,var(--pan));border-color:color-mix(in srgb,var(--cn) 45%,transparent);color:var(--cn)}
+.tag.contra{background:color-mix(in srgb,var(--mot) 12%,var(--pan));border-color:color-mix(in srgb,var(--mot) 45%,transparent);color:var(--mot)}
+.tag.exam{background:var(--acc2);border-color:color-mix(in srgb,var(--acc) 40%,transparent);color:var(--acc)}
+.tw{overflow-x:auto;margin:8px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;font-size:13px;line-height:1.5;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--pan2);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.hl{background:var(--acc2)}
+.signs{list-style:none;padding:0!important;margin:6px 0}
+.signs li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:6px 4px;border-bottom:1px dashed var(--line);cursor:default}
+.signs li:last-child{border-bottom:0}
+.signs .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--c,var(--acc))}
+.signs .s{font-size:12px;color:var(--mut)}
+.signs li.hot{background:var(--pan2);border-radius:8px}
+/* 自测 */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin-bottom:8px}
+.qt{font-size:16px;line-height:1.7;margin:0 0 12px}
+.opts{display:grid;gap:7px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--pan2);border-radius:10px;padding:8px 12px;min-height:42px;line-height:1.5}
+.opts button:hover{border-color:var(--mut)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok)}
+.opts button.no{background:var(--nobg);border-color:var(--acc)}
+.opts button:disabled{cursor:default}
+.why{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--pan2);font-size:14px}
+.why .go{margin-top:6px}
+.qnav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+footer.note{color:var(--mut);font-size:12px;margin:14px 2px 0;line-height:1.6}
+/* SVG 通用 */
+svg text{font-family:var(--font)}
+svg text:not([fill]){fill:var(--ink)}
+svg .t-mut{fill:var(--mut)}
+svg .t-acc{fill:var(--acc)}
+svg .t-w{fill:#fff}
+svg .t-b{font-weight:700}
+svg .halo{paint-order:stroke;stroke:var(--pan);stroke-width:3.5px;stroke-linejoin:round}
+svg .lead{stroke:var(--mut);stroke-width:1;fill:none}
+svg .tis{fill:var(--tis);stroke:var(--edge);stroke-width:1.4}
+svg .gm{fill:var(--gm)}
+svg .wm{fill:var(--wm)}
+svg .csf{fill:var(--csf);stroke:var(--csf-edge);stroke-width:1}
+svg .les{fill:var(--lesion);fill-opacity:.22;stroke:var(--lesion);stroke-width:2;stroke-dasharray:5 3}
+svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
+/* 示意人形 */
+.bodyfig .b-limb{fill:none;stroke:var(--skin);stroke-linecap:round}
+.bodyfig .b-limbedge{fill:none;stroke:var(--skin-edge);stroke-linecap:round}
+.bodyfig .b-hair{fill:#5b4638}
+.bodyfig .b-line{fill:none;stroke:var(--skin-edge);stroke-width:1.3;stroke-linecap:round}
+.bodyfig .b-brow{fill:none;stroke:#5b4638;stroke-width:2.4;stroke-linecap:round}
+.bodyfig .b-sclera{fill:#fff;stroke:var(--skin-edge);stroke-width:.9}
+.bodyfig .b-iris{fill:#6a4a2c}
+.bodyfig .b-pupil{fill:#111}
+.bodyfig .b-lid{fill:var(--skin2)}
+.bodyfig .b-lash{fill:none;stroke:#3b2c22;stroke-width:1.4}
+.bodyfig .b-mouth{fill:#b5544a;stroke:#7d332b;stroke-width:1}
+.bodyfig .b-tongue{fill:#e58a8a;stroke:#a24c4c;stroke-width:1}
+.bodyfig .b-ptl{fill:var(--stt)}
+.bodyfig .b-dpd{fill:var(--dcml)}
+.bodyfig .b-motor rect,.bodyfig .b-motor circle,.bodyfig .b-motor ellipse{fill:var(--mot);fill-opacity:.5}
+.bodyfig .b-motor path{stroke:var(--mot);stroke-opacity:.5}
+.bodyfig .b-cnf rect{fill:var(--cn);fill-opacity:.3}
+.bodyfig .b-lmn rect,.bodyfig .b-lmn circle,.bodyfig .b-lmn ellipse{fill:#e8962e;fill-opacity:.6}
+.bodyfig .b-lmn path{stroke:#e8962e;stroke-opacity:.6}
+.bodyfig .b-blind{fill:#000;fill-opacity:.72}
+.bodyfig .b-blindx{stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+.bodyfig .b-target{fill:none;stroke:var(--cb);stroke-width:1.6}
+.bodyfig .b-zig{fill:none;stroke:var(--cb);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bodyfig .b-markline{stroke:var(--mut);stroke-width:.8}
+@media (prefers-color-scheme:dark){.bodyfig .b-sclera{fill:#e9e4de}.bodyfig .b-hair,.bodyfig .b-brow{fill:#2a1f19;stroke:#2a1f19}.bodyfig .b-brow{fill:none}}
+/* 视野小图、清单 */
+.vf .vf-bg,.vf .vf-mac{fill:#eef3f5}
+.vf .vf-def{fill:#161616}
+.vf .vf-ax{stroke:#9aa7ad;stroke-width:.6}
+.vf .vf-rim{fill:none;stroke:var(--mut);stroke-width:1}
+@media (prefers-color-scheme:dark){.vf .vf-bg,.vf .vf-mac{fill:#cdd6da}.vf .vf-def{fill:#0b0b0b}}
+.sl{cursor:default}
+.sl.hot circle{stroke:var(--ink);stroke-width:2}
+.bubble rect{fill:var(--pan);stroke:var(--mut);stroke-width:1.2}
+.bubble path{fill:var(--pan);stroke:var(--mut);stroke-width:1.2}
+/* 嵌入 / 截图 / 巡演模式：只留主画面 */
+.embed body{background:var(--pan)}
+.embed #app{max-width:none;padding:0}
+.embed header.top,.embed .panel,.embed .chips,.embed footer.note{display:none}
+.embed .layout{display:block}
+.embed .card{border:0;border-radius:0}
+.embed #full{display:block;position:absolute;top:8px;right:10px;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--pan) 88%,transparent);border:1px solid var(--line);color:var(--ink);font-size:13px;text-decoration:none;z-index:3}
+.embed .stagecard{height:100vh;display:flex;flex-direction:column}
+.embed .stage{flex:1;min-height:0}
+.embed .stage svg.main{height:100%}
+.shot #full,.shot .ctrl{display:none}
+.shot .cap{font-size:18px;padding:10px 20px;min-height:52px}
+.shot .cap b{font-size:20px}
+.shottitle{display:none}
+.shot .shottitle{display:block;position:absolute;top:8px;right:16px;font-size:14px;color:var(--mut);z-index:3}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .panel{position:static;max-height:none}
+  .pane{overflow:visible}
+}
+@media (max-width:560px){
+  #app{padding:8px 8px 20px}
+  header.top h1{font-size:20px}
+  .chip{font-size:12px;padding:2px 9px;min-height:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+.pc{fill:var(--pan2);stroke:var(--line)}
+.pc.warnc{fill:var(--warnbg);stroke:color-mix(in srgb,var(--warn) 45%,transparent)}
+.axis{stroke:var(--mut);stroke-width:2}
+.bar{opacity:.92}
+.bar.ext{opacity:.45}
+.now{stroke:var(--acc);stroke-width:2.4;stroke-dasharray:6 4}
+.chk{fill:var(--ok)}
+.tube{fill:var(--pan);stroke:var(--line)}
+.midl{stroke:var(--acc);stroke-width:2;stroke-dasharray:5 4}
+</style>
+<script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* 神经病学图解 · 共用外壳：布局、#代号路由、嵌入/截图/巡演模式、统一时钟、淡入淡出、自测题 */
+(function () {
+  'use strict';
+  var H = document.documentElement;
+  var Q = new URLSearchParams(location.search);
+  var MODE = Q.has('shot') ? 'shot' : (Q.has('embed') ? 'embed' : 'full');
+  if (MODE !== 'full') H.classList.add('embed');
+  if (MODE === 'shot') H.classList.add('shot');
+  var TOUR = Q.has('tour');
+  var NS = 'http://www.w3.org/2000/svg';
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 小工具 ---------- */
+  function S(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function E(tag, attrs, parent, html) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (html != null) e.innerHTML = html;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function T(parent, x, y, str, attrs) {
+    var a = { x: x, y: y };
+    for (var k in attrs || {}) a[k] = attrs[k];
+    var t = S('text', a, parent);
+    t.textContent = str;
+    return t;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Catmull-Rom 平滑曲线：pts=[[x,y],...]
+  function smooth(pts, closed, k) {
+    k = k == null ? 1 : k;
+    var n = pts.length, d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+    var last = closed ? n : n - 1;
+    for (var i = 0; i < last; i++) {
+      var p0 = pts[closed ? (i - 1 + n) % n : Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[closed ? (i + 2) % n : Math.min(i + 2, n - 1)];
+      var c1x = p1[0] + (p2[0] - p0[0]) / 6 * k, c1y = p1[1] + (p2[1] - p0[1]) / 6 * k;
+      var c2x = p2[0] - (p3[0] - p1[0]) / 6 * k, c2y = p2[1] - (p3[1] - p1[1]) / 6 * k;
+      d += 'C' + c1x.toFixed(1) + ',' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ',' + c2y.toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
+    }
+    return d + (closed ? 'Z' : '');
+  }
+  function mirror(pts, cx) { return pts.map(function (p) { return [2 * cx - p[0], p[1]]; }); }
+  // 按“全角字宽”折行；标点不放行首。first/rest 为每行可容纳的全角字数
+  function wrap(str, first, rest) {
+    var lines = [], cur = '', w = 0, cap = first;
+    rest = rest || first;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str[i], cw = /[\x00-\xff]/.test(ch) ? 0.56 : 1;
+      if (ch === '\n') { lines.push(cur); cur = ''; w = 0; cap = rest; continue; }
+      if (w + cw > cap && cur && !/[，。、；：）！？”,.;:)%]/.test(ch)) { lines.push(cur); cur = ''; w = 0; cap = rest; }
+      cur += ch; w += cw;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  // 多行文字块：返回下一行的 y
+  function block(parent, x, y, str, o) {
+    o = o || {};
+    var size = o.size || 14, lh = o.lh || Math.round(size * 1.42), width = o.width || 240;
+    var lines = wrap(str, o.first || width / size, width / size);
+    lines.forEach(function (ln, i) {
+      var a = { 'font-size': size };
+      for (var k in o.attrs || {}) a[k] = o.attrs[k];
+      T(parent, i === 0 && o.indent ? x + o.indent : x, y + i * lh, ln, a);
+    });
+    return y + lines.length * lh;
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(t) { t = clamp(t, 0, 1); return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  /* ---------- 统一时钟（截图录像时可手动步进） ---------- */
+  var clock = { t: 0, playing: !REDUCED, manual: false, speed: 1 };
+  var subs = [], tweens = new Map(), last = 0;
+  function fire(dt) {
+    tweens.forEach(function (tw, el) {
+      var d = tw.to - tw.cur, step = dt / tw.ms;
+      if (Math.abs(d) <= step) { tw.cur = tw.to; tweens.delete(el); } else tw.cur += (d > 0 ? 1 : -1) * step;
+      el.setAttribute(tw.attr, tw.cur.toFixed(3));
+    });
+    for (var i = 0; i < subs.length; i++) { try { subs[i](clock.t, dt); } catch (e) { console.error(e); } }
+  }
+  function loop(ts) {
+    if (!clock.manual) {
+      var dt = last ? Math.min(64, ts - last) : 0; last = ts;
+      if (clock.playing && dt > 0) { clock.t += dt * clock.speed; fire(dt * clock.speed); }
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  window.__manualClock = function () { clock.manual = true; clock.playing = true; return true; };
+  window.__advance = function (ms) { clock.t += ms; fire(ms); return clock.t; };
+  // 淡入淡出：暂停时立即生效
+  function fade(el, to, ms, attr) {
+    if (!el) return;
+    attr = attr || 'opacity';
+    if (!clock.playing || ms === 0) { tweens.delete(el); el.setAttribute(attr, to); return; }
+    var tw = tweens.get(el);
+    var cur = tw ? tw.cur : parseFloat(el.getAttribute(attr));
+    if (isNaN(cur)) cur = 1;
+    if (Math.abs(cur - to) < 1e-3) { tweens.delete(el); el.setAttribute(attr, to); return; }
+    tweens.set(el, { cur: cur, to: to, ms: ms || 300, attr: attr });
+  }
+  function settle() { tweens.forEach(function (tw, el) { el.setAttribute(tw.attr, tw.to); }); tweens.clear(); }
+
+  /* ---------- 页面挂载 ---------- */
+  var cfg, cur = null, byId = {}, chips = [], ui = {}, tourList = null, tourIdx = 0;
+  function mount(c) {
+    cfg = c;
+    c.items.forEach(function (it) { byId[it.id] = it; });
+    var app = document.getElementById('app');
+    app.innerHTML = '';
+    var hd = E('header', { class: 'top' }, app);
+    E('h1', null, hd, esc(c.title) + (c.sub ? '<small>' + esc(c.sub) + '</small>' : ''));
+    E('a', { class: 'home', href: './' }, hd, '全部图解');
+    var lay = E('div', { class: 'layout' }, app);
+    var card = E('section', { class: 'card stagecard' }, lay);
+    var nav = E('nav', { class: 'chips', 'aria-label': '内容列表' }, card);
+    var lastGroup = null;
+    c.items.forEach(function (it) {
+      if (it.group && it.group !== lastGroup) { E('span', { class: 'g' }, nav, esc(it.group)); lastGroup = it.group; }
+      var b = E('button', { class: 'chip', 'data-id': it.id, type: 'button' }, nav, esc(it.short || it.name));
+      b.addEventListener('click', function () { go(it.id); });
+      chips.push(b);
+    });
+    var stage = E('div', { class: 'stage', id: 'stage' }, card);
+    ui.shottitle = E('div', { class: 'shottitle' }, stage, esc(c.title));
+    ui.full = E('a', { id: 'full', href: '#', target: '_blank', rel: 'noopener' }, stage, '完整版 ↗');
+    ui.svg = S('svg', { class: 'main', viewBox: c.viewBox || '0 0 960 540', role: 'img', 'aria-label': c.title, preserveAspectRatio: 'xMidYMid meet' }, stage);
+    ui.cap = E('div', { class: 'cap', 'aria-live': 'polite' }, card);
+    ui.ctrl = E('div', { class: 'ctrl' }, card);
+    ui.play = E('button', { type: 'button', title: '暂停/播放动画' }, ui.ctrl, '');
+    ui.play.addEventListener('click', function () { setPlaying(!clock.playing); });
+    ui.replay = E('button', { type: 'button', title: '从头播放' }, ui.ctrl, '↺ 重播');
+    ui.replay.addEventListener('click', function () { replay(); });
+    ui.extra = E('span', { style: 'display:contents' }, ui.ctrl);
+    syncPlay();
+
+    var panel = E('aside', { class: 'card panel' }, lay);
+    var tabs = E('div', { class: 'tabs', role: 'tablist' }, panel);
+    ui.panes = {};
+    var tabDefs = [['info', '要点']];
+    if (c.table) tabDefs.push(['table', c.tableName || '对照表']);
+    if (c.quiz && c.quiz.length) tabDefs.push(['quiz', '自测（' + c.quiz.length + '题）']);
+    ui.tabBtns = {};
+    tabDefs.forEach(function (td) {
+      var b = E('button', { type: 'button', role: 'tab' }, tabs, td[1]);
+      b.addEventListener('click', function () { showTab(td[0]); });
+      ui.tabBtns[td[0]] = b;
+      ui.panes[td[0]] = E('div', { class: 'pane', role: 'tabpanel' }, panel);
+    });
+    if (c.table) ui.panes.table.innerHTML = typeof c.table === 'function' ? c.table() : c.table;
+    if (c.quiz && c.quiz.length) quiz(ui.panes.quiz, c.quiz);
+    showTab('info');
+    E('footer', { class: 'note' }, app, c.note || '示意图为教学简化，结构位置和比例为近似；临床要点依据人卫《神经病学》第 9 版常见考点整理，请以所用教材为准。');
+
+    if (c.init) c.init(ui.svg, api);
+    var ids = c.items.map(function (i) { return i.id; });
+    if (TOUR) {
+      var tl = Q.get('tour');
+      tourList = tl && tl !== '1' ? tl.split(',').filter(function (x) { return byId[x]; }) : (c.tour || ids);
+      tourIdx = 0;
+      select(tourList[0]);
+    } else select(idFromHash() || c.defaultId || ids[0]);
+    window.addEventListener('hashchange', function () { var id = idFromHash(); if (id && id !== cur) select(id); });
+    subs.push(function (t) {
+      if (!tourList) return;
+      var it = byId[cur], dur = (it && it.tourMs) || cfg.tourMs || 9000;
+      if (t > dur) { tourIdx = (tourIdx + 1) % tourList.length; select(tourList[tourIdx]); }
+    });
+  }
+  function idFromHash() { var h = decodeURIComponent(location.hash.slice(1)); return byId[h] ? h : null; }
+  function go(id) {
+    if (id === cur) { replay(); return; }
+    history.replaceState(null, '', location.pathname + location.search + '#' + id);
+    select(id);
+  }
+  function select(id) {
+    if (!byId[id]) id = cfg.defaultId || cfg.items[0].id;
+    cur = id;
+    settle();
+    clock.t = 0;
+    chips.forEach(function (b) { var on = b.getAttribute('data-id') === id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    var it = byId[id];
+    var r = cfg.render(id, api) || {};
+    ui.panes.info.innerHTML = r.html || '';
+    ui.cap.innerHTML = '<b>' + esc(it.name) + '</b>' + (r.cap || it.cap ? '<span>' + esc(r.cap || it.cap) + '</span>' : '');
+    ui.full.href = location.pathname + '#' + id;
+    if (cfg.afterRender) cfg.afterRender(id, ui.panes.info);
+    document.title = it.name + ' · ' + cfg.title;
+  }
+  function replay() { settle(); clock.t = 0; if (cfg.onReplay) cfg.onReplay(cur); else select(cur); if (!clock.playing) setPlaying(true); }
+  function setPlaying(p) { clock.playing = p; if (!p) settle(); syncPlay(); }
+  function syncPlay() { if (ui.play) ui.play.textContent = clock.playing ? '❚❚ 暂停' : '▶ 播放'; }
+  function showTab(k) {
+    for (var key in ui.panes) {
+      ui.panes[key].classList.toggle('on', key === k);
+      ui.tabBtns[key].classList.toggle('on', key === k);
+      ui.tabBtns[key].setAttribute('aria-selected', key === k);
+    }
+  }
+
+  /* ---------- 自测题 ---------- */
+  function quiz(box, qs) {
+    var order = qs.map(function (_, i) { return i; });
+    for (var i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+    var k = 0, right = 0, done = 0;
+    function draw() {
+      var q = qs[order[k]];
+      box.innerHTML = '';
+      E('div', { class: 'qhead' }, box, '<span>第 ' + (k + 1) + ' / ' + qs.length + ' 题' + (q.src ? ' · ' + esc(q.src) : '') + '</span><span>答对 ' + right + ' / ' + done + '</span>');
+      E('p', { class: 'qt' }, box, esc(q.q));
+      var opts = E('div', { class: 'opts' }, box);
+      var answered = false;
+      q.o.forEach(function (o, oi) {
+        var b = E('button', { type: 'button' }, opts, String.fromCharCode(65 + oi) + '. ' + esc(o));
+        b.addEventListener('click', function () {
+          if (answered) return;
+          answered = true; done++;
+          if (oi === q.a) right++;
+          [].forEach.call(opts.children, function (bb, bi) { bb.disabled = true; if (bi === q.a) bb.classList.add('ok'); else if (bi === oi) bb.classList.add('no'); });
+          var w = E('div', { class: 'why' }, box, '<b>' + (oi === q.a ? '✓ 答对了' : '✗ 正确答案：' + String.fromCharCode(65 + q.a)) + '</b><br>' + esc(q.why || ''));
+          if (q.id && byId[q.id]) {
+            var g = E('button', { type: 'button', class: 'btn go' }, w, '看图解：' + esc(byId[q.id].name) + ' →');
+            g.addEventListener('click', function () { go(q.id); showTab('info'); });
+          }
+          box.querySelector('.qhead span:last-child').textContent = '答对 ' + right + ' / ' + done;
+          nav.style.display = '';
+        });
+      });
+      var nav = E('div', { class: 'qnav' }, box);
+      nav.style.display = 'none';
+      var nx = E('button', { type: 'button', class: 'btn' }, nav, k + 1 < qs.length ? '下一题 →' : '再做一遍');
+      nx.addEventListener('click', function () { if (k + 1 < qs.length) k++; else { k = 0; right = 0; done = 0; } draw(); });
+    }
+    draw();
+  }
+
+  var api = {
+    S: S, E: E, T: T, esc: esc, smooth: smooth, mirror: mirror, clamp: clamp, ease: ease, lerp: lerp, wrap: wrap, block: block,
+    fade: fade, settle: settle, clock: clock, mode: MODE, tour: TOUR, reduced: REDUCED, ui: ui,
+    onTick: function (f) { subs.push(f); },
+    go: go, select: select, current: function () { return cur; }, item: function (id) { return byId[id]; },
+    setPlaying: setPlaying, showTab: showTab,
+    addControl: function (html, attrs) { var b = E('button', Object.assign({ type: 'button' }, attrs || {}), ui.extra, html); return b; },
+    addCtrlLabel: function (text) { return E('span', { class: 'lbl' }, ui.extra, esc(text)); },
+    addSep: function () { return E('span', { class: 'sep' }, ui.extra); },
+    clearControls: function () { ui.extra.innerHTML = ''; }
+  };
+  api.mount = mount;
+  window.Shell = api;
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var Sh = window.Shell, S = Sh.S, T = Sh.T, esc = Sh.esc;
+  var ITEMS = [
+    { id: 'timeline', name: '急性缺血性卒中：时间窗', short: '时间窗', group: '脑梗死', cap: 'rt-PA ≤4.5 h · 尿激酶 ≤6 h · 取栓 ≤6 h（影像筛选可到 24 h）', tourMs: 18000 },
+    { id: 'tpa', name: 'rt-PA 静脉溶栓适应证与用法', short: '溶栓 6 条', group: '脑梗死', cap: '考场默写 6 条；0.9 mg/kg，10% 静推、90% 1 h 静滴', tourMs: 16000 },
+    { id: 'case', name: '20 分案例答题模板（25.12 原题）', short: '案例模板', group: '脑梗死', cap: '定位 → 定性 → 检查 → 治疗，先画中线写“左侧”', tourMs: 20000 },
+    { id: 'tia', name: 'TIA：定义、两系统与 ABCD2', short: 'TIA', group: '脑梗死', cap: '≤24 h 完全恢复且无责任梗死灶；ABCD2 ≥4 分短期双抗', tourMs: 15000 },
+    { id: 'ich', name: '高血压脑出血：治疗 6 步与手术阈值', short: '脑出血治疗', group: '脑出血', cap: '甘露醇降颅压 · 收缩压 >180 降到 ~140 · 30/15/10 mL', tourMs: 16000 },
+    { id: 'sah', name: '蛛网膜下腔出血：诊断三步与三大并发症', short: 'SAH 处理', group: 'SAH', cap: 'CT → 腰穿 → DSA；再出血、血管痉挛（尼莫地平）、脑积水', tourMs: 18000 }
+  ];
+  var QUIZ = [
+    { q: 'rt-PA 静脉溶栓的时间窗是发病后', o: ['3 h 内', '4.5 h 内', '6 h 内', '12 h 内', '24 h 内'], a: 1, why: 'rt-PA ≤4.5 h；尿激酶 ≤6 h；前循环大血管闭塞取栓 ≤6 h，影像筛选可扩展到 24 h。', id: 'timeline' },
+    { q: '关于 rt-PA 静脉溶栓，错误的是', o: ['剂量 0.9 mg/kg，最大 90 mg', '10% 在 1 min 内静推，其余 1 h 静滴', '溶栓前须急诊 CT 排除出血', '溶栓后立即加用阿司匹林以防再梗', '溶栓前要查血糖'], a: 3, why: '溶栓后 24 h 内不用抗血小板和抗凝药，24 h 复查 CT 无出血后再启用。', id: 'tpa' },
+    { q: '急性脑梗死未溶栓患者，血压 170/100 mmHg，正确处理是', o: ['立即静脉降压到 120/80', '一般不急于降压', '立即用甘露醇', '立即用止血药', '立即溶栓'], a: 1, why: '未溶栓者一般不急于降压，除非 ≥200/110 mmHg 或合并夹层、心衰等；准备溶栓者须 <180/100。', id: 'timeline' },
+    { q: '高血压脑出血急性期降颅压首选', o: ['20% 甘露醇', '大剂量糖皮质激素', '止血芳酸', '尼莫地平', '腰穿放液'], a: 0, why: '脱水降颅压首选 20% 甘露醇，可联用呋塞米、白蛋白、甘油果糖。脑出血禁止常规腰穿。', id: 'ich' },
+    { q: '脑出血急性期收缩压 200 mmHg，降压目标约为', o: ['90 mmHg', '110 mmHg', '140 mmHg', '180 mmHg 不降', '不需处理'], a: 2, why: '收缩压 >180 mmHg 时平稳、缓慢静脉降压，目标约 140 mmHg。', id: 'ich' },
+    { q: '蛛网膜下腔出血后预防脑血管痉挛首选', o: ['甘露醇', '尼莫地平', '氨甲环酸', '阿司匹林', '肝素'], a: 1, why: '钙通道阻滞剂尼莫地平（口服 60 mg q4h × 21 天或静脉泵入）；血管痉挛高发于第 3–14 天。', id: 'sah' },
+    { q: 'SAH 再出血的高发时间是', o: ['发病 24 h 内和 2 周内', '发病第 3–14 天', '发病 1 个月后', '发病 3 个月后', '只在 6 h 内'], a: 0, why: '再出血：24 h 内和 2 周内最高发，病死率高 → 尽早栓塞或夹闭动脉瘤。血管痉挛是第 3–14 天。', id: 'sah' },
+    { q: 'TIA 的定义中，错误的是', o: ['局部脑或视网膜缺血引起的短暂神经功能缺损', '症状多在 1 h 内恢复', '最长不超过 24 h', '影像学可见责任梗死灶', '是卒中的重要预警信号'], a: 3, why: '新定义强调 DWI 上无责任梗死灶；有梗死灶即诊断为脑梗死。', id: 'tia' },
+    { q: '患者 65 岁，发作时血压 150/95 mmHg，一侧肢体无力，持续 30 min，有糖尿病。ABCD2 评分', o: ['3 分', '4 分', '5 分', '6 分', '7 分'], a: 3, why: '年龄 ≥60（1）+ 血压 ≥140/90（1）+ 单侧无力（2）+ 10–59 min（1）+ 糖尿病（1）= 6 分，高危。', id: 'tia' },
+    { q: '25.12 仁济原题：左侧 MCA 上干梗死，发病 24 h。下列答案会丢分的是', o: ['定位写“左侧大脑中动脉皮层支（上干）”', '依据中写“优势半球语言区受损 → 失语”', '首要治疗写“立即 rt-PA 静脉溶栓”', '治疗写阿司匹林 + 他汀', '检查写 MRI-DWI、CTA'], a: 2, why: '发病 24 h 已超溶栓时间窗；应写抗血小板、他汀、控制危险因素、防治并发症、康复与二级预防。', id: 'case', src: '25.12 仁济 20 分' }
+  ];
+  var L = {}, seq = null;
+
+  function render(id) {
+    L.root.innerHTML = ''; seq = { id: id };
+    ({ timeline: rTimeline, tpa: rTpa, ich: rIch, sah: rSah, tia: rTia, 'case': rCase })[id]();
+    return { html: HTML[id], cap: Sh.item(id).cap };
+  }
+  function tick(t) { if (seq && seq.tick) seq.tick(t); }
+  function title(s, sub) { T(L.root, 30, 40, s, { 'font-size': 19, class: 't-b' }); if (sub) T(L.root, 30, 62, sub, { 'font-size': 13, class: 't-mut' }); }
+  function card(x, y, w, h, cls) { return S('rect', { x: x, y: y, width: w, height: h, rx: 12, class: 'pc ' + (cls || '') }, L.root); }
+  function reveal(list, t, t0, step) { var k = Math.floor((t - t0) / step); list.forEach(function (e, i) { if (i <= k && !e.__on) { e.__on = 1; Sh.fade(e, 1, 400); } }); return k; }
+
+  /* ---------- 时间窗 ---------- */
+  function hx(h) { return h <= 6 ? 70 + h / 6 * 520 : 590 + (h - 6) / 18 * 320; }
+  function rTimeline() {
+    title('发病时间轴：此刻还能做什么？', '时间从“最后看起来正常”的时刻算起');
+    var g = L.root;
+    S('line', { x1: 70, y1: 110, x2: 910, y2: 110, class: 'axis' }, g);
+    [0, 1, 2, 3, 4.5, 6, 12, 24].forEach(function (h) { S('line', { x1: hx(h), y1: 104, x2: hx(h), y2: 116, class: 'axis' }, g); T(g, hx(h), 96, h + ' h', { 'font-size': 12.5, 'text-anchor': 'middle', class: h === 4.5 || h === 6 || h === 24 ? 't-b' : 't-mut' }); });
+    var bars = [
+      { name: 'rt-PA（阿替普酶）静脉溶栓', a: 0, b: 4.5, c: '#e0533d' },
+      { name: '尿激酶静脉溶栓', a: 0, b: 6, c: '#ef8f2f' },
+      { name: '血管内取栓（前循环大血管闭塞）', a: 0, b: 6, c: '#3f86d8', ext: 24 },
+      { name: '未溶栓者尽早阿司匹林 150–300 mg/d', a: 0, b: 24, c: '#2f9e6a', open: true }
+    ];
+    seq.bars = bars.map(function (b, i) {
+      var y = 146 + i * 50, bg = S('g', null, g);
+      var r = S('rect', { x: hx(b.a), y: y, width: hx(b.b) - hx(b.a), height: 24, rx: 6, fill: b.c, class: 'bar' }, bg);
+      if (b.ext) S('rect', { x: hx(b.b), y: y, width: hx(b.ext) - hx(b.b), height: 24, rx: 6, fill: b.c, class: 'bar ext' }, bg);
+      T(bg, hx(b.a) + 8, y + 17, b.name, { 'font-size': 13.5, class: 't-w t-b' });
+      if (b.ext) T(bg, hx(b.b) + 8, y + 17, '多模态影像筛选', { 'font-size': 12, class: 't-w' });
+      return { g: bg, b: b };
+    });
+    seq.now = S('line', { x1: 70, y1: 86, x2: 70, y2: 350, class: 'now' }, g);
+    seq.nowT = T(g, 70, 370, '', { 'font-size': 15, 'text-anchor': 'middle', class: 't-b', fill: 'var(--acc)' });
+    card(30, 390, 900, 130);
+    T(g, 50, 418, '此刻可选：', { 'font-size': 15, class: 't-b' });
+    seq.opts = S('g', null, g);
+    T(g, 50, 500, '无论何时先做：急诊头颅 CT 平扫排除出血 + 指尖血糖（排除低血糖“假卒中”）+ 评估 NIHSS', { 'font-size': 13.5, class: 't-mut' });
+    seq.last = '';
+    seq.tick = function (t) {
+      var f = Math.min(1, (t % 18000) / 15000), h = f < .55 ? f / .55 * 6 : 6 + (f - .55) / .45 * 18;
+      var x = hx(h);
+      seq.now.setAttribute('x1', x); seq.now.setAttribute('x2', x);
+      seq.nowT.setAttribute('x', Math.max(110, Math.min(860, x))); seq.nowT.textContent = '发病 ' + (h < 10 ? h.toFixed(1) : h.toFixed(0)) + ' h';
+      var ok = [];
+      seq.bars.forEach(function (o) { var on = h <= (o.b.ext || o.b.b); o.g.setAttribute('opacity', on ? 1 : .25); if (on) ok.push(o.b.name + (o.b.ext && h > o.b.b ? '（需影像筛选）' : '')); });
+      var key = ok.join('|');
+      if (key !== seq.last) {
+        seq.last = key; seq.opts.innerHTML = '';
+        ok.forEach(function (s, i) { T(seq.opts, 70 + (i % 2) * 440, 446 + Math.floor(i / 2) * 24, '✓ ' + s, { 'font-size': 14 }); });
+      }
+    };
+  }
+
+  /* ---------- 溶栓 ---------- */
+  function rTpa() {
+    title('rt-PA 静脉溶栓', '考场按条默写适应证，再写剂量和用药后注意');
+    var g = L.root, items = [
+      '有缺血性卒中导致的神经功能缺损症状', '症状出现 < 4.5 h（尿激酶 < 6 h）', '年龄 ≥ 18 岁', '患者或家属签署知情同意书',
+      '头颅 CT 排除颅内出血，且无大面积早期梗死（> 1/3 MCA 区低密度）', '血压可控（< 180/100 mmHg），无活动性出血、近期大手术外伤、严重凝血障碍等禁忌'];
+    card(24, 80, 470, 440);
+    T(g, 44, 110, '适应证 6 条', { 'font-size': 16, class: 't-b' });
+    seq.rows = items.map(function (s, i) {
+      var rg = S('g', { opacity: 0 }, g), y = 150 + i * 60;
+      S('circle', { cx: 58, cy: y - 5, r: 13, class: 'chk' }, rg); T(rg, 58, y, '✓', { 'font-size': 15, 'text-anchor': 'middle', class: 't-w t-b' });
+      Sh.block(rg, 82, y, (i + 1) + '. ' + s, { size: 14, width: 395 });
+      return rg;
+    });
+    card(512, 80, 424, 250);
+    T(g, 532, 110, '剂量（以 60 kg 为例）', { 'font-size': 16, class: 't-b' });
+    T(g, 532, 138, '0.9 mg/kg，最大 90 mg → 54 mg', { 'font-size': 14 });
+    S('rect', { x: 532, y: 160, width: 384, height: 30, rx: 8, class: 'tube' }, g);
+    seq.bolus = S('rect', { x: 532, y: 160, width: 0, height: 30, rx: 8, fill: '#e0533d' }, g);
+    seq.drip = S('rect', { x: 570.4, y: 160, width: 0, height: 30, fill: '#ef8f2f' }, g);
+    T(g, 532, 212, '10%（5.4 mg）1 min 静推', { 'font-size': 13, fill: '#e0533d', class: 't-b' });
+    T(g, 916, 212, '90%（48.6 mg）1 h 静滴', { 'font-size': 13, fill: '#ef8f2f', 'text-anchor': 'end', class: 't-b' });
+    seq.clock = T(g, 532, 250, '', { 'font-size': 15, class: 't-b' });
+    T(g, 532, 284, '溶栓中及溶栓后 24 h 内严密监测血压、神经功能', { 'font-size': 13, class: 't-mut' });
+    T(g, 532, 306, '出现剧烈头痛、呕吐、病情加重 → 停药、急查 CT', { 'font-size': 13, class: 't-mut' });
+    card(512, 346, 424, 174, 'warnc');
+    T(g, 532, 376, '溶栓后', { 'font-size': 16, class: 't-b' });
+    Sh.block(g, 532, 404, '24 h 内不用抗血小板、抗凝药；24 h 复查 CT 无出血后启用阿司匹林。', { size: 14, width: 384 });
+    Sh.block(g, 532, 464, '未溶栓 / 超时间窗：一般不急于降压（除非 ≥200/110），尽早阿司匹林 + 他汀。', { size: 14, width: 384, attrs: { class: 't-mut' } });
+    seq.tick = function (t) {
+      reveal(seq.rows, t, 300, 1100);
+      var f = (t % 16000) / 16000, a = Math.min(1, f / .55);
+      var bolus = Math.min(1, a / .1), drip = Math.max(0, (a - .1) / .9);
+      seq.bolus.setAttribute('width', (38.4 * bolus).toFixed(1));
+      seq.drip.setAttribute('width', (345.6 * drip).toFixed(1));
+      seq.clock.textContent = a < .1 ? '静推中…' : a < 1 ? '静滴第 ' + Math.round(drip * 60) + ' 分钟' : '输注完毕 → 观察 24 h';
+    };
+  }
+
+  /* ---------- 脑出血 ---------- */
+  function rIch() {
+    title('高血压脑出血：急性期治疗 6 步', '“卧、脱、压、凝、并、术”');
+    var g = L.root, steps = [
+      ['卧', '一般处理：绝对卧床 2–4 周，避免激动和用力排便；保持气道、吸氧、监护'],
+      ['脱', '脱水降颅压（核心）：首选 20% 甘露醇，可联用呋塞米、白蛋白、甘油果糖'],
+      ['压', '调控血压：收缩压 >180 mmHg 平稳静脉降压，目标约 140 mmHg'],
+      ['凝', '止血：一般不常规用止血药；华法林相关 → 停药 + 维生素 K、PCC、新鲜冰冻血浆'],
+      ['并', '防治并发症：肺部感染、应激性溃疡（PPI）、中枢性高热、癫痫、深静脉血栓'],
+      ['术', '手术：壳核 >30 mL、丘脑 >15 mL、小脑 >10 mL 或 >3 cm、脑室铸型']
+    ];
+    seq.rows = steps.map(function (s, i) {
+      var y = 84 + i * 72, rg = S('g', { opacity: 0 }, g);
+      S('rect', { x: 24, y: y, width: 540, height: 62, rx: 12, class: 'pc' }, rg);
+      S('circle', { cx: 56, cy: y + 31, r: 21, fill: i === 1 ? '#e0533d' : i === 5 ? '#ef8f2f' : 'var(--stt)' }, rg);
+      T(rg, 56, y + 38, s[0], { 'font-size': 19, 'text-anchor': 'middle', class: 't-w t-b' });
+      Sh.block(rg, 88, y + 25, s[1], { size: 14, width: 462 });
+      return rg;
+    });
+    card(584, 84, 352, 220);
+    T(g, 604, 114, '手术血肿量阈值', { 'font-size': 16, class: 't-b' });
+    [['壳核（大脑半球）', 30, '>30 mL'], ['丘脑', 15, '>15 mL'], ['小脑', 10, '>10 mL 或 >3 cm']].forEach(function (r, i) {
+      var y = 144 + i * 52;
+      T(g, 604, y, r[0], { 'font-size': 14 });
+      S('rect', { x: 604, y: y + 8, width: 300, height: 14, rx: 7, class: 'tube' }, g);
+      var b = S('rect', { x: 604, y: y + 8, width: 0, height: 14, rx: 7, fill: '#ef8f2f', class: 'thr' }, g);
+      b.__w = r[1] * 9; T(g, 916, y, r[2], { 'font-size': 14, 'text-anchor': 'end', class: 't-b', fill: '#ef8f2f' });
+    });
+    card(584, 320, 352, 200);
+    T(g, 604, 350, '血压', { 'font-size': 16, class: 't-b' });
+    seq.bp = T(g, 760, 420, '', { 'font-size': 42, 'text-anchor': 'middle', class: 't-b' });
+    T(g, 760, 452, 'mmHg（收缩压）', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
+    T(g, 604, 498, '乌拉地尔、拉贝洛尔、尼卡地平；平稳缓慢', { 'font-size': 13, class: 't-mut' });
+    seq.tick = function (t) {
+      reveal(seq.rows, t, 300, 1300);
+      [].forEach.call(L.root.querySelectorAll('.thr'), function (b) { b.setAttribute('width', (b.__w * Math.min(1, t / 3000)).toFixed(1)); });
+      var f = Math.min(1, Math.max(0, (t % 16000 - 2600) / 5000)), v = Math.round(200 - 60 * Sh.ease(f));
+      seq.bp.textContent = v; seq.bp.setAttribute('fill', v > 180 ? '#e0533d' : v > 150 ? '#ef8f2f' : 'var(--ok)');
+    };
+  }
+
+  /* ---------- SAH ---------- */
+  function dx(d) { return 70 + d / 21 * 840; }
+  function rSah() {
+    title('蛛网膜下腔出血：诊断三步与三大并发症', '');
+    var g = L.root, box = [['① 急诊头颅 CT', '脑池、脑沟高密度；24 h 内敏感度 >90%'], ['② CT 阴性仍怀疑 → 腰穿', '压力高、均匀血性、上清液黄变'], ['③ DSA（金标准）', '找动脉瘤；可先 CTA / MRA']];
+    seq.box = box.map(function (b, i) {
+      var x = 30 + i * 306, bg = S('g', { opacity: 0 }, g);
+      S('rect', { x: x, y: 74, width: 280, height: 86, rx: 12, class: 'pc' }, bg);
+      T(bg, x + 16, 104, b[0], { 'font-size': 15.5, class: 't-b' }); Sh.block(bg, x + 16, 132, b[1], { size: 13.5, width: 250, attrs: { class: 't-mut' } });
+      if (i < 2) T(bg, x + 293, 124, '→', { 'font-size': 20, 'text-anchor': 'middle', class: 't-b' });
+      return bg;
+    });
+    S('line', { x1: 70, y1: 420, x2: 910, y2: 420, class: 'axis' }, g);
+    [0, 1, 3, 7, 10, 14, 21].forEach(function (d) { S('line', { x1: dx(d), y1: 414, x2: dx(d), y2: 426, class: 'axis' }, g); T(g, dx(d), 444, '第 ' + d + ' 天', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' }); });
+    function curve(fn, c) { var d = ''; for (var x = 0; x <= 21; x += .25) { var y = 420 - 190 * fn(x); d += (x ? 'L' : 'M') + dx(x).toFixed(1) + ',' + y.toFixed(1); } return S('path', { d: d, fill: 'none', stroke: c, 'stroke-width': 3.4, class: 'crv' }, g); }
+    curve(function (x) { return .95 * Math.exp(-x / .8) + .35 * Math.exp(-Math.pow((x - 7) / 4, 2)) * (x < 14 ? 1 : .3); }, '#e0533d');
+    curve(function (x) { return x < 3 ? .05 + x * .08 : .85 * Math.exp(-Math.pow((x - 8.5) / 3.4, 2)) + .05; }, '#3f86d8');
+    curve(function (x) { return .45 * Math.exp(-x / 2.2) + (x > 10 ? .25 * (1 - Math.exp(-(x - 10) / 4)) : 0); }, '#2f9e6a');
+    var leg = [['再出血：24 h 内和 2 周内最高 → 尽早栓塞或夹闭动脉瘤', '#e0533d'], ['脑血管痉挛：第 3–14 天 → 尼莫地平 60 mg q4h × 21 天', '#3f86d8'], ['脑积水：急性梗阻 → 脑室外引流；慢性交通性 → V-P 分流', '#2f9e6a']];
+    seq.leg = leg.map(function (l, i) { var lg = S('g', { opacity: 0 }, g); S('rect', { x: 30, y: 466 + i * 24, width: 16, height: 6, rx: 3, fill: l[1] }, lg); T(lg, 54, 474 + i * 24, l[0], { 'font-size': 13.5 }); return lg; });
+    T(g, 930, 196, '风险', { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' });
+    seq.day = S('line', { x1: 70, y1: 220, x2: 70, y2: 420, class: 'now' }, g);
+    T(g, 600, 200, '一般处理：绝对卧床 4–6 周，镇痛、通便、控压、甘露醇', { 'font-size': 13.5, class: 't-mut' });
+    seq.tick = function (t) {
+      reveal(seq.box, t, 200, 900); reveal(seq.leg, t, 2600, 1200);
+      var d = Math.min(21, Math.max(0, ((t % 18000) - 2000) / 13000 * 21));
+      seq.day.setAttribute('x1', dx(d)); seq.day.setAttribute('x2', dx(d));
+    };
+  }
+
+  /* ---------- TIA ---------- */
+  function rTia() {
+    title('短暂性脑缺血发作（TIA）', '症状多在 1 h 内恢复，≤24 h，完全恢复且 DWI 无责任梗死灶');
+    var g = L.root;
+    card(24, 80, 430, 440);
+    T(g, 44, 110, 'ABCD2 评分（示例患者）', { 'font-size': 16, class: 't-b' });
+    var rows = [['A 年龄', '≥60 岁', 1], ['B 血压', '≥140/90 mmHg', 1], ['C 临床表现', '单侧无力 2 / 仅言语障碍 1', 2], ['D 持续时间', '≥60 min 2 / 10–59 min 1', 1], ['D 糖尿病', '有', 1]];
+    var ex = ['65 岁', '150/95', '右侧肢体无力', '30 分钟', '有'];
+    seq.rows = rows.map(function (r, i) {
+      var y = 150 + i * 56, rg = S('g', null, g);
+      T(rg, 44, y, r[0], { 'font-size': 14.5, class: 't-b' }); T(rg, 44, y + 20, r[1], { 'font-size': 12.5, class: 't-mut' });
+      var v = S('g', { opacity: 0 }, rg); T(v, 330, y + 8, ex[i], { 'font-size': 13.5, 'text-anchor': 'end' }); S('circle', { cx: 410, cy: y + 3, r: 15, fill: 'var(--stt)' }, v); T(v, 410, y + 8, '+' + r[2], { 'font-size': 14, 'text-anchor': 'middle', class: 't-w t-b' });
+      rg.__v = v; rg.__p = r[2]; return rg;
+    });
+    seq.total = T(g, 44, 460, '', { 'font-size': 20, class: 't-b' });
+    seq.risk = T(g, 44, 492, '', { 'font-size': 14 });
+    card(472, 80, 464, 250);
+    T(g, 492, 110, '两大系统', { 'font-size': 16, class: 't-b' });
+    Sh.block(g, 492, 140, '颈内动脉系统：病灶侧单眼一过性黑矇 + 对侧偏瘫或感觉障碍；优势半球失语', { size: 14, width: 424 });
+    Sh.block(g, 492, 210, '椎-基底动脉系统：眩晕、复视、共济失调、交叉瘫；跌倒发作（意识清楚）、短暂性全面遗忘', { size: 14, width: 424 });
+    card(472, 346, 464, 174, 'warnc');
+    T(g, 492, 376, '治疗', { 'font-size': 16, class: 't-b' });
+    Sh.block(g, 492, 404, '非心源性：抗血小板（阿司匹林或氯吡格雷）；ABCD2 ≥4 分的高危轻型：双抗 21 天', { size: 14, width: 424 });
+    Sh.block(g, 492, 462, '心源性（房颤）：抗凝；症状性颈动脉狭窄 ≥70%：CEA / CAS', { size: 14, width: 424 });
+    seq.tick = function (t) {
+      var k = Math.floor((t - 600) / 1000), sum = 0;
+      seq.rows.forEach(function (r, i) { if (i <= k) { if (!r.__on) { r.__on = 1; Sh.fade(r.__v, 1, 300); } sum += r.__p; } });
+      seq.total.textContent = k >= 0 ? '合计 ' + sum + ' 分' : '';
+      seq.risk.textContent = k >= 4 ? '≥4 分为高危：48 h–7 天内卒中风险高，尽早评估与双抗' : '';
+      seq.risk.setAttribute('fill', '#e0533d');
+    };
+  }
+
+  /* ---------- 案例模板 ---------- */
+  function rCase() {
+    title('20 分案例：先画中线，再按四步作答', '25.12 仁济原题改编');
+    var g = L.root;
+    card(24, 80, 330, 440);
+    T(g, 44, 110, '病例', { 'font-size': 16, class: 't-b' });
+    Sh.block(g, 44, 140, '男，65 岁，高血压病史。晨起发现右侧肢体无力、不能说话，发病已 24 h。', { size: 14, width: 290 });
+    Sh.block(g, 44, 220, '查体：神清，右侧中枢性面舌瘫；右上肢肌力 0 级、右下肢 4 级；右侧 Babinski 征（+）；听指令差；全身感觉正常。', { size: 14, width: 290 });
+    Sh.block(g, 44, 340, '急诊头颅 CT：未见异常。', { size: 14, width: 290 });
+    var hint = S('g', null, g);
+    S('line', { x1: 189, y1: 380, x2: 189, y2: 500, class: 'midl' }, hint);
+    T(hint, 120, 470, '患者右：瘫', { 'font-size': 13, 'text-anchor': 'middle', fill: 'var(--mot)', class: 't-b' });
+    T(hint, 258, 470, '病灶：左', { 'font-size': 13, 'text-anchor': 'middle', fill: 'var(--acc)', class: 't-b' });
+    T(hint, 189, 396, '画中线', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
+    var steps = [
+      ['定位', '左侧大脑中动脉皮层支（上干）供血区', '右侧面臂重腿轻的中枢性瘫 → 左侧中央前回中下部；失语 → 左侧优势半球语言区；感觉正常 → 未累及内囊后肢和中央后回'],
+      ['定性', '急性缺血性脑卒中（动脉粥样硬化性脑血栓形成）', '老年 + 高血压；安静（晨起）起病；局灶体征；CT 24 h 内未见出血'],
+      ['检查', 'MRI-DWI、CTA/MRA/颈动脉超声、心电图/心超、血糖血脂凝血', '鉴别：脑出血、TIA、颅内占位、低血糖'],
+      ['治疗', '已超 4.5 h：不溶栓 → 阿司匹林 + 他汀、控制危险因素、防治并发症、早期康复、二级预防', '时间窗内才写“首选 rt-PA 静脉溶栓 + 6 条适应证”']
+    ];
+    seq.rows = steps.map(function (s, i) {
+      var y = 80 + i * 112, rg = S('g', { opacity: 0 }, g);
+      S('rect', { x: 372, y: y, width: 564, height: 102, rx: 12, class: 'pc' }, rg);
+      S('rect', { x: 372, y: y, width: 64, height: 102, rx: 12, fill: ['#e0533d', '#3f86d8', '#8e63d6', '#2f9e6a'][i] }, rg);
+      T(rg, 404, y + 58, s[0], { 'font-size': 18, 'text-anchor': 'middle', class: 't-w t-b' });
+      var yy = Sh.block(rg, 452, y + 28, s[1], { size: 15, width: 466, attrs: { class: 't-b' } });
+      Sh.block(rg, 452, yy + 2, s[2], { size: 13, width: 466, attrs: { class: 't-mut' } });
+      return rg;
+    });
+    seq.tick = function (t) { reveal(seq.rows, t, 600, 2600); };
+  }
+
+  var HTML = {
+    timeline: '<h2>急性缺血性卒中：时间窗</h2><p class="en">从“最后看起来正常”的时刻算起</p><div class="tw"><table><tr><th>治疗</th><th>时间窗</th><th>要点</th></tr><tr><td>rt-PA 静脉溶栓</td><td><b>≤4.5 h</b></td><td>0.9 mg/kg，最大 90 mg</td></tr><tr><td>尿激酶静脉溶栓</td><td>≤6 h</td><td>100 万–150 万 U，30 min 静滴</td></tr><tr><td>血管内取栓</td><td>≤6 h（影像筛选可到 24 h）</td><td>前循环大血管闭塞</td></tr><tr><td>抗血小板</td><td>未溶栓者尽早</td><td>阿司匹林 150–300 mg/d；溶栓者 24 h 后</td></tr></table></div><div class="box tip"><b class="t">急诊顺序</b>先 CT 平扫排除出血 + 指尖血糖，再决定溶栓；准备溶栓者血压须 <180/100 mmHg。</div><div class="box warn"><b class="t">易错</b>未溶栓的脑梗死一般不急于降压（除非 ≥200/110 mmHg）；脑出血则收缩压 >180 就要降。</div>',
+    tpa: '<h2>rt-PA 静脉溶栓</h2><p class="en">必背 8 分大题</p><ol><li>缺血性卒中导致的神经功能缺损</li><li>症状出现 &lt;4.5 h（尿激酶 &lt;6 h）</li><li>年龄 ≥18 岁</li><li>签署知情同意书</li><li>CT 排除出血，无大面积早期梗死（&gt;1/3 MCA 区）</li><li>血压 &lt;180/100 mmHg，无活动性出血、近期大手术外伤、严重凝血障碍</li></ol><p><b>用法</b>：0.9 mg/kg（最大 90 mg），10% 1 min 静推，余 90% 1 h 静滴。</p><div class="box warn"><b class="t">溶栓后</b>24 h 内禁用抗血小板、抗凝药；24 h 复查 CT 无出血后再用阿司匹林。</div>',
+    'case': '<h2>20 分案例答题模板</h2><p class="en">定位 → 定性 → 检查/鉴别 → 治疗</p><ol><li><b>定位</b>：写清【左/右侧】+【解剖部位或责任血管】，并把每个体征翻译成受损结构。</li><li><b>定性</b>：病名 + 危险因素 + 起病方式和速度 + 高颅压与意识 + 影像。</li><li><b>检查</b>：首选 CT 平扫（排出血），再 MRI-DWI、血管评估、心源评估、血糖凝血。</li><li><b>治疗</b>：时间窗内首选溶栓并写 6 条适应证；超窗写抗血小板、他汀、控制危险因素、并发症、康复与二级预防。</li></ol><div class="box warn"><b class="t">25.12 三大坑</b>漏写“左侧”；见失语写成大脑前动脉；感觉正常却硬套“内囊三偏”；已超 4.5 h 仍写“首选溶栓”。</div><p><a href="stroke-territory.html#mca-sup">→ 看 MCA 上干闭塞的动画</a></p>',
+    tia: '<h2>短暂性脑缺血发作（TIA）</h2><p class="en">完全性卒中的重要预警信号：48 h–7 天内风险最高</p><p><b>定义</b>：局部脑或视网膜缺血引起的短暂性神经功能缺损，多在 1 h 内恢复，不超过 24 h，完全恢复，DWI 无责任梗死灶。</p><div class="tw"><table><tr><th>ABCD2</th><th>得分</th></tr><tr><td>年龄 ≥60 岁</td><td>1</td></tr><tr><td>血压 ≥140/90 mmHg</td><td>1</td></tr><tr><td>单侧无力 / 仅言语障碍</td><td>2 / 1</td></tr><tr><td>持续 ≥60 min / 10–59 min</td><td>2 / 1</td></tr><tr><td>糖尿病</td><td>1</td></tr></table></div><div class="box tip"><b class="t">治疗</b>非心源性抗血小板（高危轻型双抗 21 天）；房颤抗凝；症状性颈动脉狭窄 ≥70% 行 CEA/CAS。</div>',
+    ich: '<h2>高血压脑出血：急性期 6 步</h2><p class="en">卧、脱、压、凝、并、术</p><ol><li>绝对卧床 2–4 周，保持气道、监护</li><li>脱水降颅压：首选 20% 甘露醇</li><li>收缩压 &gt;180 mmHg 时平稳降压，目标约 140 mmHg</li><li>一般不常规止血；抗凝相关出血要拮抗</li><li>防治肺部感染、应激性溃疡、高热、癫痫、DVT</li><li>手术：壳核 &gt;30 mL、丘脑 &gt;15 mL、小脑 &gt;10 mL 或 &gt;3 cm、脑室铸型</li></ol><div class="box warn"><b class="t">易错</b>脑出血禁止常规腰穿；不要把“止血药”当常规治疗写。</div>',
+    sah: '<h2>蛛网膜下腔出血</h2><p class="en">诊断三步 + 三大并发症</p><ol><li>首选急诊头颅 CT</li><li>CT 阴性仍怀疑 → 腰穿（均匀血性、黄变）</li><li>DSA 查动脉瘤（金标准）</li></ol><div class="tw"><table><tr><th>并发症</th><th>时间</th><th>处理</th></tr><tr><td>再出血</td><td>24 h 内、2 周内</td><td>尽早弹簧圈栓塞或开颅夹闭</td></tr><tr><td>脑血管痉挛</td><td>第 3–14 天</td><td>尼莫地平 60 mg q4h × 21 天，维持血容量</td></tr><tr><td>脑积水</td><td>急性 / 慢性</td><td>脑室外引流 / V-P 分流</td></tr></table></div><p>一般处理：绝对卧床 4–6 周，镇痛、缓泻、控压、甘露醇。</p>'
+  };
+  function tableHtml() {
+    return '<div class="tw"><table><tr><th></th><th>脑梗死</th><th>脑出血</th><th>SAH</th></tr><tr><td>起病</td><td>安静、晨起</td><td>活动、激动</td><td>用力、激动时骤起</td></tr><tr><td>首选检查</td><td>CT 排出血（24 h 内常阴性）、DWI</td><td>CT 即刻高密度</td><td>CT 脑池高密度 → 阴性做腰穿</td></tr><tr><td>血压</td><td>未溶栓不急降（≥200/110 才降）；溶栓前 &lt;180/100</td><td>&gt;180 降至 ~140</td><td>平稳控制防再出血</td></tr><tr><td>核心治疗</td><td>≤4.5 h rt-PA；抗血小板 + 他汀</td><td>甘露醇、控压、手术阈值</td><td>处理动脉瘤 + 尼莫地平</td></tr><tr><td>腰穿</td><td>一般不需</td><td>禁止常规</td><td>CT 阴性时必做</td></tr></table></div>';
+  }
+
+  Sh.mount({
+    title: '急性卒中处理流程',
+    sub: '时间窗、溶栓 6 条、脑出血 6 步、SAH 三步与并发症、TIA 评分，以及 20 分案例的答题模板',
+    items: ITEMS, defaultId: 'timeline', viewBox: '0 0 960 540',
+    init: function (svg) { L.root = S('g', null, svg); Sh.onTick(tick); },
+    render: render, table: tableHtml, quiz: QUIZ
+  });})();
+
+</script>
+</body>
+</html>

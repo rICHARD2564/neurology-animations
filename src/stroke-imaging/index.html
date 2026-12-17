@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脑出血与脑梗死读片</title>
+<meta name="description" content="示意性头颅 CT/MRI 读片：认序列，壳核、丘脑、脑桥、小脑、脑叶出血与蛛网膜下腔出血的影像和眼征、手术阈值；脑梗死 CT 与 DWI 的时间变化，脑出血 MRI 信号演变。">
+<link rel="stylesheet" href="../_shared/base.css">
+<style>
+.film{fill:#000;stroke:var(--line)}
+.les-ring{fill:none;stroke:var(--lesion);stroke-width:2.5;stroke-dasharray:6 4;opacity:.9}
+.abc{stroke:#ffd54a;stroke-width:2;stroke-dasharray:4 3}
+.abc-t{fill:#ffd54a;font-weight:700}
+.mod-b{fill:var(--pan2);stroke:var(--acc);stroke-width:2}
+.mod-t{fill:var(--acc)}
+.ey-w{fill:#f4f1ec}
+.ey-i{fill:#6a4a2c}
+.ey-p{fill:#0d0d0d}
+.ey-l{fill:var(--skin2)}
+.ey-o{fill:none;stroke:var(--skin-edge);stroke-width:2}
+.tl-axis{stroke:var(--mut);stroke-width:2}
+.tl-k{fill:var(--acc);stroke:var(--pan);stroke-width:2}
+.evo-bg{fill:transparent;stroke:transparent}
+.evo-r.on .evo-bg{fill:var(--acc2);stroke:var(--acc)}
+</style>
+<script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="../_shared/shell.js"></script>
+<script src="../_shared/signs.js"></script>
+<script src="slices.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -775,7 +775,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     { id: 'neo', name: '新斯的明试验：抑制胆碱酯酶', short: '新斯的明试验', group: '接头', cap: '肌注新斯的明（+ 阿托品）15–30 min 肌力明显改善为阳性', tourMs: 12000 },
     { id: 'lems', name: 'Lambert-Eaton 综合征：突触前钙通道受累', short: 'LEMS', group: '接头', cap: '小细胞肺癌；近端下肢无力；短暂用力后肌力反而增强', tourMs: 11000 },
     { id: 'rns', name: '重复神经电刺激：递减 vs 递增', short: '重复电刺激', group: '检查', cap: 'MG 低频递减 >10%–15%；LEMS 高频递增 >100%', tourMs: 12000 },
-    { id: 'crisis', name: '三种危象：剂量不足、过量、不敏感', short: '三种危象', group: '危象', cap: '先保气道、机械通气；新斯的明试验区分肌无力危象与胆碱能危象', tourMs: 14000 },
+    { id: 'crisis', name: '危象：第 9 版分两类，旧版另有反拗危象', short: '危象', group: '危象', cap: '先保气道、机械通气；新斯的明试验区分肌无力危象与胆碱能危象', tourMs: 14000 },
     { id: 'osserman', name: 'MG 分型：Osserman（旧）与 MGFA（新）', short: '分型', group: '危象', cap: '25.12 仍考旧版 Osserman：Ⅰ眼肌型、ⅡA、ⅡB、Ⅲ急性进展、Ⅳ迟发重症、Ⅴ肌萎缩', tourMs: 10000 },
     { id: 'hypok', name: '低钾型周期性瘫痪', short: '低钾周期性瘫痪', group: '急性软瘫', cap: '青壮年男性，饱餐/运动后夜间发作，双下肢软瘫，无感觉障碍；血钾 <3.5', tourMs: 11000 },
     { id: 'gbs', name: '吉兰-巴雷综合征（GBS）', short: 'GBS', group: '急性软瘫', cap: '前驱感染 → 对称上升性弛缓性瘫 → 蛋白-细胞分离；IVIg 或血浆置换', tourMs: 14000 },
@@ -891,14 +891,14 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     S('rect', { x: 620, y: 90, width: 280, height: 34, rx: 17, fill: '#8e63d6', opacity: .35 }, g);
     T(g, 200, 112, 'ACh 作用不足', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' }); T(g, 480, 112, '合适', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' }); T(g, 760, 112, 'ACh 过多', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' });
     seq.pin = S('path', { class: 'pin' }, g);
-    var cols = [['肌无力危象（最常见）', '抗胆碱酯酶药剂量不足（感染、停药诱发）', '新斯的明试验：症状改善', '加量胆碱酯酶抑制剂 + 机械通气 + IVIg/PE', 'var(--lesion)'], ['胆碱能危象', '抗胆碱酯酶药过量：瞳孔缩小、多汗、流涎、腹痛腹泻、肌束颤动', '新斯的明试验：症状加重', '立即停药 + 静注阿托品 + 机械通气', '#8e63d6'], ['反拗危象', '对药物不敏感，无胆碱能副作用', '新斯的明试验：无改善', '停用胆碱酯酶抑制剂 + 通气 + IVIg/PE/激素', 'var(--mut)']];
+    var cols = [['肌无力危象（最常见）', '抗胆碱酯酶药剂量不足（感染、停药诱发）', '新斯的明试验：症状改善', '加量胆碱酯酶抑制剂 + 机械通气 + IVIg/PE', 'var(--lesion)'], ['胆碱能危象', '抗胆碱酯酶药过量：瞳孔缩小、多汗、流涎、腹痛腹泻、肌束颤动', '新斯的明试验：症状加重', '立即停药 + 静注阿托品 + 机械通气', '#8e63d6'], ['反拗危象（旧版分类）', '对药物不敏感，无胆碱能副作用', '新斯的明试验：无改善', '停用胆碱酯酶抑制剂 + 通气 + IVIg/PE/激素', 'var(--mut)']];
     var fy = 430;
     [['危象：呼吸肌无力', 30, 160], ['① 保气道：插管 + 机械通气', 222, 236], ['② 新斯的明试验', 490, 150]].forEach(function (f, i) {
       S('rect', { x: f[1], y: fy, width: f[2], height: 48, rx: 10, class: 'pc' }, g);
       T(g, f[1] + f[2] / 2, fy + 30, f[0], { 'font-size': 14.5, 'text-anchor': 'middle', class: 't-b' });
       if (i) T(g, f[1] - 16, fy + 31, '→', { 'font-size': 18, 'text-anchor': 'middle', class: 't-mut' });
     });
-    seq.outs = [['改善 → 肌无力危象', 'var(--lesion)'], ['加重 → 胆碱能危象', '#8e63d6'], ['无变化 → 反拗危象', 'var(--mut)']].map(function (o, i) {
+    seq.outs = [['改善 → 肌无力危象', 'var(--lesion)'], ['加重 → 胆碱能危象', '#8e63d6'], ['无变化 → 反拗危象（旧版）', 'var(--mut)']].map(function (o, i) {
       var y = fy - 4 + i * 28;
       S('path', { d: 'M640,' + (fy + 24) + ' L668,' + (y + 6), stroke: 'var(--line)', 'stroke-width': 1.5, fill: 'none' }, g);
       return T(g, 676, y + 11, o[0], { 'font-size': 14.5, fill: o[1], opacity: .4, class: 't-b' });
@@ -979,7 +979,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     neo: '<h2>新斯的明试验</h2><p>肌注新斯的明 0.5–1.5 mg（同时阿托品 0.5 mg 防 M 样反应），15–30 min 肌力明显改善为阳性。对症长期用药首选口服溴吡斯的明。</p>',
     lems: '<h2>Lambert-Eaton 肌无力综合征</h2><ul><li>突触前膜电压门控钙通道（VGCC）抗体</li><li>50%–60% 合并小细胞肺癌</li><li>四肢近端（尤其下肢）无力，眼外肌少见</li><li>短暂用力后肌力反而增强；口干等自主神经症状</li><li>RNS 高频刺激波幅递增 &gt;100%</li></ul>',
     rns: '<h2>重复神经电刺激</h2><div class="tw"><table><tr><th></th><th>重症肌无力</th><th>LEMS</th></tr><tr><td>病变</td><td>突触后 AChR</td><td>突触前 VGCC</td></tr><tr><td>RNS</td><td>低频（2–5 Hz）递减 &gt;10%–15%</td><td>高频（20–50 Hz）递增 &gt;100%</td></tr><tr><td>活动后</td><td>加重</td><td>短暂用力后增强</td></tr><tr><td>伴随</td><td>胸腺增生/胸腺瘤</td><td>小细胞肺癌</td></tr></table></div>',
-    crisis: '<h2>重症肌无力三种危象</h2><div class="tw"><table><tr><th></th><th>原因</th><th>新斯的明试验</th><th>处理</th></tr><tr><td>肌无力危象</td><td>剂量不足</td><td>改善</td><td>加量 + 通气 + IVIg/PE</td></tr><tr><td>胆碱能危象</td><td>过量（M 样 + N 样）</td><td>加重</td><td>停药 + 阿托品 + 通气</td></tr><tr><td>反拗危象</td><td>不敏感</td><td>无改善</td><td>停药 + 通气 + IVIg/PE/激素</td></tr></table></div><div class="box warn"><b class="t">第一步</b>无论哪种危象，首要都是保持气道通畅、机械通气。</div>',
+    crisis: '<h2>重症肌无力危象</h2><p>第 9 版教材只列<b>肌无力危象</b>和<b>胆碱能危象</b>两类（p359）；“反拗危象”是旧版教材的分类，答“几类危象”时以两类为准。</p><div class="tw"><table><tr><th></th><th>原因</th><th>新斯的明试验</th><th>处理</th></tr><tr><td>肌无力危象</td><td>剂量不足</td><td>改善</td><td>加量 + 通气 + IVIg/PE</td></tr><tr><td>胆碱能危象</td><td>过量（M 样 + N 样）</td><td>加重</td><td>停药 + 阿托品 + 通气</td></tr><tr><td>反拗危象</td><td>不敏感</td><td>无改善</td><td>停药 + 通气 + IVIg/PE/激素</td></tr></table></div><div class="box warn"><b class="t">第一步</b>无论哪种危象，首要都是保持气道通畅、机械通气。</div>',
     osserman: '<h2>重症肌无力分型</h2><p class="en">第 9 版改用 MGFA，但 2024-01 简答和 25.12 选择仍考 Osserman</p><div class="tw"><table><tr><th>Osserman</th><th>特点</th></tr><tr><td>Ⅰ</td><td>单纯眼肌型</td></tr><tr><td>ⅡA</td><td>轻度全身型，无延髓肌受累</td></tr><tr><td>ⅡB</td><td>中度全身型，伴明显延髓肌受累，无危象</td></tr><tr><td>Ⅲ</td><td>急性进展型（6 个月内，易危象，常伴胸腺瘤）</td></tr><tr><td>Ⅳ</td><td>迟发重症型（≥2 年进展而来）</td></tr><tr><td>Ⅴ</td><td>肌萎缩型</td></tr></table></div>',
     hypok: '<h2>低钾型周期性瘫痪</h2><ul><li>青壮年男性，常伴甲亢</li><li>剧烈运动后休息、饱餐、酗酒、受寒诱发，夜间或晨起发作</li><li>双下肢起、对称弛缓性瘫，近端重；神志清楚，无感觉障碍</li><li>血钾 &lt;3.5 mmol/L；ECG：U 波、T 波低平、ST 压低、QT 延长</li><li>首选口服氯化钾；静脉补钾浓度 ≤0.3%、见尿补钾；间歇期乙酰唑胺</li></ul>',
     gbs: '<h2>吉兰-巴雷综合征（AIDP）</h2><ul><li>前驱：空肠弯曲菌腹泻或上感，1–3 周</li><li>对称上升性弛缓性瘫，2 周内达峰；腱反射减弱/消失；感觉障碍轻</li><li>双侧周围性面瘫最常见；呼吸肌麻痹是主要死因</li><li>CSF 蛋白-细胞分离（病后 2–3 周）；MCV 减慢、F 波异常</li><li>IVIg 或血浆置换；<b>单用激素无效</b>；肺活量 &lt;15–20 mL/kg 插管</li><li>Miller-Fisher：眼外肌麻痹 + 共济失调 + 腱反射消失，抗 GQ1b</li></ul>',
@@ -987,7 +987,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
   };
   Sh.mount({
     title: '神经肌肉接头病与急性软瘫',
-    sub: '乙酰胆碱在接头怎样传递：重症肌无力、LEMS 卡在哪；新斯的明试验、重复电刺激、三种危象；低钾周期性瘫痪、GBS 与四大软瘫鉴别',
+    sub: '乙酰胆碱在接头怎样传递：重症肌无力、LEMS 卡在哪；新斯的明试验、重复电刺激、两类危象；低钾周期性瘫痪、GBS 与四大软瘫鉴别',
     items: ITEMS, defaultId: 'mg', viewBox: '0 0 960 540',
     init: function (svg) { L.root = S('g', null, svg); Sh.onTick(tick); }, render: render, quiz: QUIZ,
     table: function () { return HTML.crisis + HTML.rns; }, tableName: '危象与 RNS'

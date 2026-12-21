@@ -10,11 +10,11 @@ var SLICES = (function () {
   };
   // 出血在 MRI 上随时间的信号（教材经典分期）
   var BLOOD = [
-    { k: 'hyper', name: '超急性期 <24 h', hb: '氧合血红蛋白', CT: .9, T1: .44, T2: .74 },
-    { k: 'acute', name: '急性期 1–3 天', hb: '脱氧血红蛋白', CT: .93, T1: .38, T2: .18 },
-    { k: 'esub', name: '亚急性早期 3–7 天', hb: '细胞内高铁血红蛋白', CT: .74, T1: .9, T2: .2 },
-    { k: 'lsub', name: '亚急性晚期 7–14 天', hb: '细胞外高铁血红蛋白', CT: .55, T1: .92, T2: .92 },
-    { k: 'chronic', name: '慢性期 >2–4 周', hb: '含铁血黄素（边缘）', CT: .2, T1: .2, T2: .9, rim: true }
+    { k: 'hyper', name: '超急性期 <24 h', hb: '氧合血红蛋白（长 T1、长 T2）', CT: .9, T1: .3, T2: .78 },
+    { k: 'acute', name: '急性期 1～3 天', hb: '脱氧血红蛋白（长 T1、短 T2）', CT: .93, T1: .3, T2: .18 },
+    { k: 'esub', name: '亚急性早期 3～7 天', hb: '细胞内高铁血红蛋白（短 T1、短 T2）', CT: .74, T1: .9, T2: .2 },
+    { k: 'lsub', name: '亚急性晚期 7～14 天', hb: '细胞外高铁血红蛋白（短 T1、长 T2）', CT: .55, T1: .92, T2: .92 },
+    { k: 'chronic', name: '慢性期 >14 天', hb: '含铁血黄素（长 T1、短 T2）', CT: .2, T1: .2, T2: .2, rim: true }
   ];
   function g2c(v) { var x = Math.round(Math.max(0, Math.min(1, v)) * 255); return 'rgb(' + x + ',' + x + ',' + x + ')'; }
 

@@ -494,9 +494,9 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     { id: 'conduction', name: '脱髓鞘：跳跃式传导变慢、阻滞', short: '传导与病理', group: '多发性硬化', cap: 'MS 病理：白质为主、多发斑块、小静脉周围炎性浸润、髓鞘脱失而轴突相对保留（25.12 仁济）', tourMs: 13000 },
     { id: 'mri', name: 'MS 的 MRI：道森手指与时间、空间多发', short: 'MRI 与诊断', group: '多发性硬化', cap: '空间多发：脑室旁、皮层/近皮层、幕下、脊髓 ≥2 处；时间多发：新旧病灶并存或 CSF 寡克隆区带阳性', tourMs: 13000 },
     { id: 'signs', name: 'MS 的特征性表现', short: '特征表现', group: '多发性硬化', cap: '视神经炎、核间性眼肌麻痹、Lhermitte 征、Uhthoff 现象、Charcot 三主征', tourMs: 12000 },
-    { id: 'course', name: 'MS 病程分型', short: '病程分型', group: '多发性硬化', cap: '复发-缓解型最常见（约 85%）；可转为继发进展型；原发进展型 10%–15%', tourMs: 10000 },
+    { id: 'course', name: 'MS 病程分型', short: '病程分型', group: '多发性硬化', cap: '约 85% 起病为复发-缓解型；可转为继发进展型；另有原发进展型', tourMs: 10000 },
     { id: 'nmosd', name: 'MS 与视神经脊髓炎谱系疾病（NMOSD）', short: 'MS vs NMOSD', group: 'NMOSD 与其他', cap: 'AQP4 抗体阳性、脊髓病灶 ≥3 个椎体节段、顽固呃逆呕吐 → NMOSD；禁用 β-干扰素、芬戈莫德', tourMs: 12000 },
-    { id: 'cpm', name: '脑桥中央髓鞘溶解症与 ADEM', short: 'CPM 与 ADEM', group: 'NMOSD 与其他', cap: 'CPM：低钠纠正过快 → 脑桥中央脱髓鞘、闭锁综合征；ADEM：儿童感染/疫苗后单相病程', tourMs: 12000 }
+    { id: 'cpm', name: '脑桥中央髓鞘溶解症与 ADEM', short: 'CPM 与 ADEM', group: 'NMOSD 与其他', cap: 'CPM：低钠纠正过快 → 脑桥基底部对称脱髓鞘、四肢瘫；ADEM：感染/疫苗后单相病程', tourMs: 12000 }
   ];
   var QUIZ = [
     { q: '关于多发性硬化的病理，不正确的是', o: ['以白质受累为主', '多发性脱髓鞘斑块', '小静脉周围炎性细胞浸润', '轴突坏死为主要改变', '髓鞘脱失'], a: 3, why: 'MS 髓鞘崩解脱失而轴突相对保留（25.12 仁济原题）。', id: 'conduction', src: '25.12 仁济' },
@@ -689,7 +689,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     seq.lab1 = T(g, 140, 470, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: 'var(--acc)' });
     seq.lab2 = T(g, 300, 470, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: '#8e63d6' });
     T(g, 220, 500, '短节段、偏心  vs  ≥3 个椎体节段、中央灰质', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
-    var rows = [['', 'MS', 'NMOSD'], ['抗体', 'AQP4 阴性', 'AQP4-IgG 阳性'], ['人群', '欧美多，中青年女', '亚洲多，女 : 男 ≈ 9 : 1'], ['视神经', '单侧、较轻', '双侧、重，可致盲'], ['脊髓', '<3 个节段', '≥3 个节段（LETM）'], ['脑', '脑室旁、近皮层、幕下', '极后区：顽固呃逆、呕吐'], ['CSF OB', '>85% 阳性', '少见'], ['预防复发', 'β-干扰素、芬戈莫德等', '利妥昔单抗、硫唑嘌呤、吗替麦考酚酯；禁 β-干扰素、芬戈莫德']];
+    var rows = [['', 'MS', 'NMOSD'], ['抗体', 'AQP4 阴性', 'AQP4-IgG 阳性'], ['人群', '欧美多，中青年女', '女 : 男（5～11）: 1'], ['视神经', '单侧、较轻', '双侧、重，可致盲'], ['脊髓', '<3 个节段', '≥3 个节段（LETM）'], ['脑', '脑室旁、近皮层、幕下', '极后区：顽固呃逆、呕吐'], ['CSF OB', '欧美约 90%，亚洲 60%～70%', '很少检出'], ['预防复发', 'β-干扰素、芬戈莫德等', '硫唑嘌呤、吗替麦考酚酯、利妥昔单抗等；β-干扰素、芬戈莫德可能加重']];
     seq.rows = rows.map(function (r, i) {
       var y = 70 + i * 54, G = S('g', { opacity: i ? 0 : 1 }, g);
       if (i) S('rect', { x: 430, y: y - 24, width: 510, height: 48, rx: 8, class: 'pc' }, G);
@@ -725,7 +725,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     seq.pl = S('path', { d: 'M-50,-6 C-40,-30 -14,-30 0,-12 C14,-30 40,-30 50,-6 C46,30 20,46 0,40 C-20,46 -46,30 -50,-6 Z', fill: '#f4f4f4', opacity: 0 }, p);
     T(g, 560, 300, 'T2：脑桥中央对称高信号（三叉戟/蝙蝠翼）', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
     seq.cpmT = S('g', { opacity: 0 }, g);
-    Sh.block(seq.cpmT, 690, 110, '四肢瘫、假性球麻痹、闭锁综合征；也见于慢性酒精中毒、营养不良。预防：缓慢纠正低钠。', { size: 14, width: 250 });
+    Sh.block(seq.cpmT, 690, 110, '假性延髓麻痹、中枢性四肢瘫、意识障碍，重者缄默；首位病因是慢性低钠快速纠正，其次酒精中毒。预防：缓慢纠正低钠。', { size: 14, width: 250 });
     var c2 = S('g', null, g);
     S('rect', { x: 24, y: 344, width: 916, height: 168, rx: 12, class: 'pc' }, c2);
     T(c2, 40, 372, '急性播散性脑脊髓炎（ADEM）', { 'font-size': 16, class: 't-b', fill: 'var(--acc)' });
@@ -739,14 +739,14 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
       if (t > 5000 && !seq.cpmT.__on) { seq.cpmT.__on = 1; Sh.fade(seq.cpmT, 1, 400); }
     };
   }
-  var TABLE = '<h2>MS 与 NMOSD 鉴别</h2><div class="tw"><table><tr><th></th><th>MS</th><th>NMOSD</th></tr><tr><td>抗体</td><td>AQP4 阴性</td><td>AQP4-IgG 阳性</td></tr><tr><td>人群</td><td>欧美多见，中青年女</td><td>亚洲多见，女 : 男 ≈ 9 : 1</td></tr><tr><td>视神经</td><td>单侧、较轻</td><td>双侧、重</td></tr><tr><td>脊髓</td><td>&lt;3 个节段，偏心</td><td>≥3 个节段，中央</td></tr><tr><td>特征</td><td>Lhermitte、INO、Uhthoff</td><td>极后区综合征（呃逆、呕吐）</td></tr><tr><td>CSF OB</td><td>&gt;85% 阳性</td><td>少见</td></tr><tr><td>预防复发</td><td>β-干扰素、芬戈莫德等</td><td>利妥昔单抗、硫唑嘌呤、MMF；禁 β-干扰素、芬戈莫德</td></tr></table></div>';
+  var TABLE = '<h2>MS 与 NMOSD 鉴别</h2><div class="tw"><table><tr><th></th><th>MS</th><th>NMOSD</th></tr><tr><td>抗体</td><td>AQP4 阴性</td><td>AQP4-IgG 阳性</td></tr><tr><td>人群</td><td>欧美多见，中青年女</td><td>女 : 男（5～11）: 1</td></tr><tr><td>视神经</td><td>单侧、较轻</td><td>双侧、重</td></tr><tr><td>脊髓</td><td>&lt;3 个节段，偏心</td><td>≥3 个节段，中央</td></tr><tr><td>特征</td><td>Lhermitte、INO、Uhthoff</td><td>极后区综合征（呃逆、呕吐）</td></tr><tr><td>CSF OB</td><td>欧美约 90%，亚洲 60%～70%</td><td>很少检出</td></tr><tr><td>预防复发</td><td>β-干扰素、芬戈莫德等</td><td>硫唑嘌呤、吗替麦考酚酯、利妥昔单抗等；β-干扰素、芬戈莫德、那他珠单抗可能加重，不推荐</td></tr></table></div>';
   var HTML = {
     conduction: '<h2>MS 病理</h2><ul><li>中枢神经系统白质为主</li><li>多发性脱髓鞘斑块</li><li>小静脉周围炎性细胞浸润</li><li>髓鞘崩解脱失，<b>轴突相对保留</b></li></ul><div class="box warn"><b class="t">25.12 仁济</b>关于 MS 病理不正确的是“轴突坏死”。</div>',
     mri: '<h2>MS 诊断</h2><ul><li>空间多发（DIS）：脑室旁、皮层/近皮层、幕下、脊髓中 ≥2 处</li><li>时间多发（DIT）：再次发作，或新发病灶，或强化与非强化病灶并存；CSF OB 阳性可替代</li><li>MRI：垂直于侧脑室的卵圆形病灶（道森手指）</li><li>VEP 潜伏期延长可发现亚临床视神经病灶</li></ul>',
     signs: '<h2>MS 特征表现</h2><ul><li>视神经炎：单眼视力下降 + 眼球转动痛</li><li>核间性眼肌麻痹：双侧 INO 高度提示 MS</li><li>Lhermitte 征：屈颈触电感（颈髓后索）</li><li>Uhthoff 现象：体温升高症状加重</li><li>Charcot 三主征：眼震、意向性震颤、吟诗样语言</li><li>痛性痉挛（强直性痉挛）</li></ul>',
-    course: '<h2>病程与治疗</h2><ul><li>复发-缓解型最常见（约 85%）</li><li>急性期：甲泼尼龙冲击；无效血浆置换</li><li>缓解期：DMT（β-干扰素、特立氟胺、芬戈莫德等）</li></ul>',
+    course: '<h2>病程与治疗</h2><ul><li>复发-缓解型最常见（约 85%）</li><li>急性期：大剂量甲泼尼龙冲击（首选，大剂量、短疗程）；激素无效或妊娠、哺乳期用 IVIg 或血浆置换</li><li>缓解期：DMT（β-干扰素、特立氟胺、芬戈莫德等）</li></ul>',
     nmosd: TABLE,
-    cpm: '<h2>CPM 与 ADEM</h2><div class="tw"><table><tr><th></th><th>CPM</th><th>ADEM</th></tr><tr><td>诱因</td><td>低钠纠正过快、酒精中毒</td><td>感染/疫苗后 1–2 周</td></tr><tr><td>人群</td><td>成人</td><td>儿童</td></tr><tr><td>表现</td><td>四肢瘫、假性球麻痹、闭锁综合征</td><td>脑病 + 多灶缺损，单相</td></tr><tr><td>处理</td><td>预防：缓慢补钠</td><td>激素冲击 → IVIg/PE</td></tr></table></div>'
+    cpm: '<h2>CPM 与 ADEM</h2><div class="tw"><table><tr><th></th><th>CPM</th><th>ADEM</th></tr><tr><td>诱因</td><td>低钠纠正过快、酒精中毒</td><td>感染/疫苗后 1–2 周</td></tr><tr><td>人群</td><td>任何年龄，儿童也不少见</td><td>儿童和青壮年</td></tr><tr><td>表现</td><td>假性延髓麻痹、中枢性四肢瘫、意识障碍；MRI 蝙蝠翅样病灶</td><td>脑病 + 多灶缺损，单相</td></tr><tr><td>处理</td><td>预防：缓慢补钠</td><td>激素冲击 → IVIg/PE</td></tr></table></div>'
   };
   Sh.mount({
     title: '中枢神经系统脱髓鞘疾病',

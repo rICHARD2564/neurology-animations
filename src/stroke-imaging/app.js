@@ -145,7 +145,7 @@
     var rows = SignList.build(L.list, { x: 584, y: 300, w: 366, head: '要点', show: true, signs: [
       { c: 'var(--mut)', tag: 'CT', text: '24 h 内常无异常 → 急诊 CT 的目的是排除出血' },
       { c: 'var(--stt)', tag: 'CT', text: '24 h 后梗死区低密度，边界逐渐清楚' },
-      { c: 'var(--acc)', tag: 'DWI', text: '数分钟至 2 h 内即高信号：确认超早期梗死最敏感' },
+      { c: 'var(--acc)', tag: 'DWI', text: '症状出现数分钟内即显示高信号：发现超早期梗死最敏感' },
       { c: 'var(--sym)', tag: '溶栓', text: 'rt-PA ≤4.5 h：只需 CT 排除出血，不必等 MRI' }
     ], size: 14, gap: 22 });
     seq = { kind: 'inf', a: a, b: b, knob: knob, tt: tt };
@@ -223,23 +223,23 @@
     var h = '<h2>读片第一步：CT 还是 MRI</h2><p class="en">25.12 临床读片坑：把 MRI 当 CT 看，亮的就当出血、暗的就当梗死</p>';
     h += '<div class="tw"><table><tr><th></th><th>CT</th><th>T1WI</th><th>T2WI</th><th>DWI</th></tr>';
     h += '<tr><td>颅骨</td><td>亮白</td><td>黑</td><td>黑</td><td>黑</td></tr><tr><td>脑脊液</td><td>黑</td><td>黑</td><td>亮白</td><td>黑</td></tr>';
-    h += '<tr><td>急性出血</td><td>高密度（白）</td><td>等/低</td><td>低</td><td>—</td></tr><tr><td>亚急性出血</td><td>密度渐降</td><td><b>高信号</b></td><td>早低晚高</td><td>—</td></tr>';
-    h += '<tr><td>急性梗死</td><td>24 h 内常阴性</td><td>低</td><td>高</td><td><b>数分钟–2 h 即高</b></td></tr></table></div>';
+    h += '<tr><td>急性出血（1～3 天）</td><td>高密度（白）</td><td>低</td><td>低</td><td>—</td></tr><tr><td>亚急性出血</td><td>密度渐降</td><td><b>高信号</b></td><td>早低晚高</td><td>—</td></tr>';
+    h += '<tr><td>急性梗死</td><td>多在 24 h 后才显示低密度</td><td>低</td><td>高</td><td><b>数分钟内即高</b></td></tr></table></div>';
     h += '<div class="box tip"><b class="t">三步</b>颅骨定 CT/MRI → 脑脊液定 T1/T2 → 再判病灶。</div>';
     return h;
   }
   function infHtml() {
-    return '<h2>脑梗死：CT 与 DWI 随时间</h2><p class="en">急诊 CT 的首要目的是排除出血，决定能否溶栓</p><ul><li>CT：发病 24 h 内常无异常；24 h 后出现低密度灶。</li><li>MRI-DWI：发病数分钟至 2 h 即显示高信号，是确认超早期梗死最敏感的方法。</li><li>溶栓：rt-PA ≤4.5 h、尿激酶 ≤6 h；溶栓前必须 CT 排除出血、查血糖。</li></ul><div class="box warn"><b class="t">25.12 坑</b>发病 24 h、CT 未见异常 → 仍然是脑梗死（CT 未显示而已），不能据此诊断为“无病变”，也不能误判为脑出血。</div><p><a href="stroke-care.html">→ 溶栓时间窗与卒中处理流程</a></p>';
+    return '<h2>脑梗死：CT 与 DWI 随时间</h2><p class="en">急诊 CT 的首要目的是排除出血，决定能否溶栓</p><ul><li>CT：多数病例发病 24 h 后才逐渐显示低密度梗死灶，2～15 天最明显，2～3 周可出现“模糊效应”。</li><li>MRI-DWI：症状出现数分钟内就可显示缺血灶，是发现超早期梗死最敏感的方法。</li><li>溶栓：rt-PA ≤4.5 h、尿激酶 ≤6 h；溶栓前必须 CT 排除出血、查血糖。</li></ul><div class="box warn"><b class="t">25.12 坑</b>发病 24 h、CT 未见异常 → 仍然是脑梗死（CT 未显示而已），不能据此诊断为“无病变”，也不能误判为脑出血。</div><p><a href="stroke-care.html">→ 溶栓时间窗与卒中处理流程</a></p>';
   }
   function evoHtml() {
     var h = '<h2>脑出血 MRI 信号演变</h2><p class="en">血红蛋白依次变成：氧合 → 脱氧 → 细胞内高铁 → 细胞外高铁 → 含铁血黄素</p><div class="tw"><table><tr><th>分期</th><th>血红蛋白</th><th>T1</th><th>T2</th></tr>';
-    [['超急性期 <24 h', '氧合血红蛋白', '等', '高'], ['急性期 1–3 天', '脱氧血红蛋白', '等/低', '低'], ['亚急性早期 3–7 天', '细胞内高铁血红蛋白', '高', '低'], ['亚急性晚期 7–14 天', '细胞外高铁血红蛋白', '高', '高'], ['慢性期', '含铁血黄素（边缘）', '低', '高（周边含铁血黄素黑环）']].forEach(function (r) { h += '<tr><td>' + r.map(esc).join('</td><td>') + '</td></tr>'; });
+    [['超急性期 <24 h', '氧合血红蛋白', '低（长 T1）', '高（长 T2）'], ['急性期 1～3 天', '脱氧血红蛋白', '低（长 T1）', '低（短 T2）'], ['亚急性早期 3～7 天', '细胞内高铁血红蛋白', '高（短 T1）', '低（短 T2）'], ['亚急性晚期 7～14 天', '细胞外高铁血红蛋白', '高（短 T1）', '高（长 T2）'], ['慢性期 >14 天', '含铁血黄素', '低（长 T1）', '低（短 T2）']].forEach(function (r) { h += '<tr><td>' + r.map(esc).join('</td><td>') + '</td></tr>'; });
     h += '</table></div><div class="box tip"><b class="t">记</b>T1 高信号 = 高铁血红蛋白 = 亚急性期（3–14 天）。</div><div class="box warn"><b class="t">25.12 临床读片</b>MRI 图中脑池低信号（T1WI）+ 基底节高信号 → 亚急性期基底节区脑出血，不要按 CT 习惯误判。</div>';
     return h;
   }
   function tableHtml() {
     var h = '<div class="tw"><table><tr><th>部位</th><th>特征</th><th>眼征</th><th>手术阈值</th></tr>';
-    [['壳核（最常见）', '对侧三偏、优势侧失语', '凝视病灶侧', '>30 mL'], ['丘脑', '感觉重于运动，易破入脑室', '向内下凝视、瞳孔小', '>15 mL'], ['脑桥', '深昏迷、四肢瘫、中枢性高热', '针尖样瞳孔', '>5 mL 常致命'], ['小脑', '枕痛、眩晕呕吐、共济失调、无偏瘫', '眼震', '>10 mL 或 >3 cm'], ['脑叶', '头痛、癫痫；AVM / CAA', '—', '视情况']].forEach(function (r) { h += '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
+    [['壳核（最常见）', '对侧三偏、优势侧失语', '凝视病灶侧', '≥30 mL'], ['丘脑', '感觉重于运动，易破入脑室', '向内下凝视、瞳孔小', '≥15 mL'], ['脑桥', '深昏迷、四肢瘫、中枢性高热', '针尖样瞳孔', '>5 mL 很快昏迷'], ['小脑', '枕痛、眩晕呕吐、共济失调、无偏瘫', '眼震', '≥10 mL 或直径 ≥3 cm'], ['脑叶', '头痛、癫痫；AVM / CAA', '—', '视情况']].forEach(function (r) { h += '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
     h += '</table></div><p>脑出血急诊首选头颅 CT 平扫，禁止常规腰穿。</p>';
     return h;
   }

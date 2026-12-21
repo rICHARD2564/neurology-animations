@@ -201,7 +201,7 @@ var BRAINS = (function () {
     T(labG, 340, 100, '', {});
     T(g, 140, 112, '豆纹动脉', { 'font-size': 12, 'text-anchor': 'middle', class: 'halo t-mut' });
     var hot = S('g', null, g);
-    var spots = [[250, 98, '①'], [250 + 40, 146, '②'], [250 - 40, 146, ''], [250 + 150, 130, '③'], [250 - 150, 130, ''], [250, 214, '④']];
+    var spots = [[250, 98, '②'], [250 + 40, 146, '①'], [250 - 40, 146, '①'], [250 + 150, 130, '③'], [250 - 150, 130, ''], [250, 214, '④']];
     var hs = spots.map(function (s) {
       var hg = S('g', { opacity: 0 }, hot);
       var c = S('circle', { cx: s[0], cy: s[1], r: 9, class: 'aneu' }, hg);

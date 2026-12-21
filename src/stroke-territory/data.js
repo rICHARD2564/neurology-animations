@@ -119,7 +119,7 @@ var WILLIS = [
   { tag: '组成', c: '#d1503e', text: '双侧颈内动脉末端', step: ['icaR', 'icaL'] },
   { tag: '组成', c: C_.pca, text: '双侧后交通动脉 + 大脑后动脉 P1 段', step: ['pcomR', 'pcomL', 'p1R', 'p1L'] },
   { tag: '不属于', c: C_.mca, text: '大脑中动脉：选择题最常见的干扰项', step: ['mcaR', 'mcaL'], no: true },
-  { tag: '动脉瘤', c: 'var(--lesion)', text: '好发：①前交通 30%–35%、②颈内-后交通 30%、③大脑中分叉 20%、④基底动脉尖 5%', step: [], spots: true }
+  { tag: '动脉瘤', c: 'var(--lesion)', text: '好发（p189）：①后交通与颈内动脉连接处约 40%、②前交通与大脑前动脉分叉约 30%、③大脑中动脉第一分支处约 20%；④基底动脉尖等也可发生', step: [], spots: true }
 ];
 
 var QUIZ = [

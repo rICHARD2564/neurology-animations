@@ -12,7 +12,7 @@
     conduction: { name: '传导性失语', short: '传导性', f: 1, c: 1, r: 0, n: .5, les: [[300, 104, 26, 18]], block: { rep: 'arc' },
       site: '弓状束（缘上回深部）', vessel: '大脑中动脉分支', say: [['医生', '今天怎么来的？'], ['患者', '坐公交车来的，就在门口下的车。'], ['医生', '请指一下笔。'], ['患者', '（正确指出）'], ['医生', '跟我说“我把钥匙放在桌上”'], ['患者', '我把要……钥子，不对……钥匙放……']],
       key: '能听能说，就是复述极差，伴语音错语和反复自我纠正', cap: '流利、能懂，复述极差' },
-    anomic: { name: '命名性失语', short: '命名性', f: 1, c: 1, r: 1, n: 0, les: [[350, 116, 24, 18]], block: { name: 'angular' },
+    anomic: { name: '命名性失语', short: '命名性', f: 1, c: 1, r: 1, n: 0, les: [[348, 148, 20, 40]], block: { name: 'angular' },
       site: '优势半球颞中回后部、角回附近', vessel: '大脑中动脉 / 大脑后动脉分支', say: [['医生', '（指着笔）这叫什么？'], ['患者', '这个……写字用的那个……'], ['医生', '是“笔”吗？'], ['患者', '对对，笔！'], ['医生', '跟我说“我把钥匙放在桌上”'], ['患者', '我把钥匙放在桌上。']],
       key: '说不出物品名称但知道用途，提示后能说出；听、说、复述都较好', cap: '说不出东西的名字，但知道用途' },
     global: { name: '完全性失语', short: '完全性', f: 0, c: 0, r: 0, n: 0, les: [[226, 140, 108, 48]], block: { comp: 'wernicke', rep: 'wernicke', spont: 'broca' },
@@ -74,7 +74,7 @@
     T(g, 262, 76, '弓状束', { 'font-size': 11.5, class: 't-mut', 'text-anchor': 'middle' });
     // 概念区、耳、口、眼
     S('ellipse', { cx: 370, cy: 64, rx: 28, ry: 16, class: 'cloud' }, g); T(g, 370, 69, '语义', { 'font-size': 12, 'text-anchor': 'middle', class: 't-b' });
-    T(g, 300, 290, '👂 听到', { 'font-size': 13, 'text-anchor': 'middle' }); T(g, 86, 274, '🗣 说出', { 'font-size': 13, 'text-anchor': 'middle' }); T(g, 466, 238, '👁 看到', { 'font-size': 13, 'text-anchor': 'middle' });
+    T(g, 300, 290, '👂 听到', { 'font-size': 13, 'text-anchor': 'middle' }); T(g, 86, 274, '🗣 说出', { 'font-size': 13, 'text-anchor': 'middle' }); T(g, 470, 238, '👁 看到', { 'font-size': 13, 'text-anchor': 'end' });
     var les = S('g', null, g);
     if (type) TYPES[type].les.forEach(function (l) { S('ellipse', { cx: l[0], cy: l[1], rx: l[2], ry: l[3], class: 'les' }, les); });
     var pg = S('g', null, g), paths = {};

@@ -111,7 +111,7 @@ td.hl{background:var(--acc2)}
 footer.note{color:var(--mut);font-size:12px;margin:14px 2px 0;line-height:1.6}
 /* SVG 通用 */
 svg text{font-family:var(--font)}
-svg text:not([fill]){fill:var(--ink)}
+:where(svg text:not([fill])){fill:var(--ink)}   /* 用 :where 把优先级降到 0，下面的 t-mut / t-w 才能生效 */
 svg .t-mut{fill:var(--mut)}
 svg .t-acc{fill:var(--acc)}
 svg .t-w{fill:#fff}
@@ -896,7 +896,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     panel(g, 640, 50, 300, 330, '感觉障碍', 'var(--stt)');
     var ps = Palm(g, 790, 300, .95);
     ps.shade(['3', '2:U', 'pU'], .9);
-    T(g, 790, 350, '小指、环指尺侧半及手掌尺侧', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
+    T(g, 656, 102, '小指、环指尺侧半及手掌尺侧', { 'font-size': 13, class: 't-mut' });
     bullets(g, 36, 410, ['好发：肘部尺神经沟（肘管综合征、肘外伤）、腕部尺管', '环指、小指掌指关节过伸、指间关节屈曲（骨间肌和第 3、4 蚓状肌瘫）；手指不能并拢、分开', '骨间肌、小鱼际萎缩（手背掌骨间凹陷）；拇收肌无力 → Froment 征阳性'], 880, 14);
     seq.tick = function (t) {
       var f = ease((t - 400) / 1600);
@@ -915,8 +915,8 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     title('正中神经：拇指不能对掌（猿手）；腕管是最常见的卡压点');
     panel(g, 20, 50, 300, 330, '对掌试验：拇指去碰小指', 'var(--ok)');
     var n = Palm(g, 104, 300, .82), a = Palm(g, 244, 300, .82);
-    T(g, 104, 360, '正常', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--ok)' });
-    T(g, 244, 360, '猿手', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
+    T(g, 104, 116, '正常', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--ok)' });
+    T(g, 244, 116, '猿手', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
     panel(g, 330, 50, 300, 330, '腕管综合征：两个诱发试验', '#c2410c');
     // Tinel
     var tp = Palm(g, 420, 272, .62); tp.shade(['thumb', '0', '1', '2:L'], .0);
@@ -931,7 +931,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     T(g, 562, 362, '手背相贴屈腕 1 分钟', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
     panel(g, 640, 50, 300, 330, '感觉障碍', 'var(--stt)');
     var ps = Palm(g, 790, 300, .95); ps.shade(['thumb', '0', '1', '2:L', 'pR'], .9);
-    T(g, 790, 350, '拇、示、中指及环指桡侧半（掌面）', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
+    T(g, 656, 102, '拇、示、中指及环指桡侧半（掌面）', { 'font-size': 13, class: 't-mut' });
     bullets(g, 36, 410, ['腕管综合征：最常见的卡压性神经病，中年女性、妊娠、甲减、类风湿；夜间麻醒、甩手后缓解', '晚期大鱼际（拇短展肌、拇对掌肌）萎缩 → 猿手；肌电图：腕部正中神经远端潜伏期延长', '高位（肘以上）损伤还会出现前臂旋前、屈腕、屈指无力（握拳时示指、中指不能屈曲）'], 880, 14);
     seq.tick = function (t) {
       var u = t % 4600, f = u < 500 ? 0 : u < 1700 ? ease((u - 500) / 1200) : u < 3600 ? 1 : 1 - ease((u - 3600) / 800);
@@ -962,9 +962,9 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     C.forEach(function (c) { panel(g, c.x, 50, 450, 330, c.t, c.c); T(g, c.x + 16, 98, c.s, { 'font-size': 12.5, class: 't-mut' }); });
     var p1 = SideFoot(g, 140, 330, .95), p1n = SideFoot(g, 330, 330, .95); p1.shade('lat', .85); p1.shade('dor', .85);
     var p2 = SideFoot(g, 610, 330, .95), p2n = SideFoot(g, 800, 330, .95); p2.shade('sole', .9);
-    T(g, 140, 364, '患侧', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' }); T(g, 330, 364, '健侧', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--ok)' });
-    T(g, 610, 364, '患侧', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' }); T(g, 800, 364, '健侧', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--ok)' });
-    var l1 = T(g, 235, 128, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' }), l2 = T(g, 705, 128, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' });
+    T(g, 204, 200, '患侧', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' }); T(g, 394, 200, '健侧', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--ok)' });
+    T(g, 674, 200, '患侧', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' }); T(g, 864, 200, '健侧', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--ok)' });
+    var l1 = T(g, 456, 76, '', { 'font-size': 14, 'text-anchor': 'end', class: 't-b' }), l2 = T(g, 926, 76, '', { 'font-size': 14, 'text-anchor': 'end', class: 't-b' });
     var tb = S('g', null, g);
     S('rect', { x: 20, y: 392, width: 920, height: 138, rx: 12, class: 'pc' }, tb);
     var rows = [['', '腓总神经', '胫神经'], ['运动', '足背屈、伸趾、足外翻不能 → 足下垂内翻（马蹄内翻足）', '足跖屈、屈趾、足内翻不能 → 不能用足尖站立（仰趾足）'], ['步态', '跨阈步态（高抬腿、足尖先着地）', '足跟着地行走，推进无力'], ['感觉', '小腿前外侧、足背', '足底'], ['反射', '一般正常', '踝反射减弱或消失']];
@@ -1054,7 +1054,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     var arc = S('path', { fill: 'none', stroke: 'var(--mut)', 'stroke-width': 1.5 }, g);
     var deg = T(g, H.x + 130, H.y - 30, '', { 'font-size': 18, class: 't-b' });
     S('path', { d: 'M' + H.x + ',' + H.y + ' L' + (H.x + 214 * Math.cos(70 * Math.PI / 180)) + ',' + (H.y - 214 * Math.sin(70 * Math.PI / 180)), stroke: 'var(--ok)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, g);
-    T(g, H.x + 80, H.y - 196, '正常可抬高 70° 以上', { 'font-size': 12.5, fill: 'var(--ok)' });
+    T(g, H.x + 66, H.y - 200, '正常可抬高 70° 以上', { 'font-size': 13, 'text-anchor': 'end', fill: 'var(--ok)', class: 't-b' });
     var pain = S('g', { opacity: 0 }, g); zap(pain, 160, 244, 1.3); zap(pain, 180, 236, 1.1);
     var plab = T(g, 40, 150, '', { 'font-size': 15, class: 't-b' });
     panel(g, 640, 50, 300, 330, '根性 vs 干性坐骨神经痛', 'var(--acc)');

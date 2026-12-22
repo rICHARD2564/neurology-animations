@@ -147,9 +147,10 @@
       num(G, x + 17, y + 20, i + 1, 'var(--mut)', 10);
       T(G, x + 96, y + 25, c[0], { 'font-size': 15.5, 'text-anchor': 'middle', class: 't-b' });
       T(G, x + 96, y + 44, c[1], { 'font-size': 12.5, 'text-anchor': 'middle', fill: 'var(--acc)' });
-      var b = Body.create(G, { x: x + 88 - 120 * .32, y: y + 52, s: .32 });
+      var b = Body.create(G, { x: x + 88 - 120 * .32, y: y + 50, s: .32 });
+      [].slice.call(b.g.querySelectorAll('text')).forEach(function (e) { if (/^[左右]$/.test(e.textContent)) e.remove(); });
       c[3](b);
-      Sh.wrap(c[2], 13.5, 13.5).forEach(function (ln, k) { T(G, x + 88, y + 212 + k * 16, ln, { 'font-size': 12, 'text-anchor': 'middle' }); });
+      Sh.wrap(c[2], 13.5, 13.5).forEach(function (ln, k) { T(G, x + 88, y + 213 + k * 16, ln, { 'font-size': 12, 'text-anchor': 'middle' }); });
       G.addEventListener('click', function () { seq.pin = true; setCur(i); });
       return rc;
     });
@@ -218,7 +219,7 @@
     var F = [S('path', { d: 'M-52,-66 C-40,-20 -16,22 0,24 C30,30 80,44 110,54', fill: 'none', stroke: 'var(--stt)', 'stroke-width': 4 }, fib), S('path', { d: 'M52,-66 C40,-20 16,22 0,24 C-30,30 -80,44 -110,54', fill: 'none', stroke: 'var(--stt)', 'stroke-width': 4 }, fib)];
     var syr = S('ellipse', { cx: 0, cy: 8, rx: 6, ry: 5, class: 'les syr' }, c.g);
     var cut = S('path', { d: 'M-12,14 l24,20 m0,-20 l-24,20', class: 'xx', fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 4, opacity: 0 }, c.g);
-    T(g, 160, 330, '空洞扩大 → 切断白质前连合的交叉纤维', { 'font-size': 12.5, 'text-anchor': 'middle', fill: 'var(--stt)' });
+    T(g, 160, 346, '空洞扩大 → 切断白质前连合的交叉纤维', { 'font-size': 12.5, 'text-anchor': 'middle', fill: 'var(--stt)', class: 'halo' });
     T(g, 160, 118, '后索（深感觉）保留', { 'font-size': 12.5, 'text-anchor': 'middle', fill: 'var(--ok)' });
     var b1 = Body.create(g, { x: 318, y: 92, s: .5 });
     b1.set('pt', ['armR', 'armL'], 0, 0);
@@ -350,8 +351,8 @@
     var ansN = T(c1.G, c1.x + 210, 176, '', { 'font-size': 13, fill: 'var(--ok)' }), ansL = T(c1.G, c1.x + 210, 198, '', { 'font-size': 13, fill: 'var(--lesion)' });
     Sh.block(c1.G, c1.x + 16, 312, '指尖正常约 2–4 mm 能分开；患侧要拉得很开才觉得是两点', { size: 13, width: 270 });
     // 3 图形觉
-    var c2 = cards[2]; hand(c2.G, c2.x + 120, 250, 1.15);
-    var three = S('path', { d: 'M' + (c2.x + 108) + ',232 C' + (c2.x + 120) + ',222 ' + (c2.x + 138) + ',226 ' + (c2.x + 134) + ',240 C' + (c2.x + 130) + ',250 ' + (c2.x + 120) + ',250 ' + (c2.x + 118) + ',250 C' + (c2.x + 136) + ',252 ' + (c2.x + 140) + ',266 ' + (c2.x + 128) + ',272 C' + (c2.x + 118) + ',278 ' + (c2.x + 108) + ',272 ' + (c2.x + 106) + ',268', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3, 'stroke-linecap': 'round' }, c2.G);
+    var c2 = cards[2]; hand(c2.G, c2.x + 120, 228, 1.1);
+    var three = S('path', { transform: 'translate(0,-20)', d: 'M' + (c2.x + 108) + ',232 C' + (c2.x + 120) + ',222 ' + (c2.x + 138) + ',226 ' + (c2.x + 134) + ',240 C' + (c2.x + 130) + ',250 ' + (c2.x + 120) + ',250 ' + (c2.x + 118) + ',250 C' + (c2.x + 136) + ',252 ' + (c2.x + 140) + ',266 ' + (c2.x + 128) + ',272 C' + (c2.x + 118) + ',278 ' + (c2.x + 108) + ',272 ' + (c2.x + 106) + ',268', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3, 'stroke-linecap': 'round' }, c2.G);
     var l3 = drawOn(three);
     var q2 = T(c2.G, c2.x + 244, 170, '', { 'font-size': 34, class: 't-b', 'text-anchor': 'middle' });
     Sh.block(c2.G, c2.x + 16, 312, '正常人能认出“3”；顶叶病变者说不出', { size: 13, width: 270 });

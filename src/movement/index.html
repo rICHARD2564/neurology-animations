@@ -2,36 +2,59 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>运动障碍性疾病图解</title>
 <meta name="description" content="基底节直接通路与间接通路动画：正常、帕金森病、亨廷顿病、偏侧投掷症；抗帕金森药作用点与剂末现象、异动症；静止性、意向性、姿势性震颤；肝豆状核变性与 K-F 环；帕金森叠加综合征与舞蹈病鉴别。">
 <link rel="stylesheet" href="../_shared/base.css">
+<link rel="stylesheet" href="../_shared/walker.css">
 <style>
-.node{fill:color-mix(in srgb,#ffb341 calc(var(--a) * 85%),var(--pan2));stroke:var(--edge);stroke-width:1.4}
-.node.snc{stroke:#ffb341;stroke-width:2.4}
-.edge{fill:none;stroke-width:2.6;opacity:.55}
+.pc{fill:var(--pan2);stroke:var(--line)}
+.node{fill:color-mix(in srgb,#ffb341 calc(var(--a) * 85%),var(--pan));stroke:var(--edge);stroke-width:1.4}
+.node.dead{fill:color-mix(in srgb,var(--lesion) 22%,var(--pan));stroke:var(--lesion);stroke-width:2.4;stroke-dasharray:5 3}
+.nring{fill:none;stroke:var(--acc);stroke-width:3}
+.stri{fill:color-mix(in srgb,var(--gm) 26%,transparent);stroke:var(--edge);stroke-width:1;stroke-dasharray:4 3}
+.edge{fill:none;stroke-linecap:butt}
 .edge.ex{stroke:var(--ok)} .edge.in{stroke:var(--lesion)}
 .ed.ex{fill:var(--ok)} .ed.in{fill:var(--lesion)}
-.limbs{fill:none;stroke:var(--skin-edge);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
-.pre{fill:var(--tis2);stroke:var(--edge)}
-.post{fill:var(--gm);stroke:var(--edge)}
-.da{fill:#ffb341}
-.pc{fill:var(--pan2);stroke:var(--line)}
-.thr{stroke:var(--lesion);stroke-width:1.5;stroke-dasharray:5 4}
-.win{fill:var(--ok);fill-opacity:.15}
-.pk{fill:none;stroke:#3f86d8;stroke-width:3}
-.target{fill:none;stroke:var(--cb);stroke-width:3}
-.bedl{fill:var(--pan2);stroke:var(--line)}
+.band{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:44}
+.badge{stroke:var(--pan);stroke-width:1.5}
+.bar{fill:none;stroke:var(--line);stroke-width:1.4}
+.stepc{fill:var(--pan);stroke:var(--mut);stroke-width:1.5}
+.gnd{stroke:var(--mut);stroke-width:2}
+.gdash{stroke:var(--mut);stroke-width:2;stroke-dasharray:10 18;opacity:.6}
+.fling{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;opacity:.75}
+.blood{fill:color-mix(in srgb,var(--mot) 13%,var(--pan));stroke:color-mix(in srgb,var(--mot) 45%,transparent)}
+.pre{fill:var(--tis2);stroke:var(--edge);stroke-width:1.4}
+.post{fill:var(--gm);fill-opacity:.75;stroke:var(--edge);stroke-width:1.4}
+.ach{fill:color-mix(in srgb,#b13f86 24%,var(--pan));stroke:#b13f86;stroke-width:1.4}
+.da{fill:#ffb341;stroke:#a8700f;stroke-width:.6}
+.ldopa{fill:var(--ok)}
+.bbb{stroke:var(--mut);stroke-width:2;stroke-dasharray:14 5}
+.path{fill:none;stroke:var(--mut);stroke-width:1.6}
+.block{stroke:var(--lesion);stroke-width:4;stroke-linecap:round}
+.thr{stroke:var(--lesion);stroke-width:1.3;stroke-dasharray:5 4}
+.win{fill:var(--ok);fill-opacity:.16}
+.pk{fill:none;stroke:#3f86d8;stroke-width:2.6}
+.trace{fill:none;stroke-width:1.6;stroke-linejoin:round}
+.cursor{stroke:var(--ink);stroke-width:1.4}
+.ax{stroke:var(--mut);stroke-width:1.1}
+.chair{fill:none;stroke:var(--edge);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.phase{fill:var(--pan2);stroke:var(--line)} .phase.on{fill:var(--acc);stroke:var(--acc)}
+.mri{fill:#0c0f10;stroke:var(--line)}
 .scl{fill:#f2efe9;stroke:var(--skin-edge);stroke-width:2}
-.irisw{fill:#5b6e86}
-.ep{fill:#0b0b0b}
-.kf{fill:none;stroke:#9a6b1f}
+.kfr{fill:none;stroke:#a67a1e}
+.cu{fill:#c9812f;stroke:#7a4712;stroke-width:.6}
+.organ{fill:#8d4a3a;stroke:#5f2d21;stroke-width:1}
+.kid{fill:#a4574a;stroke:#5f2d21;stroke-width:1}
+.len{fill:#c9812f;stroke:#7a4712;stroke-width:.8}
 </style>
 <script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
 <body>
 <div id="app"></div>
 <script src="../_shared/shell.js"></script>
+<script src="../_shared/body.js"></script>
+<script src="../_shared/walker.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

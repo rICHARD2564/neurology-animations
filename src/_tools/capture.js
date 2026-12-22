@@ -49,6 +49,7 @@ async function main() {
   for (const j of jobs) {
     const w = j.w || 1280, h = j.h || 720;
     errors.length = 0;
+    if (j.scheme) await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: j.scheme }] });   // 'light' / 'dark'
     await load(j.url, w, h);
     if (j.type === 'shot' || j.type === 'check') {
       if (j.advance) { await evalJS('window.__manualClock&&__manualClock()'); const st = j.step || 250, steps = Math.ceil(j.advance / st); for (let i = 0; i < steps; i++) await evalJS('__advance(' + st + ')'); }

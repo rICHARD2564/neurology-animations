@@ -42,89 +42,7 @@
   function pl(p) { return 'M' + p.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' L'); }
   function frac(x) { return x - Math.floor(x); }
 
-  /* ---------- 侧面行走小人（面向右，地面 y=0） ---------- */
-  function SideWalker(g, x0, ground, s) {
-    var G = S('g', { transform: 'translate(' + x0 + ',' + ground + ') scale(' + s + ')' }, g);
-    var Lt = 84, Ls = 82, Lf = 30, Ltr = 108, Lu = 54, La = 50, Hr = 19;
-    function pth(cls, w) { return S('path', { class: 'wl ' + cls, 'stroke-width': w }, G); }
-    var aB = pth('shirtB', 13), hB = S('circle', { r: 7.5, class: 'headc' }, G), lB = pth('pantB', 18), fB = S('path', { class: 'shoe' }, G);
-    var tr = pth('shirt', 34), hd = S('g', null, G);
-    S('circle', { cx: 0, cy: 0, r: Hr, class: 'headc' }, hd); S('path', { d: 'M-18,6 C-22,-14 -4,-24 12,-17 C4,-12 -6,-6 -18,6 Z', class: 'hair' }, hd); S('circle', { cx: 9, cy: -2, r: 2.4, fill: '#222' }, hd);
-    var lF = pth('pantF', 18), fF = S('path', { class: 'shoe' }, G), aF = pth('shirt', 13), hF = S('circle', { r: 7.5, class: 'headc' }, G);
-    function leg(p) {
-      var kn = [Lt * sn(p.h), Lt * cs(p.h)], ph = p.h - p.k, an = [kn[0] + Ls * sn(ph), kn[1] + Ls * cs(ph)], b = -ph + (p.a || 0);
-      var dn = [7 * sn(ph), 7 * cs(ph)], fd = [cs(b), sn(b)];
-      var heel = [an[0] + dn[0] - 9 * fd[0], an[1] + dn[1] - 9 * fd[1]], toe = [heel[0] + (Lf + 9) * fd[0], heel[1] + (Lf + 9) * fd[1]];
-      return { kn: kn, an: an, heel: heel, toe: toe, fd: fd };
-    }
-    function shoe(el, Lg, hy) {
-      var h = [Lg.heel[0], Lg.heel[1] + hy], t = [Lg.toe[0], Lg.toe[1] + hy], up = [Lg.fd[1], -Lg.fd[0]];
-      var p = [h, t, [t[0] + up[0] * 7 - Lg.fd[0] * 4, t[1] + up[1] * 7 - Lg.fd[1] * 4], [h[0] + up[0] * 12 + Lg.fd[0] * 12, h[1] + up[1] * 12 + Lg.fd[1] * 12], [h[0] + up[0] * 10, h[1] + up[1] * 10]];
-      el.setAttribute('d', pl(p) + 'Z');
-    }
-    var api = function (P) {
-      var F = leg(P.F), B = leg(P.B), low = Math.max(F.heel[1], F.toe[1], B.heel[1], B.toe[1]), hy = -low;
-      function m(q) { return [q[0], q[1] + hy]; }
-      var hip = [0, hy];
-      lB.setAttribute('d', pl([hip, m(B.kn), m(B.an)])); lF.setAttribute('d', pl([hip, m(F.kn), m(F.an)]));
-      shoe(fB, B, hy); shoe(fF, F, hy);
-      var lean = P.lean || 0, sh = [hip[0] + Ltr * sn(lean), hip[1] - Ltr * cs(lean)];
-      tr.setAttribute('d', pl([[hip[0] + 4 * sn(lean), hip[1] - 4], sh]));
-      var ht = lean + (P.head || 0), hc = [sh[0] + (Hr + 10) * sn(ht), sh[1] - (Hr + 10) * cs(ht)];
-      hd.setAttribute('transform', 'translate(' + hc[0].toFixed(1) + ',' + hc[1].toFixed(1) + ') rotate(' + ht.toFixed(1) + ')');
-      function arm(path, hand, a) { var el = [sh[0] + Lu * sn(a.s), sh[1] + Lu * cs(a.s)], ha = [el[0] + La * sn(a.s + a.e), el[1] + La * cs(a.s + a.e)]; path.setAttribute('d', pl([sh, el, ha])); hand.setAttribute('cx', ha[0].toFixed(1)); hand.setAttribute('cy', ha[1].toFixed(1)); }
-      arm(aB, hB, P.aB); arm(aF, hF, P.aF);
-      api.foot = { F: m(F.toe), Fh: m(F.heel), B: m(B.toe) };
-    };
-    api.g = G;
-    return api;
-  }
-  function legCycle(u, amp, kSw, kSt, aSw, aPush) {
-    u = frac(u);
-    var h = amp * Math.cos(2 * Math.PI * u);
-    var k = u < .6 ? kSt * Math.sin(Math.PI * u / .6) : kSw * Math.sin(Math.PI * (u - .6) / .4);
-    var a = u < .5 ? 0 : u < .64 ? aPush * Math.sin(Math.PI * (u - .5) / .14) : aSw;
-    return { h: h, k: k, a: a };
-  }
-
-  /* ---------- 正面行走小人（地面 y=0；患者右侧在画面左边） ---------- */
-  function FrontWalker(g, x0, ground, s) {
-    var G = S('g', null, g);
-    var Lg = 162, hw = 17, Ltr = 106, sw = 30, Lu = 56, La = 50, Hr = 20, H = 36;
-    function pth(cls, w) { return S('path', { class: 'wl ' + cls, 'stroke-width': w }, G); }
-    var legR = pth('pantF', 20), legL = pth('pantF', 20), shR = S('ellipse', { rx: 14, ry: 7, class: 'shoe' }, G), shL = S('ellipse', { rx: 14, ry: 7, class: 'shoe' }, G);
-    var pel = pth('pantF', 26), tr = pth('shirt', 40), aR = pth('shirt', 13), aL = pth('shirt', 13), hR = S('circle', { r: 8, class: 'headc' }, G), hL = S('circle', { r: 8, class: 'headc' }, G);
-    var hd = S('g', null, G);
-    S('circle', { cx: 0, cy: 0, r: Hr, class: 'headc' }, hd); S('path', { d: 'M-19,-4 C-20,-20 -8,-24 0,-24 C8,-24 20,-20 19,-4 C14,-14 6,-16 0,-16 C-6,-16 -14,-14 -19,-4 Z', class: 'hair' }, hd);
-    var eo = [S('circle', { cx: -7, cy: -1, r: 2.6, class: 'eyeo' }, hd), S('circle', { cx: 7, cy: -1, r: 2.6, class: 'eyeo' }, hd)];
-    var ec = [S('path', { d: 'M-11,0 L-3,0', class: 'eyec', opacity: 0 }, hd), S('path', { d: 'M3,0 L11,0', class: 'eyec', opacity: 0 }, hd)];
-    var api = function (P) {
-      var ta = P.tilt || 0, px = P.dx || 0;
-      var offR = [-hw * cs(ta), hw * sn(ta)], offL = [hw * cs(ta), -hw * sn(ta)];
-      var py = -Lg * .98, legs = { R: [P.R, offR], L: [P.L, offL] };
-      ['R', 'L'].forEach(function (k) { var q = legs[k][0], o = legs[k][1]; if ((q.lift || 0) < .03) { var dx = q.fx - (px + o[0]), need = -Math.sqrt(Math.max(0, Lg * Lg - dx * dx)) - o[1]; py = Math.max(py, need); } });
-      var hip = { R: [px + offR[0], py + offR[1]], L: [px + offL[0], py + offL[1]] };
-      function drawLeg(k, path, shoe) {
-        var q = legs[k][0], hp = hip[k], ft = [q.fx, -(q.lift || 0) * H], mx = (hp[0] + ft[0]) / 2, my = (hp[1] + ft[1]) / 2;
-        var d = Math.hypot(ft[0] - hp[0], ft[1] - hp[1]), bend = Math.sqrt(Math.max(0, Lg * Lg / 4 - d * d / 4)) * .45, out = (k === 'R' ? -1 : 1) * (q.kin ? -1 : 1);
-        var kn = [mx + out * bend, my];
-        path.setAttribute('d', pl([hp, kn, [ft[0], ft[1] - 4]])); shoe.setAttribute('cx', (ft[0] + (k === 'R' ? -3 : 3)).toFixed(1)); shoe.setAttribute('cy', (ft[1] - 3).toFixed(1));
-      }
-      drawLeg('R', legR, shR); drawLeg('L', legL, shL);
-      pel.setAttribute('d', pl([hip.R, hip.L]));
-      var lean = P.lean || 0, sc = [px + Ltr * sn(lean), py - Ltr * cs(lean)];
-      tr.setAttribute('d', pl([[px, py - 8], sc]));
-      var sR = [sc[0] - sw * cs(lean), sc[1] - sw * sn(lean)], sL = [sc[0] + sw * cs(lean), sc[1] + sw * sn(lean)];
-      function arm(path, hand, sh, a, side) { var e = [sh[0] + side * Lu * sn(a.abd), sh[1] + Lu * cs(a.abd)], an = a.abd - a.elb, h = [e[0] + side * La * sn(an), e[1] + La * cs(an)]; path.setAttribute('d', pl([sh, e, h])); hand.setAttribute('cx', h[0].toFixed(1)); hand.setAttribute('cy', h[1].toFixed(1)); }
-      arm(aR, hR, sR, P.aR || { abd: 8, elb: 10 }, -1); arm(aL, hL, sL, P.aL || { abd: 8, elb: 10 }, 1);
-      var hc = [sc[0] + (Hr + 12) * sn(lean), sc[1] - (Hr + 12) * cs(lean)];
-      hd.setAttribute('transform', 'translate(' + hc[0].toFixed(1) + ',' + hc[1].toFixed(1) + ') rotate(' + lean.toFixed(1) + ')');
-      var closed = P.eyes === 'c'; eo.forEach(function (e) { e.setAttribute('opacity', closed ? 0 : 1); }); ec.forEach(function (e) { e.setAttribute('opacity', closed ? 1 : 0); });
-      G.setAttribute('transform', 'translate(' + x0 + ',' + ground + ') scale(' + s + ') rotate(' + (P.rot || 0).toFixed(2) + ')');
-    };
-    api.g = G;
-    return api;
-  }
+  var SideWalker = window.Walker.side, FrontWalker = window.Walker.front, legCycle = window.Walker.legCycle;   // 见 _shared/walker.js
 
   /* ---------- 小定位图 ---------- */
   function axis(g, x, y, mark) {
@@ -262,13 +180,13 @@
 
   /* ---------- 七种步态 ---------- */
   var GA = {
-    hemiplegic: { view: 'front', c: 'var(--mot)', site: '单侧锥体束（上运动神经元）', mark: 'cortex', feat: ['患侧上肢屈曲、内收、旋前，不摆动', '患侧下肢伸直、足下垂内翻', '迈步时骨盆上提，下肢向外划半圈（划圈）'], see: '脑卒中后遗症、脑外伤', why: '下肢伸肌张力高、屈膝屈踝困难，只能提骨盆、向外甩腿避免足尖拖地。' },
-    scissor: { view: 'front', c: 'var(--mot)', site: '双侧锥体束', mark: 'cord', feat: ['双下肢强直内收', '两膝相互摩擦，交叉前行如剪刀', '足尖着地，步子小'], see: '脑性瘫痪、遗传性痉挛性截瘫、脊髓压迫或损伤恢复期', why: '双下肢内收肌痉挛，迈步时两腿向中线交叉。' },
-    festinating: { view: 'side', c: '#8e63d6', site: '基底节（黑质-纹状体）', mark: 'basal', feat: ['躯干前倾、屈膝屈髋', '起步困难，小碎步，越走越快，难以止步', '上肢协同摆动消失'], see: '帕金森病、帕金森综合征', why: '重心前移 + 姿势反射障碍，只能用越来越快的小步追赶重心。' },
-    cerebellar: { view: 'front', c: '#2b6fc4', site: '小脑（尤其蚓部）', mark: 'cb', feat: ['两脚分开很宽（宽基）', '左右摇晃、步幅不等、方向偏斜', '睁眼也不稳，不能走直线'], see: '小脑肿瘤、卒中、变性；酒精中毒', why: '躯干平衡协调中枢失灵，只能加宽支撑面来防跌倒。' },
-    sensory: { view: 'side', c: 'var(--dcml)', site: '脊髓后索 / 深感觉通路', mark: 'post', feat: ['抬腿过高，落地沉重（跺脚、踵步）', '眼睛紧盯地面，有踩棉花感', '闭眼或在暗处明显加重，Romberg 征阳性'], see: '亚急性联合变性、脊髓痨、感觉性周围神经病', why: '脚底感受不到落地，只能靠眼睛看、用力跺脚来获得反馈。' },
-    steppage: { view: 'side', c: '#e8962e', site: '腓总神经（周围神经）', mark: 'nerve', feat: ['足下垂（足背屈不能）', '迈步时高抬膝，足尖先着地', '形似跨门槛（鸡步）'], see: '腓总神经麻痹（腓骨小头受压）、L5 神经根病、腓骨肌萎缩症', why: '胫前肌群瘫痪，足尖下垂，只能把膝抬高防止足尖拖地。' },
-    waddling: { view: 'front', c: '#c2410c', site: '骨盆带肌（肌肉）', mark: 'muscle', feat: ['行走时骨盆向摆动腿一侧下沉', '躯干左右摇摆如鸭行', '腰椎前凸；蹲起困难，Gowers 征阳性'], see: '进行性肌营养不良（DMD）、多发性肌炎、髋关节脱位', why: '臀中肌等髋外展肌无力，单腿支撑时稳不住骨盆。' }
+    hemiplegic: { view: 'front', c: 'var(--mot)', site: '单侧锥体束（上运动神经元）', mark: 'cortex', feat: ['患侧上肢屈曲、内收、旋前，不摆动', '患侧下肢伸直、足下垂内翻', '迈步时骨盆上提，下肢向外划半圈（划圈）'], see: '脑卒中后遗症、脑外伤', dif: '只有一侧：上肢屈曲不摆、下肢伸直划圈。双下肢都僵硬、两膝相碰的是剪刀步态。', why: '下肢伸肌张力高、屈膝屈踝困难，只能提骨盆、向外甩腿避免足尖拖地。' },
+    scissor: { view: 'front', c: 'var(--mot)', site: '双侧锥体束', mark: 'cord', feat: ['双下肢强直内收', '两膝相互摩擦，交叉前行如剪刀', '足尖着地，步子小'], see: '脑性瘫痪、遗传性痉挛性截瘫、脊髓压迫或损伤恢复期', dif: '双侧对称，两大腿强烈内收、足尖着地。只有一侧划圈的是偏瘫步态。', why: '双下肢内收肌痉挛，迈步时两腿向中线交叉。' },
+    festinating: { view: 'side', c: '#8e63d6', site: '基底节（黑质-纹状体）', mark: 'basal', feat: ['躯干前倾、屈膝屈髋', '起步困难，小碎步，越走越快，难以止步', '上肢协同摆动消失'], see: '帕金森病、帕金森综合征', dif: '步子小、停不下来，但两脚不分宽。两脚分宽、左右摇晃的是小脑性。', why: '重心前移 + 姿势反射障碍，只能用越来越快的小步追赶重心。' },
+    cerebellar: { view: 'front', c: '#2b6fc4', site: '小脑（尤其蚓部）', mark: 'cb', feat: ['两脚分开很宽（宽基）', '左右摇晃、步幅不等、方向偏斜', '睁眼也不稳，不能走直线'], see: '小脑肿瘤、卒中、变性；酒精中毒', dif: '睁眼也不稳，步基增宽，走路向病灶侧偏斜倾倒。上蚓部病变向前倒，下蚓部病变向后倒（p78、p80）。', why: '躯干平衡协调中枢失灵，只能加宽支撑面来防跌倒。' },
+    sensory: { view: 'side', c: 'var(--dcml)', site: '脊髓后索 / 深感觉通路', mark: 'post', feat: ['抬腿过高，落地沉重（跺脚、踵步）', '眼睛紧盯地面，有踩棉花感', '闭眼或在暗处明显加重，Romberg 征阳性'], see: '亚急性联合变性、脊髓痨、感觉性周围神经病', dif: '睁眼靠视觉代偿，闭眼、夜间显著加重，闭目难立征阳性。小脑性则睁眼闭眼都不稳。', why: '脚底感受不到落地，只能靠眼睛看、用力跺脚来获得反馈。' },
+    steppage: { view: 'side', c: '#e8962e', site: '腓总神经（周围神经）', mark: 'nerve', feat: ['足下垂（足背屈不能）', '迈步时高抬膝，足尖先着地', '形似跨门槛（鸡步）'], see: '腓总神经麻痹（腓骨小头受压）、L5 神经根病、腓骨肌萎缩症', dif: '单侧多为腓总神经损伤；双侧对称的想腓骨肌萎缩症、多发性神经病。足尖先着地是关键。', why: '胫前肌群瘫痪，足尖下垂，只能把膝抬高防止足尖拖地。' },
+    waddling: { view: 'front', c: '#c2410c', site: '骨盆带肌（肌肉）', mark: 'muscle', feat: ['行走时骨盆向摆动腿一侧下沉', '躯干左右摇摆如鸭行', '腰椎前凸；蹲起困难，Gowers 征阳性'], see: '进行性肌营养不良（DMD）、多发性肌炎、髋关节脱位', dif: '没有感觉障碍，也没有病理征。骨盆摇摆 + Gowers 征 + CK 升高 → 肌肉病。', why: '臀中肌等髋外展肌无力，单腿支撑时稳不住骨盆。' }
   };
   var POSE = {
     hemiplegic: function (t) {
@@ -329,7 +247,10 @@
     y = Sh.block(info, 560, y + 14, A.see, { size: 14, width: 370 }) + 14;
     S('rect', { x: 516, y: y, width: 270, height: Math.max(120, 520 - y), rx: 10, fill: 'var(--tipbg)', stroke: 'var(--tipline)' }, info);
     T(info, 530, y + 24, '为什么会这样走？', { 'font-size': 13.5, class: 't-b', fill: 'var(--stt)' });
-    Sh.block(info, 530, y + 48, A.why, { size: 13.5, width: 244 });
+    var y2 = Sh.block(info, 530, y + 48, A.why, { size: 13.5, width: 244 }) + 10;
+    S('line', { x1: 530, y1: y2 - 12, x2: 772, y2: y2 - 12, stroke: 'var(--tipline)' }, info);
+    T(info, 530, y2 + 10, '怎么和相似的步态区分？', { 'font-size': 13.5, class: 't-b', fill: 'var(--lesion)' });
+    Sh.block(info, 530, y2 + 34, A.dif, { size: 13.5, width: 244 });
     axis(g, 806, Math.max(y - 4, 300), A.mark);
     seq.ph = 0;
     seq.tick = function (t, dt) {
@@ -358,7 +279,7 @@
     '<tr><td>感觉性共济失调（踵步）</td><td>脊髓后索</td><td>亚急性联合变性、脊髓痨</td></tr><tr><td>跨阈（垂足）</td><td>腓总神经</td><td>腓总神经麻痹</td></tr>' +
     '<tr><td>摇摆（鸭步）</td><td>骨盆带肌</td><td>进行性肌营养不良</td></tr></table></div>';
   function nameOf(id) { return ITEMS.filter(function (i) { return i.id === id; })[0].name; }
-  function gaitHtml(id) { var A = GA[id]; return '<h2>' + nameOf(id) + '</h2><p><b>病变部位：</b>' + A.site + '</p><ul>' + A.feat.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul><p><b>见于：</b>' + A.see + '</p><div class="box tip"><b class="t">为什么</b>' + A.why + '</div>'; }
+  function gaitHtml(id) { var A = GA[id]; return '<h2>' + nameOf(id) + '</h2><p><b>病变部位：</b>' + A.site + '</p><ul>' + A.feat.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul><p><b>见于：</b>' + A.see + '</p><div class="box tip"><b class="t">为什么</b>' + A.why + '</div><div class="box warn"><b class="t">怎么和相似的步态区分</b>' + A.dif + '</div>'; }
   var HTML = {
     cerebellum: '<h2>小脑的分区与症状</h2><div class="tw"><table><tr><th>部位</th><th>功能</th><th>病变表现</th></tr>' +
       '<tr><td>小脑半球</td><td>同侧肢体协调</td><td>同侧肢体共济失调：辨距不良、意向性震颤、轮替障碍；肌张力低；眼震；吟诗样（爆发性）语言</td></tr>' +

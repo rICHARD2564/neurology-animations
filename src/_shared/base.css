@@ -103,7 +103,7 @@ td.hl{background:var(--acc2)}
 footer.note{color:var(--mut);font-size:12px;margin:14px 2px 0;line-height:1.6}
 /* SVG 通用 */
 svg text{font-family:var(--font)}
-svg text:not([fill]){fill:var(--ink)}
+:where(svg text:not([fill])){fill:var(--ink)}   /* 用 :where 把优先级降到 0，下面的 t-mut / t-w 才能生效 */
 svg .t-mut{fill:var(--mut)}
 svg .t-acc{fill:var(--acc)}
 svg .t-w{fill:#fff}

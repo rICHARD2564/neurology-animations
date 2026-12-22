@@ -1,0 +1,9 @@
+/* 关节小人样式（walker.js） */
+.wl{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pantF{stroke:#5b7391}.pantB{stroke:#3f5168}
+.shirt{stroke:#c98b4f}.shirtB{stroke:#9a6837}
+.headc{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
+.hair{fill:#5b4638}
+.shoe{fill:#2d2d2d}
+.eyeo{fill:#222}
+.eyec{fill:none;stroke:#222;stroke-width:2;stroke-linecap:round}

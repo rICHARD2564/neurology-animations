@@ -138,14 +138,17 @@
     var g = L.root;
     title('去皮质综合征与无动性缄默症：都“貌似清醒”（教材 p61）');
     var cols = [['去皮质综合征', LES, 'dec', '双侧大脑皮质广泛损害，皮质下功能保存'], ['无动性缄默症', ORG, 'akm', '脑干上部和丘脑的网状激活系统损伤，大脑半球及其传出通路无病变']];
-    var els = [];
+    var els = [], men = [];
     cols.forEach(function (c, i) {
       var gg = G(g), x = 20 + i * 466;
       S('rect', { x: x, y: 48, width: 454, height: 250, rx: 12, class: 'pc' }, gg);
       lbl(gg, x + 16, 76, c[0], c[1], 'start', 16);
       blk(gg, x + 16, 100, '病变：' + c[3], 12.5, 420, MUT, 600);
-      person(gg, x + 227, 190, c[2]);
-      lbl(gg, x + 227, 268, i ? '四肢肌张力减低，无锥体束征' : '上肢屈曲内收、下肢伸直：去皮质强直', c[1], 'middle', 13);
+      S('rect', { x: x + 60, y: 232, width: 334, height: 12, rx: 5, fill: 'var(--pan2)', stroke: 'var(--line)' }, gg); S('rect', { x: x + 84, y: 223, width: 50, height: 9, rx: 4, fill: 'var(--pan)', stroke: MUT }, gg);
+      var ly = window.Walker.lying(gg, x + 236, 232, .72, { nose: 1 }), eye = ly.man.head.querySelectorAll('circle')[1], shut = S('path', { d: 'M5,-1 L13,-1', class: 'eyec', opacity: 0 }, ly.man.head), ball = i ? S('circle', { r: 9, fill: ORG }, gg) : null, gaze = i ? S('path', { fill: 'none', stroke: ORG, 'stroke-width': 1.6, 'stroke-dasharray': '4 4' }, gg) : null, note = lbl(gg, x + 16, 126, '', c[1], 'start', 13);
+      lbl(gg, x + 424, 148, '肌张力', MUT, 'middle', 12); S('rect', { x: x + 416, y: 156, width: 16, height: 66, rx: 8, fill: 'var(--pan2)', stroke: 'var(--line)' }, gg); S('rect', { x: x + 416, y: i ? 208 : 160, width: 16, height: i ? 14 : 62, rx: 7, fill: c[1] }, gg); lbl(gg, x + 424, 242, i ? '低' : '高', c[1], 'middle', 13);
+      men.push({ ly: ly, eye: eye, shut: shut, ball: ball, gaze: gaze, note: note, x: x });
+      lbl(gg, x + 227, 274, i ? '四肢肌张力减低，无锥体束征' : '上肢屈曲内收、下肢伸直：去皮质强直', c[1], 'middle', 13);
       els.push(gg);
     });
     var tb = G(g);
@@ -154,7 +157,13 @@
     lbl(tb, 220, 336, '去皮质综合征', LES, 'start', 13.5); lbl(tb, 600, 336, '无动性缄默症', ORG, 'start', 13.5);
     rows.forEach(function (r, i) { var y = 348 + i * 44; S('rect', { x: 32, y: y, width: 896, height: 40, rx: 7, fill: i % 2 ? 'var(--pan)' : 'var(--pan2)' }, tb); lbl(tb, 44, y + 25, r[0], MUT, 'start', 12.5); blk(tb, 220, y + 18, r[1], 12.5, 360); blk(tb, 600, y + 18, r[2], 12.5, 320); });
     els.push(tb);
-    seq.tick = function (t) { seqIn(els, t, 100, 800); };
+    seq.tick = function (t) {
+      seqIn(els, t, 100, 800); var u = t % 8000, open = u % 4000 < 2700, st = .5 + .5 * Math.sin(t / 900), L0 = { h: 0, k: 0, a: 34 }, L1 = { h: 0, k: 2, a: 34 };
+      men[0].ly.pose({ lean: 0, head: -4, F: L0, B: L1, aF: { s: 30 + 3 * st, e: 122 + 4 * st }, aB: { s: 40 + 3 * st, e: 116 + 4 * st } });
+      men[1].ly.pose({ lean: 0, head: 0, F: { h: 0, k: 5, a: 12 }, B: { h: -1, k: 7, a: 16 }, aF: { s: -5, e: 6 }, aB: { s: -8, e: 6 } });
+      men[0].eye.setAttribute('opacity', open ? 1 : 0); men[0].shut.setAttribute('opacity', open ? 0 : 1); men[0].note.textContent = open ? '睁着眼，但叫他没反应' : '闭眼：仍有睡眠觉醒周期';
+      var bx = men[1].x + 130 + 74 * Math.sin(t / 900), h = men[1].ly.at('head'); men[1].ball.setAttribute('cx', bx.toFixed(1)); men[1].ball.setAttribute('cy', 146); men[1].gaze.setAttribute('d', 'M' + (h[0] - 2).toFixed(1) + ',' + (h[1] - 14).toFixed(1) + ' L' + bx.toFixed(1) + ',157'); men[1].eye.setAttribute('cx', 11); men[1].eye.setAttribute('cy', (-1 + 3.5 * Math.sin(t / 900)).toFixed(1)); men[1].note.textContent = '眼睛能跟着看，人不动不说';
+    };
   }
 
   /* ---------- 植物状态 ---------- */

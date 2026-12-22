@@ -38,66 +38,54 @@
     return d;
   }
   function headFront(g, x, y, s) {
-    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (s || 1) + ')' }, g);
+    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (s || 1) + ')' }, g), id = 'hf' + Math.round(x) + '_' + Math.round(y);
+    [-1, 1].forEach(function (k) { S('ellipse', { cx: k * 58, cy: 8, rx: 8, ry: 14, class: 'hd' }, G); });
     S('ellipse', { cx: 0, cy: 0, rx: 58, ry: 72, class: 'hd' }, G);
-    S('path', { d: 'M-58,-10 C-60,-70 60,-70 58,-10 C50,-46 -50,-46 -58,-10 Z', class: 'hair' }, G);
+    S('path', { d: 'M-59,-6 C-66,-98 66,-98 59,-6 C54,-34 34,-46 0,-46 C-34,-46 -54,-34 -59,-6 Z', class: 'hair' }, G);
+    var brow = [-1, 1].map(function (k) { return S('path', { fill: 'none', stroke: '#3a2a22', 'stroke-width': 3.6, 'stroke-linecap': 'round' }, G); });
+    var cp = S('clipPath', { id: id }, G); [-22, 22].forEach(function (ex) { S('ellipse', { cx: ex, cy: 4, rx: 11.6, ry: 6.8 }, cp); });
     var eyes = [-22, 22].map(function (ex) { S('ellipse', { cx: ex, cy: 4, rx: 11, ry: 6, fill: '#f4efe8' }, G); return S('circle', { cx: ex, cy: 4, r: 4, fill: '#222' }, G); });
+    var lid = S('g', { 'clip-path': 'url(#' + id + ')' }, G), lids = [-22, 22].map(function (ex) { return S('rect', { x: ex - 13, y: -4, width: 26, height: 0, class: 'hd' }, lid); });
     S('path', { d: 'M-3,10 L-6,30 L4,30', fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': 2 }, G);
     var mouth = S('path', { d: 'M-16,46 Q0,52 16,46', fill: 'none', stroke: '#a44', 'stroke-width': 2.4 }, G);
-    return { g: G, eyes: eyes, mouth: mouth };
+    // mood(闭眼 0–1, 皱眉 0–1)
+    function mood(c, f) { lids.forEach(function (l) { l.setAttribute('height', (15 * c).toFixed(1)); }); brow.forEach(function (b, i) { var k = i ? 1 : -1; b.setAttribute('d', 'M' + k * 32 + ',' + (-9 - 2 * f) + ' Q' + k * 22 + ',' + (-16 + 3 * f) + ' ' + k * 12 + ',' + (-11 + 7 * f)); }); }
+    mood(0, 0); return { g: G, eyes: eyes, mouth: mouth, mood: mood };
   }
   /* ---------- 偏头痛发作 ---------- */
   function rMig() {
-    var g = L.root;
-    T(g, 24, 36, '偏头痛发作四期', { 'font-size': 18, class: 't-b' });
-    // 视野
-    S('rect', { x: 24, y: 56, width: 300, height: 240, rx: 14, class: 'vfb' }, g);
-    T(g, 36, 78, '患者看到的（双眼同向）', { 'font-size': 12.5, fill: '#445' });
-    S('circle', { cx: 174, cy: 180, r: 3.5, fill: '#333' }, g);
-    seq.scot = S('path', { class: 'scot', opacity: 0 }, g);
-    seq.zig = S('path', { class: 'zig', opacity: 0 }, g);
-    // 大脑与扩散性抑制
-    S('path', { d: 'M360,190 C356,110 430,66 520,66 C600,66 654,110 650,170 C646,220 610,244 560,246 C530,262 470,262 430,246 C390,240 362,226 360,190 Z', class: 'brainp' }, g);
-    T(g, 640, 236, '枕叶', { 'font-size': 12, class: 't-mut' });
-    seq.csd = S('path', { class: 'csd', opacity: 0 }, g);
-    seq.csdT = T(g, 372, 290, '', { 'font-size': 12.5, fill: '#6ab7ff' });
-    seq.vas = S('g', { opacity: 0 }, g);
-    S('path', { d: 'M420,108 C460,90 520,88 560,104', fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 5, 'stroke-linecap': 'round' }, seq.vas);
-    for (var i = 0; i < 8; i++) S('circle', { cx: 430 + i * 17, cy: 92 + (i % 2) * 8, r: 3, fill: '#ffb341' }, seq.vas);
-    T(seq.vas, 380, 56, '三叉神经血管激活 → CGRP 释放、脑膜血管扩张', { 'font-size': 12, fill: '#ffb341' });
-    // 头
-    seq.head = headFront(g, 800, 170, 1.05);
-    seq.throb = S('g', { opacity: 0 }, g);
-    [0, 1, 2].forEach(function (k) { S('path', { d: 'M' + (742 - k * 12) + ',' + (120 - k * 8) + ' q-14,22 0,44', fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 3, class: 'pulse' + k }, seq.throb); });
-    seq.icons = T(g, 800, 278, '', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
-    // 分期条
-    var PH = [['前驱期', '数小时–2 天：疲乏、打哈欠、颈部发紧、情绪改变', 0, 3000], ['先兆期', '5–60 min：视觉先兆最常见（闪光暗点、锯齿状折线），也可感觉、言语先兆', 3000, 9000], ['头痛期', '4–72 h：单侧或双侧搏动性中重度头痛，活动加重；恶心、呕吐、畏光、畏声', 9000, 14500], ['恢复期', '疲乏、注意力差，可持续 1–2 天', 14500, 17000]];
-    seq.bars = PH.map(function (p, i) {
-      var x = 24 + i * 230, G = S('g', { opacity: .35 }, g);
-      S('rect', { x: x, y: 320, width: 220, height: 40, rx: 10, class: 'pc' }, G);
-      T(G, x + 110, 346, p[0], { 'font-size': 16, 'text-anchor': 'middle', class: 't-b' });
-      return G;
-    });
-    seq.desc = S('g', null, g);
-    T(g, 24, 512, '无先兆偏头痛是最常见的类型；中青年女性多见；诱因：红酒、奶酪、巧克力、腌制品、睡眠不足、月经期', { 'font-size': 13, class: 't-mut' });
+    var g = L.root; T(g, 24, 36, '偏头痛发作四期：看到的、脑里的、脸上的一起变', { 'font-size': 18, class: 't-b' });
+    [[20, 250, '患者看到的（双眼同向）'], [282, 372, '脑里发生的'], [666, 274, '人的样子']].forEach(function (b) { S('rect', { x: b[0], y: 50, width: b[1], height: 254, rx: 12, class: 'pc' }, g); T(g, b[0] + 14, 74, b[2], { 'font-size': 13.5, class: 't-b' }); });
+    // 看到的：一幅小风景
+    var cp = S('clipPath', { id: 'mgv' }, g); S('rect', { x: 32, y: 86, width: 226, height: 206, rx: 10 }, cp); var v = S('g', { 'clip-path': 'url(#mgv)' }, g);
+    S('rect', { x: 32, y: 86, width: 226, height: 206, fill: '#cfe3f3' }, v); S('path', { d: 'M32,226 C80,204 130,232 180,214 C214,202 240,214 258,208 L258,292 L32,292 Z', fill: '#9dbf8c' }, v); S('circle', { cx: 222, cy: 118, r: 15, fill: '#ffd257' }, v); S('path', { d: 'M70,236 L70,196', stroke: '#7a5a3e', 'stroke-width': 7 }, v); S('circle', { cx: 70, cy: 178, r: 24, fill: '#6d9c62' }, v); S('path', { d: 'M168,240 L168,212 L188,194 L208,212 L208,240 Z', fill: '#d9a27a', stroke: '#8d6a4d', 'stroke-width': 1.5 }, v); S('circle', { cx: 145, cy: 189, r: 3.5, fill: '#333' }, v);
+    var scot = S('path', { class: 'scot', opacity: 0 }, v), zg = S('path', { class: 'zig', opacity: 0 }, v), glare = S('rect', { x: 32, y: 86, width: 226, height: 206, fill: '#fff', opacity: 0 }, v), vt = T(v, 145, 284, '', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: '#4a2c2c' });
+    // 大脑外侧面：额叶在左，枕叶在右
+    var ox = 312, oy = 84, k0 = 1.04, at = function (q) { return [ox + q[0] * k0, oy + q[1] * k0]; }, pts = [[20, 112], [26, 70], [52, 36], [98, 16], [152, 10], [206, 18], [250, 40], [280, 76], [290, 112], [280, 142], [252, 154], [226, 168], [196, 172], [160, 170], [124, 176], [92, 170], [62, 158], [38, 142]], bd = Sh.smooth(pts.map(at), true), cb = S('clipPath', { id: 'mgb' }, g); S('path', { d: bd }, cb);
+    S('path', { d: bd, class: 'brainp' }, g); var inb = S('g', { 'clip-path': 'url(#mgb)' }, g);
+    var occ = S('path', { d: 'M' + at([250, 40]) + ' C' + at([242, 70]) + ' ' + at([244, 110]) + ' ' + at([252, 154]) + ' L' + at([300, 170]) + ' L' + at([310, 40]) + ' Z', fill: '#6ab7ff', opacity: 0 }, inb), csd = S('path', { class: 'csd', opacity: 0 }, inb);
+    [[[166, 12], [156, 44], [146, 80], [134, 114]], [[78, 122], [130, 108], [180, 106], [214, 96]], [[60, 40], [92, 52], [126, 46], [148, 36]], [[36, 78], [70, 88], [104, 84], [130, 88]], [[184, 14], [176, 42], [168, 72], [156, 104]], [[180, 62], [206, 54], [232, 56], [250, 64]], [[84, 146], [120, 138], [168, 132], [214, 122]], [[262, 84], [272, 104], [270, 128]]].forEach(function (q) { S('path', { d: Sh.smooth(q.map(at), false), fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.3, opacity: .6 }, inb); });
+    T(g, 634, 208, '枕叶', { 'font-size': 12.5, class: 't-mut', 'text-anchor': 'middle' }); T(g, 322, 208, '额叶', { 'font-size': 12.5, class: 't-mut', 'text-anchor': 'end' });
+    var stem = S('g', { opacity: 0 }, g), core = at([150, 168]); S('circle', { cx: core[0], cy: core[1], r: 22, fill: 'color-mix(in srgb,#ffb341 45%,transparent)' }, stem);
+    var vas = S('g', { opacity: 0 }, g), vv = S('path', { d: Sh.smooth([[60, 27], [100, 12], [152, 5], [206, 13], [244, 32]].map(at), false), fill: 'none', stroke: 'var(--lesion)', 'stroke-linecap': 'round' }, vas), tg = at([110, 196]); S('path', { d: 'M' + tg + ' C' + at([10, 190]) + ' ' + at([-6, 70]) + ' ' + at([58, 30]), fill: 'none', stroke: '#ffb341', 'stroke-width': 2.6, 'stroke-dasharray': '6 5' }, vas); S('circle', { cx: tg[0], cy: tg[1], r: 7, fill: '#ffb341' }, vas); T(vas, tg[0] + 12, tg[1] + 5, '三叉神经节', { 'font-size': 12.5, class: 't-b' });
+    var cg = [0, 1, 2, 3, 4, 5].map(function () { return S('circle', { r: 3.2, fill: '#ffb341' }, vas); }), bt = T(g, 640, 74, '', { 'font-size': 12.5, 'text-anchor': 'end', class: 't-b', fill: '#4a90d9' });
+    // 脸
+    seq.head = headFront(g, 803, 182, 1.08); var throb = S('g', { opacity: 0 }, g); [0, 1, 2].forEach(function (k) { S('path', { d: 'M' + (730 - k * 11) + ',' + (124 - k * 7) + ' q-14,' + (22 + k * 5) + ' 0,' + (44 + k * 10), fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 3.2, 'stroke-linecap': 'round' }, throb); });
+    var it = T(g, 803, 292, '', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b' });
+    var PH = [['前驱期', '数小时～2 天', '疲乏、打哈欠、颈部发紧、情绪改变', '和下丘脑、脑干核团的活动改变有关（p157）', 0, '诱因：红酒、奶酪、巧克力、腌制品、睡眠不足、月经期'], ['先兆期', '5～60 分钟', '视觉先兆约占 90%：闪光、暗点、锯齿状折线；也可有感觉、言语先兆', '皮质扩散性抑制从枕叶慢慢向前推；头痛在先兆同时或结束后 60 分钟内出现（p158）', 3200, '不是人人都有先兆：无先兆偏头痛才是最常见的类型'], ['头痛期', '4～72 小时', '单侧或双侧、搏动性、中重度，活动加重；恶心、呕吐、畏光、畏声', '三叉神经血管激活，释放 CGRP，脑膜血管扩张。一开始痛就服药：先用对乙酰氨基酚或布洛芬，无效再用曲普坦（p159）', 9000, '急性期禁用含阿片类、巴比妥类成分的复方止痛药（p159）'], ['恢复期', '1～2 天', '头不痛了，仍疲乏、注意力差', '每月发作 2 次以上、急性期治疗无效或严重影响生活 → 预防性治疗（p160）', 14500, '预防药：普萘洛尔等 β 受体拮抗剂，托吡酯、丙戊酸，氟桂利嗪']];
+    var bars = PH.map(function (p, i) { var x = 20 + i * 232, G = S('g', { opacity: .4 }, g); S('rect', { x: x, y: 314, width: 224, height: 40, rx: 10, class: 'pc' }, G); T(G, x + 14, 340, p[0], { 'font-size': 15.5, class: 't-b' }); T(G, x + 210, 340, p[1], { 'font-size': 13, 'text-anchor': 'end', class: 't-mut' }); return G; });
+    S('rect', { x: 20, y: 364, width: 920, height: 122, rx: 12, class: 'pc' }, g); var desc = S('g', null, g), cur = -1;
+    T(g, 24, 514, '约 42% 的患者有家族史；成年女性患病率约为男性的 3 倍，月经期更容易发作（p157）', { 'font-size': 13, class: 't-mut' });
     seq.tick = function (t) {
-      var k = 0; PH.forEach(function (p, i) { if (t >= p[2]) k = i; });
-      if (seq.k !== k) { seq.k = k; seq.bars.forEach(function (b, i) { b.setAttribute('opacity', i === k ? 1 : .35); }); seq.desc.innerHTML = ''; Sh.block(seq.desc, 24, 400, PH[k][0] + '：' + PH[k][1], { size: 16, width: 910 }); }
-      var au = k === 1 ? (t - 3000) / 6000 : 0, r = 12 + 150 * au;
-      seq.zig.setAttribute('opacity', k === 1 ? 1 : 0); seq.scot.setAttribute('opacity', k === 1 ? .9 : 0);
-      if (k === 1) {
-        seq.zig.setAttribute('d', zig(174, 180, r, 1, t));
-        seq.zig.setAttribute('stroke', 'hsl(' + ((t / 8) % 360).toFixed(0) + ',90%,60%)');
-        seq.scot.setAttribute('d', 'M174,180 ' + zig(174, 180, Math.max(4, r - 14), 1, t).replace(/^M/, 'L') + ' Z');
-      }
-      // 扩散性抑制：从枕叶向前
-      seq.csd.setAttribute('opacity', k === 1 ? .85 : 0);
-      if (k === 1) { var x = 640 - 240 * au; seq.csd.setAttribute('d', 'M' + x + ',84 C' + (x - 30) + ',140 ' + (x - 30) + ',200 ' + x + ',254'); seq.csdT.textContent = '皮层扩散性抑制：自枕叶向前约 3 mm/min'; } else seq.csdT.textContent = '';
-      seq.vas.setAttribute('opacity', k === 2 ? 1 : 0);
-      var thr = k === 2 ? .5 + .5 * Math.max(0, Math.sin(t / 130)) : 0;
-      seq.throb.setAttribute('opacity', thr.toFixed(2));
-      seq.icons.textContent = k === 2 ? '搏动痛 · 恶心呕吐 · 畏光畏声' : k === 0 ? '打哈欠、疲乏' : '';
-      seq.head.mouth.setAttribute('d', k === 2 ? 'M-16,50 Q0,42 16,50' : 'M-16,46 Q0,52 16,46');
+      var k = 0; PH.forEach(function (p, i) { if (t >= p[4]) k = i; });
+      if (k !== cur) { cur = k; bars.forEach(function (b, i) { b.setAttribute('opacity', i === k ? 1 : .4); }); desc.innerHTML = ''; var y = Sh.block(desc, 36, 394, PH[k][2], { size: 16, width: 888, attrs: { class: 't-b' } }); y = Sh.block(desc, 36, y + 6, PH[k][3], { size: 14.5, width: 888 }); Sh.block(desc, 36, y + 6, '考点：' + PH[k][5], { size: 14.5, width: 888, attrs: { class: 't-b', fill: 'var(--acc)' } }); it.textContent = ['打哈欠、没精神', '眼前有闪光', '一跳一跳地痛', '痛完了，很累'][k]; it.setAttribute('fill', k === 2 ? 'var(--lesion)' : 'var(--ink)'); bt.textContent = ['下丘脑、脑干活动改变', '皮质扩散性抑制 →向前推', 'CGRP 释放，血管扩张', ''][k]; bt.setAttribute('fill', k === 1 ? '#4a90d9' : '#c98a1b'); vt.textContent = ['', '', '光太刺眼（畏光）', ''][k]; }
+      var au = k === 1 ? (t - 3200) / 5800 : 0, r = 10 + 96 * au; zg.setAttribute('opacity', k === 1 ? 1 : 0); scot.setAttribute('opacity', k === 1 ? .92 : 0); glare.setAttribute('opacity', k === 2 ? (.5 + .14 * Math.sin(t / 240)).toFixed(2) : 0);
+      if (k === 1) { zg.setAttribute('d', zig(145, 189, r, 1, t)); zg.setAttribute('stroke', 'hsl(' + ((t / 8) % 360).toFixed(0) + ',90%,55%)'); scot.setAttribute('d', 'M145,189 ' + zig(145, 189, Math.max(4, r - 13), 1, t).replace(/^M/, 'L') + ' Z'); }
+      csd.setAttribute('opacity', k === 1 ? .85 : 0); occ.setAttribute('opacity', k === 1 ? (.5 * (1 - au)).toFixed(2) : 0); if (k === 1) { var x = at([292 - 190 * au, 0])[0]; csd.setAttribute('d', 'M' + x.toFixed(1) + ',84 C' + (x - 26).toFixed(1) + ',140 ' + (x - 26).toFixed(1) + ',220 ' + x.toFixed(1) + ',284'); }
+      stem.setAttribute('opacity', k === 0 ? (.45 + .45 * Math.sin(t / 260)).toFixed(2) : 0); vas.setAttribute('opacity', k === 2 ? 1 : 0); var pu = Math.max(0, Math.sin(t / 150)); vv.setAttribute('stroke-width', (4 + 5 * pu).toFixed(1));
+      cg.forEach(function (e, i) { var f = (t / 1300 + i / 6) % 1, a = at([84 + i * 28, 8 + (i % 2 ? 3 : 0)]); e.setAttribute('cx', a[0].toFixed(1)); e.setAttribute('cy', (a[1] + 4 + 20 * f).toFixed(1)); e.setAttribute('opacity', (1 - f).toFixed(2)); });
+      throb.setAttribute('opacity', k === 2 ? (.35 + .65 * pu).toFixed(2) : 0); var ya = k === 0 ? Math.max(0, Math.sin(t / 700)) : 0; seq.head.mood(k === 0 ? .35 + .5 * ya : k === 2 ? .72 : k === 3 ? .4 : 0, k === 2 ? 1 : 0);
+      seq.head.mouth.setAttribute('d', ya > .12 ? 'M-' + (12 - 2 * ya).toFixed(1) + ',48 Q0,' + (48 - 11 * ya).toFixed(1) + ' ' + (12 - 2 * ya).toFixed(1) + ',48 Q0,' + (48 + 17 * ya).toFixed(1) + ' -' + (12 - 2 * ya).toFixed(1) + ',48 Z' : k === 2 ? 'M-16,50 Q0,42 16,50' : 'M-16,47 Q0,' + (k === 3 ? 48 : 52) + ' 16,47'); seq.head.mouth.setAttribute('fill', ya > .12 ? '#6d2626' : 'none');
     };
   }
   /* ---------- 视觉先兆 ---------- */

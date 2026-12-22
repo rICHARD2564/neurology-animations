@@ -189,6 +189,18 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
 
 </style>
 <style>
+/* 关节小人样式（walker.js） */
+.wl{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pantF{stroke:#5b7391}.pantB{stroke:#3f5168}
+.shirt{stroke:#c98b4f}.shirtB{stroke:#9a6837}
+.headc{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
+.hair{fill:#5b4638}
+.shoe{fill:#2d2d2d}
+.eyeo{fill:#222}
+.eyec{fill:none;stroke:#222;stroke-width:2;stroke-linecap:round}
+
+</style>
+<style>
 .pc{fill:var(--pan2);stroke:var(--line)}
 .skinF{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.3}
 </style>
@@ -910,6 +922,115 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
 
 </script>
 <script>
+/* 共用“会动的人”：侧面 / 正面关节小人（步态页、运动障碍页共用）。样式在 walker.css */
+(function () {
+  'use strict';
+  var S = window.Shell.S;
+  var D = Math.PI / 180;
+  function sn(a) { return Math.sin(a * D); } function cs(a) { return Math.cos(a * D); }
+  function pl(p) { return 'M' + p.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' L'); }
+  function frac(x) { return x - Math.floor(x); }
+
+  /* ---------- 侧面行走小人（面向右，地面 y=0） ---------- */
+  function SideWalker(g, x0, ground, s, o) {
+    var G = S('g', { transform: 'translate(' + x0 + ',' + ground + ') scale(' + s + ')' }, g);
+    var Lt = 84, Ls = 82, Lf = 30, Ltr = 108, Lu = 54, La = 50, Hr = 19;
+    function pth(cls, w) { return S('path', { class: 'wl ' + cls, 'stroke-width': w }, G); }
+    var aB = pth('shirtB', 13), hB = S('circle', { r: 7.5, class: 'headc' }, G), lB = pth('pantB', 18), fB = S('path', { class: 'shoe' }, G);
+    var tr = pth('shirt', 34), hd = S('g', null, G);
+    S('circle', { cx: 0, cy: 0, r: Hr, class: 'headc' }, hd); S('path', { d: 'M-18,6 C-22,-14 -4,-24 12,-17 C4,-12 -6,-6 -18,6 Z', class: 'hair' }, hd); S('circle', { cx: 9, cy: -2, r: 2.4, fill: '#222' }, hd);
+    if (o && o.nose) S('path', { d: 'M17.5,-3 L25,6 L16.5,8.5', class: 'headc', 'stroke-linejoin': 'round' }, hd);
+    var lF = pth('pantF', 18), fF = S('path', { class: 'shoe' }, G), aF = pth('shirt', 13), hF = S('circle', { r: 7.5, class: 'headc' }, G);
+    function leg(p) {
+      var kn = [Lt * sn(p.h), Lt * cs(p.h)], ph = p.h - p.k, an = [kn[0] + Ls * sn(ph), kn[1] + Ls * cs(ph)], b = -ph + (p.a || 0);
+      var dn = [7 * sn(ph), 7 * cs(ph)], fd = [cs(b), sn(b)];
+      var heel = [an[0] + dn[0] - 9 * fd[0], an[1] + dn[1] - 9 * fd[1]], toe = [heel[0] + (Lf + 9) * fd[0], heel[1] + (Lf + 9) * fd[1]];
+      return { kn: kn, an: an, heel: heel, toe: toe, fd: fd };
+    }
+    function shoe(el, Lg, hy) {
+      var h = [Lg.heel[0], Lg.heel[1] + hy], t = [Lg.toe[0], Lg.toe[1] + hy], up = [Lg.fd[1], -Lg.fd[0]];
+      var p = [h, t, [t[0] + up[0] * 7 - Lg.fd[0] * 4, t[1] + up[1] * 7 - Lg.fd[1] * 4], [h[0] + up[0] * 12 + Lg.fd[0] * 12, h[1] + up[1] * 12 + Lg.fd[1] * 12], [h[0] + up[0] * 10, h[1] + up[1] * 10]];
+      el.setAttribute('d', pl(p) + 'Z');
+    }
+    var api = function (P) {
+      var F = leg(P.F), B = leg(P.B), low = Math.max(F.heel[1], F.toe[1], B.heel[1], B.toe[1]), hy = -low;
+      function m(q) { return [q[0], q[1] + hy]; }
+      var hip = [0, hy];
+      lB.setAttribute('d', pl([hip, m(B.kn), m(B.an)])); lF.setAttribute('d', pl([hip, m(F.kn), m(F.an)]));
+      shoe(fB, B, hy); shoe(fF, F, hy);
+      var lean = P.lean || 0, sh = [hip[0] + Ltr * sn(lean), hip[1] - Ltr * cs(lean)];
+      tr.setAttribute('d', pl([[hip[0] + 4 * sn(lean), hip[1] - 4], sh]));
+      var ht = lean + (P.head || 0), hc = [sh[0] + (Hr + 10) * sn(ht), sh[1] - (Hr + 10) * cs(ht)];
+      hd.setAttribute('transform', 'translate(' + hc[0].toFixed(1) + ',' + hc[1].toFixed(1) + ') rotate(' + ht.toFixed(1) + ')');
+      function arm(path, hand, a) { var el = [sh[0] + Lu * sn(a.s), sh[1] + Lu * cs(a.s)], ha = [el[0] + La * sn(a.s + a.e), el[1] + La * cs(a.s + a.e)]; path.setAttribute('d', pl([sh, el, ha])); hand.setAttribute('cx', ha[0].toFixed(1)); hand.setAttribute('cy', ha[1].toFixed(1)); }
+      arm(aB, hB, P.aB); arm(aF, hF, P.aF);
+      api.foot = { F: m(F.toe), Fh: m(F.heel), B: m(B.toe) };
+      api.loc = { hip: hip, sh: sh, head: hc, kF: m(F.kn), aF: m(F.an), kB: m(B.kn), aB: m(B.an) };   // 关节位置（人体自身坐标，未缩放）
+    };
+    api.g = G; api.head = hd;
+    return api;
+  }
+  function legCycle(u, amp, kSw, kSt, aSw, aPush) {
+    u = frac(u);
+    var h = amp * Math.cos(2 * Math.PI * u);
+    var k = u < .6 ? kSt * Math.sin(Math.PI * u / .6) : kSw * Math.sin(Math.PI * (u - .6) / .4);
+    var a = u < .5 ? 0 : u < .64 ? aPush * Math.sin(Math.PI * (u - .5) / .14) : aSw;
+    return { h: h, k: k, a: a };
+  }
+
+  /* ---------- 正面行走小人（地面 y=0；患者右侧在画面左边） ---------- */
+  function FrontWalker(g, x0, ground, s) {
+    var G = S('g', null, g);
+    var Lg = 162, hw = 17, Ltr = 106, sw = 30, Lu = 56, La = 50, Hr = 20, H = 36;
+    function pth(cls, w) { return S('path', { class: 'wl ' + cls, 'stroke-width': w }, G); }
+    var legR = pth('pantF', 20), legL = pth('pantF', 20), shR = S('ellipse', { rx: 14, ry: 7, class: 'shoe' }, G), shL = S('ellipse', { rx: 14, ry: 7, class: 'shoe' }, G);
+    var pel = pth('pantF', 26), tr = pth('shirt', 40), aR = pth('shirt', 13), aL = pth('shirt', 13), hR = S('circle', { r: 8, class: 'headc' }, G), hL = S('circle', { r: 8, class: 'headc' }, G);
+    var hd = S('g', null, G);
+    S('circle', { cx: 0, cy: 0, r: Hr, class: 'headc' }, hd); S('path', { d: 'M-19,-4 C-20,-20 -8,-24 0,-24 C8,-24 20,-20 19,-4 C14,-14 6,-16 0,-16 C-6,-16 -14,-14 -19,-4 Z', class: 'hair' }, hd);
+    var eo = [S('circle', { cx: -7, cy: -1, r: 2.6, class: 'eyeo' }, hd), S('circle', { cx: 7, cy: -1, r: 2.6, class: 'eyeo' }, hd)];
+    var ec = [S('path', { d: 'M-11,0 L-3,0', class: 'eyec', opacity: 0 }, hd), S('path', { d: 'M3,0 L11,0', class: 'eyec', opacity: 0 }, hd)];
+    var api = function (P) {
+      var ta = P.tilt || 0, px = P.dx || 0;
+      var offR = [-hw * cs(ta), hw * sn(ta)], offL = [hw * cs(ta), -hw * sn(ta)];
+      var py = -Lg * .98, legs = { R: [P.R, offR], L: [P.L, offL] };
+      ['R', 'L'].forEach(function (k) { var q = legs[k][0], o = legs[k][1]; if ((q.lift || 0) < .03) { var dx = q.fx - (px + o[0]), need = -Math.sqrt(Math.max(0, Lg * Lg - dx * dx)) - o[1]; py = Math.max(py, need); } });
+      var hip = { R: [px + offR[0], py + offR[1]], L: [px + offL[0], py + offL[1]] };
+      function drawLeg(k, path, shoe) {
+        var q = legs[k][0], hp = hip[k], ft = [q.fx, -(q.lift || 0) * H], mx = (hp[0] + ft[0]) / 2, my = (hp[1] + ft[1]) / 2;
+        var d = Math.hypot(ft[0] - hp[0], ft[1] - hp[1]), bend = Math.sqrt(Math.max(0, Lg * Lg / 4 - d * d / 4)) * .45, out = (k === 'R' ? -1 : 1) * (q.kin ? -1 : 1);
+        var kn = [mx + out * bend, my];
+        path.setAttribute('d', pl([hp, kn, [ft[0], ft[1] - 4]])); shoe.setAttribute('cx', (ft[0] + (k === 'R' ? -3 : 3)).toFixed(1)); shoe.setAttribute('cy', (ft[1] - 3).toFixed(1));
+      }
+      drawLeg('R', legR, shR); drawLeg('L', legL, shL);
+      pel.setAttribute('d', pl([hip.R, hip.L]));
+      var lean = P.lean || 0, sc = [px + Ltr * sn(lean), py - Ltr * cs(lean)];
+      tr.setAttribute('d', pl([[px, py - 8], sc]));
+      var sR = [sc[0] - sw * cs(lean), sc[1] - sw * sn(lean)], sL = [sc[0] + sw * cs(lean), sc[1] + sw * sn(lean)];
+      function arm(path, hand, sh, a, side) { var e = [sh[0] + side * Lu * sn(a.abd), sh[1] + Lu * cs(a.abd)], an = a.abd - a.elb, h = [e[0] + side * La * sn(an), e[1] + La * cs(an)]; path.setAttribute('d', pl([sh, e, h])); hand.setAttribute('cx', h[0].toFixed(1)); hand.setAttribute('cy', h[1].toFixed(1)); return [e, h]; }
+      var pR = arm(aR, hR, sR, P.aR || { abd: 8, elb: 10 }, -1), pL = arm(aL, hL, sL, P.aL || { abd: 8, elb: 10 }, 1);
+      var hc = [sc[0] + (Hr + 12) * sn(lean), sc[1] - (Hr + 12) * cs(lean)];
+      hd.setAttribute('transform', 'translate(' + hc[0].toFixed(1) + ',' + hc[1].toFixed(1) + ') rotate(' + lean.toFixed(1) + ')');
+      var closed = P.eyes === 'c'; eo.forEach(function (e) { e.setAttribute('opacity', closed ? 0 : 1); }); ec.forEach(function (e) { e.setAttribute('opacity', closed ? 1 : 0); });
+      G.setAttribute('transform', 'translate(' + x0 + ',' + ground + ') scale(' + s + ') rotate(' + (P.rot || 0).toFixed(2) + ')');
+      function w(q) { return [x0 + q[0] * s, ground + q[1] * s]; }
+      api.pts = { sR: w(sR), eR: w(pR[0]), hR: w(pR[1]), sL: w(sL), eL: w(pL[0]), hL: w(pL[1]), head: w(hc) };
+    };
+    api.g = G; api.head = hd;
+    return api;
+  }
+
+  // 仰卧的人（头在左、脸朝上）：hipX 固定髋的位置，floor 是床面；pose(P, lift) 摆姿势，at(关节名) 取页面坐标
+  function Lying(g, hipX, floor, s, o) {
+    var w = S('g', null, g), man = SideWalker(w, 0, 0, s, o || { nose: 1 }), tx = 0, ty = 0;
+    return { man: man, g: w,
+      pose: function (P, lift) { man(P); tx = hipX - man.loc.hip[1] * s; ty = floor - (17 + (lift || 0)) * s; w.setAttribute('transform', 'translate(' + tx.toFixed(1) + ',' + ty.toFixed(1) + ') rotate(-90)'); },
+      at: function (k) { var q = man.loc[k]; return [tx + q[1] * s, ty - q[0] * s]; } };
+  }
+  window.Walker = { lying: Lying, side: SideWalker, front: FrontWalker, legCycle: legCycle };
+})();
+
+</script>
+<script>
 (function () {
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T, H = Trap.H;
@@ -968,12 +1089,12 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     o = o || {};
     var lw = o.lw || 84, cw = o.cw || 180, rh = o.rh || 44, size = o.size || 12, els = [];
     var hd = G(g, 1);
-    lbl(hd, x + lw + 10, y, o.h1 || '癫痫发作', LES, 'start', 13); lbl(hd, x + lw + cw + 22, y, o.h2 || '', BLUE, 'start', 13);
+    lbl(hd, x + lw + 10, y, o.h1 || '癫痫发作', o.c1 || LES, 'start', 13); lbl(hd, x + lw + cw + 22, y, o.h2 || '', o.c2 || BLUE, 'start', 13);
     rows.forEach(function (r, i) {
       var gg = G(g), yy = y + 12 + i * rh;
       S('rect', { x: x, y: yy, width: lw + cw * 2 + 30, height: rh - 4, rx: 7, fill: i % 2 ? 'var(--pan)' : 'var(--pan2)' }, gg);
       blk(gg, x + 8, yy + 17, r[0], 11.5, lw - 8, MUT, 700);
-      blk(gg, x + lw + 10, yy + 17, r[1], size, cw);
+      blk(gg, x + lw + 10, yy + 17, r[1], size, cw - 12);
       blk(gg, x + lw + cw + 22, yy + 17, r[2], size, cw);
       els.push(gg);
     });
@@ -1069,7 +1190,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     blk(key, 492, 99, '鉴别关键：发作时脑电图无相应的癫痫样放电，抗癫痫发作治疗无效', 13, 424, OK, 700);
     var rows = cmpRows(g, 480, 148, [
       ['发作场合', '任何场合', '有精神诱因，有人在场'],
-      ['发作特点', '突然发病，形式刻板，动作同步协调', '发病较缓，喊叫抽动，动作夸张、不同步'],
+      ['发作特点', '突然发病，形式刻板，动作同步协调', '发病较缓，喊叫抽动，动作夸张不同步'],
       ['意识', '多意识丧失', '或保留，可对刺激有反应'],
       ['对抗被动运动', '不能', '可以'],
       ['摔伤、尿失禁', '可发生', '少有'],
@@ -1084,24 +1205,17 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     var g = L.root;
     title('晕厥：全脑低灌注，伴姿势张力丧失的意识丧失');
     panel(20, 48, 430, 484, '一次典型晕厥的三期（p68）', MUT);
-    var ph = [[90, '晕厥前期', '乏力、头晕、恶心、面色苍白、大汗、视物不清', 0], [235, '晕厥期', '意识丧失，血压下降、脉弱、瞳孔散大，心动过速转为心动过缓', 1], [380, '恢复期', '很快恢复，可有头晕、乏力，休息后消失', 2]];
-    var scenes = [];
-    ph.forEach(function (p, i) {
-      var gg = G(g); gg.setAttribute('transform', 'translate(0,20)');
-      lbl(gg, p[0], 84, p[1], [ORG, LES, OK][i], 'middle', 14);
-      if (i === 0) { face(gg, p[0], 150, 'syncope'); }
-      if (i === 1) { S('path', { d: 'M' + (p[0] - 56) + ',178 L' + (p[0] + 56) + ',178', stroke: MUT, 'stroke-width': 2 }, gg); S('circle', { cx: p[0] - 40, cy: 160, r: 13, fill: '#eadfd2', stroke: SKIN2 }, gg); S('path', { d: 'M' + (p[0] - 27) + ',163 L' + (p[0] + 30) + ',166 M' + (p[0] + 30) + ',166 L' + (p[0] + 52) + ',158 M' + (p[0] + 30) + ',166 L' + (p[0] + 54) + ',172 M' + (p[0] - 8) + ',164 L' + (p[0] + 8) + ',150', stroke: '#c9b6a6', 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none' }, gg); }
-      if (i === 2) { S('path', { d: 'M' + (p[0] - 56) + ',178 L' + (p[0] + 56) + ',178', stroke: MUT, 'stroke-width': 2 }, gg); S('circle', { cx: p[0] - 40, cy: 160, r: 13, fill: SKIN, stroke: SKIN2 }, gg); S('path', { d: 'M' + (p[0] - 27) + ',163 L' + (p[0] + 30) + ',166 M' + (p[0] + 30) + ',166 L' + (p[0] + 52) + ',158 M' + (p[0] + 30) + ',166 L' + (p[0] + 54) + ',172 M' + (p[0] - 8) + ',164 L' + (p[0] + 4) + ',178', stroke: SKIN2, 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none' }, gg); S('circle', { cx: p[0] - 36, cy: 157, r: 2, fill: '#222' }, gg); }
-      blk(gg, p[0] - 64, 214, p[2], 12, 128);
-      scenes.push(gg);
-    });
-    var gr = G(g);
-    lbl(gr, 36, 330, '脑灌注', MUT, 'start', 12, 600);
-    H.path(gr, 'M40,452 L432,452', { stroke: 'var(--line)', sw: 1.2 });
-    H.path(gr, 'M40,350 L432,350', { stroke: 'var(--line)', sw: 1, dash: '3 3' });
-    var curve = S('path', { d: '', fill: 'none', stroke: LES, 'stroke-width': 3, 'stroke-linecap': 'round' }, gr);
-    lbl(gr, 236, 476, '平卧后脑血流恢复，意识很快恢复', OK, 'middle', 12.5);
-    lbl(gr, 236, 502, '通常在站立时发生，与体位有关', INK, 'middle', 13);
+    var PH = [['晕厥前期', ORG, '乏力、头晕、恶心、面色苍白、大汗、视物不清、心动过速'], ['晕厥期', LES, '意识丧失；血压下降、脉弱、瞳孔散大，心动过速转为心动过缓'], ['恢复期', OK, '很快恢复；可留有头晕、乏力、面色苍白，休息后完全消失']];
+    var chips = PH.map(function (p, i) { var gg = S('g', { opacity: .35 }, g); H.rr(gg, 36 + i * 134, 86, 128, 28, { fill: 'var(--pan)', stroke: p[1], rx: 8 }); lbl(gg, 100 + i * 134, 105, p[0], p[1], 'middle', 13.5); return gg; });
+    S('path', { d: 'M36,311 L434,311', stroke: MUT, 'stroke-width': 2 }, g);
+    var fw = S('g', null, g), man = window.Walker.side(fw, 0, 0, .55, { nose: 1 }), eyeOpen = man.head.querySelectorAll('circle')[1], eyeShut = S('path', { d: 'M5,-1 L13,-1', class: 'eyec', opacity: 0 }, man.head);
+    var sweat = [0, 1, 2].map(function () { return S('path', { fill: '#5fb6ff' }, g); }), say = lbl(g, 300, 150, '', ORG, 'start', 13), ptx = S('g', null, g), pk = -1;
+    // 脑灌注曲线，和人物同步
+    var gr = S('g', null, g); lbl(gr, 36, 386, '脑灌注', MUT, 'start', 12, 700); H.path(gr, 'M40,494 L432,494', { stroke: 'var(--line)', sw: 1.2 }); H.path(gr, 'M40,460 L432,460', { stroke: LES, sw: 1.4, dash: '5 4' }); lbl(gr, 430, 454, '低于这条线就昏倒', LES, 'end', 11.5, 600);
+    function perf(v) { return v < .1 ? 1 : v < .4 ? 1 - .62 * (v - .1) / .3 : v < .46 ? .38 - .2 * (v - .4) / .06 : v < .6 ? .18 + .72 * (v - .46) / .14 : v < .7 ? .9 + .1 * (v - .6) / .1 : 1; }
+    function py(v) { return 494 - 96 * perf(v); }
+    var curve = S('path', { d: '', fill: 'none', stroke: BLUE, 'stroke-width': 3, 'stroke-linecap': 'round' }, gr), dot = S('circle', { r: 6, fill: BLUE, stroke: 'var(--pan)', 'stroke-width': 2 }, gr);
+    lbl(g, 235, 520, '多在站立时发生；一平卧脑血流就恢复，人很快清醒', INK, 'middle', 13);
     panel(466, 48, 474, 484, '表 3-7 癫痫发作 vs 晕厥', MUT);
     var rows = cmpRows(g, 480, 104, [
       ['先兆', '视觉、味觉、听觉、感觉异常或无', '头晕、视物模糊、大汗、恶心、心悸'],
@@ -1121,11 +1235,18 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
       blk(cz, x + 8, 484, c[1], 11.5, 128);
     });
     seq.tick = function (t) {
-      seqIn(scenes, t, 100, 700);
-      if (t > 600 && !gr.__on) { gr.__on = 1; Sh.fade(gr, 1, 300); }
-      var u = Math.min(1, Math.max(0, (t - 600) / 2400)), pts = [];
-      for (var i = 0; i <= 60; i++) { var v = i / 60; if (v > u) break; var x = 40 + v * 392, y = v < .28 ? 360 + v / .28 * 18 : v < .5 ? 378 + (v - .28) / .22 * 62 : v < .62 ? 440 : 440 - (v - .62) / .38 * 84; pts.push(x.toFixed(1) + ',' + y.toFixed(1)); }
-      if (pts.length > 1) curve.setAttribute('d', 'M' + pts.join(' L'));
+      var u = (t % 11000) / 11000, k = u < .42 ? 0 : u < .6 ? 1 : 2;
+      function q(a, b) { return Sh.ease(Math.max(0, Math.min(1, (u - a) / (b - a)))); }
+      var sick = q(.1, .3) * (1 - q(.4, .44)), fall = q(.4, .47), sit = q(.63, .72), stand = q(.75, .86), dn = fall * (1 - stand), ly = fall * (1 - sit), sway = 4 * sick * Math.sin(t / 260);
+      var lh = 90 * dn - 26 * sit * (1 - stand), lk = 70 * Math.sin(Math.PI * fall) * (fall < 1 ? 1 : 0) + 58 * sit * (1 - stand);
+      man({ lean: -90 * ly + sway + 22 * Math.sin(Math.PI * stand), head: 14 * sick - 8 * ly, F: { h: lh, k: lk, a: 0 }, B: { h: lh - 4 * (1 - dn) - 3, k: lk + 3, a: 0 }, aF: { s: 6 + 34 * sick + 82 * ly + 30 * sit * (1 - stand), e: 8 + 108 * sick }, aB: { s: -6 + 92 * ly + 30 * sit * (1 - stand), e: 8 } });
+      var X = 206, Y = 308 - 5 * dn; fw.setAttribute('transform', 'translate(' + X + ',' + Y.toFixed(1) + ')'); fw.style.setProperty('--skin', u > .16 && u < .7 ? '#e6dccf' : '');
+      var out = u > .43 && u < .6; eyeOpen.setAttribute('opacity', out ? 0 : 1); eyeShut.setAttribute('opacity', out ? 1 : 0);
+      var hd = man.loc.head, hx = X + hd[0] * .55, hy = Y + hd[1] * .55;
+      sweat.forEach(function (e, i) { var f = (t / 900 + i / 3) % 1, x = hx - 15 + i * 13, y = hy - 4 + 24 * f; e.setAttribute('d', 'M' + x.toFixed(1) + ',' + y.toFixed(1) + ' q-4,7 0,8 q4,-1 0,-8 Z'); e.setAttribute('opacity', sick > .5 ? (1 - f).toFixed(2) : 0); });
+      say.textContent = k === 0 && sick > .3 ? '“眼前发黑……”' : out ? '叫不醒，脉弱' : k === 2 && u > .66 ? '自己醒了，对答切题' : ''; say.setAttribute('style', 'fill:' + PH[k][1]);
+      if (k !== pk) { pk = k; chips.forEach(function (c, i) { c.setAttribute('opacity', i === k ? 1 : .35); }); ptx.innerHTML = ''; blk(ptx, 40, 334, PH[k][2], 13, 392); }
+      var pts = []; for (var i = 0; i <= 90; i++) { var v = Math.min(u, i / 90); pts.push((40 + v * 392).toFixed(1) + ',' + py(v).toFixed(1)); if (i / 90 >= u) break; } curve.setAttribute('d', 'M' + pts.join(' L') + (pts.length < 2 ? ' l.1,0' : '')); dot.setAttribute('cx', (40 + u * 392).toFixed(1)); dot.setAttribute('cy', py(u).toFixed(1)); curve.setAttribute('stroke', perf(u) < .36 ? LES : BLUE); dot.setAttribute('fill', perf(u) < .36 ? LES : BLUE);
       seqIn(rows, t, 2200, 300); if (t > 4400 && !cz.__on) { cz.__on = 1; Sh.fade(cz, 1, 400); }
     };
   }
@@ -1186,29 +1307,18 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     var g = L.root;
     title('TIA 与癫痫：缺失症状还是刺激症状（教材 p312–313）');
     panel(20, 48, 540, 484, '', MUT);
-    var cols = [[150, 'TIA：缺失症状', BLUE], [430, '癫痫：刺激症状', LES]], els = [];
-    var arms = [];
-    cols.forEach(function (c, i) {
-      var gg = G(g);
-      lbl(gg, c[0], 82, c[1], c[2], 'middle', 15);
-      var ax = c[0] - 70, ay = 160;
-      S('circle', { cx: ax, cy: ay - 40, r: 14, fill: SKIN, stroke: SKIN2 }, gg);
-      S('path', { d: 'M' + ax + ',' + (ay - 26) + ' L' + ax + ',' + (ay + 30), stroke: SKIN2, 'stroke-width': 6, 'stroke-linecap': 'round' }, gg);
-      var arm = S('path', { d: '', stroke: c[2], 'stroke-width': 6, 'stroke-linecap': 'round', fill: 'none' }, gg);
-      arms.push(arm);
-      if (i === 1) { [[ax + 60, ay - 34], [ax + 66, ay - 14], [ax + 58, ay + 6]].forEach(function (p) { S('path', { d: 'M' + p[0] + ',' + p[1] + ' l8,-4 M' + p[0] + ',' + (p[1] + 6) + ' l10,0', stroke: LES, 'stroke-width': 1.6 }, gg); }); }
-      lbl(gg, ax + 80, ay - 24, i ? '肢体抽搐' : '肢体瘫痪', c[2], 'start', 13);
-      var hx = c[0] + 40, hy = 230;
-      S('path', { d: 'M' + (hx - 18) + ',' + (hy + 30) + ' L' + (hx - 18) + ',' + (hy - 4) + ' C' + (hx - 18) + ',' + (hy - 20) + ' ' + (hx + 18) + ',' + (hy - 20) + ' ' + (hx + 18) + ',' + (hy - 4) + ' L' + (hx + 18) + ',' + (hy + 30), fill: i ? SKIN : 'none', stroke: i ? SKIN2 : BLUE, 'stroke-width': 2, 'stroke-dasharray': i ? null : '4 3' }, gg);
-      if (i) [[hx - 8, hy - 2], [hx + 8, hy + 8], [hx - 4, hy + 18]].forEach(function (p) { bolt(gg, p[0], p[1], .35, ORG); });
-      lbl(gg, hx - 30, hy + 10, i ? '感觉异常（麻刺）' : '感觉减退', c[2], 'end', 13);
-      els.push(gg);
+    var els = [], W = window.Walker, F = [0, 1].map(function (i) {
+      var x = 34 + i * 264, c = i ? LES : BLUE, gg = S('g', null, g); if (i) S('path', { d: 'M290,66 L290,300', stroke: 'var(--line)' }, gg);
+      lbl(gg, x, 82, i ? '癫痫：刺激症状（多出来的）' : 'TIA：缺失症状（少了功能）', c, 'start', 14.5); S('path', { d: 'M' + x + ',296 L' + (x + 236) + ',296', stroke: MUT, 'stroke-width': 1.6 }, gg);
+      var numb = S('g', null, gg), man = W.front(gg, x + 72, 293, .56), fx = S('g', null, gg), t1 = lbl(gg, x + 146, 150, '', c, 'start', 14), t2 = S('g', null, gg); return { x: x, man: man, fx: fx, t1: t1, t2: t2, c: c, k: '' };
     });
-    var rows = cmpRows(g, 36, 300, [
+    var arm = S('path', { fill: 'none', stroke: BLUE, 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, F[0].fx), sparks = [0, 1, 2, 3].map(function () { return S('path', { fill: 'none', stroke: '#f2b400', 'stroke-width': 2.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, F[1].fx); });
+    function word(o, a, b) { if (o.k === a) return; o.k = a; o.t1.textContent = a; o.t2.innerHTML = ''; blk(o.t2, o.x + 146, 174, b, 12.5, 96); }
+    var rows = cmpRows(g, 36, 326, [
       ['年龄与背景', '多见于老年人；动脉硬化、冠心病、高血压、糖尿病', '任何年龄，青少年多见；血管危险因素不突出'],
       ['持续时间', '数分钟到数小时', '多为数分钟，极少超过半小时'],
       ['脑电图', '无明显癫痫样放电', '可有癫痫样放电']
-    ], { lw: 96, cw: 200, rh: 62, h1: 'TIA', h2: '癫痫', size: 12.5 });
+    ], { lw: 92, cw: 188, rh: 58, h1: 'TIA', h2: '癫痫', c1: BLUE, c2: LES, size: 12.5 });
     rows.forEach(function (r) { els.push(r); });
     panel(576, 48, 364, 484, '容易混的两种情况', ORG);
     var r1 = G(g);
@@ -1222,10 +1332,14 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     blk(r2, 604, 344, '突然的一过性记忆丧失，伴时间、空间定向障碍；无意识障碍，自知力存在，书写、计算、对话保留。', 13, 306);
     blk(r2, 604, 432, '多在 24 小时内缓解，遗留对发作期事件的遗忘；机制未明，癫痫也可能是原因之一。', 13, 306, MUT, 600);
     seq.tick = function (t) {
-      var w = Math.sin(t / 70) * 10;
-      var a0 = cols[0][0] - 70, a1 = cols[1][0] - 70;
-      arms[0].setAttribute('d', 'M' + a0 + ',' + 140 + ' L' + (a0 + 18) + ',' + 176 + ' L' + (a0 + 24) + ',' + 206);
-      arms[1].setAttribute('d', 'M' + a1 + ',' + 140 + ' L' + (a1 + 40) + ',' + (126 + w).toFixed(1) + ' L' + (a1 + 64) + ',' + (110 - w).toFixed(1));
+      var c = t % 9000, weak = c < 5600, up = Sh.ease(Math.max(0, Math.min(1, (c - 700) / 900))) * (1 - Sh.ease(Math.max(0, Math.min(1, (c - 8300) / 600)))), rec = Sh.ease(Math.max(0, Math.min(1, (c - 5600) / 900)));
+      F[0].man({ R: { fx: -16, lift: 0 }, L: { fx: 16, lift: 0 }, lean: -3 * (1 - rec), aR: { abd: 6 + 118 * up * rec, elb: 4 }, aL: { abd: 6 + 118 * up, elb: 4 } });
+      var q = F[0].man.pts; arm.setAttribute('d', 'M' + q.sR.map(Math.round) + ' L' + q.eR.map(Math.round) + ' L' + q.hR.map(Math.round)); arm.setAttribute('opacity', (.8 * (1 - rec)).toFixed(2));
+      word(F[0], weak ? '右侧抬不起来' : '完全恢复', weak ? '肢体瘫痪、感觉减退；没有抽动' : '数分钟到数小时内恢复，不留体征');
+      var on = c < 5200, j = on ? Math.pow(Math.abs(Math.sin(t / 95)), .7) : 0;
+      F[1].man({ R: { fx: -17 - 3 * j, lift: .1 * j }, L: { fx: 16, lift: 0 }, lean: -2 * j, aR: { abd: on ? 34 + 30 * j : 6, elb: on ? 70 - 46 * j : 6 }, aL: { abd: 8, elb: 8 } });
+      var z = F[1].man.pts; sparks.forEach(function (e, i) { var a = i % 2 ? z.hR : z.eR, x = a[0] - 22 - (i > 1 ? 9 : 0), y = a[1] - 12 + i * 5; e.setAttribute('d', 'M' + x.toFixed(1) + ',' + y.toFixed(1) + ' l5,6 l-5,2 l6,8'); e.setAttribute('opacity', on ? (.35 + .65 * Math.abs(Math.sin(t / 80 + i * 1.7))).toFixed(2) : 0); });
+      word(F[1], on ? '右侧一抽一抽' : '自己停下来', on ? '抽搐、麻刺或触电样感觉异常' : '多为数分钟，极少超过半小时；严重者可留短暂瘫痪');
       seqIn(els, t, 100, 450);
       if (t > 2600 && !r1.__on) { r1.__on = 1; Sh.fade(r1, 1, 400); }
       if (t > 3400 && !r2.__on) { r2.__on = 1; Sh.fade(r2, 1, 400); }

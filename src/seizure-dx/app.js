@@ -56,12 +56,12 @@
     o = o || {};
     var lw = o.lw || 84, cw = o.cw || 180, rh = o.rh || 44, size = o.size || 12, els = [];
     var hd = G(g, 1);
-    lbl(hd, x + lw + 10, y, o.h1 || '癫痫发作', LES, 'start', 13); lbl(hd, x + lw + cw + 22, y, o.h2 || '', BLUE, 'start', 13);
+    lbl(hd, x + lw + 10, y, o.h1 || '癫痫发作', o.c1 || LES, 'start', 13); lbl(hd, x + lw + cw + 22, y, o.h2 || '', o.c2 || BLUE, 'start', 13);
     rows.forEach(function (r, i) {
       var gg = G(g), yy = y + 12 + i * rh;
       S('rect', { x: x, y: yy, width: lw + cw * 2 + 30, height: rh - 4, rx: 7, fill: i % 2 ? 'var(--pan)' : 'var(--pan2)' }, gg);
       blk(gg, x + 8, yy + 17, r[0], 11.5, lw - 8, MUT, 700);
-      blk(gg, x + lw + 10, yy + 17, r[1], size, cw);
+      blk(gg, x + lw + 10, yy + 17, r[1], size, cw - 12);
       blk(gg, x + lw + cw + 22, yy + 17, r[2], size, cw);
       els.push(gg);
     });
@@ -157,7 +157,7 @@
     blk(key, 492, 99, '鉴别关键：发作时脑电图无相应的癫痫样放电，抗癫痫发作治疗无效', 13, 424, OK, 700);
     var rows = cmpRows(g, 480, 148, [
       ['发作场合', '任何场合', '有精神诱因，有人在场'],
-      ['发作特点', '突然发病，形式刻板，动作同步协调', '发病较缓，喊叫抽动，动作夸张、不同步'],
+      ['发作特点', '突然发病，形式刻板，动作同步协调', '发病较缓，喊叫抽动，动作夸张不同步'],
       ['意识', '多意识丧失', '或保留，可对刺激有反应'],
       ['对抗被动运动', '不能', '可以'],
       ['摔伤、尿失禁', '可发生', '少有'],
@@ -172,24 +172,17 @@
     var g = L.root;
     title('晕厥：全脑低灌注，伴姿势张力丧失的意识丧失');
     panel(20, 48, 430, 484, '一次典型晕厥的三期（p68）', MUT);
-    var ph = [[90, '晕厥前期', '乏力、头晕、恶心、面色苍白、大汗、视物不清', 0], [235, '晕厥期', '意识丧失，血压下降、脉弱、瞳孔散大，心动过速转为心动过缓', 1], [380, '恢复期', '很快恢复，可有头晕、乏力，休息后消失', 2]];
-    var scenes = [];
-    ph.forEach(function (p, i) {
-      var gg = G(g); gg.setAttribute('transform', 'translate(0,20)');
-      lbl(gg, p[0], 84, p[1], [ORG, LES, OK][i], 'middle', 14);
-      if (i === 0) { face(gg, p[0], 150, 'syncope'); }
-      if (i === 1) { S('path', { d: 'M' + (p[0] - 56) + ',178 L' + (p[0] + 56) + ',178', stroke: MUT, 'stroke-width': 2 }, gg); S('circle', { cx: p[0] - 40, cy: 160, r: 13, fill: '#eadfd2', stroke: SKIN2 }, gg); S('path', { d: 'M' + (p[0] - 27) + ',163 L' + (p[0] + 30) + ',166 M' + (p[0] + 30) + ',166 L' + (p[0] + 52) + ',158 M' + (p[0] + 30) + ',166 L' + (p[0] + 54) + ',172 M' + (p[0] - 8) + ',164 L' + (p[0] + 8) + ',150', stroke: '#c9b6a6', 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none' }, gg); }
-      if (i === 2) { S('path', { d: 'M' + (p[0] - 56) + ',178 L' + (p[0] + 56) + ',178', stroke: MUT, 'stroke-width': 2 }, gg); S('circle', { cx: p[0] - 40, cy: 160, r: 13, fill: SKIN, stroke: SKIN2 }, gg); S('path', { d: 'M' + (p[0] - 27) + ',163 L' + (p[0] + 30) + ',166 M' + (p[0] + 30) + ',166 L' + (p[0] + 52) + ',158 M' + (p[0] + 30) + ',166 L' + (p[0] + 54) + ',172 M' + (p[0] - 8) + ',164 L' + (p[0] + 4) + ',178', stroke: SKIN2, 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none' }, gg); S('circle', { cx: p[0] - 36, cy: 157, r: 2, fill: '#222' }, gg); }
-      blk(gg, p[0] - 64, 214, p[2], 12, 128);
-      scenes.push(gg);
-    });
-    var gr = G(g);
-    lbl(gr, 36, 330, '脑灌注', MUT, 'start', 12, 600);
-    H.path(gr, 'M40,452 L432,452', { stroke: 'var(--line)', sw: 1.2 });
-    H.path(gr, 'M40,350 L432,350', { stroke: 'var(--line)', sw: 1, dash: '3 3' });
-    var curve = S('path', { d: '', fill: 'none', stroke: LES, 'stroke-width': 3, 'stroke-linecap': 'round' }, gr);
-    lbl(gr, 236, 476, '平卧后脑血流恢复，意识很快恢复', OK, 'middle', 12.5);
-    lbl(gr, 236, 502, '通常在站立时发生，与体位有关', INK, 'middle', 13);
+    var PH = [['晕厥前期', ORG, '乏力、头晕、恶心、面色苍白、大汗、视物不清、心动过速'], ['晕厥期', LES, '意识丧失；血压下降、脉弱、瞳孔散大，心动过速转为心动过缓'], ['恢复期', OK, '很快恢复；可留有头晕、乏力、面色苍白，休息后完全消失']];
+    var chips = PH.map(function (p, i) { var gg = S('g', { opacity: .35 }, g); H.rr(gg, 36 + i * 134, 86, 128, 28, { fill: 'var(--pan)', stroke: p[1], rx: 8 }); lbl(gg, 100 + i * 134, 105, p[0], p[1], 'middle', 13.5); return gg; });
+    S('path', { d: 'M36,311 L434,311', stroke: MUT, 'stroke-width': 2 }, g);
+    var fw = S('g', null, g), man = window.Walker.side(fw, 0, 0, .55, { nose: 1 }), eyeOpen = man.head.querySelectorAll('circle')[1], eyeShut = S('path', { d: 'M5,-1 L13,-1', class: 'eyec', opacity: 0 }, man.head);
+    var sweat = [0, 1, 2].map(function () { return S('path', { fill: '#5fb6ff' }, g); }), say = lbl(g, 300, 150, '', ORG, 'start', 13), ptx = S('g', null, g), pk = -1;
+    // 脑灌注曲线，和人物同步
+    var gr = S('g', null, g); lbl(gr, 36, 386, '脑灌注', MUT, 'start', 12, 700); H.path(gr, 'M40,494 L432,494', { stroke: 'var(--line)', sw: 1.2 }); H.path(gr, 'M40,460 L432,460', { stroke: LES, sw: 1.4, dash: '5 4' }); lbl(gr, 430, 454, '低于这条线就昏倒', LES, 'end', 11.5, 600);
+    function perf(v) { return v < .1 ? 1 : v < .4 ? 1 - .62 * (v - .1) / .3 : v < .46 ? .38 - .2 * (v - .4) / .06 : v < .6 ? .18 + .72 * (v - .46) / .14 : v < .7 ? .9 + .1 * (v - .6) / .1 : 1; }
+    function py(v) { return 494 - 96 * perf(v); }
+    var curve = S('path', { d: '', fill: 'none', stroke: BLUE, 'stroke-width': 3, 'stroke-linecap': 'round' }, gr), dot = S('circle', { r: 6, fill: BLUE, stroke: 'var(--pan)', 'stroke-width': 2 }, gr);
+    lbl(g, 235, 520, '多在站立时发生；一平卧脑血流就恢复，人很快清醒', INK, 'middle', 13);
     panel(466, 48, 474, 484, '表 3-7 癫痫发作 vs 晕厥', MUT);
     var rows = cmpRows(g, 480, 104, [
       ['先兆', '视觉、味觉、听觉、感觉异常或无', '头晕、视物模糊、大汗、恶心、心悸'],
@@ -209,11 +202,18 @@
       blk(cz, x + 8, 484, c[1], 11.5, 128);
     });
     seq.tick = function (t) {
-      seqIn(scenes, t, 100, 700);
-      if (t > 600 && !gr.__on) { gr.__on = 1; Sh.fade(gr, 1, 300); }
-      var u = Math.min(1, Math.max(0, (t - 600) / 2400)), pts = [];
-      for (var i = 0; i <= 60; i++) { var v = i / 60; if (v > u) break; var x = 40 + v * 392, y = v < .28 ? 360 + v / .28 * 18 : v < .5 ? 378 + (v - .28) / .22 * 62 : v < .62 ? 440 : 440 - (v - .62) / .38 * 84; pts.push(x.toFixed(1) + ',' + y.toFixed(1)); }
-      if (pts.length > 1) curve.setAttribute('d', 'M' + pts.join(' L'));
+      var u = (t % 11000) / 11000, k = u < .42 ? 0 : u < .6 ? 1 : 2;
+      function q(a, b) { return Sh.ease(Math.max(0, Math.min(1, (u - a) / (b - a)))); }
+      var sick = q(.1, .3) * (1 - q(.4, .44)), fall = q(.4, .47), sit = q(.63, .72), stand = q(.75, .86), dn = fall * (1 - stand), ly = fall * (1 - sit), sway = 4 * sick * Math.sin(t / 260);
+      var lh = 90 * dn - 26 * sit * (1 - stand), lk = 70 * Math.sin(Math.PI * fall) * (fall < 1 ? 1 : 0) + 58 * sit * (1 - stand);
+      man({ lean: -90 * ly + sway + 22 * Math.sin(Math.PI * stand), head: 14 * sick - 8 * ly, F: { h: lh, k: lk, a: 0 }, B: { h: lh - 4 * (1 - dn) - 3, k: lk + 3, a: 0 }, aF: { s: 6 + 34 * sick + 82 * ly + 30 * sit * (1 - stand), e: 8 + 108 * sick }, aB: { s: -6 + 92 * ly + 30 * sit * (1 - stand), e: 8 } });
+      var X = 206, Y = 308 - 5 * dn; fw.setAttribute('transform', 'translate(' + X + ',' + Y.toFixed(1) + ')'); fw.style.setProperty('--skin', u > .16 && u < .7 ? '#e6dccf' : '');
+      var out = u > .43 && u < .6; eyeOpen.setAttribute('opacity', out ? 0 : 1); eyeShut.setAttribute('opacity', out ? 1 : 0);
+      var hd = man.loc.head, hx = X + hd[0] * .55, hy = Y + hd[1] * .55;
+      sweat.forEach(function (e, i) { var f = (t / 900 + i / 3) % 1, x = hx - 15 + i * 13, y = hy - 4 + 24 * f; e.setAttribute('d', 'M' + x.toFixed(1) + ',' + y.toFixed(1) + ' q-4,7 0,8 q4,-1 0,-8 Z'); e.setAttribute('opacity', sick > .5 ? (1 - f).toFixed(2) : 0); });
+      say.textContent = k === 0 && sick > .3 ? '“眼前发黑……”' : out ? '叫不醒，脉弱' : k === 2 && u > .66 ? '自己醒了，对答切题' : ''; say.setAttribute('style', 'fill:' + PH[k][1]);
+      if (k !== pk) { pk = k; chips.forEach(function (c, i) { c.setAttribute('opacity', i === k ? 1 : .35); }); ptx.innerHTML = ''; blk(ptx, 40, 334, PH[k][2], 13, 392); }
+      var pts = []; for (var i = 0; i <= 90; i++) { var v = Math.min(u, i / 90); pts.push((40 + v * 392).toFixed(1) + ',' + py(v).toFixed(1)); if (i / 90 >= u) break; } curve.setAttribute('d', 'M' + pts.join(' L') + (pts.length < 2 ? ' l.1,0' : '')); dot.setAttribute('cx', (40 + u * 392).toFixed(1)); dot.setAttribute('cy', py(u).toFixed(1)); curve.setAttribute('stroke', perf(u) < .36 ? LES : BLUE); dot.setAttribute('fill', perf(u) < .36 ? LES : BLUE);
       seqIn(rows, t, 2200, 300); if (t > 4400 && !cz.__on) { cz.__on = 1; Sh.fade(cz, 1, 400); }
     };
   }
@@ -274,29 +274,18 @@
     var g = L.root;
     title('TIA 与癫痫：缺失症状还是刺激症状（教材 p312–313）');
     panel(20, 48, 540, 484, '', MUT);
-    var cols = [[150, 'TIA：缺失症状', BLUE], [430, '癫痫：刺激症状', LES]], els = [];
-    var arms = [];
-    cols.forEach(function (c, i) {
-      var gg = G(g);
-      lbl(gg, c[0], 82, c[1], c[2], 'middle', 15);
-      var ax = c[0] - 70, ay = 160;
-      S('circle', { cx: ax, cy: ay - 40, r: 14, fill: SKIN, stroke: SKIN2 }, gg);
-      S('path', { d: 'M' + ax + ',' + (ay - 26) + ' L' + ax + ',' + (ay + 30), stroke: SKIN2, 'stroke-width': 6, 'stroke-linecap': 'round' }, gg);
-      var arm = S('path', { d: '', stroke: c[2], 'stroke-width': 6, 'stroke-linecap': 'round', fill: 'none' }, gg);
-      arms.push(arm);
-      if (i === 1) { [[ax + 60, ay - 34], [ax + 66, ay - 14], [ax + 58, ay + 6]].forEach(function (p) { S('path', { d: 'M' + p[0] + ',' + p[1] + ' l8,-4 M' + p[0] + ',' + (p[1] + 6) + ' l10,0', stroke: LES, 'stroke-width': 1.6 }, gg); }); }
-      lbl(gg, ax + 80, ay - 24, i ? '肢体抽搐' : '肢体瘫痪', c[2], 'start', 13);
-      var hx = c[0] + 40, hy = 230;
-      S('path', { d: 'M' + (hx - 18) + ',' + (hy + 30) + ' L' + (hx - 18) + ',' + (hy - 4) + ' C' + (hx - 18) + ',' + (hy - 20) + ' ' + (hx + 18) + ',' + (hy - 20) + ' ' + (hx + 18) + ',' + (hy - 4) + ' L' + (hx + 18) + ',' + (hy + 30), fill: i ? SKIN : 'none', stroke: i ? SKIN2 : BLUE, 'stroke-width': 2, 'stroke-dasharray': i ? null : '4 3' }, gg);
-      if (i) [[hx - 8, hy - 2], [hx + 8, hy + 8], [hx - 4, hy + 18]].forEach(function (p) { bolt(gg, p[0], p[1], .35, ORG); });
-      lbl(gg, hx - 30, hy + 10, i ? '感觉异常（麻刺）' : '感觉减退', c[2], 'end', 13);
-      els.push(gg);
+    var els = [], W = window.Walker, F = [0, 1].map(function (i) {
+      var x = 34 + i * 264, c = i ? LES : BLUE, gg = S('g', null, g); if (i) S('path', { d: 'M290,66 L290,300', stroke: 'var(--line)' }, gg);
+      lbl(gg, x, 82, i ? '癫痫：刺激症状（多出来的）' : 'TIA：缺失症状（少了功能）', c, 'start', 14.5); S('path', { d: 'M' + x + ',296 L' + (x + 236) + ',296', stroke: MUT, 'stroke-width': 1.6 }, gg);
+      var numb = S('g', null, gg), man = W.front(gg, x + 72, 293, .56), fx = S('g', null, gg), t1 = lbl(gg, x + 146, 150, '', c, 'start', 14), t2 = S('g', null, gg); return { x: x, man: man, fx: fx, t1: t1, t2: t2, c: c, k: '' };
     });
-    var rows = cmpRows(g, 36, 300, [
+    var arm = S('path', { fill: 'none', stroke: BLUE, 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, F[0].fx), sparks = [0, 1, 2, 3].map(function () { return S('path', { fill: 'none', stroke: '#f2b400', 'stroke-width': 2.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, F[1].fx); });
+    function word(o, a, b) { if (o.k === a) return; o.k = a; o.t1.textContent = a; o.t2.innerHTML = ''; blk(o.t2, o.x + 146, 174, b, 12.5, 96); }
+    var rows = cmpRows(g, 36, 326, [
       ['年龄与背景', '多见于老年人；动脉硬化、冠心病、高血压、糖尿病', '任何年龄，青少年多见；血管危险因素不突出'],
       ['持续时间', '数分钟到数小时', '多为数分钟，极少超过半小时'],
       ['脑电图', '无明显癫痫样放电', '可有癫痫样放电']
-    ], { lw: 96, cw: 200, rh: 62, h1: 'TIA', h2: '癫痫', size: 12.5 });
+    ], { lw: 92, cw: 188, rh: 58, h1: 'TIA', h2: '癫痫', c1: BLUE, c2: LES, size: 12.5 });
     rows.forEach(function (r) { els.push(r); });
     panel(576, 48, 364, 484, '容易混的两种情况', ORG);
     var r1 = G(g);
@@ -310,10 +299,14 @@
     blk(r2, 604, 344, '突然的一过性记忆丧失，伴时间、空间定向障碍；无意识障碍，自知力存在，书写、计算、对话保留。', 13, 306);
     blk(r2, 604, 432, '多在 24 小时内缓解，遗留对发作期事件的遗忘；机制未明，癫痫也可能是原因之一。', 13, 306, MUT, 600);
     seq.tick = function (t) {
-      var w = Math.sin(t / 70) * 10;
-      var a0 = cols[0][0] - 70, a1 = cols[1][0] - 70;
-      arms[0].setAttribute('d', 'M' + a0 + ',' + 140 + ' L' + (a0 + 18) + ',' + 176 + ' L' + (a0 + 24) + ',' + 206);
-      arms[1].setAttribute('d', 'M' + a1 + ',' + 140 + ' L' + (a1 + 40) + ',' + (126 + w).toFixed(1) + ' L' + (a1 + 64) + ',' + (110 - w).toFixed(1));
+      var c = t % 9000, weak = c < 5600, up = Sh.ease(Math.max(0, Math.min(1, (c - 700) / 900))) * (1 - Sh.ease(Math.max(0, Math.min(1, (c - 8300) / 600)))), rec = Sh.ease(Math.max(0, Math.min(1, (c - 5600) / 900)));
+      F[0].man({ R: { fx: -16, lift: 0 }, L: { fx: 16, lift: 0 }, lean: -3 * (1 - rec), aR: { abd: 6 + 118 * up * rec, elb: 4 }, aL: { abd: 6 + 118 * up, elb: 4 } });
+      var q = F[0].man.pts; arm.setAttribute('d', 'M' + q.sR.map(Math.round) + ' L' + q.eR.map(Math.round) + ' L' + q.hR.map(Math.round)); arm.setAttribute('opacity', (.8 * (1 - rec)).toFixed(2));
+      word(F[0], weak ? '右侧抬不起来' : '完全恢复', weak ? '肢体瘫痪、感觉减退；没有抽动' : '数分钟到数小时内恢复，不留体征');
+      var on = c < 5200, j = on ? Math.pow(Math.abs(Math.sin(t / 95)), .7) : 0;
+      F[1].man({ R: { fx: -17 - 3 * j, lift: .1 * j }, L: { fx: 16, lift: 0 }, lean: -2 * j, aR: { abd: on ? 34 + 30 * j : 6, elb: on ? 70 - 46 * j : 6 }, aL: { abd: 8, elb: 8 } });
+      var z = F[1].man.pts; sparks.forEach(function (e, i) { var a = i % 2 ? z.hR : z.eR, x = a[0] - 22 - (i > 1 ? 9 : 0), y = a[1] - 12 + i * 5; e.setAttribute('d', 'M' + x.toFixed(1) + ',' + y.toFixed(1) + ' l5,6 l-5,2 l6,8'); e.setAttribute('opacity', on ? (.35 + .65 * Math.abs(Math.sin(t / 80 + i * 1.7))).toFixed(2) : 0); });
+      word(F[1], on ? '右侧一抽一抽' : '自己停下来', on ? '抽搐、麻刺或触电样感觉异常' : '多为数分钟，极少超过半小时；严重者可留短暂瘫痪');
       seqIn(els, t, 100, 450);
       if (t > 2600 && !r1.__on) { r1.__on = 1; Sh.fade(r1, 1, 400); }
       if (t > 3400 && !r2.__on) { r2.__on = 1; Sh.fade(r2, 1, 400); }

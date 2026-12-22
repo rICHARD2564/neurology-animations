@@ -632,7 +632,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     { q: '洗热水澡后 MS 患者症状一过性加重，称为', o: ['Lhermitte 征', 'Uhthoff 现象', '反跳现象', '开-关现象', '剂末现象'], a: 1, why: '体温升高使脱髓鞘段传导阻滞。', id: 'signs' },
     { q: '青年人双侧核间性眼肌麻痹，最应考虑', o: ['脑干梗死', '多发性硬化', '重症肌无力', '糖尿病动眼神经麻痹', '甲亢眼病'], a: 1, why: '老年单侧 INO 多为梗死，青年双侧 INO 高度提示 MS。', id: 'signs' },
     { q: 'NMOSD 的特异性抗体是', o: ['AChR 抗体', 'AQP4-IgG', '抗 NMDAR 抗体', 'GQ1b 抗体', 'MOG 抗体'], a: 1, why: '靶向星形胶质细胞足突的水通道蛋白 4。', id: 'nmosd' },
-    { q: 'NMOSD 脊髓 MRI 的典型表现是', o: ['短节段偏心病灶', '≥3 个连续椎体节段的长节段横贯性病灶', '无病灶', '仅后索受累', '脊髓萎缩'], a: 1, why: 'LETM，中央灰质受累；MS 多 <2 个节段。', id: 'nmosd' },
+    { q: 'NMOSD 脊髓 MRI 的典型表现是', o: ['短节段偏心病灶', '≥3 个连续椎体节段的长节段横贯性病灶', '无病灶', '仅后索受累', '脊髓萎缩'], a: 1, why: '长节段（多 ≥3 个椎体节段）、横贯性，多在脊髓中央；MS 是短节段、偏侧的病灶（表 15-3）。', id: 'nmosd' },
     { q: 'NMOSD 预防复发应避免使用', o: ['利妥昔单抗', '硫唑嘌呤', 'β-干扰素', '吗替麦考酚酯', '小剂量激素'], a: 2, why: 'β-干扰素、芬戈莫德可加重 NMOSD。', id: 'nmosd' },
     { q: '顽固性呃逆、恶心、呕吐，伴视神经炎，提示', o: ['MS', 'NMOSD 极后区综合征', 'Wallenberg 综合征', '偏头痛', '胃肠炎'], a: 1, id: 'nmosd', why: '延髓极后区（area postrema）受累。' },
     { q: 'MS 急性复发期首选', o: ['β-干扰素', '大剂量甲泼尼龙冲击', '芬戈莫德', '血浆置换', '对症治疗即可'], a: 1, why: '500–1000 mg/d × 3–5 d 后口服渐减；激素无效可血浆置换。', id: 'course' },
@@ -812,7 +812,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     seq.lab1 = T(g, 140, 470, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: 'var(--acc)' });
     seq.lab2 = T(g, 300, 470, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: '#8e63d6' });
     T(g, 220, 500, '短节段、偏心  vs  ≥3 个椎体节段、中央灰质', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
-    var rows = [['', 'MS', 'NMOSD'], ['抗体', 'AQP4 阴性', 'AQP4-IgG 阳性'], ['人群', '欧美多，中青年女', '女 : 男（5～11）: 1'], ['视神经', '单侧、较轻', '双侧、重，可致盲'], ['脊髓', '<3 个节段', '≥3 个节段（LETM）'], ['脑', '脑室旁、近皮层、幕下', '极后区：顽固呃逆、呕吐'], ['CSF OB', '欧美约 90%，亚洲 60%～70%', '很少检出'], ['预防复发', 'β-干扰素、芬戈莫德等', '硫唑嘌呤、吗替麦考酚酯、利妥昔单抗等']];
+    var rows = [['', 'MS', 'NMOSD'], ['抗体', 'AQP4 阴性', 'AQP4-IgG 阳性'], ['人群', '欧美多；中位 29 岁', '女 : 男（5～11）: 1'], ['视神经', '单侧、较轻', '双侧、重，可致盲'], ['脊髓', '短节段、偏侧', '长节段：多 ≥3 个椎体节段'], ['脑', '脑室旁、近皮层、幕下', '极后区：顽固呃逆、呕吐'], ['CSF OB', '欧美约 90%，亚洲 60%～70%', '很少检出'], ['预防复发', 'β-干扰素、芬戈莫德等', '硫唑嘌呤、吗替麦考酚酯、利妥昔单抗等']];
     seq.rows = rows.map(function (r, i) {
       var y = 70 + i * 54, G = S('g', { opacity: i ? 0 : 1 }, g);
       if (i) S('rect', { x: 430, y: y - 24, width: 510, height: 48, rx: 8, class: 'pc' }, G);
@@ -863,7 +863,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
       if (t > 5000 && !seq.cpmT.__on) { seq.cpmT.__on = 1; Sh.fade(seq.cpmT, 1, 400); }
     };
   }
-  var TABLE = '<h2>MS 与 NMOSD 鉴别</h2><div class="tw"><table><tr><th></th><th>MS</th><th>NMOSD</th></tr><tr><td>抗体</td><td>AQP4 阴性</td><td>AQP4-IgG 阳性</td></tr><tr><td>人群</td><td>欧美多见，中青年女</td><td>女 : 男（5～11）: 1</td></tr><tr><td>视神经</td><td>单侧、较轻</td><td>双侧、重</td></tr><tr><td>脊髓</td><td>&lt;3 个节段，偏心</td><td>≥3 个节段，中央</td></tr><tr><td>特征</td><td>Lhermitte、INO、Uhthoff</td><td>极后区综合征（呃逆、呕吐）</td></tr><tr><td>CSF OB</td><td>欧美约 90%，亚洲 60%～70%</td><td>很少检出</td></tr><tr><td>预防复发</td><td>β-干扰素、芬戈莫德等</td><td>硫唑嘌呤、吗替麦考酚酯、利妥昔单抗等；β-干扰素、芬戈莫德、那他珠单抗可能加重，不推荐</td></tr></table></div>';
+  var TABLE = '<h2>MS 与 NMOSD 鉴别</h2><p class="en">教材表 15-3，p275–276</p><div class="tw"><table><tr><th></th><th>MS</th><th>NMOSD</th></tr><tr><td>抗体、标志物</td><td>AQP4 阴性；脑脊液特异性寡克隆区带阳性（欧美约 90%，亚洲 60%～70%）</td><td><b>AQP4-IgG 阳性</b>；寡克隆区带很少检出</td></tr><tr><td>人群</td><td>北美、西欧、澳大利亚多发；女 : 男 = 2 : 1</td><td>东亚人群及黑种人多发；女 : 男 =（5～11）: 1</td></tr><tr><td>发病年龄</td><td>中位 29 岁；儿童和 50 岁以上少见</td><td>5～50 岁多见，中位 <b>39 岁</b></td></tr><tr><td>病程</td><td>复发缓解型或慢性进展型</td><td>复发型多见，较严重</td></tr><tr><td>症状</td><td>视神经炎、部分性脊髓炎、脑干或小脑症状、疲劳；Lhermitte 征、INO、Uhthoff 现象</td><td>视神经炎（重、可致盲）、长节段横贯性脊髓炎、<b>极后区综合征</b>（顽固呃逆、呕吐）、急性间脑综合征</td></tr><tr><td>脊髓 MRI</td><td><b>短节段</b>、偏侧、非横贯</td><td><b>长节段（多 ≥3 个椎体节段）</b>，颈段、颈胸段多，横贯，急性期肿胀、亮斑样强化</td></tr><tr><td>视神经 MRI</td><td>短节段或未见异常</td><td>病变长（超过视神经 1/2），后段或视交叉易受累</td></tr><tr><td>颅脑 MRI</td><td>脑室旁、近皮质圆形或类圆形，<b>直角脱髓鞘征</b>，急性期环形或开环强化</td><td>可无病变；极后区、第三和第四脑室、导水管、丘脑、下丘脑；弥漫、边界欠清</td></tr><tr><td>脑脊液</td><td>白细胞轻度增多（&lt;50%）；IgG 指数多<b>增高</b></td><td>白细胞增多常见（>70%）；IgG 指数多<b>正常</b></td></tr><tr><td>预防复发</td><td>β-干扰素、芬戈莫德等疾病修正治疗</td><td>硫唑嘌呤、吗替麦考酚酯、利妥昔单抗等免疫抑制剂和单抗；β-干扰素、芬戈莫德、那他珠单抗<b>可能加重，不推荐</b></td></tr></table></div>';
   var HTML = {
     conduction: '<h2>MS 病理</h2><ul><li>中枢神经系统白质为主</li><li>多发性脱髓鞘斑块</li><li>小静脉周围炎性细胞浸润</li><li>髓鞘崩解脱失，<b>轴突相对保留</b></li></ul><div class="box warn"><b class="t">25.12 仁济</b>关于 MS 病理不正确的是“轴突坏死”。</div>',
     mri: '<h2>MS 诊断</h2><ul><li>空间多发（DIS）：脑室旁、皮层/近皮层、幕下、脊髓中 ≥2 处</li><li>时间多发（DIT）：再次发作，或新发病灶，或强化与非强化病灶并存；CSF OB 阳性可替代</li><li>MRI：垂直于侧脑室的卵圆形病灶（道森手指）</li><li>VEP 潜伏期延长可发现亚临床视神经病灶</li></ul>',

@@ -6,7 +6,7 @@
     { id: 'nf', name: '神经纤维瘤病：咖啡斑与听神经瘤', short: '神经纤维瘤病', group: '遗传与发育（第22–23章）', cap: 'NF1：咖啡牛奶斑 ≥6 个、腋窝雀斑、神经纤维瘤、Lisch 结节（满足 2 条；父母确诊者 1 条）；NF2：双侧听神经瘤', tourMs: 9000 },
     { id: 'tsc', name: '结节性硬化症与 Sturge-Weber 综合征', short: '结节性硬化 / SWS', group: '遗传与发育（第22–23章）', cap: '结节性硬化：面部血管纤维瘤 + 癫痫 + 智力减退，室管膜下钙化结节；Sturge-Weber：三叉神经眼支区葡萄酒色痣 + 同侧脑回样钙化', tourMs: 9000 },
     { id: 'hered', name: '遗传性共济失调与腓骨肌萎缩症', short: 'SCA / Friedreich / CMT', group: '遗传与发育（第22–23章）', cap: 'SCA：常显、CAG 重复、遗传早现；Friedreich：常隐、GAA 重复、反射消失 + 病理征 + 弓形足 + 心肌病；CMT：倒置香槟酒瓶腿、弓形足', tourMs: 9000 },
-    { id: 'chiari', name: 'Chiari 畸形、颅底凹陷与脊髓空洞', short: 'Chiari 畸形', group: '遗传与发育（第22–23章）', cap: '小脑扁桃体下疝超过枕骨大孔 5 mm，常合并脊髓空洞症；MRI 矢状位首选，枕骨大孔区减压', tourMs: 9000 },
+    { id: 'chiari', name: 'Chiari 畸形、颅底凹陷与脊髓空洞', short: 'Chiari 畸形', group: '遗传与发育（第22–23章）', cap: 'Ⅱ 型最常见：伴脑积水、脊髓脊膜膨出；Ⅰ 型只有扁桃体下疝，可合并脊髓空洞；首选 MRI', tourMs: 9000 },
     { id: 'sleep', name: '睡眠障碍：发作性睡病、RBD、不宁腿', short: '睡眠障碍', group: '睡眠障碍（第24章）', cap: '发作性睡病四联征：日间嗜睡、猝倒、睡眠瘫痪、入睡前幻觉；RBD 提示突触核蛋白病；不宁腿查铁蛋白', tourMs: 9000 },
     { id: 'mito', name: '线粒体脑肌病（MELAS）', short: '线粒体脑肌病', group: '遗传与发育（第22–23章）', cap: '母系遗传；卒中样病灶以皮质为主、不符合血管分布；血和脑脊液乳酸增高；肌活检破碎红纤维', tourMs: 9000 },
     { id: 'systemic', name: '内科疾病的神经系统并发症', short: '内科并发症', group: '内科并发症（第25章）', cap: '副肿瘤：抗 Hu、抗 Yo、抗 Ri、VGCC 抗体；糖尿病：手套-袜套样、动眼神经麻痹瞳孔不受累；Wernicke：眼肌麻痹 + 共济失调 + 意识障碍，先补 B1', tourMs: 9000 }
@@ -210,37 +210,47 @@
   function rChiari() {
     var g = L.root;
     title('Chiari 畸形：小脑扁桃体掉进枕骨大孔');
-    panel(20, 48, 450, 484, '正中矢状面示意', 'var(--cb)');
-    var G = S('g', { transform: 'translate(14,22) scale(.95)' }, g);
-    S('path', { d: 'M120,70 C220,56 360,70 400,150 C416,190 400,250 344,300', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 9, 'stroke-linecap': 'round' }, G);
-    S('path', { d: 'M150,180 C170,220 186,256 198,296', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 12, 'stroke-linecap': 'round' }, G);
-    T(G, 154, 234, '斜坡', { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' });
-    S('path', { d: 'M120,90 C200,78 330,90 360,150 C368,170 360,190 330,196 L230,196 C190,190 150,160 120,90 Z', class: 'gmF' }, G);
-    T(G, 260, 140, '大脑', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b' });
-    S('path', { d: 'M216,196 L244,196 L246,300 L240,520 L222,520 L216,300 Z', class: 'tisF' }, G);
-    T(G, 206, 250, '脑干', { 'font-size': 12.5, 'text-anchor': 'end', class: 't-b' });
-    S('ellipse', { cx: 310, cy: 236, rx: 66, ry: 42, class: 'gmF' }, G);
-    T(G, 330, 232, '小脑', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b' });
-    S('path', { d: 'M200,300 L210,520 M262,300 L256,520', stroke: 'var(--edge)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, G);
-    var ton = S('path', { class: 'les' }, G);
-    S('path', { d: 'M198,296 L344,300', stroke: 'var(--ok)', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, G);
-    label(G, 352, 304, '枕骨大孔', 'var(--ok)', 'start', 12.5);
-    var syr = S('ellipse', { cx: 231, cy: 430, rx: 5, ry: 56, fill: 'var(--csf)', stroke: 'var(--csf-edge)', opacity: 0 }, G);
-    var sl = S('g', { opacity: 0 }, G); lead(sl, 300, 432, 236, 430, 'var(--stt)'); label(sl, 304, 436, '脊髓空洞', 'var(--stt)', 'start', 12.5);
-    var mm = S('g', { opacity: 0 }, G);
-    S('path', { d: 'M286,300 L286,340', stroke: 'var(--lesion)', 'stroke-width': 1.6, 'marker-start': 'url(#mA)', 'marker-end': 'url(#mA)' }, mm);
-    label(mm, 294, 326, '>5 mm：扁桃体下疝', 'var(--lesion)', 'start', 12.5);
+    panel(20, 48, 450, 484, '正中矢状面示意：哪些结构掉下来了', 'var(--cb)');
+    // 一型一幅：枕骨、斜坡不动；下疝的结构随 f 下移
+    function fig(x, two) {
+      var G = S('g', { transform: 'translate(' + x + ',92)' }, g), o = { two: two };
+      T(G, 106, 14, two ? 'Ⅱ 型（最常见）' : 'Ⅰ 型', { 'font-size': 15.5, 'text-anchor': 'middle', class: 't-b', fill: two ? 'var(--lesion)' : 'var(--ink)' });
+      T(G, 106, 33, two ? '多见于婴儿' : '儿童与成人', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
+      if (two) { o.vent = S('ellipse', { cx: 116, cy: 68, rx: 24, ry: 8, fill: 'var(--csf)', stroke: 'var(--csf-edge)', 'stroke-width': 1.5 }, G); }
+      S('path', { d: 'M62,262 L66,416 M128,266 L120,416', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, G);
+      o.stem = S('g', null, G);
+      S('path', { d: 'M74,84 C66,98 55,112 57,134 C59,154 72,164 76,186 C80,208 82,226 82,246 L85,414 L99,414 L102,246 C103,214 104,176 100,140 C98,118 94,98 92,84 Z', class: 'tisF' }, o.stem);
+      o.v4 = S('path', { d: 'M101,140 L120,160 L103,186 C105,170 104,154 101,140 Z', fill: 'var(--csf)', stroke: 'var(--csf-edge)', 'stroke-width': 1.5 }, G);
+      o.cb = S('g', null, G);
+      S('path', { d: 'M112,126 C122,102 160,96 180,120 C196,142 192,178 172,196 C156,208 134,206 124,196 C130,184 126,172 120,160 C114,150 108,138 112,126 Z', class: 'gmF' }, o.cb);
+      S('path', { d: 'M126,124 C142,114 162,116 174,130 M128,144 C146,134 168,138 182,152 M134,164 C150,156 168,162 180,174 M136,184 C148,178 160,182 168,190', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.3, opacity: .7 }, o.cb); label(o.cb, 156, 157, '小脑', 'var(--ink)', 'middle', 12.5);
+      o.ton = S('path', { class: 'les' }, G);
+      if (!two) { o.syr = S('ellipse', { cx: 92, cy: 344, rx: 5, ry: 44, fill: 'var(--csf)', stroke: 'var(--csf-edge)', opacity: 0 }, G); }
+      else { o.sac = S('circle', { cx: 132, cy: 396, r: 0, fill: 'color-mix(in srgb,var(--csf) 70%,var(--pan))', stroke: 'var(--lesion)', 'stroke-width': 2 }, G); }
+      S('path', { d: 'M96,46 C150,36 198,62 208,120 C214,170 190,226 132,254', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 8, 'stroke-linecap': 'round' }, G);
+      S('path', { d: 'M34,84 C40,140 48,200 58,250', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 10, 'stroke-linecap': 'round' }, G);
+      S('path', { d: 'M58,252 L132,256', stroke: 'var(--ok)', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, G); label(G, 140, 262, '枕骨大孔', 'var(--ok)', 'start', 12.5); label(G, 78, 138, '脑干', 'var(--ink)', 'middle', 11.5);
+      o.lab = S('g', { opacity: 0 }, G);
+      if (two) { label(o.lab, 136, 290, '延髓、第四脑室', 'var(--lesion)', 'start', 11.5); label(o.lab, 136, 307, '也一起下疝', 'var(--lesion)', 'start', 11.5); label(o.lab, 116, 72.5, '脑积水', 'var(--ink)', 'middle', 12.5); label(o.lab, 128, 370, '脊髓脊膜膨出', 'var(--lesion)', 'start', 12.5); }
+      else { label(o.lab, 140, 288, '只有扁桃体、', 'var(--lesion)', 'start', 12.5); label(o.lab, 140, 305, '下蚓部下疝', 'var(--lesion)', 'start', 12.5); lead(o.lab, 128, 344, 97, 344, 'var(--stt)'); label(o.lab, 132, 340, '可合并', 'var(--stt)', 'start', 12.5); label(o.lab, 132, 357, '脊髓空洞症', 'var(--stt)', 'start', 12.5); }
+      return o;
+    }
+    var figs = [fig(28, false), fig(248, true)]; S('path', { d: 'M36,516 l12,-7 l0,14 Z', fill: 'var(--csf)', stroke: 'var(--csf-edge)', 'stroke-width': 1.5 }, g); T(g, 54, 521, '第四脑室', { 'font-size': 12, class: 't-mut' }); S('rect', { x: 118, y: 509, width: 12, height: 14, rx: 4, class: 'les' }, g); T(g, 136, 521, '小脑扁桃体', { 'font-size': 12, class: 't-mut' }); S('line', { x1: 246, y1: 92, x2: 246, y2: 496, stroke: 'var(--line)' }, g);
     panel(490, 48, 450, 484);
     var y = 76;
-    [['Chiari 畸形', 'var(--cb)', ['Ⅰ 型最常见：扁桃体低于枕骨大孔 >5 mm，成年起病，常合并脊髓空洞症', 'Ⅱ 型：小脑蚓部、延髓、第四脑室下移，伴脊髓脊膜膨出、脑积水', '表现：枕颈部疼痛（咳嗽加重）、后组脑神经及小脑症状、节段性分离性感觉障碍', 'MRI 矢状位首选；有症状者行枕骨大孔区减压']],
+    [['Chiari 畸形', 'var(--cb)', ['Ⅱ 型最常见（p393）：小脑、延髓、第四脑室都疝入椎管 → 梗阻性脑积水，多伴脊髓脊膜膨出；婴儿', 'Ⅰ 型：扁桃体和下蚓部下疝，可合并脊髓空洞症；儿童与成人', 'Ⅲ 型最严重；Ⅳ 型是小脑发育不全', '颈枕部疼痛常为首发；MRI 矢状位首选；手术：枕下减压']],
      ['颅底凹陷', 'var(--sym)', ['齿突尖高于 Chamberlain 线（硬腭后缘至枕骨大孔后缘）3 mm 以上', '短颈、后发际低；后组脑神经、小脑、延髓和上颈髓受压']],
      ['正常压力脑积水', 'var(--stt)', ['Hakim 三联征：步态障碍 + 认知障碍 + 尿失禁', '腰穿压力正常；放液试验有效者行脑室-腹腔分流']]].forEach(function (s) {
       label(g, 506, y + 6, s[0], s[1], 'start', 15); y = bullets(g, 506, y + 30, s[2], 418, 13.5) + 8;
     });
     seq.tick = function (t) {
-      var u = t % 9000, f = ease((u - 600) / 2200), ty = 262 + 76 * f;
-      ton.setAttribute('d', 'M252,250 C246,' + (ty - 30).toFixed(1) + ' 248,' + ty.toFixed(1) + ' 262,' + (ty + 4).toFixed(1) + ' C276,' + ty.toFixed(1) + ' 282,' + (ty - 30).toFixed(1) + ' 276,250 Z');
-      var s2 = u > 3000 ? 1 : 0; syr.setAttribute('opacity', s2); sl.setAttribute('opacity', s2); mm.setAttribute('opacity', u > 2600 ? 1 : 0);
+      var u = t % 9000, f = ease((u - 700) / 2200);
+      figs.forEach(function (o) {
+        var d = o.two ? 82 * f : 0, tip = 214 + (o.two ? 106 : 84) * f, top = 176 + (o.two ? 40 : 8) * f; o.v4.setAttribute('transform', 'translate(0,' + d.toFixed(1) + ')'); o.cb.setAttribute('transform', 'translate(0,' + (d * .34).toFixed(1) + ')');
+        o.ton.setAttribute('d', 'M106,' + top.toFixed(1) + ' C104,' + (tip - 26).toFixed(1) + ' 106,' + (tip - 4).toFixed(1) + ' 113,' + tip.toFixed(1) + ' C122,' + (tip - 2).toFixed(1) + ' 126,' + (tip - 30).toFixed(1) + ' 132,' + (top + 8).toFixed(1) + ' Z');
+        o.lab.setAttribute('opacity', u > 2700 ? 1 : 0); if (o.syr) o.syr.setAttribute('opacity', (.95 * ease((u - 2900) / 900)).toFixed(2));
+        if (o.vent) { o.vent.setAttribute('rx', (24 + 16 * f).toFixed(1)); o.vent.setAttribute('ry', (8 + 7 * f).toFixed(1)); } if (o.sac) o.sac.setAttribute('r', (15 * ease((u - 2900) / 900)).toFixed(1));
+      });
     };
   }
 
@@ -373,7 +383,7 @@
     nf: '<h2>神经纤维瘤病</h2><p class="en">第二十二章 神经皮肤综合征</p><h3>NF1（常染色体显性，17 号染色体）诊断标准：满足 ≥2 条；父母已确诊 NF1 者 ≥1 条（p384）</h3>' + ul(['咖啡牛奶斑 ≥6 个（青春期前直径 >5 mm，青春期后 >15 mm）', '腋窝或腹股沟雀斑', '≥2 个神经纤维瘤或 1 个丛状神经纤维瘤', '视神经胶质瘤', '≥2 个虹膜 Lisch 结节', '特征性骨病变（蝶骨发育不良、长骨骨皮质病变，伴或不伴假关节）', '正常组织（如白细胞）中查到 NF1 基因杂合致病变异']) + '<h3>NF2（22 号染色体）</h3><p>以<b>双侧前庭神经鞘瘤（听神经瘤）</b>为特征，可伴脑膜瘤、胶质瘤；皮肤表现较轻。</p>',
     tsc: '<h2>结节性硬化症与 Sturge-Weber 综合征</h2><p class="en">第二十二章 神经皮肤综合征</p><h3>结节性硬化症</h3>' + ul(['<b>Vogt 三联征</b>：面部血管纤维瘤（皮脂腺瘤，蝶形分布）+ 癫痫 + 智力减退', '癫痫最常见，婴儿期多为婴儿痉挛症', '皮肤：叶状色素脱失斑（最早出现）、鲨革斑、甲周纤维瘤', 'CT：侧脑室室管膜下钙化结节；MRI 见皮质结节', '常染色体显性遗传（TSC1、TSC2）']) + '<h3>脑面血管瘤病（Sturge-Weber 综合征）</h3>' + ul(['面部三叉神经眼支分布区葡萄酒色痣 + 同侧软脑膜血管瘤', '对侧癫痫、偏瘫、偏盲，智力减退；同侧青光眼', 'CT：脑回样（“双轨”状）钙化，多在枕顶叶']),
     hered: '<h2>遗传性共济失调与腓骨肌萎缩症</h2><p class="en">第二十二章 神经系统遗传性疾病</p><div class="tw"><table><tr><th></th><th>SCA</th><th>Friedreich 共济失调</th><th>CMT</th></tr><tr><td>遗传</td><td>常染色体显性，CAG 重复</td><td>常染色体隐性，GAA 重复</td><td>多为常染色体显性</td></tr><tr><td>起病</td><td>成年</td><td>儿童、青少年</td><td>儿童、青少年</td></tr><tr><td>特点</td><td>进行性小脑性共济失调、构音障碍、眼震；遗传早现</td><td>共济失调 + 腱反射消失 + Babinski 征 + 深感觉障碍；弓形足、脊柱侧弯、心肌病</td><td>下肢远端萎缩（倒立香槟酒瓶状，“鹤腿”）、弓形足、足下垂、跨阈步态</td></tr><tr><td>记忆点</td><td>我国最常见 SCA3</td><td>心肌病是常见死因</td><td>最常见遗传性周围神经病；CMT1 传导速度慢，CMT2 波幅低</td></tr></table></div>',
-    chiari: '<h2>Chiari 畸形、颅底凹陷与脑积水</h2><p class="en">第二十三章 神经系统发育异常性疾病</p><h3>Chiari 畸形（小脑扁桃体下疝畸形）</h3>' + ul(['Ⅰ 型最常见：小脑扁桃体低于枕骨大孔 >5 mm，成年起病，常合并脊髓空洞症', 'Ⅱ 型：小脑蚓部、延髓、第四脑室下移，伴脊髓脊膜膨出、脑积水，婴儿期发病', '表现：枕颈部疼痛（咳嗽、用力加重）、后组脑神经和小脑症状、节段性分离性感觉障碍（脊髓空洞）', 'MRI 矢状位是首选检查；有症状者行枕骨大孔区减压']) + '<h3>颅底凹陷</h3>' + ul(['齿突尖高于 Chamberlain 线 3 mm 以上', '短颈、后发际低、头颈偏斜；后组脑神经、小脑、延髓和上颈髓受压']) + '<h3>正常压力脑积水</h3><p>Hakim 三联征：步态障碍 + 认知障碍 + 尿失禁；腰穿压力正常，放液试验有效者行分流术。见 <a href="dementia.html">痴呆页</a>。</p>',
+    chiari: '<h2>Chiari 畸形、颅底凹陷与脑积水</h2><p class="en">第二十三章 神经系统发育异常性疾病</p><h3>Chiari 畸形（小脑扁桃体下疝畸形）</h3>' + '<div class="tw"><table><tr><th>分型（p393）</th><th>下疝的结构</th><th>合并</th><th>年龄</th></tr><tr><td>Ⅰ 型</td><td>小脑扁桃体、下蚓部</td><td>可合并<b>脊髓空洞症</b>，一般没有脊髓脊膜膨出</td><td>儿童与成人</td></tr><tr><td><b>Ⅱ 型（最常见）</b></td><td>小脑、延髓、第四脑室</td><td><b>梗阻性脑积水</b>，多伴<b>脊髓脊膜膨出</b></td><td>婴儿</td></tr><tr><td>Ⅲ 型（最严重）</td><td>同 Ⅱ 型</td><td>上颈段、枕部脑膜膨出</td><td>新生儿</td></tr><tr><td>Ⅳ 型（罕见）</td><td>不向下移位</td><td>小脑发育不全</td><td>婴儿</td></tr></table></div>' + ul(['女性多于男性；<b>颈枕部疼痛</b>常为首发症状', '四组症状：延髓和上颈髓受压（锥体束征；合并空洞时有节段性分离性感觉障碍）、后组脑神经和颈神经根症状、小脑症状、慢性高颅压', '首选 <b>MRI</b>，矢状位最清楚；有梗阻性脑积水或症状进行性加重者手术，多用枕下颅后窝减压']) + '<h3>颅底凹陷</h3>' + ul(['齿突尖高于 Chamberlain 线 3 mm 以上', '短颈、后发际低、头颈偏斜；后组脑神经、小脑、延髓和上颈髓受压']) + '<h3>正常压力脑积水</h3><p>Hakim 三联征：步态障碍 + 认知障碍 + 尿失禁；腰穿压力正常，放液试验有效者行分流术。见 <a href="dementia.html">痴呆页</a>。</p>',
     sleep: '<h2>睡眠障碍</h2><p class="en">第二十四章 睡眠障碍</p><h3>发作性睡病</h3>' + ul(['下丘脑<b>食欲素（orexin）</b>神经元缺失', '四联征：日间过度嗜睡、<b>猝倒</b>（最具特征，大笑或激动时肌张力突然丧失、意识清楚）、睡眠瘫痪、入睡前幻觉', 'MSLT：平均睡眠潜伏期 ≤8 分钟，出现 ≥2 次睡眠始发 REM', '治疗（p402）：替洛利生为目前推荐的首选，对日间思睡和猝倒都有效；莫达非尼、γ-羟丁酸钠也是一线，但莫达非尼不能改善猝倒；抗抑郁药用于猝倒、睡瘫']) + '<h3>快速眼动期睡眠行为障碍（RBD）</h3>' + ul(['REM 期肌张力不消失，睡眠中梦境演绎（喊叫、拳打脚踢）', '常是帕金森病、路易体痴呆、多系统萎缩的前驱表现', '治疗：氯硝西泮、褪黑素；保证睡眠环境安全']) + '<h3>不宁腿综合征</h3>' + ul(['夜间、静息时双下肢深部不适，强烈想活动，活动后暂时缓解', '继发于缺铁、尿毒症、妊娠等，需查血清铁蛋白', '治疗（p405）：血清铁蛋白 <75 μg/L 时补铁；中重度首选普拉克索；加巴喷丁类']),
     mito: '<h2>线粒体脑肌病</h2><p class="en">第二十二章 神经系统遗传性疾病</p><h3>MELAS（线粒体脑肌病伴高乳酸血症和卒中样发作）</h3>' + ul(['mtDNA A3243G 点突变最常见；<b>母系遗传</b>', '青少年起病：卒中样发作、癫痫、偏头痛样头痛、呕吐、身材矮小、感音神经性耳聋', 'MRI：病灶以枕、顶、颞叶皮质为主，<b>不符合单一血管供血分布</b>，可游走', '血、脑脊液<b>乳酸增高</b>；肌活检 Gomori 三色染色见<b>破碎红纤维（RRF）</b>', '治疗：辅酶 Q10、艾地苯醌、L-精氨酸；避免丙戊酸等线粒体毒性药物']) + '<h3>其他线粒体病</h3>' + ul(['MERRF：肌阵挛癫痫伴破碎红纤维', 'KSS（Kearns-Sayre）：慢性进行性眼外肌麻痹 + 视网膜色素变性 + 心脏传导阻滞', 'CPEO：慢性进行性眼外肌麻痹，上睑下垂']),
     systemic: '<h2>内科疾病的神经系统并发症</h2><p class="en">第二十五章</p><h3>副肿瘤综合征</h3>' + ul(['肿瘤的远隔免疫效应，不是转移或压迫；神经症状常先于肿瘤出现', '抗 Hu：感觉神经元病、脑脊髓炎（小细胞肺癌）', '抗 Yo：亚急性小脑变性（卵巢癌、乳腺癌）', '抗 Ri：斜视性眼阵挛-肌阵挛', 'VGCC 抗体：Lambert-Eaton 肌无力综合征（小细胞肺癌）']) + '<h3>糖尿病神经病变</h3>' + ul(['最常见：远端对称性多发性神经病，手套-袜套样感觉障碍、疼痛', '单神经病：动眼神经麻痹常<b>不累及瞳孔</b>，与后交通动脉瘤（瞳孔先受累）鉴别', '自主神经病：直立性低血压、胃轻瘫、神经源性膀胱、勃起功能障碍', '治疗：控制血糖；甲钴胺、α-硫辛酸；普瑞巴林、度洛西汀止痛']) + '<h3>Wernicke 脑病</h3>' + ul(['维生素 B1 缺乏：长期酗酒、妊娠剧吐、长期禁食', '三联征：眼肌麻痹或眼震、共济失调、意识或精神障碍', '先补维生素 B1，再给葡萄糖']) + '<p>肝性脑病：扑翼样震颤、血氨增高。</p>'
@@ -383,7 +393,7 @@
     '<tr><td>雷诺病</td><td>遇冷手指白 → 紫 → 红，保暖缓解，硝苯地平</td></tr><tr><td>红斑性肢痛症</td><td>遇热双足红热痛，冷水缓解</td></tr>' +
     '<tr><td>NF1 / NF2</td><td>咖啡斑 ≥6 个、Lisch 结节 / 双侧听神经瘤</td></tr><tr><td>结节性硬化症</td><td>面部血管纤维瘤 + 癫痫 + 智力减退；室管膜下钙化</td></tr>' +
     '<tr><td>Sturge-Weber</td><td>眼支区葡萄酒色痣 + 双轨状钙化 + 对侧癫痫</td></tr><tr><td>SCA / Friedreich</td><td>常显 CAG、遗传早现 / 常隐 GAA、反射消失 + 病理征 + 心肌病</td></tr>' +
-    '<tr><td>CMT</td><td>倒置香槟酒瓶腿、弓形足</td></tr><tr><td>Chiari Ⅰ</td><td>扁桃体下疝 >5 mm + 脊髓空洞</td></tr>' +
+    '<tr><td>CMT</td><td>倒置香槟酒瓶腿、弓形足</td></tr><tr><td>Chiari Ⅰ</td><td>扁桃体下疝 + 脊髓空洞</td></tr><tr><td>Chiari Ⅱ（最常见）</td><td>延髓、第四脑室也下疝 + 脑积水、脊髓脊膜膨出</td></tr>' +
     '<tr><td>发作性睡病</td><td>猝倒最具特征；食欲素缺乏</td></tr><tr><td>RBD</td><td>梦境演绎，突触核蛋白病前驱</td></tr><tr><td>不宁腿</td><td>夜间想动腿，查铁蛋白</td></tr>' +
     '<tr><td>MELAS</td><td>母系遗传、乳酸高、RRF、病灶不符合血管分布</td></tr><tr><td>副肿瘤</td><td>抗 Hu 感觉神经元病，抗 Yo 小脑变性</td></tr>' +
     '<tr><td>糖尿病动眼神经麻痹</td><td>瞳孔不受累</td></tr><tr><td>Wernicke 脑病</td><td>眼肌麻痹 + 共济失调 + 意识障碍；先补 B1</td></tr></table></div>';
@@ -396,7 +406,8 @@
     { q: '头颅 CT 见脑回样“双轨”状钙化，伴同侧面部葡萄酒色痣，诊断是', o: ['结节性硬化症', '神经纤维瘤病', 'Sturge-Weber 综合征', '脑囊虫病', '甲状旁腺功能减退'], a: 2, why: '脑面血管瘤病：面部血管痣 + 同侧软脑膜血管瘤与钙化。', id: 'tsc' },
     { q: '下列关于 Friedreich 共济失调，错误的是', o: ['常染色体隐性遗传', '腱反射消失', 'Babinski 征阳性', '常伴心肌病', 'CAG 重复扩增'], a: 4, why: 'Friedreich 是 GAA 重复；CAG 重复见于 SCA。', id: 'hered' },
     { q: '“倒置香槟酒瓶样”下肢远端肌萎缩伴弓形足，最可能是', o: ['腓骨肌萎缩症', '肌萎缩侧索硬化', 'Duchenne 肌营养不良', '吉兰-巴雷综合征', '多发性肌炎'], a: 0, why: 'CMT：远端萎缩、弓形足、跨阈步态。', id: 'hered' },
-    { q: 'Chiari Ⅰ 型畸形最常合并', o: ['脑积水', '脊髓空洞症', '脊髓脊膜膨出', '颅缝早闭', '脑膜瘤'], a: 1, why: 'Ⅰ 型常合并脊髓空洞；Ⅱ 型合并脊髓脊膜膨出、脑积水。', id: 'chiari' },
+    { q: 'Chiari Ⅰ 型畸形可合并', o: ['脑膜瘤', '脊髓空洞症', '脊髓脊膜膨出', '颅缝早闭', '枕部脑膜膨出'], a: 1, why: 'Ⅰ 型可合并脊髓空洞症，一般没有脊髓脊膜膨出；Ⅱ 型多伴脊髓脊膜膨出和梗阻性脑积水（p393）。', id: 'chiari' },
+    { q: '小脑扁桃体下疝畸形（Chiari 畸形）最常见的类型是', o: ['Ⅰ 型', 'Ⅱ 型', 'Ⅲ 型', 'Ⅳ 型', '各型相近'], a: 1, why: '第 9 版 p393：Ⅱ 型最常见，小脑、延髓、第四脑室都疝入椎管；Ⅲ 型最严重，Ⅳ 型罕见。', id: 'chiari' },
     { q: '发作性睡病最具特征的症状是', o: ['日间嗜睡', '猝倒发作', '睡眠瘫痪', '入睡前幻觉', '夜间失眠'], a: 1, why: '猝倒：情绪激动时肌张力突然丧失而意识清楚。', id: 'sleep' },
     { q: '快速眼动期睡眠行为障碍最常提示将来发生', o: ['阿尔茨海默病', '帕金森病等突触核蛋白病', '多发性硬化', '癫痫', '脑卒中'], a: 1, why: 'RBD 常是 PD、DLB、MSA 的前驱表现。', id: 'sleep' },
     { q: 'MELAS 的遗传方式是', o: ['常染色体显性', '常染色体隐性', 'X 连锁隐性', '母系遗传', '散发'], a: 3, why: '线粒体 DNA 随卵细胞传递，为母系遗传。', id: 'mito' },

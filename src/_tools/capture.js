@@ -124,6 +124,21 @@ async function main() {
       })()`);
       fs.writeFileSync(j.out, data);
       console.log('dump', j.out, (JSON.parse(data).items || []).length + ' items');
+    } else if (j.type === 'svgtext') {
+      // 导出画进图里的文字（核对教材用）：每个条目沿时间轴多次取样，合并去重；url 应含 ?shot=1
+      const items = await evalJS('JSON.stringify(window.__items||[])').then(s => JSON.parse(s)), res = [];
+      await evalJS('__manualClock()');
+      for (const it of items) {
+        await evalJS('location.hash=' + JSON.stringify('#' + it.id)); await sleep(50);
+        const seen = [], adv = Math.min(16000, Math.round(it.tourMs * 0.95));
+        for (let a = 0; a <= adv; a += 1000) {
+          await evalJS('__advance(250);__advance(250);__advance(250);__advance(250)');
+          if (a % 3000 === 0 || a + 1000 > adv) JSON.parse(await evalJS('JSON.stringify([].map.call(document.querySelectorAll("svg text"),function(t){return t.textContent.trim()}).filter(Boolean))')).forEach(t => { if (seen.indexOf(t) < 0) seen.push(t); });
+        }
+        res.push({ id: it.id, name: it.name, text: seen });
+      }
+      fs.writeFileSync(j.out, JSON.stringify(res, null, 1));
+      console.log('svgtext', j.out, res.length + ' items');
     } else if (j.type === 'hashcheck') {
       // 每个条目单独用 网址#代号 重新打开，确认直达时不报错
       const items = await evalJS('JSON.stringify(window.__items||[])').then(s => JSON.parse(s));

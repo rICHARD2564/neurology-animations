@@ -4,7 +4,7 @@
   var ITEMS = [
     { id: 'facial', name: '中枢性 vs 周围性面瘫', short: '中枢 vs 周围', group: '面神经', cap: '看额纹和闭眼：中枢性只瘫对侧下半面，周围性同侧全面瘫', tourMs: 18000 },
     { id: 'segments', name: '面神经分段定位（Ramsay-Hunt）', short: '面神经分段', group: '面神经', cap: '茎单纯、鼓味觉、镫听敏、膝流泪 + 耳疱疹', tourMs: 16000 },
-    { id: 'bell', name: '特发性面神经麻痹（Bell 麻痹）', short: 'Bell 麻痹', group: '面神经', cap: 'Bell 征：用力闭眼时眼球上转露出巩膜；72 h 内激素', tourMs: 12000 },
+    { id: 'bell', name: '特发性面神经麻痹（Bell 麻痹）', short: 'Bell 麻痹', group: '面神经', cap: 'Bell 征：用力闭眼时眼球上转露出巩膜；急性期尽早口服泼尼松', tourMs: 12000 },
     { id: 'tongue', name: '舌下神经：核上瘫 vs 核下瘫', short: '舌下神经', group: '后组脑神经', cap: '舌歪向瘫侧：核上瘫偏对侧无萎缩，核下瘫偏同侧有萎缩', tourMs: 12000 },
     { id: 'bulbar', name: '真性 vs 假性延髓麻痹', short: '真/假球麻痹', group: '后组脑神经', cap: '真咽没、假哭笑：咽反射是核心判别点', tourMs: 14000 },
     { id: 'trigeminal', name: '三叉神经分布与三叉神经痛', short: '三叉神经痛', group: '三叉神经', cap: '第 2、3 支最常见；扳机点；卡马西平首选', tourMs: 12000 }
@@ -17,8 +17,8 @@
     { q: '周围性面瘫伴听觉过敏、舌前 2/3 味觉减退、泪液减少和外耳道疱疹，病变位于', o: ['茎乳孔外', '鼓索以上', '镫骨肌神经以上', '膝状神经节', '面神经核上'], a: 3, why: '膝状神经节受累（VZV）= Ramsay-Hunt 综合征：面瘫 + 味觉↓ + 听觉过敏 + 泪液↓ + 耳廓/外耳道疱疹（25.12 仁济）。', id: 'segments', src: '25.12 仁济' },
     { q: '一侧舌下神经核下性损害，伸舌时', o: ['偏向健侧，无萎缩', '偏向患侧，伴舌肌萎缩和纤颤', '居中', '不能伸舌', '偏向健侧，伴萎缩'], a: 1, why: '舌歪向瘫侧：核下性 → 伸舌偏向病灶侧（患侧），伴萎缩纤颤；核上性 → 偏向病灶对侧，无萎缩。', id: 'tongue' },
     { q: '“舌咽神经（Ⅸ）中枢性瘫对舌肌运动的影响”', o: ['右侧萎缩震颤', '左侧萎缩震颤', '伸舌向右', '伸舌向左', '不受影响'], a: 4, why: '舌肌运动由舌下神经（Ⅻ）支配，舌咽神经管咽部感觉、舌后 1/3 味觉——题干偷换神经（25.12 临床 A1）。', id: 'tongue', src: '25.12 临床坑题' },
-    { q: '原发性三叉神经痛的特点不包括', o: ['电击样、刀割样短暂剧痛', '有扳机点', '第 2、3 支多见', '面部感觉减退、角膜反射消失', '卡马西平首选'], a: 3, why: '原发性神经系统查体无阳性体征；出现感觉减退或角膜反射消失提示继发性（桥小脑角肿瘤、MS 等）。', id: 'trigeminal', src: '24.01 名解' },
-    { q: '特发性面神经麻痹急性期首选', o: ['发病 72 h 内口服糖皮质激素', '立即手术减压', '卡马西平', '溴吡斯的明', '针灸为主'], a: 0, why: '72 h 内尽早口服泼尼松；Ramsay-Hunt 加抗病毒药；保护角膜。', id: 'bell' }
+    { q: '原发性三叉神经痛的特点不包括', o: ['电击样、刀割样短暂剧痛', '有扳机点', '第 2、3 支多见', '面部感觉减退、角膜反射消失', '卡马西平首选'], a: 3, why: '原发性神经系统查体无阳性体征；出现感觉减退或角膜反射消失提示继发性（颅底肿瘤、多发性硬化、脑血管畸形等）。', id: 'trigeminal', src: '24.01 名解' },
+    { q: '特发性面神经麻痹急性期首选', o: ['急性期尽早口服糖皮质激素', '立即手术减压', '卡马西平', '溴吡斯的明', '针灸为主'], a: 0, why: '无禁忌证的 16 岁以上患者急性期尽早用激素：泼尼松 30～60 mg/d 顿服，连用 5 天，之后 5 天内逐渐停用；亨特综合征可联合阿昔洛韦或伐昔洛韦；注意护眼（p336）。', id: 'bell' }
   ];
   var L = {}, seq = null, faces = [];
   function bigFace(parent, cx, cy, s) {
@@ -46,15 +46,15 @@
   /* ---------- 中枢 vs 周围 ---------- */
   function rFacial() {
     var g = L.root;
-    var f1 = bigFace(g, 240, 170, 2.2), f2 = bigFace(g, 720, 170, 2.2);
+    var f1 = bigFace(g, 240, 166, 2), f2 = bigFace(g, 720, 166, 2);
     f1.face('R', 'cent', true); f2.face('R', 'peri', true);
     T(g, 240, 40, '中枢性面瘫（左侧皮质脑干束受损）', { 'font-size': 16, 'text-anchor': 'middle', class: 't-b' });
     T(g, 720, 40, '周围性面瘫（右侧面神经受损）', { 'font-size': 16, 'text-anchor': 'middle', class: 't-b' });
     seq.cmdT = T(g, 480, 168, '', { 'font-size': 20, 'text-anchor': 'middle', class: 't-b', fill: 'var(--acc)' });
     T(g, 480, 196, '（患者右侧在画面左边）', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
     seq.notes = [
-      T(g, 240, 334, '额纹对称 · 能闭眼 · 只有右侧鼻唇沟浅、口角下垂', { 'font-size': 14, 'text-anchor': 'middle' }),
-      T(g, 720, 334, '右侧额纹消失 · 闭眼不能（Bell 征）· 口角歪向健侧', { 'font-size': 14, 'text-anchor': 'middle' })
+      T(g, 240, 346, '额纹对称 · 能闭眼 · 只有右侧鼻唇沟浅、口角下垂', { 'font-size': 14, 'text-anchor': 'middle' }),
+      T(g, 720, 346, '右侧额纹消失 · 闭眼不能（Bell 征）· 口角歪向健侧', { 'font-size': 14, 'text-anchor': 'middle' })
     ];
     innerv(g, 240, 372, 'cent'); innerv(g, 720, 372, 'peri');
     seq.tick = function (t) { var c = cmd(t, 10000); pose(f1, c); pose(f2, c); seq.cmdT.textContent = '“' + c.name + '”'; };
@@ -74,7 +74,7 @@
     S('path', { d: 'M30,104 L-6,100', class: 'nv' + (kind === 'peri' ? ' cut' : '') }, G);
     S('path', { d: 'M30,130 L-6,134', class: 'nv' + (kind === 'peri' ? ' cut' : '') }, G);
     T(G, 168, 72, '双侧支配上部', { 'font-size': 12, class: 't-mut' });
-    T(G, 196, 142, '仅对侧支配下部', { 'font-size': 12, class: 't-mut' });
+    T(G, 146, 146, '仅对侧支配下部', { 'font-size': 12, class: 't-mut' });
     var lx = kind === 'cent' ? 262 : 8, ly = kind === 'cent' ? 74 : 118;
     T(G, lx, ly, '✗', { 'font-size': 22, 'text-anchor': 'middle', fill: 'var(--lesion)', class: 't-b' });
     T(G, 360, 132, kind === 'cent' ? '→ 只瘫右下半面' : '', { 'font-size': 12.5, 'text-anchor': 'end', fill: 'var(--acc)', class: 't-b' });
@@ -83,45 +83,73 @@
 
   /* ---------- 面神经分段 ---------- */
   var SEG = [
-    { name: '茎乳孔外（茎乳孔内）', x: 760, f: [1, 0, 0, 0, 0], note: '单纯面瘫（最常见的 Bell 麻痹）' },
-    { name: '鼓索神经以上', x: 610, f: [1, 1, 0, 0, 0], note: '+ 舌前 2/3 味觉减退' },
-    { name: '镫骨肌神经以上', x: 500, f: [1, 1, 1, 0, 0], note: '+ 听觉过敏' },
-    { name: '膝状神经节', x: 380, f: [1, 1, 1, 1, 1], note: '+ 泪液减少 + 耳廓、外耳道疱疹（Ramsay-Hunt，VZV）' }
+    { name: '茎乳孔以外', at: [4, .3], f: [1, 0, 0, 0, 0], note: '只有周围性面瘫' },
+    { name: '面神经管内 · 鼓索神经以上', at: [2, .5], f: [1, 1, 0, 0, 0], note: '面瘫 + 舌前 2/3 味觉和唾液分泌障碍' },
+    { name: '面神经管内 · 镫骨肌神经以上', at: [1, .5], f: [1, 1, 1, 0, 0], note: '再加听觉过敏' },
+    { name: '膝状神经节', at: [0, 1], f: [1, 1, 1, 1, 1], note: '再加泪液减少、耳后剧痛、鼓膜和外耳道疱疹 = 亨特综合征' }
   ];
   function rSeg() {
     var g = L.root;
-    T(g, 30, 40, '面神经走行（示意）', { 'font-size': 17, class: 't-b' });
-    var y = 150;
-    S('path', { d: 'M120,' + y + ' L380,' + y + ' C420,' + y + ' 430,' + (y + 10) + ' 440,' + (y + 40) + ' L470,' + (y + 120) + ' L900,' + (y + 120), class: 'fn' }, g);
-    S('circle', { cx: 120, cy: y, r: 18, class: 'nucc' }, g); T(g, 120, y - 28, '面神经核（脑桥）', { 'font-size': 13, 'text-anchor': 'middle' });
-    S('ellipse', { cx: 380, cy: y, rx: 16, ry: 12, class: 'gang' }, g); T(g, 380, y - 22, '膝状神经节', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b' });
-    T(g, 250, y - 10, '内耳道', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
-    S('path', { d: 'M380,' + (y - 12) + ' L340,' + (y - 70), class: 'br' }, g); T(g, 336, y - 78, '岩大神经 → 泪腺', { 'font-size': 13, 'text-anchor': 'end' });
-    S('path', { d: 'M470,' + (y + 120) + ' L500,' + (y + 60), class: 'br' }, g); T(g, 506, y + 54, '镫骨肌神经 → 镫骨肌', { 'font-size': 13 });
-    S('path', { d: 'M610,' + (y + 120) + ' L640,' + (y + 190), class: 'br' }, g); T(g, 646, y + 206, '鼓索 → 舌前 2/3 味觉', { 'font-size': 13 });
-    S('rect', { x: 752, y: y + 108, width: 16, height: 24, rx: 4, class: 'gang' }, g); T(g, 760, y + 96, '茎乳孔', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b' });
-    T(g, 908, y + 125, '→ 面部表情肌', { 'font-size': 13 });
+    T(g, 30, 36, '面神经走行（右侧）：在哪一段断，下游的功能就丢', { 'font-size': 17, class: 't-b' });
+    S('rect', { x: 34, y: 112, width: 100, height: 130, rx: 30, class: 'ctx' }, g); T(g, 84, 264, '脑桥', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
+    S('path', { d: 'M318,176 C370,176 410,182 432,200 C452,216 462,236 466,262 L474,326', class: 'canal' }, g);
+    T(g, 500, 262, '面神经管', { 'font-size': 12.5, class: 't-mut' }); T(g, 212, 164, '内耳道', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
+    var face = bigFace(g, 812, 186, 1.86); face.face('R', 'peri', true);
+    var D = ['M108,176 L318,176', 'M318,176 C370,176 410,182 432,200', 'M432,200 C452,216 462,236 466,262', 'M466,262 L474,326', 'M474,326 C500,364 600,366 668,300 C684,284 694,266 704,250'];
+    var B = { tear: ['M318,176 L318,112', 0], stap: ['M432,200 L500,146', 1], taste: ['M466,262 C430,268 408,276 384,292', 2] };
+    D.forEach(function (d) { S('path', { d: d, class: 'fn dead' }, g); });
+    seq.seg = D.map(function (d) { var p = S('path', { d: d, class: 'fn' }, g); return { p: p, len: p.getTotalLength() }; });
+    var fan = [[752, 132], [742, 164], [746, 214], [752, 250], [772, 286]].map(function (q) { return S('path', { d: 'M704,250 Q716,' + (q[1] + 30) + ' ' + q[0] + ',' + q[1], class: 'fan' }, g); });
+    var br = {}; Object.keys(B).forEach(function (k) { S('path', { d: B[k][0], class: 'br off' }, g); var p = S('path', { d: B[k][0], class: 'br' }, g); br[k] = { p: p, len: p.getTotalLength(), from: B[k][1] }; });
+    S('circle', { cx: 100, cy: 176, r: 15, class: 'nucc' }, g); T(g, 84, 104, '面神经核', { 'font-size': 13, 'text-anchor': 'middle' });
+    S('ellipse', { cx: 318, cy: 176, rx: 17, ry: 13, class: 'gang' }, g); T(g, 318, 210, '膝状神经节', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b' });
+    S('rect', { x: 462, y: 320, width: 26, height: 13, rx: 4, class: 'gang' }, g); T(g, 452, 332, '茎乳孔', { 'font-size': 13, 'text-anchor': 'end', class: 't-b' });
+    var icon = {
+      tear: S('path', { d: 'M318,66 C328,82 333,90 333,98 A15,15 0 1 1 303,98 C303,90 308,82 318,66 Z', class: 'tgt' }, g),
+      stap: S('path', { d: 'M500,132 a14,16 0 0 1 28,0 l5,14 h-38 z M508,132 a6,8 0 0 1 12,0 v6 h-12 z', class: 'tgt', 'fill-rule': 'evenodd' }, g),
+      taste: S('path', { d: 'M318,280 h64 v14 a32,30 0 0 1 -64,0 z', class: 'tgt' }, g)
+    };
+    T(g, 344, 92, '岩大神经 → 泪腺', { 'font-size': 13 });
+    T(g, 542, 134, '镫骨肌神经', { 'font-size': 13 }); T(g, 542, 152, '→ 镫骨肌（缓冲强音）', { 'font-size': 12.5, class: 't-mut' });
+    T(g, 306, 296, '鼓索神经', { 'font-size': 13, 'text-anchor': 'end' }); T(g, 306, 314, '→ 舌前 2/3 味觉、唾液', { 'font-size': 12.5, 'text-anchor': 'end', class: 't-mut' });
+    var ves = S('g', null, g); [[716, 186], [722, 196], [714, 204], [724, 210], [718, 178]].forEach(function (q) { S('circle', { cx: q[0], cy: q[1], r: 4, class: 'ves' }, ves); });
+    var pal = T(g, 812, 350, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
+    var routes = [['tear', [0]], ['stap', [0, 1]], ['taste', [0, 1, 2]], ['face', [0, 1, 2, 3, 4]]].map(function (r, i) {
+      var ps = r[1].map(function (k) { return seq.seg[k]; }); if (br[r[0]]) ps = ps.concat([br[r[0]]]);
+      return { key: r[0], segs: r[1], ps: ps, total: ps.reduce(function (a, b) { return a + b.len; }, 0), dots: [0, 1, 2].map(function (n) { return { el: S('circle', { r: 4.5, class: 'sig' }, g), off: n / 3 + i * .08 }; }) };
+    });
     seq.les = S('g', null, g);
-    var cols = ['面瘫', '味觉↓', '听觉过敏', '泪液↓', '耳疱疹'];
-    var tb = S('g', { transform: 'translate(40,400)' }, g);
-    cols.forEach(function (c, i) { T(tb, 300 + i * 110, 0, c, { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' }); });
+    var tb = S('g', { transform: 'translate(40,412)' }, g);
+    ['面瘫', '味觉、唾液↓', '听觉过敏', '泪液↓', '耳痛、疱疹'].forEach(function (c, i) { T(tb, 330 + i * 118, 0, c, { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' }); });
     seq.rowsG = SEG.map(function (s, j) {
-      var rg = S('g', null, tb), yy = 30 + j * 30;
-      S('rect', { x: -10, y: yy - 20, width: 860, height: 28, rx: 7, class: 'segrow' }, rg);
+      var rg = S('g', null, tb), yy = 27 + j * 27;
+      S('rect', { x: -10, y: yy - 19, width: 900, height: 26, rx: 7, class: 'segrow' }, rg);
       T(rg, 0, yy, s.name, { 'font-size': 13.5 });
-      s.f.forEach(function (v, i) { T(rg, 300 + i * 110, yy, v ? '+' : '−', { 'font-size': 16, 'text-anchor': 'middle', class: 't-b', fill: v ? 'var(--acc)' : 'var(--mut)' }); });
+      s.f.forEach(function (v, i) { T(rg, 330 + i * 118, yy, v ? '+' : '−', { 'font-size': 16, 'text-anchor': 'middle', class: 't-b', fill: v ? 'var(--acc)' : 'var(--mut)' }); });
       return rg;
     });
-    seq.noteT = T(g, 40, 380 - 18, '', { 'font-size': 15, class: 't-b', fill: 'var(--acc)' });
-    seq.idx = -1;
+    seq.noteT = T(g, 40, 386, '', { 'font-size': 15, class: 't-b', fill: 'var(--acc)' });
+    seq.idx = -2;
+    function pt(r, d) { for (var i = 0; i < r.ps.length; i++) { if (d <= r.ps[i].len) return r.ps[i].p.getPointAtLength(d); d -= r.ps[i].len; } return null; }
     seq.tick = function (t) {
-      var i = Math.floor(t / 4000) % SEG.length; if (i === seq.idx) return; seq.idx = i;
-      var s = SEG[i]; seq.les.innerHTML = '';
-      var yy = s.x >= 470 ? y + 120 : y;
-      S('circle', { cx: s.x, cy: yy, r: 16, class: 'les' }, seq.les);
-      S('path', { d: 'M' + s.x + ',' + yy + ' L900,' + (y + 120), class: 'fn dead' }, seq.les);
-      seq.rowsG.forEach(function (r, j) { r.classList.toggle('on', j === i); });
-      seq.noteT.textContent = '病灶：' + s.name + ' → ' + s.note;
+      var u = t % 15600, i = u < 2000 ? -1 : Math.min(3, Math.floor((u - 2000) / 3400)), s = SEG[i];
+      if (i !== seq.idx) {
+        seq.idx = i; seq.les.innerHTML = '';
+        seq.seg.forEach(function (q, k) { var v = !s || k < s.at[0] ? 1 : k > s.at[0] ? 0 : s.at[1]; q.p.setAttribute('stroke-dasharray', (q.len * v) + ' ' + (q.len + 9)); q.p.style.opacity = v ? 1 : 0; });
+        var lost = function (from) { return !!s && (from > s.at[0] || (from === s.at[0] && s.at[1] <= 1)); };
+        Object.keys(br).forEach(function (k) { var x = lost(br[k].from); br[k].p.style.opacity = x ? 0 : 1; icon[k].classList.toggle('lost', x); });
+        fan.forEach(function (p) { p.classList.toggle('lost', !!s); });
+        ves.setAttribute('opacity', i === 3 ? 1 : 0); pal.textContent = s ? '右侧周围性面瘫' : '';
+        if (face.face) face.face('R', s ? 'peri' : 'none', true);
+        if (s) { var p = seq.seg[s.at[0]].p.getPointAtLength(seq.seg[s.at[0]].len * s.at[1]); S('circle', { cx: p.x, cy: p.y, r: 17, class: 'les' }, seq.les); T(seq.les, p.x, p.y + 7, '✗', { 'font-size': 20, 'text-anchor': 'middle', class: 't-b', fill: '#fff' }); }
+        seq.rowsG.forEach(function (r, j) { r.classList.toggle('on', j === i); });
+        seq.noteT.textContent = s ? '病灶：' + s.name + ' → ' + s.note : '正常：冲动传到泪腺、镫骨肌、舌前 2/3 和面部表情肌';
+      }
+      routes.forEach(function (r) {
+        var stop = Infinity; if (s) { var a = 0; for (var k = 0; k < r.segs.length; k++) { if (r.segs[k] === s.at[0]) { stop = a + seq.seg[k].len * s.at[1]; break; } a += seq.seg[k].len; } }
+        r.dots.forEach(function (d) { var x = ((t / 2600 + d.off) % 1) * r.total, p = x < stop - 4 ? pt(r, x) : null; if (p) { d.el.setAttribute('cx', p.x.toFixed(1)); d.el.setAttribute('cy', p.y.toFixed(1)); } d.el.setAttribute('opacity', p ? 1 : 0); });
+      });
+      face.pose({ smile: (u % 3500) > 1500 && (u % 3500) < 3000 ? 1 : 0 });
     };
   }
   /* ---------- Bell ---------- */
@@ -129,13 +157,13 @@
     var g = L.root, f = bigFace(g, 270, 230, 3.0);
     f.face('R', 'peri', true);
     T(g, 30, 40, '右侧特发性面神经麻痹', { 'font-size': 17, class: 't-b' });
-    seq.cmdT = T(g, 270, 470, '', { 'font-size': 20, 'text-anchor': 'middle', class: 't-b', fill: 'var(--acc)' });
-    var pts = ['额纹消失，不能皱额蹙眉', '眼裂扩大，闭眼不能；用力闭眼时眼球上转露出巩膜 = Bell 征', '鼻唇沟变浅，口角下垂、歪向健侧', '鼓腮漏气、示齿不能，食物滞留于患侧齿颊间'];
+    seq.cmdT = T(g, 270, 500, '', { 'font-size': 20, 'text-anchor': 'middle', class: 't-b', fill: 'var(--acc)' });
+    var pts = ['额纹消失，不能皱额蹙眉', '眼裂扩大，闭眼不能；用力闭眼时眼球上转露出巩膜 = Bell 征', '鼻唇沟变浅，口角下垂、歪向健侧', '鼓气、吹口哨漏气；可有同侧耳后疼痛、乳突压痛'];
     var y = 90;
     T(g, 560, 70, '表现', { 'font-size': 15, class: 't-mut' });
     pts.forEach(function (s, i) { y = Sh.block(g, 560, y + 20, (i + 1) + '. ' + s, { size: 15, width: 370 }); });
     T(g, 560, y + 34, '治疗', { 'font-size': 15, class: 't-mut' });
-    ['发病 72 h 内尽早口服泼尼松', 'Ramsay-Hunt 加阿昔洛韦等抗病毒药', '眼罩、人工泪液保护角膜', '维生素 B 族营养神经、康复'].forEach(function (s, i) { T(g, 560, y + 60 + i * 26, '• ' + s, { 'font-size': 14.5 }); });
+    ['尽早口服泼尼松 30～60 mg/d，连用 5 天后 5 天内停完', '亨特综合征：激素 + 阿昔洛韦或伐昔洛韦', '护眼：眼罩、左氧氟沙星眼药水', '维生素 B₁、B₁₂；尽早面肌康复'].forEach(function (s, i) { T(g, 560, y + 60 + i * 26, '• ' + s, { 'font-size': 14.5 }); });
     seq.tick = function (t) { var c = cmd(t, 10000); pose(f, c); seq.cmdT.textContent = '“' + c.name + '”'; };
   }
   /* ---------- 舌下神经 ---------- */
@@ -156,14 +184,14 @@
     var D = S('g', { transform: 'translate(40,70)' }, g);
     S('rect', { x: 0, y: 0, width: 140, height: 34, rx: 8, class: 'ctx' }, D); T(D, 70, 22, '右侧皮质', { 'font-size': 13, 'text-anchor': 'middle' });
     S('rect', { x: 220, y: 0, width: 140, height: 34, rx: 8, class: 'ctx' }, D); T(D, 290, 22, '左侧皮质', { 'font-size': 13, 'text-anchor': 'middle' });
-    S('rect', { x: 110, y: 150, width: 140, height: 44, rx: 10, class: 'nuc' }, D); T(D, 180, 170, '延髓运动核', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b' }); T(D, 180, 188, '疑核（Ⅸ Ⅹ）、舌下核（Ⅻ）', { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-mut' });
+    S('rect', { x: 84, y: 150, width: 192, height: 44, rx: 10, class: 'nuc' }, D); T(D, 180, 170, '延髓运动核', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b' }); T(D, 180, 188, '疑核（Ⅸ Ⅹ）、舌下核（Ⅻ）', { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-mut' });
     seq.ul = S('path', { d: 'M70,34 C70,100 140,120 160,150', class: 'cb' }, D); seq.ur = S('path', { d: 'M290,34 C290,100 220,120 200,150', class: 'cb' }, D);
     seq.lo = S('path', { d: 'M180,194 L180,270', class: 'nv' }, D);
     T(D, 180, 290, '咽喉肌、舌肌', { 'font-size': 13, 'text-anchor': 'middle' });
     T(D, 180, 84, '双侧皮质脑干束（上运动神经元）', { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-mut' });
     T(D, 196, 236, '下运动神经元', { 'font-size': 12.5, class: 't-mut' });
     seq.xs = S('g', null, D);
-    var rows = [['咽反射', '消失', '存在'], ['舌肌萎缩、纤颤', '有', '无'], ['强哭强笑', '无', '有'], ['下颌反射', '减弱/消失', '亢进'], ['双侧锥体束征', '无', '有'], ['病变', '疑核、舌下核及其纤维', '双侧皮质脑干束'], ['常见病', 'ALS、延髓梗死、GBS', '双侧多发脑梗死']];
+    var rows = [['咽反射', '消失', '存在'], ['舌肌萎缩', '可有', '无'], ['强哭强笑', '无', '有'], ['下颌反射', '正常', '亢进'], ['双侧锥体束征', '无', '常有'], ['病变', '舌咽、迷走神经', '双侧皮质脑干束'], ['常见病', 'ALS、延髓梗死、GBS', '双侧多发脑梗死']];
     var tb = S('g', { transform: 'translate(500,72)' }, g);
     T(tb, 0, 0, '', {}); T(tb, 170, 0, '真性', { 'font-size': 15, class: 't-b', fill: 'var(--acc)' }); T(tb, 310, 0, '假性', { 'font-size': 15, class: 't-b', fill: 'var(--stt)' });
     seq.cells = rows.map(function (r, i) { var y = 34 + i * 40, rg = S('g', null, tb); S('rect', { x: -8, y: y - 22, width: 448, height: 34, rx: 7, class: i === 0 ? 'segrow on' : 'segrow' }, rg); T(rg, 0, y, r[0], { 'font-size': 14, class: 't-b' }); T(rg, 170, y, r[1], { 'font-size': 13.5 }); T(rg, 310, y, r[2], { 'font-size': 13.5 }); return rg; });
@@ -191,7 +219,7 @@
     S('path', { d: 'M84,78 L116,72 C116,82 118,92 120,108 C102,108 90,100 84,78 Z', class: 'v3' }, Z);
     [['V1 眼支', 74, 30], ['V2 上颌支', 68, 64], ['V3 下颌支', 70, 100]].forEach(function (a) { T(Z, a[1], a[2], a[0], { 'font-size': 4.6, 'text-anchor': 'end', class: 't-b' }); });
     seq.trig = [[108, 84], [110, 70], [96, 70]].map(function (p) { return S('circle', { cx: p[0], cy: p[1], r: 2.4, class: 'trig' }, Z); });
-    var pts = ['中老年；第 2、3 支最常见', '骤发骤止的电击样、刀割样剧痛，数秒至 1–2 min', '扳机点：口角、鼻翼、颊部、舌——洗脸、刷牙、说话即诱发（24.01 名解）', '原发性：查体无阳性体征（面部感觉、角膜反射正常）', '首选卡马西平；无效 → 微血管减压术'];
+    var pts = ['40 岁以后起病多，女性多见；第 2、3 支多见，大多单侧', '骤然发生的闪电样、刀割样剧痛，每次数秒或数分钟', '扳机点：口角、鼻翼、颊部、舌——洗脸、刷牙、说话即诱发（24.01 名解）', '原发性：查体无阳性体征（面部感觉、角膜反射正常）', '首选卡马西平或奥卡西平；血管压迫所致者可行显微血管减压术'];
     var y = 60;
     pts.forEach(function (s, i) { y = Sh.block(g, 560, y + 26, '• ' + s, { size: 15, width: 370 }); });
     seq.bolt = T(g, 380, 200, '⚡', { 'font-size': 40, opacity: 0 });
@@ -203,12 +231,12 @@
     };
   }
   var HTML = {
-    facial: '<h2>中枢性 vs 周围性面瘫</h2><p class="en">一招分：额纹在不在、眼能不能闭</p><div class="tw"><table><tr><th></th><th>中枢性（核上）</th><th>周围性（核/核下）</th></tr><tr><td>病变</td><td>对侧皮质脑干束</td><td>同侧面神经核或面神经</td></tr><tr><td>范围</td><td>病灶对侧眼裂以下</td><td>病灶同侧上下面部全瘫</td></tr><tr><td>额纹、闭眼</td><td>额纹存在，能闭眼</td><td>额纹消失，闭眼不能（Bell 征+）</td></tr><tr><td>口角</td><td>歪向病灶侧（健侧拉）</td><td>歪向健侧</td></tr><tr><td>常见病因</td><td>脑血管病，伴偏瘫</td><td>特发性面神经麻痹</td></tr></table></div><div class="box tip"><b class="t">为什么</b>面神经核上部（管额肌、眼轮匝肌）受双侧皮质支配，下部只受对侧支配。</div>',
-    segments: '<h2>面神经分段定位</h2><p class="en">口诀：茎单纯、鼓味觉、镫听敏、膝流泪 + 耳疱疹</p><div class="tw"><table><tr><th>部位</th><th>面瘫</th><th>味觉↓</th><th>听觉过敏</th><th>泪液↓</th></tr><tr><td>茎乳孔</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>鼓索以上</td><td>+</td><td>+</td><td>−</td><td>−</td></tr><tr><td>镫骨肌神经以上</td><td>+</td><td>+</td><td>+</td><td>−</td></tr><tr><td>膝状神经节</td><td>+</td><td>+</td><td>+</td><td>+（+ 耳疱疹）</td></tr></table></div><div class="box warn"><b class="t">25.12 仁济</b>听觉过敏 + 舌前 2/3 味觉障碍 + 外耳道疱疹 + 周围性面瘫 → 膝状神经节（Ramsay-Hunt，VZV）。</div>',
-    bell: '<h2>特发性面神经麻痹（Bell 麻痹）</h2><p class="en">茎乳孔内面神经非化脓性炎症，急性起病，48 h 达峰</p><ul><li>同侧额纹消失、闭眼不能、Bell 征、鼻唇沟浅、口角歪向健侧、鼓腮漏气</li><li>治疗：72 h 内口服泼尼松；Ramsay-Hunt 加抗病毒；护眼；营养神经、康复</li></ul><div class="box warn"><b class="t">鉴别</b>中枢性面瘫只瘫对侧下半面、额纹存在。</div>',
+    facial: '<h2>中枢性 vs 周围性面瘫</h2><p class="en">一招分：额纹在不在、眼能不能闭</p><div class="tw"><table><tr><th></th><th>中枢性（核上）</th><th>周围性（核/核下）</th></tr><tr><td>病变</td><td>对侧皮质脑干束</td><td>同侧面神经核或面神经</td></tr><tr><td>范围</td><td>病灶对侧眼裂以下</td><td>病灶同侧上下面部全瘫</td></tr><tr><td>额纹、闭眼</td><td>额纹存在，能闭眼</td><td>额纹消失，闭眼不能（Bell 征+）</td></tr><tr><td>口角</td><td>歪向病灶侧（健侧拉）</td><td>歪向健侧</td></tr><tr><td>程度、恢复</td><td>轻，恢复较快；哭、笑动作保存</td><td>重，恢复缓慢</td></tr><tr><td>常见病因</td><td>脑血管病、脑部肿瘤；常伴偏瘫、中枢性舌瘫</td><td>面神经炎</td></tr></table></div><div class="box tip"><b class="t">为什么</b>面神经核上部（管额肌、眼轮匝肌）受双侧皮质支配，下部只受对侧支配。</div>',
+    segments: '<h2>面神经分段定位</h2><p class="en">口诀：茎单纯、鼓味觉、镫听敏、膝流泪 + 耳疱疹</p><div class="tw"><table><tr><th>部位</th><th>面瘫</th><th>舌前 2/3 味觉、唾液↓</th><th>听觉过敏</th><th>泪液↓</th></tr><tr><td>茎乳孔以外</td><td>+</td><td>−</td><td>−</td><td>−</td></tr><tr><td>鼓索以上</td><td>+</td><td>+</td><td>−</td><td>−</td></tr><tr><td>镫骨肌神经以上</td><td>+</td><td>+</td><td>+</td><td>−</td></tr><tr><td>膝状神经节</td><td>+</td><td>+</td><td>+</td><td>+（+ 耳疱疹）</td></tr></table></div><div class="box warn"><b class="t">25.12 仁济</b>听觉过敏 + 舌前 2/3 味觉障碍 + 外耳道疱疹 + 周围性面瘫 → 膝状神经节（亨特综合征，带状疱疹病毒），常有耳后剧痛（p39）。</div>',
+    bell: '<h2>特发性面神经麻痹（Bell 麻痹）</h2><p class="en">急性起病，多在 3 天左右达高峰；多见于 20～40 岁；水肿和脱髓鞘以茎乳孔和面神经管内最显著</p><ul><li>同侧额纹消失、闭眼不能、Bell 征、鼻唇沟浅、口角歪向健侧、鼓腮漏气</li><li>可伴同侧耳后疼痛或乳突压痛</li><li>激素：急性期尽早，泼尼松 30～60 mg/d 顿服，连用 5 天，之后 5 天内逐渐停用（16 岁以上、无禁忌证）</li><li>维生素 B₁、B₁₂；亨特综合征联合阿昔洛韦或伐昔洛韦；护眼；尽早面肌康复</li><li>预后好：多在 2～4 周开始恢复，3～4 个月完全恢复（p335～336）</li></ul><div class="box warn"><b class="t">鉴别</b>中枢性面瘫只瘫对侧下半面、额纹存在。</div>',
     tongue: '<h2>舌下神经：核上 vs 核下</h2><p class="en">舌歪向瘫侧</p><div class="tw"><table><tr><th></th><th>核上瘫</th><th>核下瘫</th></tr><tr><td>伸舌偏向</td><td>病灶对侧</td><td>病灶侧</td></tr><tr><td>舌肌萎缩、纤颤</td><td>无</td><td>有</td></tr></table></div><div class="box warn"><b class="t">25.12 临床坑</b>问“舌咽神经中枢性瘫对舌肌运动的影响”→ 不受影响。</div>',
-    bulbar: '<h2>真性 vs 假性延髓麻痹</h2><p class="en">真咽没、假哭笑</p><div class="tw"><table><tr><th></th><th>真性</th><th>假性</th></tr><tr><td>病变</td><td>疑核、舌下核及纤维（下运动神经元）</td><td>双侧皮质脑干束（上运动神经元）</td></tr><tr><td>咽反射</td><td><b>消失</b></td><td><b>存在</b></td></tr><tr><td>舌肌萎缩纤颤</td><td>有</td><td>无</td></tr><tr><td>强哭强笑</td><td>无</td><td>有</td></tr><tr><td>下颌反射</td><td>减弱</td><td>亢进</td></tr><tr><td>锥体束征</td><td>无</td><td>双侧阳性</td></tr></table></div><div class="box warn"><b class="t">错题本 0003</b>只看“吞咽困难”就选真性——两次都错在这里。核心判别点是咽反射。</div>',
-    trigeminal: '<h2>原发性三叉神经痛</h2><p class="en">24.01 名解：扳机点</p><ul><li>第 2、3 支最常见，电击样、刀割样，骤发骤止</li><li>扳机点：口角、鼻翼、颊部、舌</li><li>查体无阳性体征——有感觉减退、角膜反射消失要警惕继发性</li><li>首选卡马西平（或奥卡西平）；无效行微血管减压术</li></ul>'
+    bulbar: '<h2>真性 vs 假性延髓麻痹</h2><p class="en">真咽没、假哭笑</p><div class="tw"><table><tr><th></th><th>真性</th><th>假性</th></tr><tr><td>病变</td><td>舌咽、迷走神经（一侧或两侧，核或核下）</td><td>双侧皮质脑干束（上运动神经元）</td></tr><tr><td>咽反射</td><td><b>消失</b></td><td><b>存在</b></td></tr><tr><td>舌肌萎缩</td><td>可有</td><td>无</td></tr><tr><td>强哭强笑</td><td>无</td><td>有</td></tr><tr><td>下颌反射</td><td>正常</td><td>亢进</td></tr><tr><td>双侧锥体束征</td><td>无</td><td>常有</td></tr></table></div><p>依据表 2-5（p43）。</p><div class="box warn"><b class="t">错题本 0003</b>只看“吞咽困难”就选真性——两次都错在这里。核心判别点是咽反射。</div>',
+    trigeminal: '<h2>原发性三叉神经痛</h2><p class="en">24.01 名解：扳机点</p><ul><li>40 岁以后起病多，女性多见；大多单侧，第 2、3 支多见；闪电样、刀割样，每次数秒或数分钟</li><li>扳机点：口角、鼻翼、颊部、舌</li><li>查体无阳性体征——有感觉减退、角膜反射消失要警惕继发性</li><li>严重者疼痛时面肌反射性抽搐 = 痛性抽搐</li><li>首选卡马西平或奥卡西平；药物无效可神经阻滞、射频；血管压迫所致者做显微血管减压术，目前应用最广、最安全有效（p335）</li></ul>'
   };
   Sh.mount({
     title: '面瘫与延髓麻痹图解',

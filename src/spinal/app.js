@@ -119,6 +119,15 @@
       T(L.over, bx + 80 * bs, yy - 2, a[0], { 'font-size': 11, class: 'derm-t halo' });
     });
     seq = { kind: 'lv', long: lg, idx: -1, auto: true };
+    // 上、下肢软瘫还是硬瘫：一表定节段
+    [['节段', 270], ['上肢', 352], ['下肢', 414]].forEach(function (h) { T(L.view, h[1], 292, h[0], { 'font-size': 13, class: 't-mut' }); });
+    S('line', { x1: 260, y1: 300, x2: 466, y2: 300, stroke: 'var(--line)' }, L.view);
+    seq.tbl = [['高颈髓', '硬瘫', '硬瘫'], ['颈膨大', '软瘫', '硬瘫'], ['胸髓', '正常', '硬瘫'], ['腰膨大', '正常', '软瘫'], ['圆锥', '正常', '正常'], ['马尾', '正常', '不对称软瘫']].map(function (r, i) {
+      var yy = 324 + i * 32, G = S('g', null, L.view), bg = S('rect', { x: 260, y: yy - 20, width: 210, height: 29, rx: 7, fill: 'transparent' }, G);
+      r.forEach(function (c, k) { T(G, [270, 352, 414][k], yy, k === 2 && c.length > 3 ? '软瘫*' : c, { 'font-size': 14, class: k === 0 ? 't-b' : '', fill: /硬/.test(c) ? 'var(--mot)' : /软/.test(c) ? 'var(--sym)' : k === 0 ? 'var(--ink)' : 'var(--mut)' }); });
+      return bg;
+    });
+    T(L.view, 270, 520, '* 马尾不对称；圆锥只累及鞍区', { 'font-size': 11.5, class: 't-mut' });
     LEVELS.forEach(function (lv, i) { var b = Sh.addControl(lv.name.replace(/（.*）/, '').replace(/ .*/, '')); b.addEventListener('click', function () { seq.auto = false; setLevel(i); }); itemCtrls.push(b); });
     setLevel(0);
     return { html: levelsHtml(), cap: Sh.item('levels').cap };
@@ -126,6 +135,7 @@
   function setLevel(i) {
     seq.idx = i;
     var lv = LEVELS[i];
+    if (seq.tbl) seq.tbl.forEach(function (r, j) { r.setAttribute('fill', j === i ? 'var(--acc2)' : 'transparent'); r.setAttribute('stroke', j === i ? 'var(--acc)' : 'none'); });
     itemCtrls.forEach(function (b, j) { b.classList.toggle('on', j === i); });
     var y1, y2;
     if (lv.seg[0] === 'cauda') { y1 = 486; y2 = 530; } else { y1 = seq.long.segY(lv.seg[0]); y2 = seq.long.segY(lv.seg[1], 1); }
@@ -209,17 +219,17 @@
   }
   function levelsHtml() {
     var h = '<h2>脊髓节段定位</h2><p class="en">看上肢是软瘫还是硬瘫、感觉平面在哪、括约肌何时受累</p><div class="tw"><table><tr><th>节段</th><th>运动</th><th>特色</th></tr>';
-    [['高颈髓 C1–C4', '四肢硬瘫', '呼吸困难（膈神经 C3–5）、枕颈痛'], ['颈膨大 C5–T2', '上肢软瘫 + 下肢硬瘫', 'C8–T1 侧角 → Horner 征'], ['胸髓 T3–T12', '双下肢硬瘫', '胸腹部感觉平面 + 束带感；T3–T5 最好发'], ['腰膨大 L1–S2', '双下肢软瘫', '膝、踝反射消失，尿便障碍'], ['圆锥 S3–S5', '无明显下肢瘫', '对称鞍区感觉缺失、真性尿失禁、肛门反射消失'], ['马尾', '下肢不对称软瘫', '剧烈根痛、不对称鞍区感觉障碍，括约肌障碍晚']].forEach(function (r) { h += '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; });
-    h += '</table></div><div class="box tip"><b class="t">皮节口诀（25.12 实考）</b>二锁四乳六剑突，八肋十脐十二沟：T2 锁骨下、T4 乳头、T6 剑突、T8 肋弓、T10 脐、T12 腹股沟。</div>';
+    [['高颈髓 C1–C4', '四肢硬瘫', '呼吸困难（膈神经 C3–5）、枕颈痛'], ['颈膨大 C5–T2', '上肢软瘫 + 下肢硬瘫', 'C8–T1 侧角 → Horner 征'], ['胸髓 T3–T12', '双下肢硬瘫', '胸腹部感觉平面 + 束带感；急性脊髓炎最常见的部位'], ['腰膨大 L1–S2', '双下肢软瘫', '膝、踝反射消失，尿便障碍'], ['圆锥 S3–S5', '无明显下肢瘫', '对称鞍区感觉缺失、真性尿失禁、肛门反射消失'], ['马尾', '下肢不对称软瘫', '剧烈根痛、单侧或不对称鞍区感觉障碍，括约肌障碍常不明显']].forEach(function (r) { h += '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; });
+    h += '</table></div><div class="box tip"><b class="t">皮节口诀（25.12 实考）</b>二锁四乳六剑突，八肋十脐十二沟：T2 胸骨角（锁骨下方）、T4 乳头、T6 剑突、T8 肋弓下缘、T10 脐、T12～L1 腹股沟（教材 p44）。查到的感觉平面比脊髓病灶上界低 1～2 个节段（p54）。</div>';
     h += '<div class="box warn"><b class="t">圆锥 vs 马尾</b>圆锥：对称、无剧痛、无明显下肢瘫、括约肌障碍早；马尾：不对称、剧烈根痛、下肢软瘫、括约肌障碍晚。</div>';
     return h;
   }
   function compressHtml() {
     var h = '<h2>髓内 vs 髓外压迫</h2><p class="en">口诀：髓内向下避马鞍、分离早尿梗阻晚；髓外向上根痛剧、半切明显梗阻早</p>';
     h += '<div class="tw"><table><tr><th>鉴别</th><th>髓内</th><th>髓外硬膜内</th><th>硬膜外</th></tr>';
-    [['神经根痛', '少见', '早、剧烈、沿神经根放射', '早，伴脊柱压痛叩痛'], ['感觉障碍进展', '自上而下', '自下而上', '自下而上'], ['鞍区感觉', '马鞍回避', '早期受累', '早期受累'], ['分离性感觉障碍', '早期出现', '无', '无'], ['半切综合征', '少见', '典型、常见', '可见'], ['括约肌障碍', '早', '晚', '晚'], ['椎管梗阻、CSF 蛋白', '晚、轻度', '早、明显（Froin 征）', '较早、明显']].forEach(function (r) { h += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
+    [['早期症状', '多为双侧', '一侧起，进展为双侧', '多从一侧开始'], ['神经根痛', '少见，部位不明确', '早期剧烈，部位明确', '早期可有；棘突压痛、叩痛常见'], ['痛温觉障碍进展', '自上而下，头侧重', '自下而上，尾侧重', '双侧自下而上'], ['节段性肌无力、萎缩', '早期出现，广泛明显', '少见，局限', '少见'], ['锥体束征', '不明显', '早期出现，一侧开始', '较早出现，多为双侧'], ['鞍区感觉', '马鞍回避', '早期受累', '早期受累'], ['分离性感觉障碍', '早期出现', '无', '无'], ['半切综合征', '少见', '多见', '可有'], ['括约肌障碍', '早期出现', '晚期出现', '较晚期出现'], ['椎管梗阻、CSF 蛋白', '晚、轻度', '早、明显（Froin 征）', '较早、明显']].forEach(function (r) { h += '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td></tr>'; });
     h += '</table></div><div class="box tip"><b class="t">为什么</b>脊髓丘脑束里骶部纤维在最外侧、颈部纤维在最内侧。髓内肿瘤从中央向外长 → 先损内侧（上部）纤维，最后才到骶部 → 自上而下、马鞍回避；髓外肿瘤从外面压 → 先损外侧的骶、腰纤维 → 自下而上。</div>';
-    h += '<p>首选检查：脊髓 MRI。腰穿放液需谨慎（梗阻平面以下压力骤降可加重截瘫）。治疗：尽早手术减压。</p>';
+    h += '<p>首选检查：脊髓 MRI。腰穿放液需谨慎（梗阻平面以下压力骤降可加重截瘫）。治疗：尽快去除病因；急性压迫力争在发病或外伤后 6 小时内减压（p325）。</p>';
     return h;
   }
   function tableHtml() {

@@ -558,7 +558,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
   function rTypes() {
     var g = L.root;
     T(g, 30, 40, '新分类（ILAE 2017 / 第 9 版）↔ 旧分类', { 'font-size': 18, class: 't-b' });
-    var rows = [['局灶性知觉保留发作', '单纯部分性发作', '意识清楚；Jackson 发作、Todd 麻痹'], ['局灶性知觉受损发作', '复杂部分性发作', '意识障碍 + 自动症；颞叶最常见'], ['全面性强直-阵挛发作', '大发作', '强直期 → 阵挛期 → 发作后昏睡'], ['典型失神发作', '小发作', '儿童，5–10 s，3 Hz 棘-慢波'], ['肌阵挛发作', '肌阵挛发作', '触电样抽动，JME 晨起明显'], ['癫痫性痉挛', '婴儿痉挛症（West）', '点头拥抱 + 智力倒退 + 高度失律']];
+    var rows = [['局灶性知觉保留发作', '单纯部分性发作', '意识清楚；Jackson 发作、Todd 麻痹'], ['局灶性知觉受损发作', '复杂部分性发作', '意识障碍 + 自动症；颞叶最常见'], ['全面性强直-阵挛发作', '大发作', '强直期 → 阵挛期 → 发作后昏睡'], ['典型失神发作', '小发作', '儿童，5～20 s，3 Hz 棘-慢波'], ['肌阵挛发作', '肌阵挛发作', '触电样抽动，JME 晨起明显'], ['癫痫性痉挛', '婴儿痉挛症（West）', '点头拥抱 + 智力倒退 + 高度失律']];
     seq.rows = rows.map(function (r, i) { var y = 80 + i * 70, rg = S('g', { opacity: 0 }, g); S('rect', { x: 30, y: y, width: 900, height: 60, rx: 10, class: 'pc' }, rg); T(rg, 50, y + 26, r[0], { 'font-size': 15.5, class: 't-b' }); T(rg, 50, y + 48, '旧称：' + r[1], { 'font-size': 13, fill: 'var(--acc)' }); T(rg, 400, y + 36, r[2], { 'font-size': 14.5 }); return rg; });
     T(g, 30, 520, '辅助检查首选脑电图（EEG）：诊断和分型最重要；头颅 MRI 查病因', { 'font-size': 14, class: 't-mut' });
     seq.tick = function (t) { seq.rows.forEach(function (r, i) { if (t > 300 + i * 800 && !r.__on) { r.__on = 1; Sh.fade(r, 1, 300); } }); };

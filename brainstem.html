@@ -831,11 +831,14 @@ var SECTIONS = (function () {
         E('pprf', 'PPRF', C.cn, 14, -45, 8, 10, 0, [92, -176]),
         E('mlf', '内侧纵束', C.cn, 8, -82, 5, 8, 0, null),
         E('vest', '前庭神经核', C.ve, 88, -90, 24, 9, 0, [150, -150]),
-        E('sp5', '三叉脊束核', C.st, 112, -46, 12, 16, 0, [196, -56])
+        E('sp5', '三叉脊束核', C.st, 112, -46, 12, 16, 0, [196, -56]),
+        E('symp', '交感纤维', C.sy, 100, -18, 5.5, 5.5, 0, null),
+        E('mcp', '小脑中脚', C.cb, 150, -40, 13, 26, -14, [168, -112])
       ],
       lesions: {
+        raymond: [[4, -96], [40, -102], [84, -108], [110, -112], [140, -98], [168, -62], [174, -26], [150, -8], [110, 20], [70, 24], [10, 24], [6, -40]],
         millard: [[18, 32], [60, 24], [110, 30], [162, 34], [152, 62], [130, 98], [98, 126], [58, 142], [20, 146], [12, 96]],
-        foville: [[2, -98], [36, -102], [42, -60], [36, 2], [46, 62], [42, 144], [4, 146]],
+        foville: [[2, -98], [36, -102], [50, -66], [80, -30], [84, -4], [62, 12], [50, 40], [50, 66], [44, 144], [4, 146]],
         onehalf: [[-3, -96], [38, -102], [40, -60], [26, -32], [0, -32]],
         lockedin: [[-160, 30], [-100, 22], [0, 24], [100, 22], [160, 30], [134, 96], [98, 126], [42, 146], [0, 142], [-42, 146], [-98, 126], [-134, 96]]
       },
@@ -860,7 +863,7 @@ var SECTIONS = (function () {
       ],
       lesions: {
         weber: [[14, 40], [40, 54], [96, 34], [138, 30], [142, 62], [124, 96], [94, 114], [56, 124], [30, 108], [14, 84]],
-        benedikt: [[8, -26], [34, -30], [70, -22], [96, -16], [94, 8], [66, 28], [48, 44], [24, 48], [10, 40], [6, 10]]
+        benedikt: [[8, -26], [34, -30], [70, -22], [96, -16], [100, 6], [104, 26], [78, 46], [50, 60], [26, 66], [10, 46], [6, 10]]
       },
       dv: [-150, 140]
     }
@@ -1079,7 +1082,8 @@ var ITEMS = [
   { id: 'weber', name: 'Weber 综合征', short: 'Weber', group: '中脑', cap: '中脑大脑脚：同侧动眼神经麻痹 + 对侧偏瘫' },
   { id: 'benedikt', name: 'Benedikt 综合征', short: 'Benedikt', group: '中脑', cap: '中脑红核：同侧动眼神经麻痹 + 对侧不自主运动' },
   { id: 'millard', name: 'Millard-Gubler 综合征', short: 'Millard-Gubler', group: '脑桥', cap: '脑桥腹外侧：同侧展、面神经瘫 + 对侧偏瘫' },
-  { id: 'foville', name: 'Foville 综合征', short: 'Foville', group: '脑桥', cap: '脑桥旁正中：同侧展神经瘫 + 双眼向病灶对侧凝视 + 对侧偏瘫' },
+  { id: 'foville', name: 'Foville 综合征', short: 'Foville', group: '脑桥', cap: '脑桥腹内侧：同侧展、面神经瘫 + 双眼向病灶对侧凝视 + 对侧偏瘫' },
+  { id: 'raymond', name: '脑桥被盖下部综合征（Raymond-Cestan）', short: '被盖下部', group: '脑桥', cap: '脑桥背外侧：眩晕眼震 + 同侧展、面神经瘫 + 交叉性感觉障碍 + Horner + 共济失调，无偏瘫' },
   { id: 'onehalf', name: '一个半综合征', short: '一个半', group: '脑桥', cap: '脑桥被盖 PPRF/展神经核 + 同侧内侧纵束' },
   { id: 'lockedin', name: '闭锁综合征', short: '闭锁', group: '脑桥', cap: '双侧脑桥基底部：意识清醒，四肢瘫，只能眨眼和上下看' },
   { id: 'dejerine', name: '延髓内侧综合征（Dejerine）', short: '延髓内侧', group: '延髓', cap: '同侧舌肌瘫萎缩 + 对侧偏瘫 + 对侧深感觉障碍' },
@@ -1089,50 +1093,66 @@ var ITEMS = [
 var SYN = {
   weber: {
     alias: '大脑脚综合征 · Weber syndrome', level: 'mid', lesion: 'weber',
-    site: '中脑腹侧：大脑脚底（锥体束）+ 穿出的动眼神经根', artery: '大脑后动脉的中脑旁正中穿支（基底动脉尖附近）',
+    site: '中脑腹侧：大脑脚底（锥体束）+ 穿出的动眼神经根', artery: '大脑后动脉的中脑支；教材 p15：多见于小脑幕裂孔疝（钩回疝）压迫',
     signs: [
       { side: 'I', text: '上睑下垂、瞳孔散大、眼球外下斜视', st: ['iiiN'], c: 'var(--cn)', mark: 'eyeI', fx: { eye: { s: 'I', ptosis: .78, pupil: 3.3, out: 3.2, dy: 2.4 } } },
       { side: 'C', text: '中枢性面舌瘫（下半面瘫，伸舌偏向对侧）', st: ['crus'], c: 'var(--mot)', mark: 'mouth', fx: { face: { s: 'C', k: 'cent' }, tongue: { dev: 'C' } } },
       { side: 'C', text: '上下肢中枢性瘫（偏瘫）', st: ['crus'], c: 'var(--mot)', mark: 'armC', fx: { motor: ['limbsC'] } }
     ],
     tip: '中脑管 Ⅲ、Ⅳ。“瞳孔散大的偏瘫”先想中脑：动眼神经根从大脑脚内侧穿出，正好挨着锥体束。',
-    warn: '与小脑幕切迹疝区别：疝同样是同侧瞳孔散大 + 对侧锥体束征，但有颅高压和进行性加重的意识障碍。',
+    warn: '教材 p15：Weber 综合征多见于小脑幕裂孔疝。所以同侧瞳孔散大 + 对侧偏瘫，再伴剧烈头痛、呕吐、意识障碍进行性加重时，先按脑疝抢救；突发起病、无颅高压表现时才想中脑梗死。',
     exam: '错题本 0002 原题'
   },
   benedikt: {
     alias: '红核综合征 · Benedikt syndrome', level: 'mid', lesion: 'benedikt',
-    site: '中脑被盖：红核、动眼神经根、内侧丘系', artery: '大脑后动脉 / 基底动脉的中脑旁正中支',
+    site: '中脑被盖腹内侧：动眼神经、红核、黑质、内侧丘系（锥体束未受累）', artery: '大脑后动脉 / 基底动脉的中脑旁正中支',
     signs: [
       { side: 'I', text: '动眼神经麻痹（上睑下垂、瞳孔散大、外下斜视）', st: ['iiiN', 'iii'], c: 'var(--cn)', mark: 'eyeI', fx: { eye: { s: 'I', ptosis: .78, pupil: 3.3, out: 3.2, dy: 2.4 } } },
-      { side: 'C', text: '肢体不自主运动：震颤、舞蹈、手足徐动', st: ['rn'], c: '#b0523a', mark: 'handC', fx: { tremor: 'C' } },
+      { side: 'C', text: '震颤、强直（黑质），或舞蹈、手足徐动、共济失调（红核）', st: ['rn', 'sn'], c: '#b0523a', mark: 'handC', fx: { tremor: 'C' } },
       { side: 'C', text: '偏身深感觉和精细触觉障碍', st: ['ml'], c: 'var(--dcml)', mark: 'legC', fx: { deep: ['bodyC'] } }
     ],
     tip: 'Weber 在“脚”（腹侧大脑脚）→ 偏瘫；Benedikt 在“被盖”（红核）→ 不自主运动。',
-    warn: '教材所列表现中没有偏瘫（大脑脚未受累）。动眼神经麻痹 + 对侧偏瘫 → Weber；动眼神经麻痹 + 对侧震颤/不自主运动 → Benedikt。'
+    warn: '没有偏瘫：锥体束未受累（教材 p15）。动眼神经麻痹 + 对侧偏瘫 → Weber；动眼神经麻痹 + 对侧震颤/不自主运动 → Benedikt。'
   },
   millard: {
     alias: '脑桥腹外侧综合征 · Millard-Gubler syndrome', level: 'pons', lesion: 'millard',
-    site: '脑桥下部腹外侧：展神经根、面神经根（核）、锥体束', artery: '基底动脉的短旋支',
+    site: '脑桥下部腹外侧：展神经根、面神经根（核）、锥体束', artery: '多见于小脑下前动脉阻塞（基底动脉短旋支也可）',
     signs: [
       { side: 'I', text: '眼球不能外展（内斜视、复视）', st: ['viN'], c: 'var(--cn)', mark: 'eyeI', fx: { eye: { s: 'I', inward: 2.8 } } },
       { side: 'I', text: '周围性面瘫：额纹消失、闭眼不能、口角偏向健侧', st: ['viiG'], c: 'var(--cn)', mark: 'faceI', fx: { face: { s: 'I', k: 'peri' } } },
       { side: 'C', text: '上下肢中枢性瘫（偏瘫）', st: ['cst'], c: 'var(--mot)', mark: 'armC', fx: { motor: ['limbsC'] } },
-      { side: 'C', text: '可有偏身感觉障碍（内侧丘系、脊髓丘脑束）', st: ['ml', 'stt'], c: 'var(--stt)', mark: 'trunkC', fx: { pt: ['bodyC'], ptv: .55 } }
+      { side: 'C', text: '偏身感觉障碍', st: ['ml', 'stt'], c: 'var(--stt)', mark: 'trunkC', fx: { pt: ['bodyC'], ptv: .55 } }
     ],
     tip: '脑桥管 Ⅴ、Ⅵ、Ⅶ、Ⅷ。“不能外展 + 周围性面瘫 + 对侧偏瘫”直接定位脑桥。',
     warn: '面瘫是周围性的（损伤面神经核/根本身），所以额纹也消失；而对侧肢体瘫是中枢性的。',
     exam: '错题本 0001 原题'
   },
   foville: {
-    alias: '脑桥旁正中综合征 · Foville syndrome', level: 'pons', lesion: 'foville',
-    site: '脑桥下部旁正中：展神经核/根、脑桥侧视中枢（PPRF）、内侧纵束、锥体束', artery: '基底动脉的旁正中支',
+    alias: '脑桥腹内侧综合征（福维尔综合征）· Foville syndrome', level: 'pons', lesion: 'foville',
+    site: '脑桥腹内侧：展神经、面神经、脑桥侧视中枢（PPRF）、内侧纵束、锥体束', artery: '脑桥旁正中动脉（基底动脉分支）阻塞',
     signs: [
       { side: 'I', text: '病灶侧眼球不能外展', st: ['vi', 'viN'], c: 'var(--cn)', mark: 'eyeI', fx: { eye: { s: 'I', inward: 1.2 } } },
+      { side: 'I', text: '周围性面瘫：额纹消失、闭眼不能', st: ['vii', 'viiG'], c: 'var(--cn)', mark: 'faceI', fx: { face: { s: 'I', k: 'peri' } } },
       { side: 'B', text: '双眼不能看向病灶侧 → 向病灶对侧凝视', st: ['pprf', 'mlf'], c: 'var(--cn)', mark: 'eyeC', fx: { gaze: 'C' } },
       { side: 'C', text: '上下肢中枢性瘫（偏瘫）', st: ['cst'], c: 'var(--mot)', mark: 'armC', fx: { motor: ['limbsC'] } }
     ],
     tip: '脑桥侧视中枢坏了，眼睛“看不了病灶侧”，于是凝视瘫痪侧。对比：皮质/内囊的破坏性病灶双眼凝视病灶侧。',
-    warn: '与 Millard-Gubler 同在脑桥、都有展神经瘫和对侧偏瘫；多出“双眼向病灶对侧凝视”的是 Foville。部分教材另列同侧周围性面瘫。'
+    warn: '与 Millard-Gubler 都有同侧展神经瘫、周围性面瘫和对侧偏瘫。区别只看两点：多出“双眼向病灶对侧凝视”的是 Foville；多出对侧偏身感觉障碍的是 Millard-Gubler（教材 p13–14）。'
+  },
+  raymond: {
+    alias: '脑桥背外侧部损害 · Raymond-Cestan syndrome', level: 'pons', lesion: 'raymond',
+    site: '脑桥被盖（背外侧）：前庭神经核、展神经核、面神经核、内侧纵束、小脑中脚、脊髓丘脑侧束、内侧丘系', artery: '小脑上动脉或小脑下前动脉阻塞（又称小脑上动脉综合征）',
+    signs: [
+      { side: 'I', text: '眩晕、呕吐、眼球震颤', st: ['vest'], c: 'var(--vis)', mark: 'top', fx: { nyst: true } },
+      { side: 'I', text: '眼球不能外展 + 面肌麻痹', st: ['vi', 'vii'], c: 'var(--cn)', mark: 'faceI', fx: { face: { s: 'I', k: 'peri' } } },
+      { side: 'B', text: '双眼不能看向病灶侧', st: ['pprf', 'mlf'], c: 'var(--cn)', mark: 'eyeC', fx: { gaze: 'C' } },
+      { side: 'I', text: '面部痛温觉缺失', st: ['sp5'], c: 'var(--stt)', mark: 'faceI', fx: { pt: ['faceI'] } },
+      { side: 'C', text: '偏身痛温觉、触觉、位置觉障碍', st: ['stt', 'ml'], c: 'var(--stt)', mark: 'trunkC', fx: { pt: ['bodyC'], deep: ['bodyC'] } },
+      { side: 'I', text: 'Horner 征', st: ['symp'], c: 'var(--sym)', mark: 'eyeI', fx: { eye: { s: 'I', ptosis: .32, pupil: 1.0 } } },
+      { side: 'I', text: '偏身共济失调', st: ['mcp'], c: 'var(--cb)', mark: 'handI', fx: { ataxia: 'I' } }
+    ],
+    tip: '把它当成“高一层的 Wallenberg”：同样有眩晕、交叉性感觉障碍、Horner、共济失调；没有吞咽困难、声嘶，换成展、面神经瘫和侧视麻痹。',
+    warn: '病灶在被盖（背侧），基底部的锥体束没坏，所以没有偏瘫。有偏瘫就回到 Millard-Gubler 或 Foville。'
   },
   onehalf: {
     alias: 'One-and-a-half syndrome', level: 'pons', lesion: 'onehalf',
@@ -1147,23 +1167,23 @@ var SYN = {
   },
   lockedin: {
     alias: 'Locked-in syndrome', level: 'pons', lesion: 'lockedin',
-    site: '双侧脑桥基底部（锥体束、皮质脑干束）', artery: '基底动脉闭塞',
+    site: '双侧脑桥基底部（锥体束、皮质脑干束）', artery: '基底动脉脑桥分支双侧闭塞',
     signs: [
       { side: 'B', text: '意识清醒，能听懂（被盖网状结构保留）', st: [], c: 'var(--ok)', mark: 'top', fx: {} },
       { side: 'B', text: '四肢瘫（双侧锥体束）', st: ['cst'], c: 'var(--mot)', mark: 'armR', fx: { motor: ['limbsR', 'limbsL'] } },
-      { side: 'B', text: '不能说话、不能吞咽（双侧皮质脑干束）', st: ['cst'], c: 'var(--mot)', mark: 'mouth', fx: { face: { s: 'B', k: 'cent' } } },
+      { side: 'B', text: '不能说话、吞咽，双侧面瘫，眼球不能水平运动（双侧皮质脑干束）', st: ['cst'], c: 'var(--mot)', mark: 'mouth', fx: { face: { s: 'B', k: 'cent' } } },
       { side: 'B', text: '只能靠眨眼和垂直眼动表达', st: [], c: 'var(--cn)', mark: 'eyeL', fx: { anim: 'vertical' } }
     ],
-    tip: '“醒着却被锁住”：睁眼、上下看、眨眼都行，可用眨眼回答问题；脑电图基本正常。',
+    tip: '“醒着却被锁住”：能睁眼、上下看，可用眼球上下运动回答问题（动眼、滑车神经功能保留）；脑电图正常或仅轻度慢波，可与昏迷区别。',
     warn: '不是昏迷，也不是无动性缄默症：患者意识清楚。'
   },
   dejerine: {
     alias: 'Dejerine 综合征 · Medial medullary syndrome', level: 'med', lesion: 'dejerine',
-    site: '延髓内侧：锥体、内侧丘系、舌下神经根', artery: '椎动脉分支 / 脊髓前动脉',
+    site: '延髓内侧：锥体、内侧丘系、舌下神经根', artery: '椎动脉及其分支，或基底动脉后部血管阻塞',
     signs: [
       { side: 'I', text: '舌肌瘫痪、萎缩，伸舌偏向病灶侧', st: ['xii', 'xiiN'], c: 'var(--cn)', mark: 'mouth', fx: { tongue: { dev: 'I', atrophy: 'I' } } },
       { side: 'C', text: '上下肢中枢性瘫（面部不受累）', st: ['pyr'], c: 'var(--mot)', mark: 'armC', fx: { motor: ['limbsC'] } },
-      { side: 'C', text: '上下肢深感觉（位置觉、振动觉）障碍', st: ['ml'], c: 'var(--dcml)', mark: 'legC', fx: { deep: ['bodyC'] } }
+      { side: 'C', text: '上下肢触觉、位置觉、振动觉障碍', st: ['ml'], c: 'var(--dcml)', mark: 'legC', fx: { deep: ['bodyC'] } }
     ],
     tip: '“舌歪向瘫侧”：核下性舌瘫时舌尖偏向病灶侧，并有萎缩和纤颤。',
     warn: '面部不瘫：支配面神经核的皮质脑干纤维在脑桥就已离开锥体束。'
@@ -1225,7 +1245,8 @@ var QUIZ = [
   { q: '脑干病变最具定位意义的瘫痪形式是', o: ['三偏', '交叉性瘫痪：病灶侧脑神经周围性瘫 + 对侧肢体中枢性瘫', '截瘫', '单瘫', '四肢弛缓性瘫'], a: 1, why: '脑神经核在脑干、锥体束要到延髓下端才交叉，所以脑干病变出现“同侧脑神经 + 对侧肢体”。内囊病变则是纯对侧的三偏。', id: 'rule' },
   { q: '下列哪对脑神经的核位于延髓', o: ['三叉神经', '展神经', '面神经', '舌下神经', '动眼神经'], a: 3, why: '中三四、桥五六七八、延九十十一十二。', id: 'nuclei' },
   { q: '右侧偏瘫 + 右侧中枢性面舌瘫 + 右侧偏身感觉障碍 + 右侧同向偏盲，病灶最可能在', o: ['左侧内囊', '右侧内囊', '左侧脑桥', '右侧中脑', '左侧延髓'], a: 0, why: '三偏且全部在同一侧、没有交叉的脑神经瘫 → 对侧（左侧）内囊。', id: 'rule' },
-  { q: '左眼不能外展，双眼向右凝视、不能向左看，右侧肢体偏瘫。最可能是', o: ['左侧 Weber 综合征', '左侧 Foville 综合征', '右侧 Foville 综合征', '左侧 Wallenberg 综合征', '右侧内囊出血'], a: 1, why: '左侧脑桥旁正中受损：左展神经瘫 + 左侧 PPRF 受损（不能向左看，双眼凝视右侧）+ 右侧偏瘫。', id: 'foville' },
+  { q: '左眼不能外展，左侧周围性面瘫，双眼向右凝视、不能向左看，右侧肢体偏瘫。最可能是', o: ['左侧 Weber 综合征', '左侧 Foville 综合征', '右侧 Foville 综合征', '左侧 Wallenberg 综合征', '右侧内囊出血'], a: 1, why: '左侧脑桥腹内侧受损：左展、面神经瘫 + 左侧 PPRF 受损（不能向左看，双眼凝视右侧）+ 右侧偏瘫（p14）。没有侧视麻痹的是 Millard-Gubler。', id: 'foville' },
+  { q: '眩晕、眼震，左眼不能外展、左侧面肌麻痹，左侧面部和右侧偏身痛温觉减退，左侧 Horner 征和共济失调，肢体肌力正常、无吞咽困难。最可能是', o: ['左侧 Wallenberg 综合征', '左侧 Millard-Gubler 综合征', '左侧脑桥被盖下部综合征', '左侧 Foville 综合征', '左侧延髓内侧综合征'], a: 2, why: '有展、面神经瘫 → 在脑桥；没有偏瘫 → 在被盖（背外侧）而不在基底部：脑桥被盖下部综合征（Raymond-Cestan，p14）。Wallenberg 在延髓，会有吞咽困难、声嘶而没有展、面神经瘫。', id: 'raymond' },
   { q: '病灶侧动眼神经麻痹，对侧肢体震颤和不自主运动，对侧深感觉减退。病变在', o: ['中脑大脑脚', '中脑被盖红核', '脑桥基底', '延髓背外侧', '丘脑'], a: 1, why: 'Benedikt（红核）综合征：动眼神经根穿过红核；红核受损 → 对侧不自主运动；内侧丘系 → 对侧深感觉障碍。', id: 'benedikt' }
 ];
 
@@ -1591,13 +1612,14 @@ var QUIZ = [
   function tableHtml() {
     var h = '<p>脑干综合征一览（同侧 = 病灶侧）。</p><div class="tw"><table><tr><th>综合征</th><th>部位 / 血管</th><th>同侧</th><th>对侧</th></tr>';
     var rows = [
-      ['Weber', '中脑大脑脚 / 大脑后动脉穿支', '动眼神经麻痹', '偏瘫 + 中枢性面舌瘫'],
-      ['Benedikt', '中脑被盖红核 / 中脑旁正中支', '动眼神经麻痹', '不自主运动（震颤、舞蹈）+ 深感觉障碍'],
-      ['Millard-Gubler', '脑桥腹外侧 / 基底动脉短旋支', '展神经瘫 + 周围性面瘫', '偏瘫（可有偏身感觉障碍）'],
-      ['Foville', '脑桥旁正中 / 基底动脉旁正中支', '展神经瘫；双眼不能看向病灶侧', '偏瘫；双眼凝视此侧'],
+      ['Weber', '中脑大脑脚 / 小脑幕裂孔疝、大脑后动脉中脑支', '动眼神经麻痹', '偏瘫 + 中枢性面舌瘫'],
+      ['Benedikt', '中脑被盖红核 / 中脑旁正中支', '动眼神经麻痹', '震颤、强直或舞蹈、手足徐动 + 深感觉障碍（无偏瘫）'],
+      ['Millard-Gubler', '脑桥腹外侧 / 小脑下前动脉', '展神经瘫 + 周围性面瘫', '偏瘫 + 偏身感觉障碍'],
+      ['Foville', '脑桥腹内侧 / 脑桥旁正中动脉', '展神经瘫 + 周围性面瘫；双眼不能看向病灶侧', '偏瘫；双眼凝视此侧'],
+      ['被盖下部（Raymond-Cestan）', '脑桥背外侧 / 小脑上动脉、小脑下前动脉', '眩晕眼震、展和面神经瘫、面部痛温觉↓、Horner、共济失调；双眼不能看向病灶侧', '偏身痛温觉和深感觉↓（无偏瘫）'],
       ['一个半', '脑桥被盖 PPRF + MLF', '眼球水平运动全无', '眼不能内收，仅能外展伴眼震'],
       ['闭锁', '双侧脑桥基底 / 基底动脉', '—', '四肢瘫、不能言语吞咽；意识清，可眨眼、上下看'],
-      ['延髓内侧（Dejerine）', '延髓内侧 / 椎动脉分支、脊髓前动脉', '舌肌瘫萎缩，伸舌偏患侧', '偏瘫（面部不瘫）+ 深感觉障碍'],
+      ['延髓内侧（Dejerine）', '延髓内侧 / 椎动脉及其分支、基底动脉后部', '舌肌瘫萎缩，伸舌偏患侧', '偏瘫（面部不瘫）+ 深感觉障碍'],
       ['Wallenberg', '延髓背外侧 / PICA、椎动脉', '眩晕眼震、吞咽困难声嘶、共济失调、Horner、面部痛温觉↓', '躯干肢体痛温觉↓（一般无偏瘫）'],
       ['（对照）内囊', '豆纹动脉', '—', '三偏：偏瘫、偏身感觉障碍、同向偏盲']
     ];

@@ -526,7 +526,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     { id: 'gaze', name: '共同偏视：看病灶还是看偏瘫', short: '共同偏视', group: '核上与核间', cap: '大脑半球破坏性病灶双眼看向病灶；脑桥病灶看向偏瘫侧；刺激性病灶反过来', tourMs: 9000 },
     { id: 'parinaud', name: 'Parinaud 综合征：上视不能', short: 'Parinaud', group: '核上与核间', cap: '中脑背侧（上丘、顶盖前区）：双眼上视不能、光-近反射分离、辐辏-回缩性眼震；常见松果体瘤', tourMs: 10000 },
     { id: 'horner', name: 'Horner 综合征 vs 动眼神经麻痹', short: 'Horner', group: '瞳孔与海绵窦', cap: 'Horner：轻度上睑下垂、瞳孔缩小、眼球内陷、面部少汗；动眼神经麻痹：完全下垂、瞳孔散大', tourMs: 11000 },
-    { id: 'cavernous', name: '海绵窦、眶上裂与眶尖综合征', short: '海绵窦', group: '瞳孔与海绵窦', cap: '海绵窦：Ⅲ、Ⅳ、Ⅵ、V1、V2；眶上裂：Ⅲ、Ⅳ、Ⅵ、V1；眶尖：再加视神经', tourMs: 12000 }
+    { id: 'cavernous', name: '海绵窦、眶上裂与眶尖综合征', short: '海绵窦', group: '瞳孔与海绵窦', cap: '海绵窦：Ⅲ、Ⅳ、Ⅵ、V1（偏后者累及 V2、V3）+ 突眼、结膜水肿；眶上裂：Ⅲ、Ⅳ、Ⅵ、V1；眶尖：再加视神经', tourMs: 12000 }
   ];
   var QUIZ = [
     { q: '支配上斜肌的神经是', o: ['动眼神经', '滑车神经', '展神经', '三叉神经', '面神经'], a: 1, why: '外直肌—展神经（Ⅵ），上斜肌—滑车神经（Ⅳ），其余眼外肌和上睑提肌—动眼神经（Ⅲ）。', id: 'muscles' },
@@ -1049,13 +1049,13 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     });
     var LB = [['动眼神经 Ⅲ', 200, 'n3'], ['滑车神经 Ⅳ', 222, 'n4'], ['眼神经 V1', 246, 'v1'], ['上颌神经 V2', 272, 'v2']];
     LB.forEach(function (l) { var p = nodes[l[2]]; S('line', { x1: +p.getAttribute('cx') - 9, y1: l[1], x2: 130, y2: l[1], class: 'lead' }, g); T(g, 126, l[1] + 4, l[0], { 'font-size': 13, 'text-anchor': 'end' }); });
-    S('line', { x1: 230, y1: 268, x2: 214, y2: 318, class: 'lead' }, g); T(g, 214, 334, '展神经 Ⅵ（窦内）', { 'font-size': 13, 'text-anchor': 'middle', class: 'halo' });
-    T(g, 208, 252 + 4, '颈内动脉', { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-w t-b' });
+    S('line', { x1: 181, y1: 270, x2: 196, y2: 320, class: 'lead' }, g); T(g, 206, 336, '展神经 Ⅵ（窦内）', { 'font-size': 13, 'text-anchor': 'middle', class: 'halo' });
+    T(g, 213, 247 + 4, '颈内', { 'font-size': 11, 'text-anchor': 'middle', class: 't-w t-b' }); T(g, 213, 260 + 4, '动脉', { 'font-size': 11, 'text-anchor': 'middle', class: 't-w t-b' });
     T(g, 208, 176, '海绵窦', { 'font-size': 12.5, 'text-anchor': 'middle', fill: '#6b8fb8' });
     var CS = [
       { t: '眶尖综合征', n: ['chi', 'n3', 'n4', 'n6', 'v1'], a: 'Ⅱ、Ⅲ、Ⅳ、Ⅵ、V1', b: '视力障碍 + 全眼肌麻痹 + 眼部感觉减退' },
       { t: '眶上裂综合征', n: ['n3', 'n4', 'n6', 'v1'], a: 'Ⅲ、Ⅳ、Ⅵ、V1', b: '全眼肌麻痹 + 额部感觉减退，视力正常' },
-      { t: '海绵窦综合征', n: ['n3', 'n4', 'n6', 'v1', 'v2'], a: 'Ⅲ、Ⅳ、Ⅵ、V1、V2', b: '+ 眼睑结膜水肿、眼球突出；海绵窦血栓、颈内动脉海绵窦瘘' }
+      { t: '海绵窦综合征', n: ['n3', 'n4', 'n6', 'v1', 'v2'], a: 'Ⅲ、Ⅳ、Ⅵ、V1（偏后者 V2、V3）', b: '+ 眼球突出、眼结膜充血水肿；海绵窦血栓性静脉炎、颈内动脉海绵窦瘘' }
     ];
     var cards = CS.map(function (c, i) {
       var y = 50 + i * 162, G = S('g', null, g);
@@ -1120,7 +1120,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     cavernous: '<h2>海绵窦、眶上裂、眶尖</h2><div class="tw"><table><tr><th></th><th>受累神经</th><th>特点</th></tr>' +
       '<tr><td>眶尖综合征</td><td>Ⅱ、Ⅲ、Ⅳ、Ⅵ、V1</td><td>有视力障碍</td></tr>' +
       '<tr><td>眶上裂综合征</td><td>Ⅲ、Ⅳ、Ⅵ、V1</td><td>视力正常</td></tr>' +
-      '<tr><td>海绵窦综合征</td><td>Ⅲ、Ⅳ、Ⅵ、V1、V2</td><td>眼睑结膜水肿、眼球突出</td></tr></table></div>' +
+      '<tr><td>海绵窦综合征</td><td>Ⅲ、Ⅳ、Ⅵ、V1；病变偏后可累及 V2、V3</td><td>静脉回流受阻：眼球突出，眼结膜充血、水肿；角膜反射消失</td></tr></table></div>' +
       '<ul><li>海绵窦外侧壁自上而下：Ⅲ、Ⅳ、V1、V2；展神经在窦内紧贴颈内动脉，最易受累</li><li>病因：海绵窦血栓（面部危险三角感染）、颈内动脉海绵窦瘘（搏动性突眼、血管杂音）、肿瘤</li></ul>'
   };
   Sh.mount({

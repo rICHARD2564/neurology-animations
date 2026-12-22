@@ -763,7 +763,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
   var Sh = window.Shell, S = Sh.S, T = Sh.T;
   var ITEMS = [
     { id: 'raynaud', name: '雷诺病 vs 红斑性肢痛症', short: '雷诺 vs 红斑肢痛', group: '自主神经（第20章）', cap: '雷诺病：寒冷诱发，手指“白 → 紫 → 红”，保暖缓解，首选硝苯地平；红斑性肢痛症：受热诱发，双足红、热、痛，冷水浸泡缓解', tourMs: 11800 },
-    { id: 'nf', name: '神经纤维瘤病：咖啡斑与听神经瘤', short: '神经纤维瘤病', group: '遗传与发育（第22–23章）', cap: 'NF1：咖啡斑 ≥6 个、腋窝雀斑、神经纤维瘤、Lisch 结节（满足 2 条）；NF2：双侧听神经瘤', tourMs: 9000 },
+    { id: 'nf', name: '神经纤维瘤病：咖啡斑与听神经瘤', short: '神经纤维瘤病', group: '遗传与发育（第22–23章）', cap: 'NF1：咖啡牛奶斑 ≥6 个、腋窝雀斑、神经纤维瘤、Lisch 结节（满足 2 条；父母确诊者 1 条）；NF2：双侧听神经瘤', tourMs: 9000 },
     { id: 'tsc', name: '结节性硬化症与 Sturge-Weber 综合征', short: '结节性硬化 / SWS', group: '遗传与发育（第22–23章）', cap: '结节性硬化：面部血管纤维瘤 + 癫痫 + 智力减退，室管膜下钙化结节；Sturge-Weber：三叉神经眼支区葡萄酒色痣 + 同侧脑回样钙化', tourMs: 9000 },
     { id: 'hered', name: '遗传性共济失调与腓骨肌萎缩症', short: 'SCA / Friedreich / CMT', group: '遗传与发育（第22–23章）', cap: 'SCA：常显、CAG 重复、遗传早现；Friedreich：常隐、GAA 重复、反射消失 + 病理征 + 弓形足 + 心肌病；CMT：倒置香槟酒瓶腿、弓形足', tourMs: 9000 },
     { id: 'chiari', name: 'Chiari 畸形、颅底凹陷与脊髓空洞', short: 'Chiari 畸形', group: '遗传与发育（第22–23章）', cap: '小脑扁桃体下疝超过枕骨大孔 5 mm，常合并脊髓空洞症；MRI 矢状位首选，枕骨大孔区减压', tourMs: 9000 },
@@ -851,7 +851,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     var fr = S('g', { opacity: 0 }, BG); [[80, 142], [85, 148], [78, 151], [88, 155], [160, 142], [155, 148], [162, 151], [152, 155]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 1.8, fill: '#8a5a36' }, fr); }); els.push(fr);
     var nf = S('g', { opacity: 0 }, BG); [[124, 196], [132, 286], [66, 232], [170, 182], [110, 300], [150, 420], [90, 230]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 4.4, fill: '#b08060', stroke: '#6e4a2e', 'stroke-width': 1 }, nf); }); els.push(nf);
     function gp(x, y) { return [30 + .88 * x, 74 + .88 * y]; }
-    var labs = [[gp(140, 226), 250, '牛奶咖啡斑 ≥6 个', '#a06a3c'], [gp(160, 148), 196, '腋窝雀斑', '#8a5a36'], [gp(132, 286), 330, '皮肤神经纤维瘤', '#6e4a2e']].map(function (l) {
+    var labs = [[gp(140, 226), 250, '咖啡牛奶斑 ≥6 个', 'var(--sym)'], [gp(160, 148), 196, '腋窝雀斑', 'var(--sym)'], [gp(132, 286), 330, '神经纤维瘤', 'var(--sym)']].map(function (l) {
       var G = S('g', { opacity: 0 }, g); lead(G, 256, l[1] - 4, l[0][0], l[0][1], l[3]); label(G, 258, l[1], l[2], l[3], 'start', 12.5); return G;
     });
     panel(370, 48, 280, 242, '眼：虹膜 Lisch 结节', 'var(--sym)');
@@ -860,16 +860,16 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     var li = S('g', { opacity: 0 }, g); [[480, 150], [536, 146], [492, 196], [534, 192], [474, 176], [548, 170], [512, 132]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 4.4, fill: '#d9a35c', stroke: '#9b6b2c', 'stroke-width': .8 }, li); });
     els.push(li); label(g, 510, 262, '≥2 个 Lisch 结节（错构瘤）', 'var(--ink)', 'middle', 12.5);
     panel(660, 48, 280, 242, 'NF2：双侧听神经瘤', 'var(--cn)');
-    S('rect', { x: 690, y: 78, width: 220, height: 200, rx: 8, class: 'mri' }, g);
-    S('ellipse', { cx: 800, cy: 178, rx: 96, ry: 92, fill: '#3b3b3b' }, g);
-    S('ellipse', { cx: 800, cy: 236, rx: 70, ry: 36, fill: '#5a5a5a' }, g);
+    S('rect', { x: 690, y: 80, width: 220, height: 184, rx: 8, class: 'mri' }, g);
+    S('ellipse', { cx: 800, cy: 172, rx: 96, ry: 86, fill: '#3b3b3b' }, g);
+    S('ellipse', { cx: 800, cy: 226, rx: 68, ry: 30, fill: '#5a5a5a' }, g);
     S('ellipse', { cx: 800, cy: 186, rx: 26, ry: 22, fill: '#6f6f6f' }, g);
     S('ellipse', { cx: 800, cy: 214, rx: 9, ry: 7, fill: '#1a1a1a' }, g);
     var an = S('g', { opacity: 0 }, g); [748, 852].forEach(function (x) { S('circle', { cx: x, cy: 196, r: 15, fill: '#efefef' }, an); }); els.push(an);
     T(g, 700, 96, 'R', { 'font-size': 11, fill: '#ddd' }); T(g, 896, 96, 'L', { 'font-size': 11, fill: '#ddd' });
     label(g, 800, 284 - 2, '桥小脑角双侧肿物', 'var(--cn)', 'middle', 12.5);
-    panel(370, 302, 570, 230, 'NF1 诊断：满足下列 ≥2 条', 'var(--sym)');
-    var y = bullets(g, 386, 354, ['咖啡斑 ≥6 个：青春期前直径 >5 mm，青春期后 >15 mm', '腋窝或腹股沟雀斑', '≥2 个神经纤维瘤，或 1 个丛状神经纤维瘤', '视神经胶质瘤；≥2 个 Lisch 结节；特征性骨病变', '一级亲属患 NF1'], 540, 13);
+    panel(370, 302, 570, 230, 'NF1 诊断：满足下列 ≥2 条（父母已确诊 NF1 者 ≥1 条）', 'var(--sym)');
+    var y = bullets(g, 386, 354, ['咖啡斑 ≥6 个：青春期前直径 >5 mm，青春期后 >15 mm', '腋窝或腹股沟雀斑', '≥2 个神经纤维瘤，或 1 个丛状神经纤维瘤', '视神经胶质瘤；≥2 个 Lisch 结节；特征性骨病变', '正常组织（如白细胞）中查到 NF1 基因杂合致病变异'], 540, 13);
     Sh.block(g, 386, y + 6, 'NF1：17 号染色体，常染色体显性；NF2：22 号染色体，双侧前庭神经鞘瘤', { size: 13, width: 540, attrs: { class: 't-b', fill: 'var(--cn)' } });
     seq.tick = function (t) { seqIn(els, t, 300, 260); seqIn(labs, t, 2800, 500); };
   }
@@ -1023,7 +1023,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
       if (i === 2) { bed(G, cx - 66, cy + 22); lyer(G, cx - 66, cy + 22); S('circle', { cx: cx - 41, cy: cy + 1, r: 2.2, fill: '#222' }, G); S('rect', { x: cx + 40, y: cy - 34, width: 22, height: 18, rx: 3, fill: 'var(--sym)' }, G); S('path', { d: 'M' + (cx + 44) + ',' + (cy - 34) + ' C' + (cx + 44) + ',' + (cy - 48) + ' ' + (cx + 58) + ',' + (cy - 48) + ' ' + (cx + 58) + ',' + (cy - 34), fill: 'none', stroke: 'var(--sym)', 'stroke-width': 3 }, G); T(G, cx - 66, cy - 40, '醒了却动不了', { 'font-size': 12, class: 't-mut' }); }
       if (i === 3) { bed(G, cx - 66, cy + 22); lyer(G, cx - 66, cy + 22); anim.gh = S('path', { d: 'M' + (cx + 20) + ',' + (cy - 8) + ' C' + (cx + 20) + ',' + (cy - 44) + ' ' + (cx + 60) + ',' + (cy - 44) + ' ' + (cx + 60) + ',' + (cy - 8) + ' L' + (cx + 54) + ',' + (cy - 14) + ' L' + (cx + 47) + ',' + (cy - 6) + ' L' + (cx + 40) + ',' + (cy - 14) + ' L' + (cx + 33) + ',' + (cy - 6) + ' L' + (cx + 26) + ',' + (cy - 14) + ' Z', fill: '#d6dcea', stroke: '#8a94b0' }, G); T(G, cx - 66, cy - 40, '似梦非梦的鲜明幻觉', { 'font-size': 12, class: 't-mut' }); }
     });
-    bullets(g, 36, 420, ['下丘脑食欲素（orexin）神经元缺失', '猝倒：大笑、激动时突然肌张力丧失，意识清楚', '治疗：莫达非尼改善嗜睡；抗抑郁药、羟丁酸钠治疗猝倒'], 418, 13);
+    bullets(g, 36, 420, ['下丘脑食欲素（orexin）神经元缺失', '猝倒：大笑、激动时突然肌张力丧失，意识清楚', '治疗：首选替洛利生；莫达非尼改善嗜睡；抗抑郁药、羟丁酸钠治猝倒'], 418, 13);
     panel(490, 48, 450, 238, '快速眼动期睡眠行为障碍（RBD）', 'var(--sym)');
     var RB = S('g', null, g); bed(RB, 510, 196); S('circle', { cx: 532, cy: 178, r: 11, class: 'skinF' }, RB); S('rect', { x: 544, y: 170, width: 60, height: 18, rx: 9, fill: '#6b8fb8' }, RB);
     var kick = S('path', { class: 'ico', stroke: '#6b8fb8', 'stroke-width': 9 }, RB), punch = S('path', { class: 'ico', stroke: '#6b8fb8', 'stroke-width': 7 }, RB);
@@ -1033,8 +1033,9 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     panel(490, 296, 450, 236, '不宁腿综合征（RLS）', 'var(--stt)');
     var RL = S('g', null, g);
     S('path', { d: 'M520,356 C524,350 532,348 536,354 C534,346 540,340 546,344 C540,352 538,360 528,362 C524,362 520,360 520,356 Z', fill: '#e8c66a' }, RL);
-    S('rect', { x: 540, y: 420, width: 110, height: 20, rx: 10, class: 'skinF' }, RL); S('rect', { x: 540, y: 448, width: 110, height: 20, rx: 10, class: 'skinF' }, RL);
-    var crawl = [0, 1, 2, 3].map(function (i) { return S('path', { d: 'M' + (560 + i * 22) + ',414 q4,-6 8,0 q4,6 8,0', fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 2 }, RL); });
+    bed(RL, 510, 446); S('circle', { cx: 532, cy: 428, r: 11, class: 'skinF' }, RL); S('path', { d: 'M527,427 h4 M534,427 h4', stroke: '#2a1c12', 'stroke-width': 1.8 }, RL); S('rect', { x: 544, y: 420, width: 46, height: 18, rx: 9, fill: '#6b8fb8' }, RL);
+    var rlA = S('path', { class: 'ico', stroke: 'var(--skin-edge)', 'stroke-width': 9 }, RL), rlB = S('path', { class: 'ico', stroke: 'var(--skin2)' }, RL); rlA.style.strokeWidth = rlB.style.strokeWidth = '9px'; kick.style.strokeWidth = '9px'; punch.style.strokeWidth = '7px';
+    var crawl = [0, 1, 2, 3].map(function (i) { return S('path', { d: 'M' + (592 + i * 16) + ',398 q3,-5 6,0 q3,5 6,0', fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 2 }, RL); });
     T(RL, 596, 494, '夜间、静息时出现', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
     bullets(g, 664, 344, ['双下肢深部难以描述的不适，强烈想活动', '活动后暂时缓解，影响入睡', '继发：缺铁（查铁蛋白）、尿毒症、妊娠', '治疗：补铁；普拉克索等多巴胺受体激动剂、加巴喷丁'], 262, 13);
     seq.tick = function (t) {
@@ -1045,6 +1046,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
       var k = Math.abs(Math.sin(t / 260));
       kick.setAttribute('d', 'M600,182 L' + (622 + k * 10).toFixed(1) + ',' + (178 - k * 26).toFixed(1));
       punch.setAttribute('d', 'M560,176 L' + (566 + k * 6).toFixed(1) + ',' + (152 - k * 12).toFixed(1));
+      var w1 = Math.sin(t / 420), w2 = Math.sin(t / 420 + 2.2); rlA.setAttribute('d', 'M586,430 L' + (608 + w1 * 3).toFixed(1) + ',' + (416 - w1 * 7).toFixed(1) + ' L' + (632 + w1 * 6).toFixed(1) + ',436'); rlB.setAttribute('d', 'M586,432 L' + (610 + w2 * 3).toFixed(1) + ',' + (418 - w2 * 7).toFixed(1) + ' L' + (634 + w2 * 6).toFixed(1) + ',437');
       crawl.forEach(function (p, i) { p.setAttribute('transform', 'translate(0,' + (Math.sin(t / 200 + i) * 3).toFixed(1) + ')'); });
     };
   }
@@ -1128,11 +1130,11 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
   function ul(a) { return '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; }
   var HTML = {
     raynaud: '<h2>雷诺病 vs 红斑性肢痛症</h2><p class="en">第二十章 自主神经系统疾病</p><div class="tw"><table><tr><th></th><th>雷诺病</th><th>红斑性肢痛症</th></tr><tr><td>诱因</td><td>寒冷、情绪激动</td><td>受热、运动、肢体下垂</td></tr><tr><td>部位</td><td>双手手指为主</td><td>双足为主</td></tr><tr><td>表现</td><td>苍白 → 青紫 → 潮红</td><td>发红、皮温高、烧灼样痛</td></tr><tr><td>缓解</td><td>保暖</td><td>冷水浸泡、抬高患肢</td></tr><tr><td>治疗</td><td>钙通道阻滞剂（硝苯地平）</td><td>避免诱因、冷敷、对症止痛</td></tr></table></div>' + '<div class="box warn"><b class="t">易错</b>两者的诱因和缓解方式正好相反；雷诺病要和结缔组织病引起的继发性雷诺现象鉴别。</div>',
-    nf: '<h2>神经纤维瘤病</h2><p class="en">第二十二章 神经皮肤综合征</p><h3>NF1（常染色体显性，17 号染色体）诊断标准：满足 ≥2 条</h3>' + ul(['牛奶咖啡斑 ≥6 个（青春期前直径 >5 mm，青春期后 >15 mm）', '腋窝或腹股沟雀斑', '≥2 个神经纤维瘤或 1 个丛状神经纤维瘤', '视神经胶质瘤', '≥2 个虹膜 Lisch 结节', '特征性骨病变（蝶骨发育不良、长骨皮质变薄）', '一级亲属患 NF1']) + '<h3>NF2（22 号染色体）</h3><p>以<b>双侧前庭神经鞘瘤（听神经瘤）</b>为特征，可伴脑膜瘤、胶质瘤；皮肤表现较轻。</p>',
+    nf: '<h2>神经纤维瘤病</h2><p class="en">第二十二章 神经皮肤综合征</p><h3>NF1（常染色体显性，17 号染色体）诊断标准：满足 ≥2 条；父母已确诊 NF1 者 ≥1 条（p384）</h3>' + ul(['咖啡牛奶斑 ≥6 个（青春期前直径 >5 mm，青春期后 >15 mm）', '腋窝或腹股沟雀斑', '≥2 个神经纤维瘤或 1 个丛状神经纤维瘤', '视神经胶质瘤', '≥2 个虹膜 Lisch 结节', '特征性骨病变（蝶骨发育不良、长骨骨皮质病变，伴或不伴假关节）', '正常组织（如白细胞）中查到 NF1 基因杂合致病变异']) + '<h3>NF2（22 号染色体）</h3><p>以<b>双侧前庭神经鞘瘤（听神经瘤）</b>为特征，可伴脑膜瘤、胶质瘤；皮肤表现较轻。</p>',
     tsc: '<h2>结节性硬化症与 Sturge-Weber 综合征</h2><p class="en">第二十二章 神经皮肤综合征</p><h3>结节性硬化症</h3>' + ul(['<b>Vogt 三联征</b>：面部血管纤维瘤（皮脂腺瘤，蝶形分布）+ 癫痫 + 智力减退', '癫痫最常见，婴儿期多为婴儿痉挛症', '皮肤：叶状色素脱失斑（最早出现）、鲨革斑、甲周纤维瘤', 'CT：侧脑室室管膜下钙化结节；MRI 见皮质结节', '常染色体显性遗传（TSC1、TSC2）']) + '<h3>脑面血管瘤病（Sturge-Weber 综合征）</h3>' + ul(['面部三叉神经眼支分布区葡萄酒色痣 + 同侧软脑膜血管瘤', '对侧癫痫、偏瘫、偏盲，智力减退；同侧青光眼', 'CT：脑回样（“双轨”状）钙化，多在枕顶叶']),
-    hered: '<h2>遗传性共济失调与腓骨肌萎缩症</h2><p class="en">第二十二章 神经系统遗传性疾病</p><div class="tw"><table><tr><th></th><th>SCA</th><th>Friedreich 共济失调</th><th>CMT</th></tr><tr><td>遗传</td><td>常染色体显性，CAG 重复</td><td>常染色体隐性，GAA 重复</td><td>多为常染色体显性</td></tr><tr><td>起病</td><td>成年</td><td>儿童、青少年</td><td>儿童、青少年</td></tr><tr><td>特点</td><td>进行性小脑性共济失调、构音障碍、眼震；遗传早现</td><td>共济失调 + 腱反射消失 + Babinski 征 + 深感觉障碍；弓形足、脊柱侧弯、心肌病</td><td>下肢远端萎缩（倒置香槟酒瓶）、弓形足、跨阈步态</td></tr><tr><td>记忆点</td><td>我国最常见 SCA3</td><td>心肌病是常见死因</td><td>最常见遗传性周围神经病；CMT1 传导速度慢，CMT2 波幅低</td></tr></table></div>',
+    hered: '<h2>遗传性共济失调与腓骨肌萎缩症</h2><p class="en">第二十二章 神经系统遗传性疾病</p><div class="tw"><table><tr><th></th><th>SCA</th><th>Friedreich 共济失调</th><th>CMT</th></tr><tr><td>遗传</td><td>常染色体显性，CAG 重复</td><td>常染色体隐性，GAA 重复</td><td>多为常染色体显性</td></tr><tr><td>起病</td><td>成年</td><td>儿童、青少年</td><td>儿童、青少年</td></tr><tr><td>特点</td><td>进行性小脑性共济失调、构音障碍、眼震；遗传早现</td><td>共济失调 + 腱反射消失 + Babinski 征 + 深感觉障碍；弓形足、脊柱侧弯、心肌病</td><td>下肢远端萎缩（倒立香槟酒瓶状，“鹤腿”）、弓形足、足下垂、跨阈步态</td></tr><tr><td>记忆点</td><td>我国最常见 SCA3</td><td>心肌病是常见死因</td><td>最常见遗传性周围神经病；CMT1 传导速度慢，CMT2 波幅低</td></tr></table></div>',
     chiari: '<h2>Chiari 畸形、颅底凹陷与脑积水</h2><p class="en">第二十三章 神经系统发育异常性疾病</p><h3>Chiari 畸形（小脑扁桃体下疝畸形）</h3>' + ul(['Ⅰ 型最常见：小脑扁桃体低于枕骨大孔 >5 mm，成年起病，常合并脊髓空洞症', 'Ⅱ 型：小脑蚓部、延髓、第四脑室下移，伴脊髓脊膜膨出、脑积水，婴儿期发病', '表现：枕颈部疼痛（咳嗽、用力加重）、后组脑神经和小脑症状、节段性分离性感觉障碍（脊髓空洞）', 'MRI 矢状位是首选检查；有症状者行枕骨大孔区减压']) + '<h3>颅底凹陷</h3>' + ul(['齿突尖高于 Chamberlain 线 3 mm 以上', '短颈、后发际低、头颈偏斜；后组脑神经、小脑、延髓和上颈髓受压']) + '<h3>正常压力脑积水</h3><p>Hakim 三联征：步态障碍 + 认知障碍 + 尿失禁；腰穿压力正常，放液试验有效者行分流术。见 <a href="dementia.html">痴呆页</a>。</p>',
-    sleep: '<h2>睡眠障碍</h2><p class="en">第二十四章 睡眠障碍</p><h3>发作性睡病</h3>' + ul(['下丘脑<b>食欲素（orexin）</b>神经元缺失', '四联征：日间过度嗜睡、<b>猝倒</b>（最具特征，大笑或激动时肌张力突然丧失、意识清楚）、睡眠瘫痪、入睡前幻觉', 'MSLT：平均睡眠潜伏期 ≤8 分钟，出现 ≥2 次睡眠始发 REM', '治疗：莫达非尼改善嗜睡；抗抑郁药、羟丁酸钠治疗猝倒']) + '<h3>快速眼动期睡眠行为障碍（RBD）</h3>' + ul(['REM 期肌张力不消失，睡眠中梦境演绎（喊叫、拳打脚踢）', '常是帕金森病、路易体痴呆、多系统萎缩的前驱表现', '治疗：氯硝西泮、褪黑素；保证睡眠环境安全']) + '<h3>不宁腿综合征</h3>' + ul(['夜间、静息时双下肢深部不适，强烈想活动，活动后暂时缓解', '继发于缺铁、尿毒症、妊娠等，需查血清铁蛋白', '治疗：补铁；多巴胺受体激动剂（普拉克索）、加巴喷丁']),
+    sleep: '<h2>睡眠障碍</h2><p class="en">第二十四章 睡眠障碍</p><h3>发作性睡病</h3>' + ul(['下丘脑<b>食欲素（orexin）</b>神经元缺失', '四联征：日间过度嗜睡、<b>猝倒</b>（最具特征，大笑或激动时肌张力突然丧失、意识清楚）、睡眠瘫痪、入睡前幻觉', 'MSLT：平均睡眠潜伏期 ≤8 分钟，出现 ≥2 次睡眠始发 REM', '治疗（p402）：替洛利生为目前推荐的首选，对日间思睡和猝倒都有效；莫达非尼、γ-羟丁酸钠也是一线，但莫达非尼不能改善猝倒；抗抑郁药用于猝倒、睡瘫']) + '<h3>快速眼动期睡眠行为障碍（RBD）</h3>' + ul(['REM 期肌张力不消失，睡眠中梦境演绎（喊叫、拳打脚踢）', '常是帕金森病、路易体痴呆、多系统萎缩的前驱表现', '治疗：氯硝西泮、褪黑素；保证睡眠环境安全']) + '<h3>不宁腿综合征</h3>' + ul(['夜间、静息时双下肢深部不适，强烈想活动，活动后暂时缓解', '继发于缺铁、尿毒症、妊娠等，需查血清铁蛋白', '治疗（p405）：血清铁蛋白 <75 μg/L 时补铁；中重度首选普拉克索；加巴喷丁类']),
     mito: '<h2>线粒体脑肌病</h2><p class="en">第二十二章 神经系统遗传性疾病</p><h3>MELAS（线粒体脑肌病伴高乳酸血症和卒中样发作）</h3>' + ul(['mtDNA A3243G 点突变最常见；<b>母系遗传</b>', '青少年起病：卒中样发作、癫痫、偏头痛样头痛、呕吐、身材矮小、感音神经性耳聋', 'MRI：病灶以枕、顶、颞叶皮质为主，<b>不符合单一血管供血分布</b>，可游走', '血、脑脊液<b>乳酸增高</b>；肌活检 Gomori 三色染色见<b>破碎红纤维（RRF）</b>', '治疗：辅酶 Q10、艾地苯醌、L-精氨酸；避免丙戊酸等线粒体毒性药物']) + '<h3>其他线粒体病</h3>' + ul(['MERRF：肌阵挛癫痫伴破碎红纤维', 'KSS（Kearns-Sayre）：慢性进行性眼外肌麻痹 + 视网膜色素变性 + 心脏传导阻滞', 'CPEO：慢性进行性眼外肌麻痹，上睑下垂']),
     systemic: '<h2>内科疾病的神经系统并发症</h2><p class="en">第二十五章</p><h3>副肿瘤综合征</h3>' + ul(['肿瘤的远隔免疫效应，不是转移或压迫；神经症状常先于肿瘤出现', '抗 Hu：感觉神经元病、脑脊髓炎（小细胞肺癌）', '抗 Yo：亚急性小脑变性（卵巢癌、乳腺癌）', '抗 Ri：斜视性眼阵挛-肌阵挛', 'VGCC 抗体：Lambert-Eaton 肌无力综合征（小细胞肺癌）']) + '<h3>糖尿病神经病变</h3>' + ul(['最常见：远端对称性多发性神经病，手套-袜套样感觉障碍、疼痛', '单神经病：动眼神经麻痹常<b>不累及瞳孔</b>，与后交通动脉瘤（瞳孔先受累）鉴别', '自主神经病：直立性低血压、胃轻瘫、神经源性膀胱、勃起功能障碍', '治疗：控制血糖；甲钴胺、α-硫辛酸；普瑞巴林、度洛西汀止痛']) + '<h3>Wernicke 脑病</h3>' + ul(['维生素 B1 缺乏：长期酗酒、妊娠剧吐、长期禁食', '三联征：眼肌麻痹或眼震、共济失调、意识或精神障碍', '先补维生素 B1，再给葡萄糖']) + '<p>肝性脑病：扑翼样震颤、血氨增高。</p>'
   };

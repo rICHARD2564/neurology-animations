@@ -5,14 +5,14 @@
     { id: 'conduction', name: '脱髓鞘：跳跃式传导变慢、阻滞', short: '传导与病理', group: '多发性硬化', cap: 'MS 病理：白质为主、多发斑块、小静脉周围炎性浸润、髓鞘脱失而轴突相对保留（25.12 仁济）', tourMs: 13000 },
     { id: 'mri', name: 'MS 的 MRI：道森手指与时间、空间多发', short: 'MRI 与诊断', group: '多发性硬化', cap: '空间多发：脑室旁、皮层/近皮层、幕下、脊髓 ≥2 处；时间多发：新旧病灶并存或 CSF 寡克隆区带阳性', tourMs: 13000 },
     { id: 'signs', name: 'MS 的特征性表现', short: '特征表现', group: '多发性硬化', cap: '视神经炎、核间性眼肌麻痹、Lhermitte 征、Uhthoff 现象、Charcot 三主征', tourMs: 12000 },
-    { id: 'course', name: 'MS 病程分型', short: '病程分型', group: '多发性硬化', cap: '约 85% 起病为复发-缓解型；可转为继发进展型；另有原发进展型', tourMs: 10000 },
+    { id: 'course', name: 'MS 病程分型', short: '病程分型', group: '多发性硬化', cap: '80%～85% 起病为复发-缓解型；约半数在 10 年后转为继发进展型；原发进展型约 15%', tourMs: 10000 },
     { id: 'nmosd', name: 'MS 与视神经脊髓炎谱系疾病（NMOSD）', short: 'MS vs NMOSD', group: 'NMOSD 与其他', cap: 'AQP4 抗体阳性、脊髓病灶 ≥3 个椎体节段、顽固呃逆呕吐 → NMOSD；禁用 β-干扰素、芬戈莫德', tourMs: 12000 },
     { id: 'cpm', name: '脑桥中央髓鞘溶解症与 ADEM', short: 'CPM 与 ADEM', group: 'NMOSD 与其他', cap: 'CPM：低钠纠正过快 → 脑桥基底部对称脱髓鞘、四肢瘫；ADEM：感染/疫苗后单相病程', tourMs: 12000 }
   ];
   var QUIZ = [
     { q: '关于多发性硬化的病理，不正确的是', o: ['以白质受累为主', '多发性脱髓鞘斑块', '小静脉周围炎性细胞浸润', '轴突坏死为主要改变', '髓鞘脱失'], a: 3, why: 'MS 髓鞘崩解脱失而轴突相对保留（25.12 仁济原题）。', id: 'conduction', src: '25.12 仁济' },
-    { q: 'MS 最常见的临床病程类型是', o: ['原发进展型', '继发进展型', '复发-缓解型', '进展复发型', '良性型'], a: 2, why: '复发-缓解型约 85%。', id: 'course' },
-    { q: '对 MS 诊断最有意义的脑脊液检查是', o: ['白细胞明显增多', '蛋白-细胞分离', '寡克隆区带阳性', '糖降低', '14-3-3 蛋白'], a: 2, why: 'OB 阳性率 85%–95%，可替代时间多发。', id: 'mri' },
+    { q: 'MS 最常见的临床病程类型是', o: ['原发进展型', '继发进展型', '复发-缓解型', '进展复发型', '良性型'], a: 2, why: '80%～85% 的患者最初表现为复发缓解病程（表 15-1）。', id: 'course' },
+    { q: '对 MS 诊断最有意义的脑脊液检查是', o: ['白细胞明显增多', '蛋白-细胞分离', '寡克隆区带阳性', '糖降低', '14-3-3 蛋白'], a: 2, why: '寡克隆区带是 IgG 鞘内合成的定性指标，欧美阳性率可达 90%，亚洲 60%～70%（p270）；可替代时间多发。', id: 'mri' },
     { q: '“道森手指”指 MS 病灶', o: ['位于皮层', '垂直于侧脑室排列的卵圆形病灶', '沿脊髓长节段分布', '基底节对称', '小脑齿状核'], a: 1, why: 'T2/FLAIR 上垂直于侧脑室体部的卵圆形高信号。', id: 'mri' },
     { q: '低头屈颈时自颈部沿脊柱向下放射的触电样感，称', o: ['Uhthoff 现象', 'Lhermitte 征', 'Romberg 征', 'Babinski 征', 'Kernig 征'], a: 1, why: '颈髓后索病变，多见于 MS。', id: 'signs' },
     { q: '洗热水澡后 MS 患者症状一过性加重，称为', o: ['Lhermitte 征', 'Uhthoff 现象', '反跳现象', '开-关现象', '剂末现象'], a: 1, why: '体温升高使脱髓鞘段传导阻滞。', id: 'signs' },
@@ -22,7 +22,7 @@
     { q: 'NMOSD 预防复发应避免使用', o: ['利妥昔单抗', '硫唑嘌呤', 'β-干扰素', '吗替麦考酚酯', '小剂量激素'], a: 2, why: 'β-干扰素、芬戈莫德可加重 NMOSD。', id: 'nmosd' },
     { q: '顽固性呃逆、恶心、呕吐，伴视神经炎，提示', o: ['MS', 'NMOSD 极后区综合征', 'Wallenberg 综合征', '偏头痛', '胃肠炎'], a: 1, id: 'nmosd', why: '延髓极后区（area postrema）受累。' },
     { q: 'MS 急性复发期首选', o: ['β-干扰素', '大剂量甲泼尼龙冲击', '芬戈莫德', '血浆置换', '对症治疗即可'], a: 1, why: '500–1000 mg/d × 3–5 d 后口服渐减；激素无效可血浆置换。', id: 'course' },
-    { q: '脑桥中央髓鞘溶解症最常见的诱因是', o: ['高血压', '低钠血症纠正过快', '低钾血症', '高血糖', '感染'], a: 1, why: '24 h 血钠上升不宜超过 8–10 mmol/L；还见于慢性酒精中毒、营养不良。', id: 'cpm' },
+    { q: '脑桥中央髓鞘溶解症最常见的诱因是', o: ['高血压', '低钠血症纠正过快', '低钾血症', '高血糖', '感染'], a: 1, why: '纠正低钠要慢：每小时血钠升高不超过 1 mmol/L，24 h 不超过 10 mmol/L（p282）；还见于慢性酒精中毒晚期和严重全身性疾病。', id: 'cpm' },
     { q: '儿童接种疫苗 2 周后急性发热、意识障碍、多灶神经缺损，单相病程，最可能是', o: ['MS', 'ADEM', 'NMOSD', '病毒性脑膜炎', 'GBS'], a: 1, id: 'cpm', why: 'ADEM：脑病 + 多灶性，大剂量激素冲击。' }
   ];
   var L = {}, seq = null;
@@ -108,7 +108,7 @@
     S('rect', { x: 560, y: 414, width: 60, height: 100, rx: 6, class: 'gel' }, g); S('rect', { x: 640, y: 414, width: 60, height: 100, rx: 6, class: 'gel' }, g);
     seq.bands = [436, 450, 461, 474, 488].map(function (y) { return S('rect', { x: 566, y: y, width: 48, height: 4, rx: 2, fill: '#3cd17a', opacity: 0 }, g); });
     T(g, 590, 530, '脑脊液', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' }); T(g, 670, 530, '血清', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
-    Sh.block(g, 720, 440, 'CSF 有、血清无 → 鞘内合成 IgG（阳性率 85%–95%）', { size: 13.5, width: 220 });
+    Sh.block(g, 720, 440, 'CSF 有、血清无 → 鞘内合成 IgG（阳性率：欧美约 90%，亚洲 60%～70%）', { size: 13.5, width: 220 });
     seq.tick = function (t) {
       var stage = t < 3500 ? 0 : t < 7000 ? 1 : 2;
       seq.les.forEach(function (l) {
@@ -169,7 +169,7 @@
   function rCourse() {
     var g = L.root;
     T(g, 24, 36, '残疾程度随时间变化', { 'font-size': 18, class: 't-b' });
-    var C = [['复发-缓解型（RRMS，约 85%）', 'var(--acc)', [[0, 0], [8, 0], [10, 55], [16, 10], [30, 10], [32, 70], [40, 25], [56, 25], [58, 80], [66, 35], [80, 35]]], ['继发进展型（SPMS）', '#ef8f2f', [[0, 0], [8, 0], [10, 50], [16, 12], [30, 12], [32, 60], [40, 30], [50, 40], [80, 120]]], ['原发进展型（PPMS，10%–15%）', 'var(--lesion)', [[0, 0], [80, 120]]]];
+    var C = [['复发-缓解型（RRMS，80%～85%）', 'var(--acc)', [[0, 0], [8, 0], [10, 55], [16, 10], [30, 10], [32, 70], [40, 25], [56, 25], [58, 80], [66, 35], [80, 35]]], ['继发进展型（SPMS，约半数 RRMS 在约 10 年后转入）', '#ef8f2f', [[0, 0], [8, 0], [10, 50], [16, 12], [30, 12], [32, 60], [40, 30], [50, 40], [80, 120]]], ['原发进展型（PPMS，约 15%）', 'var(--lesion)', [[0, 0], [80, 120]]]];
     seq.c = C.map(function (c, i) {
       var y0 = 80 + i * 150, G = S('g', null, g);
       T(G, 40, y0, c[0], { 'font-size': 15, class: 't-b', fill: c[1] });
@@ -180,7 +180,7 @@
       return { p: path, len: len };
     });
     T(g, 600, 520, '时间 →', { 'font-size': 12.5, 'text-anchor': 'end', class: 't-mut' });
-    var pts = ['复发：急性发作，持续 ≥24 h', '急性期：大剂量甲泼尼龙 500–1000 mg/d × 3–5 d，后口服渐减；无效可血浆置换', '缓解期：疾病修正治疗（DMT）——β-干扰素、特立氟胺、芬戈莫德、西尼莫德、奥法妥木单抗等', '目标：减少复发、延缓残疾进展'];
+    var pts = ['复发：急性发作，持续 ≥24 h', '急性期首选大剂量甲泼尼龙冲击：1 g/d 静滴 3～5 天；无效或妊娠、哺乳期用 IVIg 或血浆置换', '缓解期：疾病修正治疗（DMT）——β-干扰素、特立氟胺、芬戈莫德、西尼莫德、奥法妥木单抗等', '目标：减少复发、延缓残疾进展'];
     var y = 110; pts.forEach(function (s, i) { y = Sh.block(g, 640, y, '• ' + s, { size: 14.5, width: 300, attrs: i === 1 ? { class: 't-b' } : {} }) + 10; });
     seq.tick = function (t) { seq.c.forEach(function (c, i) { var f = Math.max(0, Math.min(1, (t - 300 - i * 1500) / 3500)); c.p.setAttribute('stroke-dashoffset', (c.len * (1 - f)).toFixed(1)); }); };
   }
@@ -227,7 +227,7 @@
     T(g, X0, Y0 - H - 10, '血钠 mmol/L', { 'font-size': 12, class: 't-mut' });
     seq.safe = S('path', { d: 'M' + sx(0) + ',' + sy(110) + ' L' + sx(24) + ',' + sy(118) + ' L' + sx(48) + ',' + sy(126), fill: 'none', stroke: 'var(--ok)', 'stroke-width': 3, 'stroke-dasharray': '6 4' }, g);
     seq.fast = S('path', { fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 3.4 }, g);
-    T(g, sx(48) + 6, sy(126) + 4, '安全 ≤8–10/24 h', { 'font-size': 12, fill: 'var(--ok)' });
+    T(g, sx(48) + 6, sy(126) + 4, '安全：≤10/24 h', { 'font-size': 12, fill: 'var(--ok)' });
     seq.fl = T(g, X0 + 12, sy(131), '', { 'font-size': 12.5, class: 't-b', fill: 'var(--lesion)' });
     // 脑桥
     var p = S('g', { transform: 'translate(560,190)' }, g);
@@ -240,7 +240,7 @@
     var c2 = S('g', null, g);
     S('rect', { x: 24, y: 344, width: 916, height: 168, rx: 12, class: 'pc' }, c2);
     T(c2, 40, 372, '急性播散性脑脊髓炎（ADEM）', { 'font-size': 16, class: 't-b', fill: 'var(--acc)' });
-    var y = 400; ['儿童多见；感染（出疹性病毒）或疫苗接种后 1–2 周急性起病', '单相病程；多灶神经缺损 + 脑病（意识障碍、行为改变），常发热', 'MRI：白质与灰质（丘脑、基底节）多发大片不对称病灶', '治疗：大剂量糖皮质激素冲击；无效用 IVIg 或血浆置换'].forEach(function (s) { y = Sh.block(c2, 40, y, '• ' + s, { size: 14, width: 880 }) + 4; });
+    var y = 400; ['儿童和青壮年多见；感染（出疹性病毒）或疫苗接种后 1～2 周急性起病', '单相病程；多灶神经缺损 + 脑病（意识障碍、行为改变），常发热', 'MRI：白质与灰质（丘脑、基底节）多发大片不对称病灶', '治疗：大剂量糖皮质激素冲击；无效用 IVIg 或血浆置换'].forEach(function (s) { y = Sh.block(c2, 40, y, '• ' + s, { size: 14, width: 880 }) + 4; });
     seq.tick = function (t) {
       var f = Math.min(1, t / 3500), h = 48 * f, na = 110 + 22 * Math.min(1, h / 24) + 2 * Math.max(0, (h - 24) / 24);
       var d = 'M' + sx(0) + ',' + sy(110); for (var k = 1; k <= 20; k++) { var hh = h * k / 20, nn = 110 + 22 * Math.min(1, hh / 24) + 2 * Math.max(0, (hh - 24) / 24); d += ' L' + sx(hh).toFixed(1) + ',' + sy(nn).toFixed(1); }
@@ -255,7 +255,7 @@
     conduction: '<h2>MS 病理</h2><ul><li>中枢神经系统白质为主</li><li>多发性脱髓鞘斑块</li><li>小静脉周围炎性细胞浸润</li><li>髓鞘崩解脱失，<b>轴突相对保留</b></li></ul><div class="box warn"><b class="t">25.12 仁济</b>关于 MS 病理不正确的是“轴突坏死”。</div>',
     mri: '<h2>MS 诊断</h2><ul><li>空间多发（DIS）：脑室旁、皮层/近皮层、幕下、脊髓中 ≥2 处</li><li>时间多发（DIT）：再次发作，或新发病灶，或强化与非强化病灶并存；CSF OB 阳性可替代</li><li>MRI：垂直于侧脑室的卵圆形病灶（道森手指）</li><li>VEP 潜伏期延长可发现亚临床视神经病灶</li></ul>',
     signs: '<h2>MS 特征表现</h2><ul><li>视神经炎：单眼视力下降 + 眼球转动痛</li><li>核间性眼肌麻痹：双侧 INO 高度提示 MS</li><li>Lhermitte 征：屈颈触电感（颈髓后索）</li><li>Uhthoff 现象：体温升高症状加重</li><li>Charcot 三主征：眼震、意向性震颤、吟诗样语言</li><li>痛性痉挛（强直性痉挛）</li></ul>',
-    course: '<h2>病程与治疗</h2><ul><li>复发-缓解型最常见（约 85%）</li><li>急性期：大剂量甲泼尼龙冲击（首选，大剂量、短疗程）；激素无效或妊娠、哺乳期用 IVIg 或血浆置换</li><li>缓解期：DMT（β-干扰素、特立氟胺、芬戈莫德等）</li></ul>',
+    course: '<h2>病程与治疗</h2><ul><li>复发-缓解型最常见（80%～85%）；约半数在 10 年后转为继发进展型；原发进展型约 15%（表 15-1）</li><li>急性期：大剂量甲泼尼龙冲击（首选，大剂量、短疗程）；激素无效或妊娠、哺乳期用 IVIg 或血浆置换</li><li>缓解期：DMT（β-干扰素、特立氟胺、芬戈莫德等）</li></ul>',
     nmosd: TABLE,
     cpm: '<h2>CPM 与 ADEM</h2><div class="tw"><table><tr><th></th><th>CPM</th><th>ADEM</th></tr><tr><td>诱因</td><td>低钠纠正过快、酒精中毒</td><td>感染/疫苗后 1–2 周</td></tr><tr><td>人群</td><td>任何年龄，儿童也不少见</td><td>儿童和青壮年</td></tr><tr><td>表现</td><td>假性延髓麻痹、中枢性四肢瘫、意识障碍；MRI 蝙蝠翅样病灶</td><td>脑病 + 多灶缺损，单相</td></tr><tr><td>处理</td><td>预防：缓慢补钠</td><td>激素冲击 → IVIg/PE</td></tr></table></div>'
   };

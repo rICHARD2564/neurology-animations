@@ -25,8 +25,8 @@
     Sh.fade(L.eyesG, 1, 0);
     eyes.set(d.eyes); eyes.label(d.eyes.text);
     var rows = SignList.build(L.list, { x: 584, y: 300, w: 366, head: '要点（依次出现）', signs: d.signs.map(function (s) { return { tag: s.tag, tagC: s.c, c: s.c, text: s.text }; }), size: 14, gap: 22 });
-    T(L.view, 30, 520, '患者右', { 'font-size': 12, class: 't-mut' });
-    T(L.view, 542, 520, '患者左', { 'font-size': 12, class: 't-mut', 'text-anchor': 'end' });
+    T(L.view, 42, 520, '患者右', { 'font-size': 12, class: 't-mut' });
+    T(L.view, 530, 520, '患者左', { 'font-size': 12, class: 't-mut', 'text-anchor': 'end' });
     seq = { kind: 'site', d: d, rows: rows, shown: -1, sl: sl };
     return { html: siteHtml(id), cap: Sh.item(id).cap };
   }
@@ -112,7 +112,7 @@
     S('line', { x1: 286 + 120, y1: 286 - 206, x2: 470, y2: 60, class: 'lead' }, ann); var tSk = T(ann, 474, 56, '颅骨', { 'font-size': 15, class: 't-b halo' });
     S('line', { x1: 286 + 22, y1: 286 - 64, x2: 470, y2: 160, class: 'lead' }, ann); T(ann, 474, 156, '侧脑室', { 'font-size': 15, class: 't-b halo' });
     S('line', { x1: 286 + 140, y1: 286 + 60, x2: 474, y2: 420, class: 'lead' }, ann); T(ann, 478, 424, '白质', { 'font-size': 15, class: 't-b halo' });
-    S('line', { x1: 286 - 168, y1: 286 + 40, x2: 60, y2: 480, class: 'lead' }, ann); T(ann, 30, 496, '皮质（灰质）', { 'font-size': 15, class: 't-b halo' });
+    S('line', { x1: 286 - 168, y1: 286 + 40, x2: 60, y2: 480, class: 'lead' }, ann); T(ann, 42, 496, '皮质（灰质）', { 'font-size': 15, class: 't-b halo' });
     seq = { kind: 'mod', sl: sl, idx: -1, auto: true };
     MODS.forEach(function (m, i) { var b = Sh.addControl(m); b.addEventListener('click', function () { seq.auto = false; setMod(i); }); itemCtrls.push(b); });
     setMod(0);

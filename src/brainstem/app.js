@@ -106,16 +106,7 @@
   }
 
   // 画面右侧的表现清单
-  function wrap(str, first, rest) {
-    var lines = [], cur = '', w = 0, cap = first;
-    for (var i = 0; i < str.length; i++) {
-      var ch = str[i], cw = /[\x00-\xff]/.test(ch) ? 0.56 : 1;
-      if (w + cw > cap && !/[，。、；：）！？”,.;:)]/.test(ch)) { lines.push(cur); cur = ''; w = 0; cap = rest; }
-      cur += ch; w += cw;
-    }
-    if (cur) lines.push(cur);
-    return lines;
-  }
+  function wrap(str, first, rest) { return Sh.wrap(str, first, rest); }
   function buildList(signs, head) {
     T(L.list, 700, 40, head, { 'font-size': 13, class: 't-mut' });
     var y = 70, rows = [];
@@ -252,7 +243,7 @@
     seq.col.nuclei(lvs);
     seq.rows.forEach(function (g, i) { Sh.fade(g, (k >= NUC_STEPS.length || i === k) ? 1 : (i < k ? 0.55 : 0.25), 300); });
     if (k < NUC_STEPS.length) {
-      var cnt = {};
+      var cnt = seq.cnt = k === 0 ? {} : (seq.cnt || {});   // 前几步的标记还留着，序号要接着排，否则叠在一起
       NUC_STEPS[k].list.forEach(function (n) { var i2 = cnt[n[2]] = (cnt[n[2]] || 0) + 1; body.mark(n[0], n[2], 'var(--cn)', i2 - 1); });
     }
   }

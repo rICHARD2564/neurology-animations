@@ -239,7 +239,7 @@
     lbl(g, cx, cy - 92, '后 1/3：后索 → 深感觉保留', OK, 'middle', 13.5);
     lbl(g, cx, cy + 60, '前 2/3 缺血', LES, 'middle', 14);
     var tags = S('g', null, g);
-    [['皮质脊髓束', -66, -12, MOT], ['脊髓丘脑束', 66, 30, BLUE], ['前角', -30, 24, ORG]].forEach(function (a) { var p = P.at(a[1], a[2]), ox = a[1] < 0 ? -70 : 56; lead(tags, p[0] + ox, p[1] + 64, p[0], p[1], a[3]); lbl(tags, p[0] + ox, p[1] + 80, a[0], a[3], 'middle', 12.5); });
+    [['皮质脊髓束', -66, -12, MOT, -30], ['脊髓丘脑束', 66, 30, BLUE, 34], ['前角', -30, 24, ORG, -44]].forEach(function (a) { var p = P.at(a[1], a[2]), ox = a[4]; lead(tags, p[0] + ox, p[1] + 64, p[0], p[1], a[3]); lbl(tags, p[0] + ox, p[1] + 80, a[0], a[3], 'middle', 12.5); });
     panel(506, 48, 434, 484, '临床表现（教材 p331）', LES);
     var items = [['突发病损水平根痛', '常为首发症状'], ['截瘫：先弛缓后痉挛', '前角 + 锥体束；脊髓休克期后转为痉挛性瘫痪'], ['痛温觉缺失、深感觉保留', '传导束型分离性感觉障碍（后索不受累）'], ['尿便障碍明显', '多在 12 小时内达高峰'], ['好发中、下胸段', 'T4、L1 是供血交界区'], ['MRI T2：矢状位“铅笔征”、轴位“鹰眼征”', '']];
     var els = [];
@@ -302,11 +302,11 @@
     S('path', { d: 'M380,330 L330,330 C310,330 300,320 290,316', fill: 'none', stroke: NERVE, 'stroke-width': 4 }, cd);
     S('circle', { cx: 338, cy: 330, r: 8, fill: '#d24c44', stroke: '#8f2a24' }, g);
     lbl(g, 392, 322, '瘘口', '#b3261e', 'start', 12.5);
-    lbl(g, 392, 340, '（神经根袖处）', MUT, 'start', 11.5, 600);
+    lbl(g, 440, 340, '（神经根袖处）', MUT, 'end', 11.5, 600);
     lbl(g, 92, 132, '髓周静脉', VEIN, 'start', 12);
     lbl(g, 92, 150, '扩张迂曲', VEIN, 'start', 12);
     var nt = G(g);
-    Sh.block(nt, 230, 470, '静脉高压 → 脊髓水肿、缺血', { size: 13, width: 220, lh: 18, attrs: { 'text-anchor': 'middle', fill: 'var(--lesion)', 'font-weight': 700 } });
+    Sh.block(nt, 230, 470, '静脉高压 → 脊髓水肿、缺血', { size: 13, width: 104, lh: 18, attrs: { 'text-anchor': 'middle', fill: 'var(--lesion)', 'font-weight': 700, class: 'halo' } });
     panel(476, 48, 464, 222, '硬脊膜动静脉瘘要点（教材 p331–332）', VEIN);
     var b1 = S('g', null, g);
     bullets(b1, 492, 104, ['50–60 岁男性多见（男:女 ≈ 5:1），出血少见', '渐进加重的双下肢无力、感觉障碍、尿便障碍，一般无疼痛', '激素、腰穿可使症状加重（激素可致不可逆损害）', 'MRI T2 背侧流空血管影，增强“虫噬样”；脊髓血管造影确诊'], 432, 13);

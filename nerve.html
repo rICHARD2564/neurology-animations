@@ -283,6 +283,10 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     toks.forEach(function (tk) {
       if (tk === '\n') { lines.push(cur); cur = ''; w = 0; cap = rest; return; }
       var k = tw(tk);
+      if (cur && w + k > cap + 1.2 && /^[，。、；：）！？”]/.test(tk)) {   // 行末最多挂一个标点，再多就把前一个字一起带到下一行
+        var mm = cur.match(/([\x21-\x7e²³⁺⁻₀-₉–]+|[^\x00-\x7f])[，。、；：）！？”]*$/);
+        if (mm && mm[0].length < cur.length && tw(mm[0]) < rest - 2) { cur = cur.slice(0, -mm[0].length); brk(); cur += mm[0]; w = tw(cur); }
+      }
       if (w + k > cap && cur && !/^[，。、；：）！？”,.;:)%]/.test(tk)) {
         if (k > rest) {   // 超长英文串：逐字拆
           for (var i = 0; i < tk.length; i++) { var c = tk[i], cw = tw(c); if (w + cw > cap && cur) brk(); cur += c; w += cw; }
@@ -675,17 +679,14 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
       // 伸舌
       var tg = st.tongue;
       if (tg) {
-        var ang = tg.dev === 'R' ? 24 : tg.dev === 'L' ? -24 : 0;
-        var tx = 120 + shift;
-        tongue.setAttribute('d', 'M' + (tx - 6) + ',89 C' + (tx - 7) + ',101 ' + (tx + 7) + ',101 ' + (tx + 6) + ',89 Z');
-        tongue.setAttribute('transform', 'rotate(' + ang + ' ' + tx + ' 89)');
-        tongue.setAttribute('opacity', 1);
-        if (tg.atrophy) {
-          var sx = tg.atrophy === 'R' ? -1 : 1;
-          tongueAt.setAttribute('d', 'M' + (tx + sx * 2) + ',92 l' + (sx * 2.5) + ',1.5 M' + (tx + sx * 2) + ',95 l' + (sx * 2.5) + ',1.5');
-          tongueAt.setAttribute('transform', 'rotate(' + ang + ' ' + tx + ' 89)');
-          tongueAt.setAttribute('opacity', 1);
-        } else tongueAt.setAttribute('opacity', 0);
+        // 舌体向一侧弯，中线沟跟着弯：偏向哪边一眼可见；萎缩侧画窄并加皱褶（患者右侧 = 画面左侧）
+        var k = tg.dev === 'R' ? -1 : tg.dev === 'L' ? 1 : 0, tx = 120 + shift, bx = tx + k * 8.5, sx = tg.atrophy ? (tg.atrophy === 'R' ? -1 : 1) : 0, wl = sx === -1 ? 4.4 : 6.6, wr = sx === 1 ? 4.4 : 6.6;
+        function n(v) { return v.toFixed(1); }
+        tongue.setAttribute('d', 'M' + n(tx - 6.4) + ',88 C' + n(tx - wl - .6 + k) + ',95 ' + n(bx - wl) + ',97 ' + n(bx - wl + .8) + ',101 Q' + n(bx + k) + ',108 ' + n(bx + wr - .8) + ',101 C' + n(bx + wr) + ',97 ' + n(tx + wr + .6 + k) + ',95 ' + n(tx + 6.4) + ',88 Z');
+        tongue.removeAttribute('transform'); tongue.setAttribute('opacity', 1);
+        var fold = 'M' + n(tx) + ',90 C' + n(tx + k * .6) + ',95 ' + n(bx - k * 1.4) + ',98 ' + n(bx) + ',102.5';
+        if (sx) [[2.2, 93.4], [4.6, 96.6], [7, 99.8]].forEach(function (q) { fold += ' M' + n(tx + k * q[0] + sx * 1.6) + ',' + q[1] + ' l' + n(sx * 2.4) + ',1.2'; });
+        tongueAt.setAttribute('d', fold); tongueAt.removeAttribute('transform'); tongueAt.setAttribute('opacity', 1);
       } else { tongue.setAttribute('opacity', 0); tongueAt.setAttribute('opacity', 0); }
     }
     function drawEye(s, t) {

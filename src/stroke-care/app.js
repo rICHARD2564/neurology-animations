@@ -179,7 +179,7 @@
       return bg;
     });
     S('line', { x1: 70, y1: 420, x2: 910, y2: 420, class: 'axis' }, g);
-    [0, 1, 3, 7, 10, 14, 21].forEach(function (d) { S('line', { x1: dx(d), y1: 414, x2: dx(d), y2: 426, class: 'axis' }, g); T(g, dx(d), 444, '第 ' + d + ' 天', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' }); });
+    [0, 1, 3, 7, 10, 14, 21].forEach(function (d) { S('line', { x1: dx(d), y1: 414, x2: dx(d), y2: 426, class: 'axis' }, g); T(g, dx(d), 444, d === 21 ? '第 21 天' : d === 0 ? '发病' : String(d), { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' }); });
     function curve(fn, c) { var d = ''; for (var x = 0; x <= 21; x += .25) { var y = 420 - 190 * fn(x); d += (x ? 'L' : 'M') + dx(x).toFixed(1) + ',' + y.toFixed(1); } return S('path', { d: d, fill: 'none', stroke: c, 'stroke-width': 3.4, class: 'crv' }, g); }
     curve(function (x) { return .78 * Math.exp(-x / 1.1) + .2 * Math.exp(-x / 14); }, '#e0533d');
     curve(function (x) { return .05 + .85 * Math.exp(-Math.pow((x - 8.5) / 3.6, 2)); }, '#3f86d8');

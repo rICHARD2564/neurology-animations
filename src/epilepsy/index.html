@@ -6,6 +6,7 @@
 <title>癫痫图解</title>
 <meta name="description" content="癫痫发作类型与脑电图动画（失神 3 Hz 棘-慢波、大发作、局灶性、肌阵挛、高度失律），新旧分类对照，按发作类型选药矩阵，抗癫痫药 6 原则，癫痫持续状态新旧定义与抢救阶梯，癫痫与晕厥鉴别。">
 <link rel="stylesheet" href="../_shared/base.css">
+<link rel="stylesheet" href="../_shared/walker.css">
 <style>
 .pc{fill:var(--pan2);stroke:var(--line)}
 .pc.warnc{fill:var(--warnbg);stroke:color-mix(in srgb,var(--warn) 45%,transparent)}
@@ -18,13 +19,27 @@
 .axis{stroke:var(--mut);stroke-width:2}
 .mark{stroke-width:2;stroke-dasharray:6 4}
 .mark.t1{stroke:#ef8f2f} .mark.t2{stroke:var(--lesion)}
-.now{stroke:var(--acc);stroke-width:2.4}
+.now{stroke:var(--acc);stroke-width:2.4;opacity:.8}
+.row{fill:transparent;stroke:transparent}.row.on{fill:var(--acc2);stroke:color-mix(in srgb,var(--acc) 45%,transparent)}.row.on0{fill:var(--pan);stroke:var(--line)}
+.stepc{fill:var(--pan);stroke:var(--mut);stroke-width:1.5}
+.pbar{fill:var(--line)}.pbar.on{fill:color-mix(in srgb,var(--acc) 60%,var(--line))}.pdot{fill:var(--acc);stroke:var(--pan);stroke-width:1.5}
+.gnd{stroke:var(--mut);stroke-width:2}.chair,.desk{fill:none;stroke:var(--edge);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.bub{fill:var(--pan);stroke:var(--mut);stroke-width:1.3}
+.pen{stroke:#2f7de0;stroke-width:3.4;stroke-linecap:round}.note{fill:#fbfaf5;stroke:#b9b2a2}.note2{fill:var(--pan);stroke:var(--line)}.ink{fill:none;stroke:#33506e;stroke-width:1.7}
+.ring{fill:var(--lesion);fill-opacity:.3;stroke:var(--lesion);stroke-width:2.4}
+.brain{fill:color-mix(in srgb,var(--gm) 55%,var(--pan));stroke:var(--edge);stroke-width:1.5}.sul{fill:none;stroke:var(--edge);stroke-width:1.2;opacity:.6}
+.fire{fill:var(--lesion);stroke:none}.strip{fill:none;stroke:color-mix(in srgb,var(--stt) 55%,transparent);stroke-width:12;stroke-linecap:round}.burn{fill:none;stroke:var(--lesion);stroke-width:13;stroke-linecap:butt}
+.zap{fill:none;stroke:#f2b400;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.cup{fill:#d9e4ea;stroke:#6b7b84;stroke-width:1.6}.win0{fill:#8cc4ea;fill-opacity:.35;stroke:var(--line);stroke-width:3}
+.mat{fill:color-mix(in srgb,#7fb0c9 28%,var(--pan));stroke:var(--line)}.limbE{stroke:var(--skin-edge)}.limbS{stroke:var(--skin)}.suit{fill:#7fb77e;stroke:#4d7f52;stroke-width:1.2}
+.ax0{fill:none;stroke:var(--mut);stroke-width:1.4}.dv{fill:none;stroke-width:2.8;stroke-linecap:round}.dv.ok{stroke:var(--ok)}.dv.no{stroke:var(--lesion)}
+.zebra{fill:var(--pan);opacity:.6}
 </style>
 <script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
 <body>
 <div id="app"></div>
 <script src="../_shared/shell.js"></script>
+<script src="../_shared/walker.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

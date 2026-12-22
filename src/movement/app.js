@@ -160,7 +160,7 @@
       });
       Object.keys(M.nodes).forEach(function (n) { var on = cur >= 0 && c < END + 400 && P.steps[cur][0].indexOf(n) >= 0; M.nodes[n].ring.setAttribute('opacity', on ? .5 + .5 * Math.sin(t / 130) : 0); });
       M.set(v); M.flow(t); mark(cur);
-      var k = ease((c - END + 700) / 900); lab.textContent = k < .3 ? '正常' : P.out; tags.setAttribute('opacity', k); mt.setAttribute('width', (226 * v.th).toFixed(1)); mt.setAttribute('fill', k > .3 ? P.c : 'var(--ok)');
+      var k = ease((c - END + 700) / 900); lab.textContent = k < .3 ? '正常' : P.out; lab.setAttribute('fill', k < .3 ? 'var(--ok)' : P.c); tags.setAttribute('opacity', k); mt.setAttribute('width', (226 * v.th).toFixed(1)); mt.setAttribute('fill', k > .3 ? P.c : 'var(--ok)');
       man(MOVE[id](t, k)); if (fl) fl.setAttribute('opacity', k * (.4 + .4 * Math.sin(t / 210)));
     };
   }

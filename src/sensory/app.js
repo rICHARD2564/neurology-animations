@@ -78,7 +78,7 @@
     var lp = drawOn(p1), ld = drawOn(d1);
     [[286, 415], [292, 216], [313, 153]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 5, class: 'syn' }, g); });
     T(g, 352, 456, '白质前连合交叉', { 'font-size': 12, fill: 'var(--stt)', class: 'halo' });
-    T(g, 312, 262, '丘系交叉', { 'font-size': 12, fill: 'var(--dcml)', class: 'halo' });
+    T(g, 310, 262, '丘系交叉', { 'font-size': 12, fill: 'var(--dcml)', class: 'halo' });
     var dot = S('circle', { r: 6.5, fill: '#fff', 'stroke-width': 3 }, g);
     var RP = ['后根进入后角换元（Ⅱ级神经元）', '上升 1–2 节，经白质前连合交叉', '对侧脊髓丘脑束上行', '丘脑 VPL → 内囊后肢 → 中央后回'];
     var RD = ['后根进入同侧后索（薄束、楔束），直接上行', '延髓薄束核、楔束核换元（Ⅱ级）', '内弓状纤维交叉 → 对侧内侧丘系', '丘脑 VPL → 内囊后肢 → 中央后回'];

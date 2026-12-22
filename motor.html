@@ -302,6 +302,10 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     toks.forEach(function (tk) {
       if (tk === '\n') { lines.push(cur); cur = ''; w = 0; cap = rest; return; }
       var k = tw(tk);
+      if (cur && w + k > cap + 1.2 && /^[，。、；：）！？”]/.test(tk)) {   // 行末最多挂一个标点，再多就把前一个字一起带到下一行
+        var mm = cur.match(/([\x21-\x7e²³⁺⁻₀-₉–]+|[^\x00-\x7f])[，。、；：）！？”]*$/);
+        if (mm && mm[0].length < cur.length && tw(mm[0]) < rest - 2) { cur = cur.slice(0, -mm[0].length); brk(); cur += mm[0]; w = tw(cur); }
+      }
       if (w + k > cap && cur && !/^[，。、；：）！？”,.;:)%]/.test(tk)) {
         if (k > rest) {   // 超长英文串：逐字拆
           for (var i = 0; i < tk.length; i++) { var c = tk[i], cw = tw(c); if (w + cw > cap && cur) brk(); cur += c; w += cw; }
@@ -694,17 +698,14 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
       // 伸舌
       var tg = st.tongue;
       if (tg) {
-        var ang = tg.dev === 'R' ? 24 : tg.dev === 'L' ? -24 : 0;
-        var tx = 120 + shift;
-        tongue.setAttribute('d', 'M' + (tx - 6) + ',89 C' + (tx - 7) + ',101 ' + (tx + 7) + ',101 ' + (tx + 6) + ',89 Z');
-        tongue.setAttribute('transform', 'rotate(' + ang + ' ' + tx + ' 89)');
-        tongue.setAttribute('opacity', 1);
-        if (tg.atrophy) {
-          var sx = tg.atrophy === 'R' ? -1 : 1;
-          tongueAt.setAttribute('d', 'M' + (tx + sx * 2) + ',92 l' + (sx * 2.5) + ',1.5 M' + (tx + sx * 2) + ',95 l' + (sx * 2.5) + ',1.5');
-          tongueAt.setAttribute('transform', 'rotate(' + ang + ' ' + tx + ' 89)');
-          tongueAt.setAttribute('opacity', 1);
-        } else tongueAt.setAttribute('opacity', 0);
+        // 舌体向一侧弯，中线沟跟着弯：偏向哪边一眼可见；萎缩侧画窄并加皱褶（患者右侧 = 画面左侧）
+        var k = tg.dev === 'R' ? -1 : tg.dev === 'L' ? 1 : 0, tx = 120 + shift, bx = tx + k * 8.5, sx = tg.atrophy ? (tg.atrophy === 'R' ? -1 : 1) : 0, wl = sx === -1 ? 4.4 : 6.6, wr = sx === 1 ? 4.4 : 6.6;
+        function n(v) { return v.toFixed(1); }
+        tongue.setAttribute('d', 'M' + n(tx - 6.4) + ',88 C' + n(tx - wl - .6 + k) + ',95 ' + n(bx - wl) + ',97 ' + n(bx - wl + .8) + ',101 Q' + n(bx + k) + ',108 ' + n(bx + wr - .8) + ',101 C' + n(bx + wr) + ',97 ' + n(tx + wr + .6 + k) + ',95 ' + n(tx + 6.4) + ',88 Z');
+        tongue.removeAttribute('transform'); tongue.setAttribute('opacity', 1);
+        var fold = 'M' + n(tx) + ',90 C' + n(tx + k * .6) + ',95 ' + n(bx - k * 1.4) + ',98 ' + n(bx) + ',102.5';
+        if (sx) [[2.2, 93.4], [4.6, 96.6], [7, 99.8]].forEach(function (q) { fold += ' M' + n(tx + k * q[0] + sx * 1.6) + ',' + q[1] + ' l' + n(sx * 2.4) + ',1.2'; });
+        tongueAt.setAttribute('d', fold); tongueAt.removeAttribute('transform'); tongueAt.setAttribute('opacity', 1);
       } else { tongue.setAttribute('opacity', 0); tongueAt.setAttribute('opacity', 0); }
     }
     function drawEye(s, t) {
@@ -873,7 +874,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     var dU = 'M440,88 C428,108 404,126 390,144 C382,170 374,198 366,226 C360,240 352,250 350,262 L348,330 C347,352 345,370 342,388 C338,400 326,404 320,414 L320,486';
     var dL = 'M326,492 C312,500 292,504 270,500 C240,494 216,478 198,460';
     S('path', { d: 'M342,392 C341,410 340,440 338,476', class: 'tr-a' }, g);
-    T(g, 352, 446, '少部分不交叉：', { 'font-size': 11.5, class: 't-mut' });
+    T(g, 350, 446, '少部分不交叉：', { 'font-size': 11.5, class: 't-mut' });
     T(g, 352, 462, '皮质脊髓前束', { 'font-size': 11.5, class: 't-mut' });
     var pU = S('path', { d: dU, class: 'tr-u0' }, g), pU1 = S('path', { d: dU, class: 'tr-u' }, g);
     var pL = S('path', { d: dL, class: 'tr-l0' }, g), pL1 = S('path', { d: dL, class: 'tr-l' }, g);
@@ -1050,7 +1051,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     var fas = [];
     if (kind === 2) {
       var q2 = pe.getPointAtLength(le * .45); S('path', { d: 'M' + (q2.x - 9) + ',' + (q2.y - 9) + ' l18,18 m0,-18 l-18,18', class: 'xx' }, G);
-      T(G, q2.x + 12, q2.y - 12, '断', { 'font-size': 12.5, class: 't-b', fill: 'var(--lesion)' });
+      T(G, q2.x - 14, q2.y - 10, '断', { 'font-size': 13, 'text-anchor': 'end', class: 't-b halo', fill: 'var(--lesion)' });
       [[96, 250], [112, 247], [130, 252], [148, 249]].forEach(function (p) { fas.push(S('circle', { cx: x0 + p[0], cy: y0 + p[1], r: 2.6, fill: '#ffd36b', opacity: 0 }, G)); });
       T(G, x0 + 70, y0 + 236, '萎缩 + 束颤', { 'font-size': 12, fill: '#e8962e' });
     }

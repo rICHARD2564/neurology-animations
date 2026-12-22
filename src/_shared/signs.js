@@ -16,7 +16,7 @@
         var tw = sg.tag.length * 12.5 + 10;
         S('rect', { x: tx, y: y - 15, width: tw, height: 20, rx: 5, fill: 'none', stroke: sg.tagC || 'var(--mut)', 'stroke-width': 1.2 }, g);
         T(g, tx + tw / 2, y, sg.tag, { 'font-size': 12.5, 'text-anchor': 'middle', fill: sg.tagC || 'var(--mut)', class: 't-b' });
-        first = (w - 30 - tw - 6) / size;
+        first = (w - 30 - tw - 6) / size - .8;   // 给行末标点留位置
       }
       var lines = Sh.wrap(sg.text, first, (w - 30) / size);
       lines.forEach(function (ln, i) { T(g, i === 0 && sg.tag ? tx + (sg.tag.length * 12.5 + 16) : tx, y + i * lh, ln, { 'font-size': size }); });

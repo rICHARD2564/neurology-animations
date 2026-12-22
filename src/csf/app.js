@@ -169,7 +169,7 @@
     [0, 80, 180, 200, 300].forEach(function (v) { var y = 436 - v * 1.15; S('line', { x1: mx + 26, y1: y, x2: mx + 36, y2: y, stroke: 'var(--mut)' }, g); T(g, mx + 40, y + 4, v + (v === 300 ? ' mmH₂O' : ''), { 'font-size': 11.5, class: 't-mut' }); });
     S('rect', { x: mx - 6, y: 436 - 180 * 1.15, width: 4, height: 100 * 1.15, fill: 'var(--ok)' }, g);
     seq.pr = T(g, mx - 10, 470, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' });
-    var vals = [['压力（侧卧）', '80–180 mmH₂O', '>200 颅内压增高；<70 颅内压降低'], ['外观', '无色透明', ''], ['白细胞', '(0–5)×10⁶/L', '单核细胞为主'], ['蛋白', '0.15–0.45 g/L', ''], ['葡萄糖', '2.5–4.4 mmol/L', '约为血糖 1/2–2/3'], ['氯化物', '120–130 mmol/L', '']];
+    var vals = [['压力（侧卧）', '80–180 mmH₂O', '>200 增高，<70 降低'], ['外观', '无色透明', ''], ['白细胞', '(0–5)×10⁶/L', '单核细胞为主'], ['蛋白', '0.15–0.45 g/L', ''], ['葡萄糖', '2.5–4.4 mmol/L', '约为血糖 1/2–2/3'], ['氯化物', '120–130 mmol/L', '']];
     seq.rows = vals.map(function (v, i) { var y = 80 + i * 40, G = S('g', { opacity: 0 }, g); T(G, 540, y, v[0], { 'font-size': 14, class: 't-mut' }); T(G, 648, y, v[1], { 'font-size': 15, class: 't-b' }); if (v[2]) T(G, 790, y, v[2], { 'font-size': 12, class: 't-mut' }); return G; });
     var box = S('g', { opacity: 0 }, g); seq.box = box;
     S('rect', { x: 530, y: 330, width: 410, height: 170, rx: 12, class: 'pc warnc' }, box);
@@ -215,55 +215,37 @@
   }
   /* ---------- 脑膜刺激征 ---------- */
   function rSigns() {
-    var g = L.root;
-    seq.title = T(g, 24, 36, '', { 'font-size': 18, class: 't-b' });
-    S('rect', { x: 150, y: 352, width: 700, height: 16, rx: 6, class: 'bed' }, g);
-    var body = S('g', null, g);
-    seq.trunk = S('line', { class: 'limb' }, body); seq.arm = S('line', { class: 'limb thin' }, body);
-    seq.thigh = S('line', { class: 'limb' }, body); seq.shank = S('line', { class: 'limb' }, body);
-    seq.thigh2 = S('line', { class: 'limb far' }, body); seq.shank2 = S('line', { class: 'limb far' }, body);
-    seq.neck = S('line', { class: 'limb' }, body);
-    seq.head = S('circle', { r: 30, class: 'headc' }, body);
-    seq.hand = S('circle', { r: 11, class: 'hand', opacity: 0 }, g);
-    seq.warn = T(g, 0, 0, '', { 'font-size': 15, class: 't-b', fill: 'var(--lesion)' });
-    seq.arc = S('path', { fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, g);
-    seq.txt = S('g', null, g);
-    var D = Math.PI / 180;
-    function pose(th, phi, ka) {
-      var Sx = 300, Sy = 330, Hx = 520, Hy = 330;
-      var nb = [Sx - 22, Sy], hc = [nb[0] - 50 * Math.cos(th * D), nb[1] - 50 * Math.sin(th * D)];
-      seq.trunk.setAttribute('x1', Sx); seq.trunk.setAttribute('y1', Sy); seq.trunk.setAttribute('x2', Hx); seq.trunk.setAttribute('y2', Hy);
-      seq.arm.setAttribute('x1', Sx + 4); seq.arm.setAttribute('y1', Sy + 4); seq.arm.setAttribute('x2', Sx + 150); seq.arm.setAttribute('y2', Sy + 14);
-      seq.neck.setAttribute('x1', Sx); seq.neck.setAttribute('y1', Sy); seq.neck.setAttribute('x2', nb[0] - 22 * Math.cos(th * D)); seq.neck.setAttribute('y2', nb[1] - 22 * Math.sin(th * D));
-      seq.head.setAttribute('cx', hc[0].toFixed(1)); seq.head.setAttribute('cy', hc[1].toFixed(1));
-      function leg(a, b, ph, k, dx) {
-        var K = [Hx + dx + 160 * Math.cos(ph * D), Hy - 160 * Math.sin(ph * D)], ps = ph - (180 - k), F = [K[0] + 150 * Math.cos(ps * D), K[1] - 150 * Math.sin(ps * D)];
-        a.setAttribute('x1', Hx + dx); a.setAttribute('y1', Hy); a.setAttribute('x2', K[0].toFixed(1)); a.setAttribute('y2', K[1].toFixed(1));
-        b.setAttribute('x1', K[0].toFixed(1)); b.setAttribute('y1', K[1].toFixed(1)); b.setAttribute('x2', F[0].toFixed(1)); b.setAttribute('y2', F[1].toFixed(1));
-        return { K: K, F: F };
-      }
-      return { head: hc, leg: leg(seq.thigh, seq.shank, phi, ka, 0), leg2: leg(seq.thigh2, seq.shank2, seq.brud ? phi : 0, seq.brud ? ka : 180, 6) };
-    }
-    var PH = [
-      ['颈强直', '被动屈颈有抵抗，下颏不能贴近胸骨（颈项强直）', '检查者托起枕部'],
-      ['Kernig 征', '仰卧，屈髋、屈膝各 90°，再被动伸膝：伸膝受限（<135°）并有疼痛、屈肌痉挛', '检查者抬小腿'],
-      ['Brudzinski 征', '被动屈颈时，双侧髋、膝关节不自主屈曲', '检查者只托头，下肢自己屈曲']
+    var g = L.root, W = window.Walker; T(g, 24, 34, '脑膜刺激征：三个动作，正常和阳性对着看', { 'font-size': 18, class: 't-b' });
+    function cl(x) { return Math.max(0, Math.min(1, x)); } function e(t, a, b) { return Sh.ease(cl((t - a) / (b - a))); }
+    var P = [
+      { t: '颈强直', how: ['托起枕部，让头前屈'], ok: '下颏能碰到胸骨柄', bad: '脖子硬，头和上身一起被抬起' },
+      { t: 'Kernig 征', how: ['髋、膝都屈成直角，再伸直小腿'], ok: '小腿能伸到 135° 以上', bad: '伸不到 135°，并且疼' },
+      { t: 'Brudzinski 征', how: ['托起枕部屈颈，看腿动不动'], ok: '腿不动', bad: '两侧髋、膝自己弯起来' }
     ];
+    var cols = P.map(function (p, k) {
+      var x = 20 + k * 310, G = S('g', null, g), bed = 306, hip = x + 152, s = .72; S('rect', { x: x, y: 50, width: 300, height: 336, rx: 12, class: 'pc' }, G);
+      T(G, x + 16, 78, p.t, { 'font-size': 17, class: 't-b', fill: 'var(--acc)' }); T(G, x + 16, 101, p.how[0], { 'font-size': 13.5, class: 't-mut' }); var st = T(G, x + 284, 78, '', { 'font-size': 15, 'text-anchor': 'end', class: 't-b' });
+      S('rect', { x: x + 14, y: bed, width: 272, height: 12, rx: 5, class: 'bed' }, G); var pil = S('rect', { x: x + 22, y: bed - 9, width: 44, height: 9, rx: 4, class: 'pil' }, G); if (k !== 1) pil.setAttribute('opacity', 0);
+      var man = W.lying(G, hip, bed, s, { nose: 1 }), arm = S('path', { class: 'sleeve' }, G), hand = S('circle', { r: 7.5, class: 'headc' }, G), z = S('path', { class: 'zapp', opacity: 0 }, G), arc = S('path', { class: 'arcp' }, G), deg = T(G, 0, 0, '', { 'font-size': 14.5, class: 't-b halo' });
+      var res = T(G, x + 150, 346, '', { 'font-size': 14.5, 'text-anchor': 'middle', class: 't-b' }), mk = T(G, x + 150, 369, '', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' }); return { x: x, man: man, arm: arm, hand: hand, z: z, arc: arc, deg: deg, st: st, res: res, mk: mk, bed: bed, hip: hip, s: s };
+    });
+    S('rect', { x: 20, y: 396, width: 920, height: 134, rx: 12, class: 'pc' }, g);
+    [['见于', '脑膜炎、蛛网膜下腔出血、脑水肿和颅内压增高（p111）'], ['为什么', '颈上节段脊神经根受刺激 → 颈强直；腰骶节段受刺激 → Kernig 征、Brudzinski 征'], ['会漏掉', '深昏迷时可消失；老年人、肥胖者下颏本来就碰不到胸骨柄；先排除颈椎病'], ['分离', '颈强直阳性而 Kernig 征阴性 → 想到颅后窝占位、小脑扁桃体疝']].forEach(function (r, k) { T(g, 36, 424 + k * 29, r[0], { 'font-size': 14, class: 't-b', fill: k > 1 ? 'var(--lesion)' : 'var(--stt)' }); T(g, 100, 424 + k * 29, r[1], { 'font-size': 14 }); });
     seq.tick = function (t) {
-      var k = Math.min(2, Math.floor(t / 5200)), pt = t - k * 5200, e = function (a, b) { return Sh.ease(Math.max(0, Math.min(1, (pt - a) / (b - a)))); };
-      if (seq.k !== k) {
-        seq.k = k; seq.title.textContent = '脑膜刺激征 · ' + PH[k][0]; seq.txt.innerHTML = '';
-        var y = Sh.block(seq.txt, 60, 430, PH[k][1], { size: 16, width: 840, attrs: { class: 't-b' } });
-        Sh.block(seq.txt, 60, y + 6, PH[k][2] + '。见于脑膜炎、SAH、颅内压增高；深昏迷时可消失。', { size: 13.5, width: 840, attrs: { class: 't-mut' } });
-        seq.brud = k === 2;
-      }
-      var th = 0, phi = 0, ka = 180, warn = '', wpos = null, P;
-      if (k === 0) { th = 16 * e(500, 2200); P = pose(th, 0, 180); seq.hand.setAttribute('cx', P.head[0] - 6); seq.hand.setAttribute('cy', P.head[1] + 30); if (pt > 2200) { warn = '抵抗！'; wpos = [P.head[0] - 40, P.head[1] - 46]; } }
-      else if (k === 1) { phi = 90 * e(300, 1600); ka = 180 - 90 * e(300, 1600) + 34 * e(1900, 3400); P = pose(0, phi, ka); seq.hand.setAttribute('cx', P.leg.F[0]); seq.hand.setAttribute('cy', P.leg.F[1]); if (pt > 3400) { warn = '伸膝受限、疼痛'; wpos = [P.leg.K[0] + 20, P.leg.K[1] - 10]; } }
-      else { th = 42 * e(300, 1800); phi = 40 * e(900, 2400); ka = 180 - 80 * e(900, 2400); P = pose(th, phi, ka); seq.hand.setAttribute('cx', P.head[0] - 6); seq.hand.setAttribute('cy', P.head[1] + 30); if (pt > 2400) { warn = '双髋、膝自动屈曲'; wpos = [P.leg.K[0] - 40, P.leg.K[1] - 24]; } }
-      seq.hand.setAttribute('opacity', 1);
-      seq.warn.textContent = warn; if (wpos) { seq.warn.setAttribute('x', wpos[0]); seq.warn.setAttribute('y', wpos[1]); }
-      if (k === 1 && pt > 1900) { var K = P.leg.K; seq.arc.setAttribute('d', 'M' + (K[0] + 50) + ',' + K[1] + ' A50,50 0 0 0 ' + (K[0] + 50 * Math.cos((ka - 90) * D)).toFixed(1) + ',' + (K[1] - 50 * Math.sin((ka - 90) * D)).toFixed(1)); } else seq.arc.setAttribute('d', '');
+      var c = t % 9000, bad = c >= 4000, u = bad ? c - 4000 : c, back = bad ? 1 - e(u, 4300, 4900) : 1 - e(u, 3300, 3900);
+      cols.forEach(function (o, k) {
+        var a = e(u, 400, 1500) * back, b = e(u, 1500, 2600) * back, L0 = { h: 0, k: 0, a: 0 }, L1 = { h: 0, k: 0, a: 0 }, P = { lean: 0, head: 0, F: L0, B: L1, aF: { s: -6, e: 0 }, aB: { s: -8, e: 0 } }, H, from, ang = null;
+        if (k === 0) { P.head = bad ? 9 * a : 50 * a; P.lean = bad ? 17 * a : 3 * a; }
+        if (k === 1) { var kn = 90 * a - (bad ? 26 : 74) * b; if (a < 1 && b <= 0) kn = 90 * a; P.F = { h: 90 * a, k: Math.max(0, kn), a: 0 }; ang = 180 - Math.max(0, kn); }
+        if (k === 2) { P.head = (bad ? 44 : 50) * a; P.lean = 5 * a; if (bad) { var q = e(u, 700, 2000) * back; P.F = { h: 46 * q, k: 86 * q, a: 0 }; P.B = { h: 40 * q, k: 76 * q, a: 0 }; } }
+        o.man.pose(P); var hd = o.man.at('head'), an = o.man.at('aF'), kf = o.man.at('kF');
+        if (k === 1) { H = [an[0] - 2, an[1] - 4]; from = [o.x + 262, 126]; } else { H = [hd[0] - 6, hd[1] + 14]; from = [o.x + 14, o.bed + 26]; }
+        o.hand.setAttribute('cx', H[0].toFixed(1)); o.hand.setAttribute('cy', H[1].toFixed(1)); o.arm.setAttribute('d', 'M' + from[0] + ',' + from[1] + ' Q' + (k === 1 ? (H[0] + from[0]) / 2 + 22 : o.x + 18) + ',' + ((H[1] + from[1]) / 2).toFixed(1) + ' ' + H[0].toFixed(1) + ',' + H[1].toFixed(1)); var vis = u > 250 && back > .02 ? 1 : .25; o.arm.setAttribute('opacity', vis); o.hand.setAttribute('opacity', vis);
+        var hold = bad ? u > 1500 && u < 4300 : u > 1500 && u < 3300; o.st.textContent = bad ? '阳性' : '正常'; o.st.setAttribute('fill', bad ? 'var(--lesion)' : 'var(--ok)');
+        o.res.textContent = hold || (k === 1 && u > 2400 && back > .5) ? cols && [['下颏能碰到胸骨柄', '脖子硬，头和上身一起抬起'], ['小腿能伸到 135° 以上', '伸不到 135° 就疼'], ['腿不动', '两侧髋、膝自己弯起来']][k][bad ? 1 : 0] : ''; o.res.setAttribute('fill', bad ? 'var(--lesion)' : 'var(--ok)');
+        var pn = bad && ((k === 0 && u > 1400) || (k === 1 && u > 2400)) && back > .6; o.z.setAttribute('opacity', pn ? (.55 + .45 * Math.sin(t / 70)).toFixed(2) : 0); if (pn) { var zx = k ? kf[0] - 34 : hd[0] + 26, zy = k ? kf[1] + 34 : hd[1] - 32; o.z.setAttribute('d', 'M' + zx.toFixed(1) + ',' + zy.toFixed(1) + ' l8,9 l-7,3 l10,12'); }
+        if (k === 1 && u > 1500 && back > .5) { var hp = o.man.at('hip'), r = 24, a1 = Math.atan2(hp[1] - kf[1], hp[0] - kf[0]), a2 = Math.atan2(an[1] - kf[1], an[0] - kf[0]); o.arc.setAttribute('d', 'M' + (kf[0] + r * Math.cos(a1)).toFixed(1) + ',' + (kf[1] + r * Math.sin(a1)).toFixed(1) + ' A' + r + ',' + r + ' 0 0 0 ' + (kf[0] + r * Math.cos(a2)).toFixed(1) + ',' + (kf[1] + r * Math.sin(a2)).toFixed(1)); o.deg.textContent = Math.round(ang) + '°'; o.deg.setAttribute('x', kf[0] + 34); o.deg.setAttribute('y', kf[1] + 26); o.deg.setAttribute('fill', bad ? 'var(--lesion)' : 'var(--ok)'); } else if (k === 1) { o.arc.setAttribute('d', 'M0,0'); o.deg.textContent = ''; }
+      });
     };
   }
   /* ---------- HSE ---------- */

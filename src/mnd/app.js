@@ -117,7 +117,7 @@
     panel(20, 48, 520, 484, '针极肌电图', MUT);
     var rows = [
       ['静息时', '出现纤颤电位、正锐波（正常应为电静息）', function (gg, y) { wave(gg, 200, y, 150, 'fib', LES); wave(gg, 360, y, 150, 'psw', LES); lbl(gg, 270, y + 34, '纤颤电位', MUT, 'middle', 11.5, 600); lbl(gg, 430, y + 34, '正锐波', MUT, 'middle', 11.5, 600); }],
-      ['小力收缩', '运动单位时限增宽、波幅增大、多相波增加', function (gg, y) { wave(gg, 200, y + 20, 120, 'norm', OK); wave(gg, 330, y + 20, 190, 'big', LES); lbl(gg, 260, y + 44, '正常', MUT, 'middle', 11.5, 600); lbl(gg, 430, y + 44, '神经再生后的“巨大”电位', MUT, 'middle', 11.5, 600); }],
+      ['小力收缩', '运动单位时限增宽、波幅增大、多相波增加', function (gg, y) { wave(gg, 200, y + 20, 120, 'norm', OK); wave(gg, 330, y + 20, 190, 'big', LES); lbl(gg, 260, y + 44, '正常', MUT, 'middle', 11.5, 600); lbl(gg, 430, y + 64, '神经再生后的“巨大”电位', MUT, 'middle', 11.5, 600); }],
       ['大力收缩', '募集相减少，呈单纯相', function (gg, y) { for (var k = 0; k < 6; k++) S('path', { d: 'M' + (200 + k * 52) + ',' + (y + 20) + ' l6,-30 l6,48 l6,-18', fill: 'none', stroke: LES, 'stroke-width': 1.6 }, gg); H.path(gg, 'M200,' + (y + 20) + ' L520,' + (y + 20), { stroke: 'var(--line)', sw: 1 }); }]
     ];
     var els = [];

@@ -79,7 +79,7 @@
     var dU = 'M440,88 C428,108 404,126 390,144 C382,170 374,198 366,226 C360,240 352,250 350,262 L348,330 C347,352 345,370 342,388 C338,400 326,404 320,414 L320,486';
     var dL = 'M326,492 C312,500 292,504 270,500 C240,494 216,478 198,460';
     S('path', { d: 'M342,392 C341,410 340,440 338,476', class: 'tr-a' }, g);
-    T(g, 352, 446, '少部分不交叉：', { 'font-size': 11.5, class: 't-mut' });
+    T(g, 350, 446, '少部分不交叉：', { 'font-size': 11.5, class: 't-mut' });
     T(g, 352, 462, '皮质脊髓前束', { 'font-size': 11.5, class: 't-mut' });
     var pU = S('path', { d: dU, class: 'tr-u0' }, g), pU1 = S('path', { d: dU, class: 'tr-u' }, g);
     var pL = S('path', { d: dL, class: 'tr-l0' }, g), pL1 = S('path', { d: dL, class: 'tr-l' }, g);
@@ -256,7 +256,7 @@
     var fas = [];
     if (kind === 2) {
       var q2 = pe.getPointAtLength(le * .45); S('path', { d: 'M' + (q2.x - 9) + ',' + (q2.y - 9) + ' l18,18 m0,-18 l-18,18', class: 'xx' }, G);
-      T(G, q2.x + 12, q2.y - 12, '断', { 'font-size': 12.5, class: 't-b', fill: 'var(--lesion)' });
+      T(G, q2.x - 14, q2.y - 10, '断', { 'font-size': 13, 'text-anchor': 'end', class: 't-b halo', fill: 'var(--lesion)' });
       [[96, 250], [112, 247], [130, 252], [148, 249]].forEach(function (p) { fas.push(S('circle', { cx: x0 + p[0], cy: y0 + p[1], r: 2.6, fill: '#ffd36b', opacity: 0 }, G)); });
       T(G, x0 + 70, y0 + 236, '萎缩 + 束颤', { 'font-size': 12, fill: '#e8962e' });
     }

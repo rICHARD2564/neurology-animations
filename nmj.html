@@ -195,9 +195,9 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
 .vgcc{fill:#3f86d8;stroke:var(--edge)}
 .ab{fill:none;stroke:var(--lesion);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .ves{fill:color-mix(in srgb,#3cd17a 20%,var(--pan));stroke:#3cd17a;stroke-width:1.6}
-.rec{fill:none;stroke:var(--edge);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rec{fill:none;stroke:color-mix(in srgb,var(--edge) 70%,var(--ink));stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .rec.on{stroke:#3cd17a}
-.rec.lost{stroke:var(--line);stroke-dasharray:3 4;opacity:.6}
+.rec.lost{stroke:var(--mut);stroke-dasharray:3 3;opacity:.45}
 .ach{fill:#3cd17a}
 .ap{fill:#ffb341}
 .barbg{fill:var(--pan2);stroke:var(--line)}
@@ -207,6 +207,12 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
 .ecgbg{fill:#0b1418;stroke:var(--line)}
 .ecg{fill:none;stroke:#3cd17a;stroke-width:1.8}
 .thr{stroke:var(--lesion);stroke-width:1.5;stroke-dasharray:5 4}
+.fib{fill:color-mix(in srgb,var(--mot) 24%,var(--pan));stroke:var(--mot);stroke-width:2.4;stroke-linejoin:round}
+.myo{fill:color-mix(in srgb,var(--mot) 40%,var(--pan));stroke:var(--mot);stroke-width:1.2}
+.zl{fill:none;stroke:color-mix(in srgb,var(--mot) 70%,var(--ink));stroke-width:2;opacity:.75}
+.xx{fill:none;stroke:var(--lesion);stroke-width:3.4;stroke-linecap:round}
+.epp{stroke-width:2.2;fill-opacity:.28;stroke-linejoin:round}
+.hotrow{fill:var(--pan);stroke:var(--mut);stroke-width:1}
 </style>
 <script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
@@ -276,6 +282,10 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     toks.forEach(function (tk) {
       if (tk === '\n') { lines.push(cur); cur = ''; w = 0; cap = rest; return; }
       var k = tw(tk);
+      if (cur && w + k > cap + 1.2 && /^[，。、；：）！？”]/.test(tk)) {   // 行末最多挂一个标点，再多就把前一个字一起带到下一行
+        var mm = cur.match(/([\x21-\x7e²³⁺⁻₀-₉–]+|[^\x00-\x7f])[，。、；：）！？”]*$/);
+        if (mm && mm[0].length < cur.length && tw(mm[0]) < rest - 2) { cur = cur.slice(0, -mm[0].length); brk(); cur += mm[0]; w = tw(cur); }
+      }
       if (w + k > cap && cur && !/^[，。、；：）！？”,.;:)%]/.test(tk)) {
         if (k > rest) {   // 超长英文串：逐字拆
           for (var i = 0; i < tk.length; i++) { var c = tk[i], cw = tw(c); if (w + cw > cap && cur) brk(); cur += c; w += cw; }
@@ -668,17 +678,14 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
       // 伸舌
       var tg = st.tongue;
       if (tg) {
-        var ang = tg.dev === 'R' ? 24 : tg.dev === 'L' ? -24 : 0;
-        var tx = 120 + shift;
-        tongue.setAttribute('d', 'M' + (tx - 6) + ',89 C' + (tx - 7) + ',101 ' + (tx + 7) + ',101 ' + (tx + 6) + ',89 Z');
-        tongue.setAttribute('transform', 'rotate(' + ang + ' ' + tx + ' 89)');
-        tongue.setAttribute('opacity', 1);
-        if (tg.atrophy) {
-          var sx = tg.atrophy === 'R' ? -1 : 1;
-          tongueAt.setAttribute('d', 'M' + (tx + sx * 2) + ',92 l' + (sx * 2.5) + ',1.5 M' + (tx + sx * 2) + ',95 l' + (sx * 2.5) + ',1.5');
-          tongueAt.setAttribute('transform', 'rotate(' + ang + ' ' + tx + ' 89)');
-          tongueAt.setAttribute('opacity', 1);
-        } else tongueAt.setAttribute('opacity', 0);
+        // 舌体向一侧弯，中线沟跟着弯：偏向哪边一眼可见；萎缩侧画窄并加皱褶（患者右侧 = 画面左侧）
+        var k = tg.dev === 'R' ? -1 : tg.dev === 'L' ? 1 : 0, tx = 120 + shift, bx = tx + k * 8.5, sx = tg.atrophy ? (tg.atrophy === 'R' ? -1 : 1) : 0, wl = sx === -1 ? 4.4 : 6.6, wr = sx === 1 ? 4.4 : 6.6;
+        function n(v) { return v.toFixed(1); }
+        tongue.setAttribute('d', 'M' + n(tx - 6.4) + ',88 C' + n(tx - wl - .6 + k) + ',95 ' + n(bx - wl) + ',97 ' + n(bx - wl + .8) + ',101 Q' + n(bx + k) + ',108 ' + n(bx + wr - .8) + ',101 C' + n(bx + wr) + ',97 ' + n(tx + wr + .6 + k) + ',95 ' + n(tx + 6.4) + ',88 Z');
+        tongue.removeAttribute('transform'); tongue.setAttribute('opacity', 1);
+        var fold = 'M' + n(tx) + ',90 C' + n(tx + k * .6) + ',95 ' + n(bx - k * 1.4) + ',98 ' + n(bx) + ',102.5';
+        if (sx) [[2.2, 93.4], [4.6, 96.6], [7, 99.8]].forEach(function (q) { fold += ' M' + n(tx + k * q[0] + sx * 1.6) + ',' + q[1] + ' l' + n(sx * 2.4) + ',1.2'; });
+        tongueAt.setAttribute('d', fold); tongueAt.removeAttribute('transform'); tongueAt.setAttribute('opacity', 1);
       } else { tongue.setAttribute('opacity', 0); tongueAt.setAttribute('opacity', 0); }
     }
     function drawEye(s, t) {
@@ -770,10 +777,10 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T, esc = Sh.esc;
   var ITEMS = [
-    { id: 'normal', name: '神经肌肉接头的正常传递', short: '正常传递', group: '接头', cap: '动作电位 → Ca²⁺ 内流 → ACh 释放 → 结合突触后 AChR → 肌肉收缩', tourMs: 10000 },
+    { id: 'normal', name: '神经肌肉接头的正常传递', short: '正常传递', group: '接头', cap: '动作电位 → Ca²⁺ 内流 → ACh 释放 → 结合突触后 AChR → 肌肉收缩', tourMs: 11000 },
     { id: 'mg', name: '重症肌无力：突触后 AChR 被抗体破坏', short: '重症肌无力', group: '接头', cap: '眼外肌首发（上睑下垂、复视，瞳孔正常）；晨轻暮重、活动后加重', tourMs: 12000 },
-    { id: 'neo', name: '新斯的明试验：抑制胆碱酯酶', short: '新斯的明试验', group: '接头', cap: '肌注甲硫酸新斯的明 1～1.5 mg（+ 阿托品 0.5 mg），观察 60 min，症状明显减轻为阳性', tourMs: 12000 },
-    { id: 'lems', name: 'Lambert-Eaton 综合征：突触前钙通道受累', short: 'LEMS', group: '接头', cap: '小细胞肺癌；近端下肢无力；短暂用力后肌力反而增强', tourMs: 11000 },
+    { id: 'neo', name: '新斯的明试验：抑制胆碱酯酶', short: '新斯的明试验', group: '接头', cap: '肌注甲硫酸新斯的明 1～1.5 mg（+ 阿托品 0.5 mg），观察 60 min，症状明显减轻为阳性', tourMs: 16000 },
+    { id: 'lems', name: 'Lambert-Eaton 综合征：突触前钙通道受累', short: 'LEMS', group: '接头', cap: '小细胞肺癌；近端下肢无力；短暂用力后肌力反而增强', tourMs: 12500 },
     { id: 'rns', name: '重复神经电刺激：递减 vs 递增', short: '重复电刺激', group: '检查', cap: 'MG 低频递减 >10%–15%；LEMS 高频递增 >100%', tourMs: 12000 },
     { id: 'crisis', name: '危象：第 9 版分两类，旧版另有反拗危象', short: '危象', group: '危象', cap: '先保气道、机械通气；新斯的明试验区分肌无力危象与胆碱能危象', tourMs: 14000 },
     { id: 'osserman', name: 'MG 分型：Osserman（旧）与 MGFA（新）', short: '分型', group: '危象', cap: '25.12 仍考旧版 Osserman：Ⅰ眼肌型、ⅡA、ⅡB、Ⅲ急性进展、Ⅳ迟发重症、Ⅴ肌萎缩', tourMs: 10000 },
@@ -797,60 +804,61 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
   function render(id) { L.root.innerHTML = ''; seq = { id: id }; ({ normal: rNmj, mg: rNmj, neo: rNmj, lems: rNmj, rns: rRns, crisis: rCrisis, osserman: rOss, hypok: rHypoK, gbs: rGbs, flaccid: rFlac })[id](id); return { html: HTML[id], cap: Sh.item(id).cap }; }
   function tick(t) { if (seq && seq.tick) seq.tick(t); }
   /* ---------- 接头 ---------- */
+  function cl(x) { return Math.max(0, Math.min(1, x)); }
+  function ease(x) { return Sh.ease(cl(x)); }
+  function lerp(a, b, f) { return a + (b - a) * f; }
+  var EPP = { normal: function () { return 1; }, mg: function (n) { return [.66, .58, .5, .43, .37, .33, .3, .28, .27, .26][n]; }, lems: function (n) { return [.24, .28, .34, .42, .52, .61, .69, .76, .81, .85][n]; } }, TH = .46;
   function rNmj(id) {
-    var g = L.root, mg = id === 'mg' || id === 'neo', lems = id === 'lems', neo = id === 'neo';
-    T(g, 30, 40, { normal: '正常：一次冲动释放足量 ACh', mg: '重症肌无力：受体被抗体占据、破坏', neo: '新斯的明：抑制胆碱酯酶，ACh 留得更久', lems: 'LEMS：抗体阻断突触前钙通道' }[id], { 'font-size': 17, class: 't-b' });
-    var G = S('g', { transform: 'translate(40,60)' }, g);
-    S('path', { d: 'M120,0 L120,120 C120,190 420,190 420,120 L420,0', class: 'pre' }, G);
-    T(G, 270, 30, '运动神经末梢', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
-    var vgcc = [[150, 160], [390, 160]].map(function (p) { S('rect', { x: p[0] - 8, y: p[1] - 10, width: 16, height: 20, rx: 4, class: 'vgcc' }, G); return p; });
-    if (lems) vgcc.forEach(function (p) { S('path', { d: 'M' + p[0] + ',' + (p[1] + 12) + ' l0,14 m-8,-10 l8,10 l8,-10', class: 'ab' }, G); });
-    T(G, 150, 140, 'Ca²⁺ 通道', { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-mut' });
-    var ves = [[200, 120], [250, 140], [300, 135], [345, 118], [270, 95]].map(function (p) { return S('circle', { cx: p[0], cy: p[1], r: 13, class: 'ves' }, G); });
-    S('path', { d: 'M60,250 C120,250 140,280 170,280 C200,280 210,250 240,250 C270,250 280,280 310,280 C340,280 350,250 380,250 C410,250 430,280 480,280', class: 'post' }, G);
-    T(G, 270, 330, '肌细胞膜（突触后）', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
-    var recX = [130, 200, 240, 300, 340, 410, 450];
-    var rec = recX.map(function (x, i) {
-      var y = (i % 2 ? 252 : 258), lost = mg && (i % 3 !== 0);
-      var r = S('path', { d: 'M' + x + ',' + (y + 20) + ' L' + x + ',' + y + ' M' + (x - 8) + ',' + (y - 10) + ' L' + x + ',' + y + ' L' + (x + 8) + ',' + (y - 10), class: 'rec' + (lost ? ' lost' : '') }, G);
-      if (mg && !lost) S('path', { d: 'M' + (x - 14) + ',' + (y - 26) + ' l6,8 m6,-8 l-6,8 l0,10', class: 'ab' }, G);
-      return { x: x, y: y, el: r, lost: lost };
-    });
-    var ache = S('g', { opacity: neo ? .3 : 1 }, G); [190, 360].forEach(function (x) { T(ache, x, 238, '✂', { 'font-size': 16, 'text-anchor': 'middle', fill: '#d39a1f' }); });
-    T(G, 470, 236, '胆碱酯酶', { 'font-size': 11.5, fill: '#d39a1f' });
-    if (neo) T(G, 470, 214, '被新斯的明抑制', { 'font-size': 11.5, fill: 'var(--lesion)', class: 't-b' });
-    var ach = []; for (var i = 0; i < 18; i++) ach.push(S('circle', { r: 3.4, class: 'ach' }, G));
-    var spark = S('circle', { cx: 270, cy: -10, r: 8, class: 'ap' }, G);
-    // 肌力条
-    S('rect', { x: 620, y: 120, width: 300, height: 26, rx: 13, class: 'barbg' }, g);
-    var force = S('rect', { x: 620, y: 120, width: 0, height: 26, rx: 13, class: 'barf' }, g);
-    T(g, 620, 108, '肌肉收缩力（反复刺激）', { 'font-size': 13.5, class: 't-mut' });
-    var rows = { normal: ['动作电位到达 → 电压门控 Ca²⁺ 通道开放', 'Ca²⁺ 内流 → 囊泡释放 ACh', 'ACh 结合突触后 AChR → 终板电位 → 收缩', '胆碱酯酶迅速水解 ACh'], mg: ['AChR 抗体：全身型 >85%、眼肌型约 60%；阴性者约 40% 可检出 MuSK 抗体', '受体被阻断、内化、补体破坏 → 数量减少', '反复活动后传递失败越来越多 → 病态疲劳', '80% 以上胸腺增生，10%～20% 合并胸腺瘤'], neo: ['新斯的明抑制胆碱酯酶 → ACh 留在间隙更久', '剩余受体被反复激活 → 肌力改善', '成人肌注甲硫酸新斯的明 1～1.5 mg，同时阿托品 0.5 mg', '每 10 min 记录一次肌力，共 60 min，明显减轻为阳性'], lems: ['抗电压门控钙通道（VGCC）抗体', 'ACh 释放减少', '短暂用力后 Ca²⁺ 累积 → 释放增多 → 肌力反而增强', '约 2/3 伴发肿瘤，其中 80% 以上为小细胞肺癌；下肢近端无力首发'] }[id];
-    var y = 200; rows.forEach(function (s, i) { y = Sh.block(g, 620, y + (i ? 14 : 0), (i + 1) + '. ' + s, { size: 14.5, width: 310 }); });
-    var lg = S('g', { transform: 'translate(60,470)' }, g);
-    S('path', { d: 'M8,22 L8,10 M0,2 L8,10 L16,2', class: 'rec' }, lg); T(lg, 26, 18, 'AChR 受体', { 'font-size': 13, class: 't-mut' });
-    S('path', { d: 'M126,2 l6,8 m6,-8 l-6,8 l0,10', class: 'ab' }, lg); T(lg, 150, 18, '抗体', { 'font-size': 13, class: 't-mut' });
-    T(lg, 216, 19, '✂', { 'font-size': 16, fill: '#d39a1f' }); T(lg, 236, 18, '胆碱酯酶', { 'font-size': 13, class: 't-mut' });
-    S('circle', { cx: 324, cy: 13, r: 4, class: 'ach' }, lg); T(lg, 334, 18, 'ACh', { 'font-size': 13, class: 't-mut' });
-    S('rect', { x: 386, y: 3, width: 12, height: 16, rx: 3, class: 'vgcc' }, lg); T(lg, 404, 18, '电压门控 Ca²⁺ 通道', { 'font-size': 13, class: 't-mut' });
+    var g = L.root, mg = id === 'mg', neo = id === 'neo', lems = id === 'lems', ill = mg || neo;
+    T(g, 24, 34, { normal: '正常：一次冲动释放的 ACh 远远够用', mg: '重症肌无力：受体少了，连续用力就掉到阈值以下', neo: '新斯的明：不让 ACh 被剪断，剩下的受体够用了', lems: 'LEMS：钙通道被抗体堵住，放不出 ACh，越用反而越有力' }[id], { 'font-size': 18, class: 't-b' });
+    S('rect', { x: 20, y: 50, width: 574, height: 354, rx: 12, class: 'pc' }, g);
+    // 肌细胞与皱褶
+    var dep = ill ? 30 : 64, gap = ill ? 12 : 0, y0 = 246 + gap, d = 'M30,' + (y0 + 14) + ' L92,' + (y0 + 14) + ' C102,' + (y0 + 14) + ' 100,' + y0 + ' 110,' + y0, i, cr = [];
+    for (i = 0; i < 6; i++) { var x = 110 + i * 66; cr.push(x); d += ' L' + (x + 44) + ',' + y0 + (i < 5 ? ' C' + (x + 52) + ',' + y0 + ' ' + (x + 48) + ',' + (y0 + 16) + ' ' + (x + 49) + ',' + (y0 + dep - 8) + ' C' + (x + 50) + ',' + (y0 + dep + 4) + ' ' + (x + 60) + ',' + (y0 + dep + 4) + ' ' + (x + 61) + ',' + (y0 + dep - 8) + ' C' + (x + 62) + ',' + (y0 + 16) + ' ' + (x + 58) + ',' + y0 + ' ' + (x + 66) + ',' + y0 : ''); }
+    d += ' C494,' + y0 + ' 492,' + (y0 + 14) + ' 502,' + (y0 + 14) + ' L584,' + (y0 + 14) + ' L584,394 L30,394 Z'; S('path', { d: d, class: 'fib' }, g); T(g, 44, 384, '肌细胞', { 'font-size': 13.5, class: 't-b' });
+    var sar = S('g', null, g), dz = ''; for (i = 0; i <= 26; i++) dz += 'M' + (-156 + i * 12) + ',-13 V13 '; S('rect', { x: -162, y: -15, width: 324, height: 30, rx: 8, class: 'myo' }, sar); S('path', { d: dz, class: 'zl' }, sar);
+    // 神经末梢
+    S('path', { d: 'M286,54 C286,92 126,78 126,138 C126,186 146,196 190,196 L406,196 C450,196 470,186 470,138 C470,78 324,92 324,54 Z', class: 'pre' }, g); T(g, 140, 86, '运动神经末梢', { 'font-size': 13.5, class: 't-b', 'text-anchor': 'middle' });
+    var VG = [186, 298, 410].map(function (vx) { S('rect', { x: vx - 10, y: 184, width: 7, height: 24, rx: 3, class: 'vgcc' }, g); S('rect', { x: vx + 3, y: 184, width: 7, height: 24, rx: 3, class: 'vgcc' }, g); return vx; });
+    var ves = [[214, 172], [244, 180], [270, 172], [326, 172], [352, 180], [380, 172], [230, 146], [366, 146], [298, 150], [268, 138], [328, 138]].map(function (p) { var G = S('g', { transform: 'translate(' + p[0] + ',' + p[1] + ')' }, g); S('circle', { r: 11.5, class: 'ves' }, G); [[-4, -3], [4, -3], [0, 4]].forEach(function (q) { S('circle', { cx: q[0], cy: q[1], r: 2.2, class: 'ach' }, G); }); return G; });
+    // 受体：每个嵴 3 个
+    var rec = []; cr.forEach(function (cx, k) { [7, 22, 37].forEach(function (o, j) { var lost = ill && (k * 3 + j) % 3 !== 0, G = S('g', { transform: 'translate(' + (cx + o) + ',' + (y0 - 2) + ')' }, g), p = S('path', { d: 'M-5,-10 L-3.4,-2 L-3.4,9 M5,-10 L3.4,-2 L3.4,9', class: 'rec' + (lost ? ' lost' : '') }, G); if (lost && (k * 3 + j) % 3 === 1) S('path', { d: 'M0,-12 v-8 m0,0 l-6,-7 m6,7 l6,-7', class: 'ab' }, G); rec.push({ p: p, lost: lost, x: cx + o, y: y0 - 8 }); }); });
+    if (lems) [186, 410].forEach(function (vx) { S('path', { d: 'M' + vx + ',212 v10 m0,0 l-7,8 m7,-8 l7,8', class: 'ab' }, g); });
+    // 胆碱酯酶
+    var AC = S('g', { opacity: neo ? .35 : 1 }, g); [1, 3].forEach(function (k) { T(AC, cr[k] + 55, y0 + 4, '✂', { 'font-size': 17, 'text-anchor': 'middle', fill: '#d39a1f' }); });
+    if (neo) [1, 3].forEach(function (k) { S('path', { d: 'M' + (cr[k] + 46) + ',' + (y0 - 11) + ' l18,18 m0,-18 l-18,18', class: 'xx' }, g); });
+    var LB = function (x1, y1, x2, y2, s, c) { S('line', { x1: x1, y1: y1, x2: x2, y2: y2, class: 'lead' }, g); T(g, x2 + 3, y2 + 4.5, s, { 'font-size': 13, class: 't-b', fill: c || null }); };
+    LB(424, 200, 486, 178, lems ? '钙通道被堵' : 'Ca²⁺ 通道', lems ? 'var(--lesion)' : '#3f86d8'); LB(cr[5] + 42, y0 - 6, 500, y0 - 24, ill ? 'AChR 少了' : 'ACh 受体', ill ? 'var(--lesion)' : null);
+    T(g, cr[3] + 55, y0 + dep + 26, neo ? '胆碱酯酶被抑制' : '胆碱酯酶', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: neo ? 'var(--lesion)' : '#d39a1f' });
+    if (ill) T(g, 44, 232, '间隙加宽', { 'font-size': 13, class: 't-b', fill: 'var(--lesion)' }); if (ill) T(g, 160, y0 + dep + 26, '皱褶变浅、变少', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
+    var ap = S('circle', { r: 9, class: 'ap' }, g), aT = T(g, 334, 68, '动作电位', { 'font-size': 13, class: 't-b', fill: '#d39a1f' }), ca = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function () { return S('circle', { r: 3, fill: '#5ea3ff', opacity: 0 }, g); });
+    var ach = []; for (i = 0; i < 27; i++) ach.push(S('circle', { r: 3.4, class: 'ach', opacity: 0 }, g)); var cont = T(g, 562, 384, '', { 'font-size': 14.5, 'text-anchor': 'end', class: 't-b' });
+    // 终板电位
+    S('rect', { x: 20, y: 414, width: 574, height: 116, rx: 12, class: 'pc' }, g); T(g, 34, 440, '每次刺激的', { 'font-size': 13, class: 't-b' }); T(g, 34, 458, '终板电位', { 'font-size': 13, class: 't-b' }); var Y1 = 518, HH = 62, thy = Y1 - TH * HH;
+    S('line', { x1: 120, y1: thy, x2: 582, y2: thy, class: 'thr' }, g); T(g, 34, thy + 9, '收缩阈值', { 'font-size': 12.5, fill: 'var(--lesion)', class: 't-b' }); S('line', { x1: 120, y1: Y1, x2: 582, y2: Y1, stroke: 'var(--mut)' }, g);
+    var sp = []; for (i = 0; i < 10; i++) sp.push({ a: S('path', { class: 'epp' }, g), n: T(g, 143 + i * 46, 436, '', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b' }), x: 143 + i * 46 });
+    // 右：病人
+    S('rect', { x: 606, y: 50, width: 334, height: 226, rx: 12, class: 'pc' }, g); var cid = 'nmjclip', cp = S('clipPath', { id: cid }, g); S('rect', { x: 612, y: 84, width: 322, height: 186, rx: 8 }, cp); var hold = S('g', { 'clip-path': 'url(#' + cid + ')' }, g);
+    var bd = lems ? Body.create(hold, { x: 636, y: 86, s: .39 }) : Body.create(hold, { x: 581, y: 78, s: 1.6 }); [].slice.call(bd.g.querySelectorAll('text')).forEach(function (e) { if (/^[左右]$/.test(e.textContent)) e.remove(); });
+    var hd = T(g, 622, 76, '', { 'font-size': 14.5, class: 't-b' });
+    if (lems) { bd.set('lmn', ['legR', 'legL'], .9, 0); bullets(g, 750, 112, ['下肢近端先无力，再到上肢', '口干、便秘等自主神经症状', '腱反射减弱', '眼外肌少受累'], 180, 13, 7); }
+    var rows = { normal: ['动作电位到达，钙通道开放，Ca²⁺ 流入', '囊泡释放 ACh，结合后膜受体', '终板电位远高于阈值 → 每次都收缩', '胆碱酯酶立刻水解 ACh，准备下一次'], mg: ['AChR 抗体：全身型 >85%、眼肌型约 60%；阴性者约 40% 可检出 MuSK 抗体', '受体被阻断、内化、补体破坏', '连续活动后终板电位掉到阈值以下 → 病态疲劳，晨轻暮重', '80% 以上胸腺增生，10%～20% 合并胸腺瘤'], neo: ['成人肌注甲硫酸新斯的明 1～1.5 mg，同时注射阿托品 0.5 mg', '选最明显的肌群，每 10 分钟记录一次，共 60 分钟', '症状明显减轻为阳性（p359）', '长期对症用药：口服溴吡斯的明'], lems: ['抗电压门控钙通道抗体，病在突触前膜', '短暂用力后 Ca²⁺ 累积，释放增多，肌力反而增强', '约 2/3 伴发肿瘤，其中 80% 以上是小细胞肺癌', '高频刺激波幅递增 >100%'] }[id];
+    S('rect', { x: 606, y: 286, width: 334, height: 244, rx: 12, class: 'pc' }, g); var yy = 314; rows.forEach(function (s, k) { S('circle', { cx: 628, cy: yy - 5, r: 10, fill: 'var(--acc)' }, g); T(g, 628, yy - .5, String(k + 1), { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-b t-w' }); yy = Sh.block(g, 646, yy, s, { size: 13.5, width: 284 }) + 14; });
+    var CY = 1150, TR = 10;   // 10 次一组
     seq.tick = function (t) {
-      var cyc = 1400, ph = (t % cyc) / cyc, n = Math.floor(t / cyc);
-      spark.setAttribute('cy', ph < .2 ? -10 + ph / .2 * 150 : 140); spark.setAttribute('opacity', ph < .25 ? 1 : 0);
-      var rel = lems ? (n % 6 < 3 ? .35 : .35 + .15 * (n % 6 - 2)) : 1;
-      var count = Math.round(18 * rel);
-      ach.forEach(function (a, i) {
-        var on = i < count && ph > .2, f = Math.min(1, (ph - .2) / .5), x0 = 200 + (i * 37) % 160, tx = recX[i % recX.length];
-        a.setAttribute('cx', (x0 + (tx - x0) * f).toFixed(1)); a.setAttribute('cy', (150 + (250 - 150) * f).toFixed(1));
-        a.setAttribute('opacity', on ? (neo ? 1 : (ph > .85 ? Math.max(0, 1 - (ph - .85) * 6) : 1)) : 0);
-      });
-      var bound = 0; rec.forEach(function (r, i) { var hit = !r.lost && ph > .6 && i < count; r.el.classList.toggle('on', hit); if (hit) bound++; });
-      var fatigue = mg ? Math.max(.25, 1 - (n % 8) * .1) : 1, boost = neo ? 1 : 1;
-      var lvl = mg ? fatigue * .7 : lems ? rel * .9 + .05 : .95;
-      if (neo) lvl = Math.min(.95, .45 + (t % 12000) / 12000 * .6);
-      force.setAttribute('width', (300 * lvl).toFixed(1));
-      force.setAttribute('fill', lvl > .7 ? 'var(--ok)' : lvl > .45 ? '#d39a1f' : 'var(--lesion)');
+      var n = Math.floor(t / CY) % (TR + 2), ph = (t % CY) / CY, rest = n >= TR, prog = cl((t % 24000) / 15000), amp = rest ? 0 : neo ? lerp(EPP.mg(Math.min(9, n)), .72, ease(prog * 1.5)) : EPP[id](n), ok = amp > TH;
+      ap.setAttribute('opacity', !rest && ph < .2 ? 1 : 0); ap.setAttribute('cx', 305); ap.setAttribute('cy', (54 + 90 * cl(ph / .2)).toFixed(1)); aT.setAttribute('opacity', !rest && ph < .25 ? 1 : .35);
+      ca.forEach(function (c, k) { var w = k % 3, blocked = lems && w !== 1, f = cl((ph - .14) / .2); c.setAttribute('opacity', rest || blocked || ph < .14 || ph > .5 ? 0 : 1); c.setAttribute('cx', VG[w] + (k - 4) * 1.4 * f); c.setAttribute('cy', (220 - (40 + (k * 5) % 16) * f).toFixed(1)); });
+      var rel = lems ? .3 + .7 * (rest ? 0 : amp) : 1, cnt = Math.round(27 * rel), bound = 0; ves.forEach(function (v, k) { var on = !rest && ph > .26 && ph < .42 && k < 6 && k < 6 * rel + .5; v.setAttribute('opacity', on ? .35 : 1); });
+      ach.forEach(function (a, k) { var r = rec[(k * 5) % 18], x0 = [214, 244, 270, 326, 352, 380][k % 6], f = cl((ph - .3 - (k % 5) * .015) / .24), hold1 = neo ? 1 : .84, o = rest || k >= cnt || ph < .3 ? 0 : ph > hold1 ? 0 : 1; if (r.lost && f >= 1 && ph > .66 && !neo) o *= .15; a.setAttribute('cx', lerp(x0, r.x + ((k * 7) % 5 - 2), f).toFixed(1)); a.setAttribute('cy', lerp(204, r.y, f).toFixed(1)); a.setAttribute('opacity', o); });
+      rec.forEach(function (r, k) { var on = !r.lost && !rest && ph > .55 && ph < (neo ? 1 : .86) && (!lems || k < 18 * rel); r.p.setAttribute('class', 'rec' + (r.lost ? ' lost' : on ? ' on' : '')); });
+      var sh = !rest && ok && ph > .58 ? Math.sin(cl((ph - .58) / .4) * Math.PI) : 0; sar.setAttribute('transform', 'translate(290,368) scale(' + (1 - .24 * sh).toFixed(3) + ',' + (1 + .2 * sh).toFixed(3) + ')'); cont.textContent = rest ? '休息一下' : ph > .58 ? (ok ? '→ 收缩' : '→ 传递失败') : ''; cont.setAttribute('fill', rest ? 'var(--mut)' : ok ? 'var(--ok)' : 'var(--lesion)');
+      sp.forEach(function (s, k) { var show = !rest && (k < n || (k === n && ph > .5)), v = show ? (neo ? (k === n ? amp : (s.v || amp)) : EPP[id](k)) : 0; if (k === n && ph > .5) s.v = amp; if (rest) { show = true; v = neo ? (s.v || .7) : EPP[id](k); } var h = v * HH, good = v > TH; s.a.setAttribute('d', show ? 'M' + (s.x - 17) + ',' + Y1 + ' C' + (s.x - 11) + ',' + Y1 + ' ' + (s.x - 9) + ',' + (Y1 - h) + ' ' + (s.x - 3) + ',' + (Y1 - h) + ' C' + (s.x + 6) + ',' + (Y1 - h) + ' ' + (s.x + 8) + ',' + Y1 + ' ' + (s.x + 19) + ',' + Y1 : 'M0,0'); s.a.setAttribute('style', 'stroke:' + (good ? 'var(--ok)' : 'var(--lesion)') + ';fill:' + (good ? 'var(--ok)' : 'var(--lesion)')); s.n.textContent = show ? (good ? '✓' : '✕') : ''; s.n.setAttribute('fill', good ? 'var(--ok)' : 'var(--lesion)'); });
+      if (!lems) { var pt = id === 'normal' ? 0 : mg ? (rest ? .3 : .12 + .62 * cl(n / 7)) : lerp(.72, .06, ease(prog * 1.3)), bl = (t % 3300) < 130 ? 1 : 0; bd.eye('R', { ptosis: pt, close: bl }); bd.eye('L', { ptosis: mg || neo ? pt * .62 : pt, close: bl }); bd.pose({ browUp: ill ? cl(pt * 1.3) : 0 }); }
+      hd.textContent = id === 'normal' ? '眼睑有力' : mg ? (rest ? '休息后好一点' : '一直向上看：眼睑越来越低') : neo ? '注射后 ' + Math.round(prog * 60) + ' 分钟' : '肌力 ' + (rest ? '回落' : ok ? '变强' : '很弱'); hd.setAttribute('fill', id === 'normal' || (neo && prog > .4) ? 'var(--ok)' : 'var(--lesion)');
     };
   }
+  function bullets(g, x, y, list, w, size, gap) { list.forEach(function (s) { y = Sh.block(g, x, y, '• ' + s, { size: size || 13, width: w }) + (gap == null ? 5 : gap); }); return y; }
   /* ---------- RNS ---------- */
   function rRns() {
     var g = L.root;
@@ -903,7 +911,12 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
       S('path', { d: 'M640,' + (fy + 24) + ' L668,' + (y + 6), stroke: 'var(--line)', 'stroke-width': 1.5, fill: 'none' }, g);
       return T(g, 676, y + 11, o[0], { 'font-size': 14.5, fill: o[1], opacity: .4, class: 't-b' });
     });
-    seq.cards = cols.map(function (c, i) { var x = 40 + i * 300, G = S('g', { opacity: .35 }, g); S('rect', { x: x, y: 150, width: 280, height: 250, rx: 12, class: 'pc' }, G); T(G, x + 16, 192, c[0], { 'font-size': 16, class: 't-b', fill: c[4] }); var y = Sh.block(G, x + 16, 226, c[1], { size: 13.5, width: 250 }); y = Sh.block(G, x + 16, y + 14, c[2], { size: 14, width: 250, attrs: { class: 't-b' } }); Sh.block(G, x + 16, y + 14, '处理：' + c[3], { size: 13.5, width: 250, attrs: { class: 't-mut' } }); return G; });
+    seq.cards = cols.map(function (c, i) { var x = 40 + i * 300, G = S('g', { opacity: .35 }, g); S('rect', { x: x, y: 150, width: 280, height: 250, rx: 12, class: 'pc' }, G); T(G, x + 16, 192, c[0], { 'font-size': 16, class: 't-b', fill: c[4] }); var y = Sh.block(G, x + 16, 226, c[1], { size: 13.5, width: 250 }); y = Sh.block(G, x + 16, y + 14, c[2], { size: 14, width: 250, attrs: { class: 't-b' } }); Sh.block(G, x + 16, y + 14, '处理：' + c[3], { size: 13.5, width: 250, attrs: { class: 't-mut' } }); sFace(G, x + 232, 362, i); return G; });
+    function sFace(G, fx, fy2, k) {   // 看瞳孔、汗、口水
+      S('circle', { cx: fx, cy: fy2, r: 27, class: 'skin' }, G); [-10, 10].forEach(function (q) { S('ellipse', { cx: fx + q, cy: fy2 - 4, rx: 7.5, ry: k === 0 ? 3 : 5.4, fill: '#fff', stroke: 'var(--skin-edge)' }, G); S('circle', { cx: fx + q, cy: fy2 - 4, r: k === 1 ? 1.1 : k === 0 ? 2.8 : 2.4, fill: '#111' }, G); }); S('path', { d: 'M' + (fx - 8) + ',' + (fy2 + 13) + ' q8,' + (k === 2 ? 0 : -5) + ' 16,0', fill: 'none', stroke: '#7d332b', 'stroke-width': 2 }, G);
+      if (k === 1) { S('path', { d: 'M' + (fx + 5) + ',' + (fy2 + 14) + ' q2,9 0,13 M' + (fx - 24) + ',' + (fy2 - 20) + ' q-4,6 0,8 q4,-2 0,-8 M' + (fx + 24) + ',' + (fy2 - 22) + ' q-4,6 0,8 q4,-2 0,-8', fill: 'none', stroke: '#4aa3df', 'stroke-width': 2, 'stroke-linecap': 'round' }, G); }
+      T(G, fx - 36, fy2 + 6, ['瞳孔正常', '瞳孔缩小、流涎、多汗', '瞳孔正常'][k], { 'font-size': 13, 'text-anchor': 'end', class: 't-b' });
+    }
     seq.tick = function (t) { var i = Math.floor(t / 4500) % 3, pos = [150, 790, 260][i] + 20 * Math.sin(t / 300); seq.pin.setAttribute('d', 'M' + pos + ',82 l-10,-16 l20,0 Z'); seq.cards.forEach(function (c, j) { c.setAttribute('opacity', j === i ? 1 : .35); }); seq.outs.forEach(function (o, j) { o.setAttribute('opacity', j === i ? 1 : .4); }); };
   }
   function rOss() {
@@ -967,11 +980,21 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     };
   }
   function rFlac() {
-    var g = L.root, cols = ['GBS', '低钾周期性瘫痪', '急性脊髓炎', '重症肌无力'], rows = [['起病', '前驱感染后 1–3 周', '饱餐/运动后，夜间', '前驱感染，数天达峰', '缓慢，波动'], ['分布', '对称上升，四肢', '双下肢起，近端重', '截瘫 + 感觉平面', '眼外肌首发，晨轻暮重'], ['感觉', '手套袜套样（轻）', '无', '传导束型平面以下消失', '无'], ['反射', '减弱/消失', '减弱/消失', '休克期消失→亢进', '正常'], ['关键检查', 'CSF 蛋白-细胞分离', '血钾 <3.5、ECG U 波', 'MRI、尿潴留', '新斯的明试验、RNS 递减'], ['治疗', 'IVIg / 血浆置换', '口服补钾', '甲泼尼龙冲击', '溴吡斯的明']];
-    T(g, 30, 40, '四大急性软瘫一眼分', { 'font-size': 18, class: 't-b' });
-    cols.forEach(function (c, i) { T(g, 230 + i * 180, 82, c, { 'font-size': 15, 'text-anchor': 'middle', class: 't-b', fill: ['var(--acc)', '#d39a1f', 'var(--stt)', '#8e63d6'][i] }); });
-    seq.rows = rows.map(function (r, j) { var y = 100 + j * 68, G = S('g', { opacity: 0 }, g); S('rect', { x: 20, y: y, width: 920, height: 60, rx: 10, class: 'pc' }, G); T(G, 36, y + 36, r[0], { 'font-size': 14, class: 't-b' }); for (var i = 1; i < 5; i++) Sh.block(G, 230 + (i - 1) * 180 - 80, y + 26, r[i], { size: 13, width: 160 }); return G; });
-    seq.tick = function (t) { seq.rows.forEach(function (r, i) { if (t > 200 + i * 900 && !r.__on) { r.__on = 1; Sh.fade(r, 1, 300); } }); };
+    var g = L.root; T(g, 24, 34, '四种急性软瘫：先看感觉和大小便，再看反射', { 'font-size': 18, class: 't-b' });
+    var C = [
+      { t: 'GBS', c: 'var(--acc)', r: [['诱因', '1～3 周前腹泻或上感'], ['瘫痪', '对称，由下向上，数天到 2 周'], ['感觉', '手套-袜套样，较轻'], ['反射', '减弱或消失'], ['二便', '多正常'], ['关键', '脑脊液蛋白-细胞分离'], ['治疗', 'IVIg 或血浆置换']], f: function (b) { b.set('lmn', ['armR', 'armL', 'legR', 'legL'], .95, 0); b.set('pt', ['handR', 'handL', 'footR', 'footL'], 1, 0); b.face('R', 'peri', true); b.face('L', 'peri', true); } },
+      { t: '低钾型周期性瘫痪', c: '#d39a1f', r: [['诱因', '饱餐、剧烈运动，夜间发作'], ['瘫痪', '双下肢起，近端重'], ['感觉', '正常'], ['反射', '减弱或消失'], ['二便', '正常'], ['关键', '血钾 <3.5，心电图 U 波'], ['治疗', '口服补钾；查甲状腺功能']], f: function (b) { b.set('lmn', ['legR', 'legL'], 1, 0); b.set('lmn', ['armR', 'armL'], .4, 0); } },
+      { t: '急性脊髓炎', c: '#3f86d8', r: [['诱因', '感染或疫苗后，数小时到数天'], ['瘫痪', '截瘫，先软后硬'], ['感觉', '有平面，平面下全部消失'], ['反射', '休克期消失，以后亢进'], ['二便', '尿潴留，早期就有'], ['关键', '脊髓 MRI'], ['治疗', '甲泼尼龙冲击']], f: function (b) { b.set('lmn', ['legR', 'legL'], 1, 0); ['R', 'L'].forEach(function (s) { b.band('pt', s, 208, 280); b.band('deep', s, 208, 280); }); b.set('pt', ['legR', 'legL', 'saddleR', 'saddleL'], .8, 0); } },
+      { t: '重症肌无力', c: '#8e63d6', r: [['诱因', '感染、手术、停药'], ['瘫痪', '眼外肌先，晨轻暮重'], ['感觉', '正常'], ['反射', '通常正常'], ['二便', '正常'], ['关键', '新斯的明试验、低频递减'], ['治疗', '溴吡斯的明 + 免疫治疗']], f: function (b) { b.eye('R', { ptosis: .7 }); b.eye('L', { ptosis: .35 }); b.set('lmn', ['armR', 'armL'], .35, 0); } }
+    ];
+    seq.cols = C.map(function (c, i) {
+      var x = 20 + i * 232, G = S('g', null, g); var rc = S('rect', { x: x, y: 50, width: 224, height: 480, rx: 12, class: 'pc' }, G); T(G, x + 112, 77, c.t, { 'font-size': 16, 'text-anchor': 'middle', class: 't-b', fill: c.c });
+      var b = Body.create(G, { x: x + 112 - 120 * .4, y: 86, s: .4 }); [].slice.call(b.g.querySelectorAll('text')).forEach(function (e) { if (/^[左右]$/.test(e.textContent)) e.remove(); }); c.f(b);
+      if (i === 2) { S('line', { x1: x + 40, y1: 86 + 208 * .4, x2: x + 74, y2: 86 + 208 * .4, stroke: 'var(--stt)', 'stroke-width': 1.6 }, G); T(G, x + 12, 86 + 208 * .4 - 5, '感觉平面', { 'font-size': 12, class: 't-b', fill: 'var(--stt)' }); S('path', { d: 'M' + (x + 156) + ',196 q-6,-9 0,-16 q6,7 0,16 Z', fill: '#4aa3df' }, G); T(G, x + 164, 194, '尿潴留', { 'font-size': 12, class: 't-b', fill: '#4aa3df' }); }
+      if (i === 0) T(G, x + 160, 266, '手足麻', { 'font-size': 12, class: 't-b', fill: 'var(--stt)' }); if (i === 3) T(G, x + 142, 114, '上睑下垂', { 'font-size': 12, class: 't-b', fill: 'var(--lesion)' });
+      var hot = c.r.map(function (r, k) { var y = 304 + k * 32, H = S('g', null, G), h = S('rect', { x: x + 6, y: y - 19, width: 212, height: 29, rx: 6, class: 'hotrow', opacity: 0 }, H); T(H, x + 14, y, r[0], { 'font-size': 12.5, class: 't-mut' }); T(H, x + 46, y, r[1], { 'font-size': 13, class: k === 5 ? 't-b' : '' }); return h; }); return { hot: hot, b: b, i: i };
+    });
+    seq.tick = function (t) { var k = Math.floor(t / 1400) % 7, lift = Math.max(0, Math.sin(t / 900)); seq.cols.forEach(function (c) { c.hot.forEach(function (h, j) { h.setAttribute('opacity', j === k ? 1 : 0); }); if (c.i === 3) { c.b.eye('R', { ptosis: .45 + .35 * lift }); c.b.eye('L', { ptosis: .15 + .3 * lift }); } }); };
   }
   var HTML = {
     normal: '<h2>神经肌肉接头的正常传递</h2><ol><li>动作电位到达神经末梢</li><li>电压门控 Ca²⁺ 通道开放，Ca²⁺ 内流</li><li>囊泡释放乙酰胆碱（ACh）</li><li>ACh 结合突触后 AChR → 终板电位 → 肌肉收缩</li><li>胆碱酯酶水解 ACh</li></ol>',
@@ -983,7 +1006,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     osserman: '<h2>重症肌无力分型</h2><p class="en">第 9 版改用 MGFA，但 2024-01 简答和 25.12 选择仍考 Osserman</p><div class="tw"><table><tr><th>Osserman</th><th>特点</th></tr><tr><td>Ⅰ</td><td>单纯眼肌型</td></tr><tr><td>ⅡA</td><td>轻度全身型，无延髓肌受累</td></tr><tr><td>ⅡB</td><td>中度全身型，伴明显延髓肌受累，无危象</td></tr><tr><td>Ⅲ</td><td>急性进展型（6 个月内，易危象，常伴胸腺瘤）</td></tr><tr><td>Ⅳ</td><td>迟发重症型（≥2 年进展而来）</td></tr><tr><td>Ⅴ</td><td>肌萎缩型</td></tr></table></div>',
     hypok: '<h2>低钾型周期性瘫痪</h2><ul><li>20～40 岁男性多见；可继发于甲亢、肾小管酸中毒等</li><li>疲劳、饱餐、寒冷、酗酒、精神刺激诱发，夜间睡眠或清晨起床时发作</li><li>双下肢起、对称弛缓性瘫，近端重；神志清楚，无感觉障碍</li><li>血钾 &lt;3.5 mmol/L；ECG：U 波、T 波低平、ST 压低、QT 延长</li><li>发作期：10% 氯化钾或枸橼酸钾 40～50 mL 顿服，24 h 内再分次口服，日总量 10 g；重者静滴氯化钾</li><li>发作频繁者间期口服钾盐；无效用碳酸酐酶抑制剂（乙酰唑胺）（p363）</li></ul>',
     gbs: '<h2>吉兰-巴雷综合征（AIDP）</h2><ul><li>前驱：空肠弯曲菌腹泻或上感，1–3 周</li><li>对称上升性弛缓性瘫，2 周内达峰；腱反射减弱/消失；感觉障碍轻</li><li>双侧周围性面瘫最常见；呼吸肌麻痹是主要死因</li><li>CSF 蛋白-细胞分离（2～4 周蛋白升高）；MCV 减慢、F 波异常</li><li>IVIg 或血浆置换；<b>指南不推荐糖皮质激素</b>；呼吸衰竭时及早气管插管、机械通气</li><li>Miller-Fisher：眼外肌麻痹 + 共济失调 + 腱反射消失，抗 GQ1b</li></ul>',
-    flaccid: '<h2>四大急性软瘫鉴别</h2><div class="tw"><table><tr><th></th><th>GBS</th><th>低钾</th><th>急性脊髓炎</th><th>MG</th></tr><tr><td>感觉</td><td>手套袜套样</td><td>无</td><td>感觉平面</td><td>无</td></tr><tr><td>关键</td><td>蛋白-细胞分离</td><td>血钾低</td><td>尿潴留 + 平面</td><td>晨轻暮重</td></tr></table></div>'
+    flaccid: '<h2>四大急性软瘫鉴别</h2><div class="tw"><table><tr><th></th><th>GBS</th><th>低钾</th><th>急性脊髓炎</th><th>MG</th></tr><tr><td>诱因</td><td>1～3 周前腹泻、上感</td><td>饱餐、剧烈运动，夜间</td><td>感染、疫苗后</td><td>感染、手术、停药</td></tr><tr><td>瘫痪</td><td>对称、上升性</td><td>双下肢起，近端重</td><td>截瘫，先软后硬</td><td>眼外肌先，晨轻暮重</td></tr><tr><td>感觉</td><td>手套-袜套样，轻</td><td>正常</td><td><b>有平面</b></td><td>正常</td></tr><tr><td>反射</td><td>减弱或消失</td><td>减弱或消失</td><td>休克期消失 → 亢进</td><td>通常正常</td></tr><tr><td>二便</td><td>多正常</td><td>正常</td><td><b>早期尿潴留</b></td><td>正常</td></tr><tr><td>关键检查</td><td>蛋白-细胞分离</td><td>血钾 &lt;3.5、U 波</td><td>脊髓 MRI</td><td>新斯的明试验、低频递减</td></tr><tr><td>治疗</td><td>IVIg 或血浆置换</td><td>补钾，查甲功</td><td>甲泼尼龙冲击</td><td>溴吡斯的明 + 免疫治疗</td></tr></table></div><div class="box tip"><b class="t">两步分</b>有感觉平面和尿潴留 → 脊髓炎；没有感觉障碍 → 低钾或重症肌无力（看波动和眼肌）；末梢轻度感觉障碍 + 反射消失 → GBS。</div>'
   };
   Sh.mount({
     title: '神经肌肉接头病与急性软瘫',

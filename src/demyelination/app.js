@@ -55,8 +55,8 @@
     [[430, 336], [455, 330], [500, 330], [530, 334], [548, 344], [470, 362], [515, 364]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 4.5, fill: '#ffb341' }, g); });
     T(g, 576, 360, '小静脉周围炎性细胞浸润', { 'font-size': 12.5, fill: '#ffb341' });
     seq.p1 = S('circle', { r: 10, class: 'ap' }, g); seq.p2 = S('circle', { r: 10, class: 'ap' }, g);
-    seq.t1 = T(g, 910, 146, '', { 'font-size': 13, class: 't-b', fill: 'var(--ok)' });
-    seq.t2 = T(g, 910, 296, '', { 'font-size': 13, class: 't-b', fill: 'var(--lesion)' });
+    seq.t1 = T(g, 896, 146, '', { 'font-size': 13, class: 't-b', fill: 'var(--ok)' });
+    seq.t2 = T(g, 896, 296, '', { 'font-size': 13, class: 't-b', fill: 'var(--lesion)' });
     seq.heat = T(g, 640, 246, '', { 'font-size': 14, class: 't-b', fill: '#ef8f2f' });
     var pts = ['病理：白质为主、多发脱髓鞘斑块、小静脉周围炎性细胞浸润、髓鞘崩解而轴突相对保留', '脱髓鞘段传导减慢（VEP 潜伏期延长）甚至阻滞 → 症状；髓鞘修复后可缓解', '体温升高时脱髓鞘段更易阻滞 → Uhthoff 现象（热浴后一过性加重）'];
     var y = 410; pts.forEach(function (s, i) { y = Sh.block(g, 40, y, '• ' + s, { size: 15, width: 880, attrs: i === 0 ? { class: 't-b' } : {} }) + 6; });
@@ -138,10 +138,9 @@
     seq.cs = S('circle', { cx: 760, cy: 140, r: 0, fill: '#262626', opacity: .85 }, g);
     T(g, 600, 204, '左眼视野', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' }); T(g, 760, 204, '右眼：中心暗点', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
     // Lhermitte
-    seq.lh = S('g', null, g);
-    seq.lhHead = S('circle', { r: 18, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 2 }, g);
-    S('line', { x1: 250, y1: 350, x2: 250, y2: 440, class: 'limbs' }, g);
-    seq.bolt = S('path', { d: 'M260,340 l-10,24 l12,0 l-12,30 l12,0 l-14,34', fill: 'none', stroke: '#ffd36b', 'stroke-width': 3, opacity: 0 }, g);
+    var lc = S('clipPath', { id: 'lhclip' }, g); S('rect', { x: 26, y: 316, width: 438, height: 128 }, lc); var lg = S('g', { 'clip-path': 'url(#lhclip)' }, g), lman = window.Walker.side(lg, 170, 574, .82, { nose: 1 });
+    seq.lh = function (b) { lman({ lean: 2, head: 52 * b, F: { h: 0, k: 0, a: 0 }, B: { h: 0, k: 0, a: 0 }, aF: { s: 6, e: 14 }, aB: { s: -4, e: 14 } }); };
+    seq.spine = S('path', { d: 'M165,356 C160,376 163,400 163,442', fill: 'none', stroke: 'var(--stt)', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .55 }, lg); seq.bolt = [0, 1, 2].map(function () { return S('path', { fill: 'none', stroke: '#f2b400', 'stroke-width': 3.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0 }, lg); }); seq.lhT = T(g, 250, 372, '', { 'font-size': 14.5, class: 't-b' }); seq.lhT2 = T(g, 250, 396, '', { 'font-size': 13, class: 't-mut' });
     // Uhthoff
     S('rect', { x: 600, y: 320, width: 18, height: 110, rx: 9, class: 'pc' }, g);
     seq.therm = S('rect', { x: 604, y: 420, width: 10, height: 0, rx: 5, fill: 'var(--lesion)' }, g);
@@ -157,8 +156,7 @@
       seq.gaze.textContent = look ? '→ 向右看' : '';
       seq.cs.setAttribute('r', (20 + 8 * Math.sin(t / 700)).toFixed(1));
       var fl = (t % 3000) / 3000, bend = fl > .2 && fl < .75 ? Math.min(1, (fl - .2) / .15) : 0;
-      seq.lhHead.setAttribute('cx', (250 + 22 * bend).toFixed(1)); seq.lhHead.setAttribute('cy', (328 + 12 * bend).toFixed(1));
-      seq.bolt.setAttribute('opacity', bend >= 1 ? (.5 + .5 * Math.sin(t / 50)).toFixed(2) : 0);
+      seq.lh(bend); seq.bolt.forEach(function (b, k) { var q = (t / 700 + k / 3) % 1, yy = 350 + 84 * q; b.setAttribute('d', 'M' + 152 + ',' + yy.toFixed(1) + ' l9,9 l-8,3 l10,12'); b.setAttribute('opacity', bend >= 1 ? (1 - q * .6).toFixed(2) : 0); }); seq.lhT.textContent = bend >= 1 ? '低头：像过电一样往下窜' : '抬头：没感觉'; seq.lhT.setAttribute('fill', bend >= 1 ? 'var(--lesion)' : 'var(--mut)'); seq.lhT2.textContent = bend >= 1 ? '脱髓鞘的颈髓后索一牵就放电' : '';
       var h = Math.min(1, (t % 6000) / 4000);
       seq.therm.setAttribute('height', (100 * h).toFixed(1)); seq.therm.setAttribute('y', (420 - 100 * h).toFixed(1));
       seq.temp.textContent = (36.5 + 2.2 * h).toFixed(1) + ' ℃';
@@ -200,7 +198,7 @@
     seq.lab1 = T(g, 140, 470, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: 'var(--acc)' });
     seq.lab2 = T(g, 300, 470, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: '#8e63d6' });
     T(g, 220, 500, '短节段、偏心  vs  ≥3 个椎体节段、中央灰质', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
-    var rows = [['', 'MS', 'NMOSD'], ['抗体', 'AQP4 阴性', 'AQP4-IgG 阳性'], ['人群', '欧美多，中青年女', '女 : 男（5～11）: 1'], ['视神经', '单侧、较轻', '双侧、重，可致盲'], ['脊髓', '<3 个节段', '≥3 个节段（LETM）'], ['脑', '脑室旁、近皮层、幕下', '极后区：顽固呃逆、呕吐'], ['CSF OB', '欧美约 90%，亚洲 60%～70%', '很少检出'], ['预防复发', 'β-干扰素、芬戈莫德等', '硫唑嘌呤、吗替麦考酚酯、利妥昔单抗等；β-干扰素、芬戈莫德可能加重']];
+    var rows = [['', 'MS', 'NMOSD'], ['抗体', 'AQP4 阴性', 'AQP4-IgG 阳性'], ['人群', '欧美多，中青年女', '女 : 男（5～11）: 1'], ['视神经', '单侧、较轻', '双侧、重，可致盲'], ['脊髓', '<3 个节段', '≥3 个节段（LETM）'], ['脑', '脑室旁、近皮层、幕下', '极后区：顽固呃逆、呕吐'], ['CSF OB', '欧美约 90%，亚洲 60%～70%', '很少检出'], ['预防复发', 'β-干扰素、芬戈莫德等', '硫唑嘌呤、吗替麦考酚酯、利妥昔单抗等']];
     seq.rows = rows.map(function (r, i) {
       var y = 70 + i * 54, G = S('g', { opacity: i ? 0 : 1 }, g);
       if (i) S('rect', { x: 430, y: y - 24, width: 510, height: 48, rx: 8, class: 'pc' }, G);
@@ -209,6 +207,7 @@
       Sh.block(G, 714, y + (i && r[2].length > 15 ? -4 : 4), r[2], { size: 13.5, width: 220, attrs: !i ? { class: 't-b', fill: '#8e63d6' } : {} });
       return G;
     });
+    T(g, 430, 500, '治 MS 的 β-干扰素、芬戈莫德可能加重 NMOSD，先查 AQP4 抗体再用药', { 'font-size': 13.5, class: 't-b', fill: 'var(--lesion)' });
     seq.tick = function (t) {
       var f = Math.min(1, t / 2500);
       [seq.ms, seq.nm].forEach(function (c) { c.el.setAttribute('height', (c.h * f).toFixed(1)); });
@@ -227,7 +226,7 @@
     T(g, X0, Y0 - H - 10, '血钠 mmol/L', { 'font-size': 12, class: 't-mut' });
     seq.safe = S('path', { d: 'M' + sx(0) + ',' + sy(110) + ' L' + sx(24) + ',' + sy(118) + ' L' + sx(48) + ',' + sy(126), fill: 'none', stroke: 'var(--ok)', 'stroke-width': 3, 'stroke-dasharray': '6 4' }, g);
     seq.fast = S('path', { fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 3.4 }, g);
-    T(g, sx(48) + 6, sy(126) + 4, '安全：≤10/24 h', { 'font-size': 12, fill: 'var(--ok)' });
+    T(g, sx(48) - 4, sy(114), '安全：24 h 不超过 10', { 'font-size': 12.5, 'text-anchor': 'end', class: 't-b', fill: 'var(--ok)' });
     seq.fl = T(g, X0 + 12, sy(131), '', { 'font-size': 12.5, class: 't-b', fill: 'var(--lesion)' });
     // 脑桥
     var p = S('g', { transform: 'translate(560,190)' }, g);

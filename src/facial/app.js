@@ -21,12 +21,14 @@
     { q: '特发性面神经麻痹急性期首选', o: ['急性期尽早口服糖皮质激素', '立即手术减压', '卡马西平', '溴吡斯的明', '针灸为主'], a: 0, why: '无禁忌证的 16 岁以上患者急性期尽早用激素：泼尼松 30～60 mg/d 顿服，连用 5 天，之后 5 天内逐渐停用；亨特综合征可联合阿昔洛韦或伐昔洛韦；注意护眼（p336）。', id: 'bell' }
   ];
   var L = {}, seq = null, faces = [];
-  function bigFace(parent, cx, cy, s) {
+  function bigFace(parent, cx, cy, s, noSide) {
     var b = Body.create(parent, { x: cx - 120 * s, y: cy - 62 * s, s: s });
     var cp = S('clipPath', { id: 'fc' + Math.round(cx) }, parent); S('rect', { x: cx - 64 * s, y: cy - 58 * s, width: 128 * s, height: 136 * s }, cp);
     b.g.setAttribute('clip-path', 'url(#fc' + Math.round(cx) + ')');
     b.g.removeAttribute('clip-path');
+    [].slice.call(b.g.querySelectorAll('text')).forEach(function (t) { t.remove(); });   // 只露头颈，脚边的左右标注去掉
     var wrap = S('g', { 'clip-path': 'url(#fc' + Math.round(cx) + ')' }, parent); wrap.appendChild(b.g);
+    if (!noSide) [['患者右', -1], ['患者左', 1]].forEach(function (q) { T(parent, cx + q[1] * 60 * s, cy + 36 * s, q[0], { 'font-size': 12.5, 'text-anchor': q[1] < 0 ? 'end' : 'start', class: 't-mut' }); });
     return b;
   }
   function render(id) {
@@ -67,7 +69,7 @@
     S('rect', { x: 270, y: 14, width: 110, height: 30, rx: 8, class: 'ctx' }, G); T(G, 325, 34, '左侧皮质', { 'font-size': 13, 'text-anchor': 'middle' });
     S('rect', { x: 30, y: 92, width: 90, height: 24, rx: 6, class: 'nuc' }, G); T(G, 75, 109, '核上部', { 'font-size': 12.5, 'text-anchor': 'middle' });
     S('rect', { x: 30, y: 118, width: 90, height: 24, rx: 6, class: 'nuc' }, G); T(G, 75, 135, '核下部', { 'font-size': 12.5, 'text-anchor': 'middle' });
-    T(G, 75, 86, '右面神经核', { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-mut' });
+    T(G, 68, 84, '右面神经核', { 'font-size': 11.5, 'text-anchor': 'end', class: 't-mut' });
     S('path', { d: 'M75,44 L75,92', class: 'cb' }, G);
     S('path', { d: 'M325,44 C300,80 160,86 120,104', class: 'cb' + (kind === 'cent' ? ' cut' : '') }, G);
     S('path', { d: 'M325,44 C310,100 170,120 120,130', class: 'cb' + (kind === 'cent' ? ' cut' : '') }, G);
@@ -94,7 +96,7 @@
     S('rect', { x: 34, y: 112, width: 100, height: 130, rx: 30, class: 'ctx' }, g); T(g, 84, 264, '脑桥', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
     S('path', { d: 'M318,176 C370,176 410,182 432,200 C452,216 462,236 466,262 L474,326', class: 'canal' }, g);
     T(g, 500, 262, '面神经管', { 'font-size': 12.5, class: 't-mut' }); T(g, 212, 164, '内耳道', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
-    var face = bigFace(g, 812, 186, 1.86); face.face('R', 'peri', true);
+    var face = bigFace(g, 812, 186, 1.86, true); face.face('R', 'peri', true);
     var D = ['M108,176 L318,176', 'M318,176 C370,176 410,182 432,200', 'M432,200 C452,216 462,236 466,262', 'M466,262 L474,326', 'M474,326 C500,364 600,366 668,300 C684,284 694,266 704,250'];
     var B = { tear: ['M318,176 L318,112', 0], stap: ['M432,200 L500,146', 1], taste: ['M466,262 C430,268 408,276 384,292', 2] };
     D.forEach(function (d) { S('path', { d: d, class: 'fn dead' }, g); });
@@ -189,7 +191,7 @@
     seq.lo = S('path', { d: 'M180,194 L180,270', class: 'nv' }, D);
     T(D, 180, 290, '咽喉肌、舌肌', { 'font-size': 13, 'text-anchor': 'middle' });
     T(D, 180, 84, '双侧皮质脑干束（上运动神经元）', { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-mut' });
-    T(D, 196, 236, '下运动神经元', { 'font-size': 12.5, class: 't-mut' });
+    T(D, 200, 236, '下运动神经元', { 'font-size': 12.5, class: 't-mut' });
     seq.xs = S('g', null, D);
     var rows = [['咽反射', '消失', '存在'], ['舌肌萎缩', '可有', '无'], ['强哭强笑', '无', '有'], ['下颌反射', '正常', '亢进'], ['双侧锥体束征', '无', '常有'], ['病变', '舌咽、迷走神经', '双侧皮质脑干束'], ['常见病', 'ALS、延髓梗死、GBS', '双侧多发脑梗死']];
     var tb = S('g', { transform: 'translate(500,72)' }, g);
@@ -201,7 +203,7 @@
       var real = (t % 8000) < 4000;
       seq.xs.innerHTML = '';
       seq.ul.classList.toggle('cut', !real); seq.ur.classList.toggle('cut', !real); seq.lo.classList.toggle('cut', real);
-      if (real) T(seq.xs, 194, 232, '✗', { 'font-size': 24, fill: 'var(--lesion)', class: 't-b' });
+      if (real) T(seq.xs, 180, 240, '✗', { 'font-size': 24, 'text-anchor': 'middle', fill: 'var(--lesion)', class: 't-b' });
       else { T(seq.xs, 104, 112, '✗', { 'font-size': 24, fill: 'var(--lesion)', class: 't-b' }); T(seq.xs, 246, 112, '✗', { 'font-size': 24, fill: 'var(--lesion)', class: 't-b' }); }
       if (!seq.lab) seq.lab = T(L.root, 220, 390, '', { 'font-size': 17, 'text-anchor': 'middle', class: 't-b' });
       seq.lab.textContent = real ? '真性：下运动神经元（核/核下）' : '假性：双侧上运动神经元（核上）';
@@ -210,7 +212,7 @@
   }
   /* ---------- 三叉神经 ---------- */
   function rTri() {
-    var g = L.root, f = bigFace(g, 250, 240, 3.0);
+    var g = L.root, f = bigFace(g, 250, 240, 3.0, true);
     T(g, 30, 40, '三叉神经三支分布（右侧）', { 'font-size': 17, class: 't-b' });
     var o = { x: 250 - 120 * 3, y: 240 - 62 * 3, s: 3 };
     var Z = S('g', { transform: 'translate(' + o.x + ',' + o.y + ') scale(3)' }, g);

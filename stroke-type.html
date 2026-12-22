@@ -260,6 +260,10 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     toks.forEach(function (tk) {
       if (tk === '\n') { lines.push(cur); cur = ''; w = 0; cap = rest; return; }
       var k = tw(tk);
+      if (cur && w + k > cap + 1.2 && /^[，。、；：）！？”]/.test(tk)) {   // 行末最多挂一个标点，再多就把前一个字一起带到下一行
+        var mm = cur.match(/([\x21-\x7e²³⁺⁻₀-₉–]+|[^\x00-\x7f])[，。、；：）！？”]*$/);
+        if (mm && mm[0].length < cur.length && tw(mm[0]) < rest - 2) { cur = cur.slice(0, -mm[0].length); brk(); cur += mm[0]; w = tw(cur); }
+      }
       if (w + k > cap && cur && !/^[，。、；：）！？”,.;:)%]/.test(tk)) {
         if (k > rest) {   // 超长英文串：逐字拆
           for (var i = 0; i < tk.length; i++) { var c = tk[i], cw = tw(c); if (w + cw > cap && cur) brk(); cur += c; w += cw; }
@@ -1023,14 +1027,14 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     vessel(tr, 'M140,320 L112,286 M300,320 L328,286', 5);
     vessel(tr, 'M160,180 C130,170 100,160 66,150 M280,180 C310,170 340,160 374,150', 6);
     vessel(tr, 'M160,180 C172,150 190,122 206,104 M280,180 C268,150 250,122 234,104', 5);
-    lbl(tr, 52, 146, '大脑中', MUT, 'end', 11.5, 600); lbl(tr, 220, 96, '大脑前', MUT, 'middle', 11.5, 600); lbl(tr, 220, 132, '大脑后', MUT, 'middle', 11.5, 600);
+    lbl(tr, 60, 140, '大脑中', MUT, 'end', 11.5, 600); lbl(tr, 220, 96, '大脑前', MUT, 'middle', 11.5, 600); lbl(tr, 220, 132, '大脑后', MUT, 'middle', 11.5, 600);
     lbl(tr, 220, 480, '主动脉弓', MUT, 'middle', 11.5, 600); lbl(tr, 120, 360, '颈总', MUT, 'end', 11.5, 600); lbl(tr, 100, 300, '颈外', MUT, 'end', 11.5, 600); lbl(tr, 228, 250, '椎', MUT, 'start', 11.5, 600); lbl(tr, 226, 182, '基底', MUT, 'start', 11.5, 600);
     var sites = [[140, 320, '颈总动脉分叉处'], [300, 320, ''], [160, 180, '大脑中、前动脉起始段'], [280, 180, ''], [100, 416, '椎动脉起始部'], [352, 428, ''], [220, 204, '基底动脉起始段、分叉部'], [220, 152, '']];
     var dots = [];
     sites.forEach(function (s) { var d = S('circle', { cx: s[0], cy: s[1], r: 7, fill: PLQ, stroke: '#9a6516', 'stroke-width': 1.5, opacity: 0 }, g); dots.push(d); });
     var lb = G(g);
     lead(lb, 330, 352, 300, 322, '#9a6516'); lbl(lb, 334, 366, '颈总动脉分叉处', '#b7791f', 'start', 12.5);
-    lead(lb, 380, 210, 282, 182, '#9a6516'); lbl(lb, 384, 214, '大脑中、前', '#b7791f', 'start', 12.5); lbl(lb, 384, 230, '动脉起始段', '#b7791f', 'start', 12.5);
+    lead(lb, 372, 210, 282, 182, '#9a6516'); lbl(lb, 376, 214, '大脑中、前', '#b7791f', 'start', 12.5); lbl(lb, 376, 230, '动脉起始段', '#b7791f', 'start', 12.5);
     lead(lb, 400, 470, 354, 430, '#9a6516'); lbl(lb, 404, 486, '椎动脉起始部', '#b7791f', 'end', 12.5);
     lead(lb, 330, 126, 222, 152, '#9a6516'); lbl(lb, 334, 122, '基底动脉', '#b7791f', 'start', 12.5); lbl(lb, 334, 138, '起始段、分叉部', '#b7791f', 'start', 12.5);
     panel(456, 48, 484, 384, '四种发病机制（教材 p174）', MOT);

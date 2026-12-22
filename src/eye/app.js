@@ -474,7 +474,7 @@
   /* ---------- Horner ---------- */
   function rHor() {
     var g = L.root;
-    var CARD = [{ x: 20, t: 'Horner 综合征（右）', c: 'var(--stt)', R: { pt: .32, pu: .5 }, notes: ['眼裂变小（轻度上睑下垂）', '瞳孔缩小，对光反射存在', '眼球内陷、同侧面部少汗'] }, { x: 490, t: '动眼神经麻痹（右）', c: 'var(--lesion)', R: { pt: .72, pu: 1.8, gx: -.5, gy: .35 }, notes: ['上睑下垂明显（甚至完全）', '瞳孔散大，对光反射消失', '眼球外下斜视'] }];
+    var CARD = [{ x: 20, t: 'Horner 综合征（右）', c: 'var(--stt)', R: { pt: .32, pu: .5 }, notes: ['眼裂变小（轻度下垂）', '瞳孔缩小，对光反射存在', '眼球内陷、同侧面部少汗'] }, { x: 490, t: '动眼神经麻痹（右）', c: 'var(--lesion)', R: { pt: .72, pu: 1.8, gx: -.5, gy: .35 }, notes: ['上睑下垂重，可全垂', '瞳孔散大，对光反射消失', '眼球外下斜视'] }];
     seq.e = CARD.map(function (c) {
       var G = S('g', null, g);
       S('rect', { x: c.x, y: 18, width: 450, height: 236, rx: 12, class: 'pc' }, G);

@@ -77,14 +77,14 @@
     T(g, 300, 290, '👂 听到', { 'font-size': 13, 'text-anchor': 'middle' }); T(g, 86, 274, '🗣 说出', { 'font-size': 13, 'text-anchor': 'middle' }); T(g, 470, 238, '👁 看到', { 'font-size': 13, 'text-anchor': 'end' });
     var les = S('g', null, g);
     if (type) TYPES[type].les.forEach(function (l) { S('ellipse', { cx: l[0], cy: l[1], rx: l[2], ry: l[3], class: 'les' }, les); });
-    var pg = S('g', null, g), paths = {};
+    var pg = S('g', null, g), paths = {}, used = [];
     Object.keys(PATHS).forEach(function (k) {
       var pts = PATHS[k].pts.map(function (n) { return NODES[n]; });
       var p = S('path', { d: Sh.smooth(pts, false, .6), class: 'lp', stroke: PATHS[k].c }, pg);
       paths[k] = { p: p, len: p.getTotalLength(), dot: S('circle', { r: 5.5, fill: PATHS[k].c, class: 'ldot' }, pg), x: S('text', { 'font-size': 18, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)', opacity: 0 }, pg) };
       paths[k].x.textContent = '✗';
       var b = type && TYPES[type].block[k];
-      if (b) { var tgt = NODES[b] || NODES.wernicke, best = 1e9, at = 0; for (var l = 0; l <= paths[k].len; l += 2) { var q = p.getPointAtLength(l), d = (q.x - tgt[0]) * (q.x - tgt[0]) + (q.y - tgt[1]) * (q.y - tgt[1]); if (d < best) { best = d; at = l; } } paths[k].block = at; }
+      if (b) { var tgt = NODES[b] || NODES.wernicke, best = 1e9, at = 0; for (var l = 0; l <= paths[k].len; l += 2) { var q = p.getPointAtLength(l), d = (q.x - tgt[0]) * (q.x - tgt[0]) + (q.y - tgt[1]) * (q.y - tgt[1]); if (d < best) { best = d; at = l; } } paths[k].block = at; var bp = p.getPointAtLength(at); paths[k].off = b === 'concept' ? [-32, 14] : [0, 6]; paths[k].dup = used.some(function (u) { return Math.abs(u[0] - bp.x) < 16 && Math.abs(u[1] - bp.y) < 16; }); used.push([bp.x, bp.y]); }   // 同一处断两条路只画一个叉
     });
     // 四项能力
     var ab = S('g', { transform: 'translate(22,450)' }, L.brain);
@@ -164,7 +164,7 @@
       var q = p.p.getPointAtLength(stop ? p.block : l);
       p.dot.setAttribute('cx', q.x.toFixed(1)); p.dot.setAttribute('cy', q.y.toFixed(1));
       p.dot.setAttribute('opacity', stop ? Math.max(0, 1 - (l - p.block) / 60) : 1);
-      if (p.block != null) { var bq = p.p.getPointAtLength(p.block); p.x.setAttribute('x', bq.x.toFixed(1)); p.x.setAttribute('y', (bq.y + 6).toFixed(1)); p.x.setAttribute('opacity', 1); }
+      if (p.block != null) { var bq = p.p.getPointAtLength(p.block); p.x.setAttribute('x', (bq.x + p.off[0]).toFixed(1)); p.x.setAttribute('y', (bq.y + p.off[1]).toFixed(1)); p.x.setAttribute('opacity', p.dup ? 0 : 1); }
       if (seq.type && TYPES[seq.type].garble && k === 'spont') p.dot.setAttribute('r', 5.5 + 2 * Math.sin(t / 60));
     });
     if (seq.rows) { var n = Math.floor((t - 500) / 1100); seq.rows.forEach(function (r, i) { if (i <= n && !r.__on) { r.__on = 1; Sh.fade(r, 1, 300); } }); }

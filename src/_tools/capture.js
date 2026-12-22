@@ -75,7 +75,7 @@ async function main() {
       for (const it of items) {
         await evalJS('location.hash=' + JSON.stringify('#' + it.id));
         await sleep(120);
-        const adv = Math.min(j.max || 13000, Math.round(it.tourMs * (j.frac || 0.85)));
+        const adv = (j.at && j.at[it.id]) || Math.min(j.max || 13000, Math.round(it.tourMs * (j.frac || 0.85)));   // j.at：给个别条目指定截图时刻
         for (let a = 0; a < adv; a += 250) await evalJS('__advance(250)');
         await sleep(80);
         const shot = await send('Page.captureScreenshot', { format: 'png' });
@@ -140,6 +140,21 @@ async function main() {
       }
       fs.writeFileSync(j.out, JSON.stringify(res, null, 1));
       console.log('svgtext', j.out, res.length + ' items');
+    } else if (j.type === 'overlap') {
+      // 自动找压字：每个条目取几个时刻，报告文字互相重叠、超出面板、跑出画面
+      const items = await evalJS('JSON.stringify(window.__items||[])').then(x => JSON.parse(x)); await evalJS('__manualClock()'); const found = {};
+      const probe = `(function () {
+        var svg = document.querySelector('svg.main'); if (!svg) return '[]'; var vb = svg.viewBox.baseVal, m = svg.getScreenCTM().inverse(), out = [];
+        function box(e) { var r = e.getBoundingClientRect(), p = svg.createSVGPoint(); p.x = r.left; p.y = r.top; var a = p.matrixTransform(m); p.x = r.right; p.y = r.bottom; var b = p.matrixTransform(m); return [a.x, a.y, b.x, b.y]; }
+        function vis(e) { var o = 1; for (var n = e; n && n !== svg; n = n.parentNode) { var c = getComputedStyle(n); if (c.display === 'none' || c.visibility === 'hidden') return 0; o *= parseFloat(c.opacity); } return o; }
+        var T = [].slice.call(svg.querySelectorAll('text')).filter(function (t) { return t.textContent.trim() && vis(t) > .4; }).map(function (t) { var b = box(t), h = b[3] - b[1]; return { s: t.textContent.trim(), b: [b[0] + .5, b[1] + h * .2, b[2] - .5, b[3] - h * .2] }; }).filter(function (t) { return t.b[2] - t.b[0] > 3; });
+        for (var i = 0; i < T.length; i++) { var a = T[i].b; if (a[0] < vb.x - 1 || a[2] > vb.x + vb.width + 1 || a[1] < vb.y - 1 || a[3] > vb.y + vb.height + 1) out.push(['出界', T[i].s, '']);
+          for (var k = i + 1; k < T.length; k++) { var b = T[k].b, w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if (w > 2.5 && h > 2 && w * h / Math.min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])) > .06) out.push(['重叠', T[i].s, T[k].s]); } }
+        var R = [].slice.call(svg.querySelectorAll('rect')).filter(function (r) { return vis(r) > .3 && !r.closest('defs') && !r.closest('clipPath'); }).map(box).filter(function (r) { return r[2] - r[0] > 90 && r[3] - r[1] > 26; });
+        T.forEach(function (t) { var a = t.b, cx = (a[0] + a[2]) / 2, cy = (a[1] + a[3]) / 2, best = null; R.forEach(function (r) { if (cx > r[0] && cx < r[2] && cy > r[1] && cy < r[3] && (!best || (r[2] - r[0]) * (r[3] - r[1]) < (best[2] - best[0]) * (best[3] - best[1]))) best = r; }); if (best && (a[2] > best[2] + 1 || a[0] < best[0] - 1 || a[3] > best[3] + 1.5)) out.push(['超框', t.s, Math.round(Math.max(a[2] - best[2], best[0] - a[0], a[3] - best[3])) + 'px']); });
+        return JSON.stringify(out); })()`;
+      for (const it of items) { await evalJS('location.hash=' + JSON.stringify('#' + it.id)); await sleep(60); let done = 0; for (const fr of [.12, .4, .68, .95]) { const to = Math.round(it.tourMs * fr); for (; done < to; done += 250) await evalJS('__advance(250)'); JSON.parse(await evalJS(probe)).forEach(r => { const key = it.id + '|' + r.join('|'); found[key] = (found[key] || 0) + 1; }); } }
+      const L = Object.keys(found).map(k => k.split('|').concat(found[k])); fs.mkdirSync('overlap', { recursive: true }); fs.writeFileSync('overlap/' + j.prefix + '.json', JSON.stringify(L, null, 0)); console.log('overlap', j.prefix, L.length + ' issues');
     } else if (j.type === 'hashcheck') {
       // 每个条目单独用 网址#代号 重新打开，确认直达时不报错
       const items = await evalJS('JSON.stringify(window.__items||[])').then(s => JSON.parse(s));

@@ -294,6 +294,10 @@ g.on .lvr{fill:var(--acc2);stroke:var(--acc);stroke-width:1.8}
     toks.forEach(function (tk) {
       if (tk === '\n') { lines.push(cur); cur = ''; w = 0; cap = rest; return; }
       var k = tw(tk);
+      if (cur && w + k > cap + 1.2 && /^[，。、；：）！？”]/.test(tk)) {   // 行末最多挂一个标点，再多就把前一个字一起带到下一行
+        var mm = cur.match(/([\x21-\x7e²³⁺⁻₀-₉–]+|[^\x00-\x7f])[，。、；：）！？”]*$/);
+        if (mm && mm[0].length < cur.length && tw(mm[0]) < rest - 2) { cur = cur.slice(0, -mm[0].length); brk(); cur += mm[0]; w = tw(cur); }
+      }
       if (w + k > cap && cur && !/^[，。、；：）！？”,.;:)%]/.test(tk)) {
         if (k > rest) {   // 超长英文串：逐字拆
           for (var i = 0; i < tk.length; i++) { var c = tk[i], cw = tw(c); if (w + cw > cap && cur) brk(); cur += c; w += cw; }

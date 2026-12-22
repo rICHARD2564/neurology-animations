@@ -252,39 +252,29 @@
   }
   /* ---------- 低颅压 ---------- */
   function rLow() {
-    var g = L.root;
-    T(g, 24, 36, '低颅压性头痛：一站就痛，一躺就好', { 'font-size': 18, class: 't-b' });
-    S('rect', { x: 40, y: 400, width: 420, height: 14, rx: 6, class: 'day' }, g);
-    seq.fig = S('g', null, g);
-    seq.figHead = S('circle', { r: 26, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 2 }, seq.fig);
-    seq.figBody = S('line', { class: 'limb' }, seq.fig);
-    seq.figLeg = S('line', { class: 'limb' }, seq.fig);
-    seq.pain = S('g', null, g);
-    [0, 1, 2].forEach(function (k) { S('path', { d: 'M' + (-30 - k * 10) + ',' + (-18 - k * 6) + ' q-10,16 0,32', fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 3 }, seq.pain); });
-    seq.state = T(g, 250, 450, '', { 'font-size': 18, 'text-anchor': 'middle', class: 't-b' });
-    S('rect', { x: 40, y: 470, width: 420, height: 18, rx: 9, class: 'day' }, g);
-    seq.meter = S('rect', { x: 40, y: 470, width: 0, height: 18, rx: 9, fill: 'var(--lesion)' }, g);
-    T(g, 40, 510, '头痛程度', { 'font-size': 12.5, class: 't-mut' });
-    var pts = ['原因：继发性以硬膜或腰椎穿刺后最多见；自发性多为脊膜脑脊液漏', '坐立位时头痛即刻出现，平躺后迅速消失（病程长者体位相关性可变弱）', 'CSF 压力 <60 mmH₂O（可“干性穿刺”）', 'MRI：均一弥漫的硬脑膜强化，可有脑下垂', '治疗：卧床、口服补液 2.0～2.5 L/d；硬膜外自体血贴片；脑脊液漏须手术修补', '预防：腰穿用无创笔尖式穿刺针或更细的针'];
-    var y = 96; pts.forEach(function (s, i) { y = Sh.block(g, 520, y, '• ' + s, { size: 15, width: 410, attrs: i === 1 || i === 2 ? { class: 't-b' } : {} }) + 8; });
+    var g = L.root, W = window.Walker; T(g, 24, 34, '低颅压性头痛：一站就痛，一躺就好', { 'font-size': 18, class: 't-b' });
+    function cl(x) { return Math.max(0, Math.min(1, x)); }
+    S('rect', { x: 20, y: 50, width: 380, height: 480, rx: 12, class: 'pc' }, g); var st = T(g, 36, 80, '', { 'font-size': 17, class: 't-b' }); S('line', { x1: 34, y1: 420, x2: 386, y2: 420, stroke: 'var(--mut)', 'stroke-width': 2 }, g); S('rect', { x: 44, y: 408, width: 330, height: 12, rx: 5, class: 'day' }, g);
+    var w = S('g', null, g), man = W.side(w, 0, 0, .82, { nose: 1 }), pain = S('g', null, g); [0, 1, 2].forEach(function (k) { S('path', { d: 'M' + (-24 - k * 9) + ',' + (-14 - k * 5) + ' q-8,' + (14 + k * 5) + ' 0,' + (28 + k * 10), fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 3, 'stroke-linecap': 'round' }, pain); });
+    T(g, 36, 458, '头痛程度', { 'font-size': 13.5, class: 't-b' }); S('rect', { x: 36, y: 470, width: 348, height: 16, rx: 8, class: 'day' }, g); var mt = S('rect', { x: 36, y: 470, width: 0, height: 16, rx: 8 }, g); T(g, 36, 512, '坐起或站立即刻加重；平躺后迅速减轻', { 'font-size': 13, class: 't-mut' });
+    // 头颅剖面
+    S('rect', { x: 412, y: 50, width: 226, height: 480, rx: 12, class: 'pc' }, g); var cap = T(g, 428, 78, '', { 'font-size': 15, class: 't-b' });
+    var H = S('g', { transform: 'translate(525,190)' }, g); S('path', { d: 'M-84,20 C-92,-48 -46,-88 6,-88 C62,-88 92,-44 88,8 C86,34 72,50 50,56 L34,62 L34,300 L-6,300 L-6,72 C-40,70 -78,54 -84,20 Z', class: 'csfz' }, H);
+    var brain = S('g', null, H); S('path', { d: 'M-70,12 C-78,-42 -40,-74 4,-74 C52,-74 78,-40 74,4 C70,26 52,34 30,36 C10,42 -20,44 -44,38 C-60,34 -68,26 -70,12 Z', class: 'brn' }, brain); S('path', { d: 'M-52,-20 C-40,-30 -26,-22 -14,-32 M-30,8 C-16,-2 0,8 14,-4 M18,-40 C28,-28 42,-34 54,-22 M24,12 C36,4 48,12 60,4', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.6 }, brain); S('path', { d: 'M22,34 C44,28 62,36 58,50 C50,58 34,56 26,48 Z', class: 'brn2' }, brain); S('path', { d: 'M6,38 L22,38 L20,74 L10,74 Z', class: 'brn2' }, brain);
+    S('path', { d: 'M8,74 L20,74 L18,300 L10,300 Z', class: 'brn2' }, H); S('path', { d: 'M-84,20 C-92,-48 -46,-88 6,-88 C62,-88 92,-44 88,8 C86,34 72,50 50,56 L34,62 L34,300 M-6,300 L-6,72 C-40,70 -78,54 -84,20', fill: 'none', stroke: 'var(--ink)', 'stroke-width': 5, 'stroke-linejoin': 'round', opacity: .75 }, H);
+    var air = S('path', { class: 'gapz', opacity: 0 }, H), leak = T(g, 574, 432, '硬膜漏口', { 'font-size': 13, class: 't-b', fill: 'var(--lesion)' }); S('circle', { cx: 559, cy: 428, r: 5, fill: 'var(--lesion)' }, g); var drops = [0, 1, 2, 3].map(function () { return S('circle', { r: 3.6, fill: '#4aa3df' }, g); }); var pull = S('path', { class: 'pull', opacity: 0 }, g), pl = T(g, 428, 292, '脑往下坠', { 'font-size': 13.5, class: 't-b', fill: 'var(--lesion)', opacity: 0 }), pl2 = S('g', { opacity: 0 }, g);
+    T(pl2, 428, 311, '牵拉脑膜', { 'font-size': 13, class: 't-b', fill: 'var(--lesion)' }); T(pl2, 428, 329, '和血管', { 'font-size': 13, class: 't-b', fill: 'var(--lesion)' });
+    // 要点
+    S('rect', { x: 650, y: 50, width: 290, height: 480, rx: 12, class: 'pc' }, g); var y = 80;
+    [['诊断', '直立性头痛 + 脑脊液压力 <60 mmH₂O；MRI 可见均一弥漫的硬脑膜强化、脑下垂'], ['病因', '最常见：硬膜或腰椎穿刺后；自发性多为脊膜脑脊液漏，好发颈胸段交界和胸段'], ['治疗', '先卧床、口服补液 2.0～2.5 L/d；不好转用硬膜外自体血贴；手术或外伤的漏口要修补'], ['预防', '腰穿用笔尖式穿刺针，或更细的针'], ['别漏掉', '也要排除蛛网膜下腔出血、颅内感染、静脉窦血栓；没有直立性头痛也不能排除本病']].forEach(function (r) { T(g, 666, y, r[0], { 'font-size': 14.5, class: 't-b', fill: 'var(--acc)' }); y = Sh.block(g, 666, y + 21, r[1], { size: 13.5, width: 262 }) + 14; });
     seq.tick = function (t) {
-      var ph = (t % 7000) / 7000, up = ph < .5, f = up ? Math.min(1, ph / .15) : Math.max(0, 1 - (ph - .5) / .15);
-      // f=1 站立；f=0 平卧
-      var hip = [250, 300 + 80 * (1 - f)], ang = (90 * f) * Math.PI / 180;
-      var sh = [hip[0] - 150 * Math.cos(ang) * (1 - f) - 0, hip[1] - 150 * Math.sin(ang)];
-      if (f < .05) sh = [hip[0] - 150, hip[1]];
-      var hd = [sh[0] - 34 * (1 - f) , sh[1] - 34 * f];
-      var foot = [hip[0] + 150 * (1 - f), hip[1] + 150 * f > 400 ? 400 : hip[1] + 150 * f];
-      if (f > .95) { sh = [250, 150]; hip = [250, 260]; hd = [250, 118]; foot = [250, 396]; }
-      else if (f < .05) { hip = [250, 384]; sh = [100, 384]; hd = [66, 380]; foot = [400, 384]; }
-      else { hip = [250, 384 - 124 * f]; sh = [250 - 150 * (1 - f), hip[1] - 110 * f]; hd = [sh[0] - 34 * (1 - f), sh[1] - 32 * f]; foot = [250 + 150 * (1 - f), 396]; }
-      seq.figHead.setAttribute('cx', hd[0].toFixed(1)); seq.figHead.setAttribute('cy', hd[1].toFixed(1));
-      seq.figBody.setAttribute('x1', sh[0].toFixed(1)); seq.figBody.setAttribute('y1', sh[1].toFixed(1)); seq.figBody.setAttribute('x2', hip[0].toFixed(1)); seq.figBody.setAttribute('y2', hip[1].toFixed(1));
-      seq.figLeg.setAttribute('x1', hip[0].toFixed(1)); seq.figLeg.setAttribute('y1', hip[1].toFixed(1)); seq.figLeg.setAttribute('x2', foot[0].toFixed(1)); seq.figLeg.setAttribute('y2', foot[1].toFixed(1));
-      var pain = up ? Math.min(1, Math.max(0, (ph - .1) / .3)) : Math.max(0, 1 - (ph - .5) / .2);
-      seq.pain.setAttribute('transform', 'translate(' + hd[0].toFixed(1) + ',' + hd[1].toFixed(1) + ')'); seq.pain.setAttribute('opacity', (pain * (.5 + .5 * Math.abs(Math.sin(t / 150)))).toFixed(2));
-      seq.meter.setAttribute('width', (420 * pain).toFixed(1));
-      seq.state.textContent = up ? '直立：头痛出现/加重' : '平卧：头痛减轻'; seq.state.setAttribute('fill', up ? 'var(--lesion)' : 'var(--ok)');
+      var c = t % 9000, up = c < 4500, f = up ? 1 - Sh.ease(cl(c / 900)) : Sh.ease(cl((c - 4500) / 900)), p = up ? cl((c - 700) / 900) : 1 - cl((c - 4700) / 1300), B = { h: 2, k: 3, a: 0 };
+      man({ lean: up ? 7 * p : 0, head: up ? 16 * p : -2, F: { h: 3, k: 4, a: 0 }, B: { h: -2, k: 2, a: 0 }, aF: { s: lerp2(8, 38, up ? p : 0), e: lerp2(10, 112, up ? p : 0) }, aB: { s: up ? 4 : -7, e: 6 * (1 - f) } }); function lerp2(a, b, q) { return a + (b - a) * q; }
+      var X = lerp2(200, 340, f), Y = 408 - 17 * .82 * f; w.setAttribute('transform', 'translate(' + X.toFixed(1) + ',' + Y.toFixed(1) + ') rotate(' + (-90 * f).toFixed(1) + ')');
+      var a = -90 * f * Math.PI / 180, h = man.loc.head, hx = X + .82 * (h[0] * Math.cos(a) - h[1] * Math.sin(a)), hy = Y + .82 * (h[0] * Math.sin(a) + h[1] * Math.cos(a)); pain.setAttribute('transform', 'translate(' + hx.toFixed(1) + ',' + hy.toFixed(1) + ') rotate(' + (90 * f).toFixed(0) + ')'); pain.setAttribute('opacity', (p * (.5 + .5 * Math.abs(Math.sin(t / 150)))).toFixed(2));
+      mt.setAttribute('width', (348 * (.06 + .86 * p)).toFixed(1)); mt.setAttribute('fill', p > .5 ? 'var(--lesion)' : 'var(--ok)'); st.textContent = p > .5 ? '站起来：痛' : f > .5 ? '躺下：不痛' : '刚站起来'; st.setAttribute('fill', p > .5 ? 'var(--lesion)' : 'var(--ok)');
+      cap.textContent = p > .5 ? '脑脊液少，脑下垂' : '平躺：脑被托住'; cap.setAttribute('fill', p > .5 ? 'var(--lesion)' : 'var(--ok)'); brain.setAttribute('transform', 'translate(0,' + (13 * p).toFixed(1) + ')'); air.setAttribute('d', 'M-74,-20 C-66,-66 -34,-84 6,-84 C52,-84 80,-54 82,-16 C64,' + (-52 + 6 * p) + ' 36,' + (-74 + 26 * p) + ' 4,' + (-76 + 28 * p) + ' C-34,' + (-74 + 26 * p) + ' -60,' + (-52 + 6 * p) + ' -74,-20 Z'); air.setAttribute('opacity', (.8 * p).toFixed(2)); pl.setAttribute('opacity', p > .6 ? 1 : 0); pl2.setAttribute('opacity', p > .6 ? 1 : 0);
+      drops.forEach(function (o, k) { var q = (t / (up ? 1100 : 2600) + k / 4) % 1; o.setAttribute('cx', (562 + 26 * q).toFixed(1)); o.setAttribute('cy', (430 + 70 * q * q + 6 * q).toFixed(1)); o.setAttribute('opacity', (up ? 1 : .45) * (1 - q)); });
     };
   }
   var TABLE = '<h2>三大原发性头痛鉴别</h2><div class="tw"><table><tr><th></th><th>偏头痛</th><th>紧张型</th><th>丛集性</th></tr>' +

@@ -260,6 +260,10 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     toks.forEach(function (tk) {
       if (tk === '\n') { lines.push(cur); cur = ''; w = 0; cap = rest; return; }
       var k = tw(tk);
+      if (cur && w + k > cap + 1.2 && /^[，。、；：）！？”]/.test(tk)) {   // 行末最多挂一个标点，再多就把前一个字一起带到下一行
+        var mm = cur.match(/([\x21-\x7e²³⁺⁻₀-₉–]+|[^\x00-\x7f])[，。、；：）！？”]*$/);
+        if (mm && mm[0].length < cur.length && tw(mm[0]) < rest - 2) { cur = cur.slice(0, -mm[0].length); brk(); cur += mm[0]; w = tw(cur); }
+      }
       if (w + k > cap && cur && !/^[，。、；：）！？”,.;:)%]/.test(tk)) {
         if (k > rest) {   // 超长英文串：逐字拆
           for (var i = 0; i < tk.length; i++) { var c = tk[i], cw = tw(c); if (w + cw > cap && cur) brk(); cur += c; w += cw; }
@@ -942,8 +946,11 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     S('path', { d: 'M' + at(166, 12).join(',') + ' C' + at(156, 44).join(',') + ' ' + at(146, 80).join(',') + ' ' + at(134, 114).join(','), fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.6 }, g);
     S('path', { d: 'M' + at(78, 122).join(',') + ' C' + at(130, 108).join(',') + ' ' + at(180, 106).join(',') + ' ' + at(214, 96).join(','), fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.6 }, g);
     S('path', { d: 'M' + at(250, 40).join(',') + ' C' + at(244, 60).join(',') + ' ' + at(246, 90).join(',') + ' ' + at(252, 154).join(','), fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1, 'stroke-dasharray': '4 3' }, g);
+    [[[60, 40], [92, 52], [126, 46], [148, 36]], [[36, 78], [70, 88], [104, 84], [130, 88]], [[150, 14], [142, 44], [130, 76], [120, 108]], [[184, 14], [176, 42], [168, 72], [156, 104]], [[180, 62], [206, 54], [232, 56], [250, 64]], [[84, 146], [120, 138], [168, 132], [214, 122], [236, 112]], [[104, 162], [150, 154], [200, 146], [236, 138]], [[262, 84], [272, 104], [270, 128]], [[52, 118], [70, 108], [90, 110]]].forEach(function (q) { S('path', { d: Sh.smooth(q.map(function (p) { return at(p[0], p[1]); }), false), fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.1, opacity: .5, 'stroke-linecap': 'round' }, hl); });
+    [['额叶', 58, 10], ['顶叶', 236, 6], ['枕叶', 301, 96], ['颞叶', 96, 192]].forEach(function (q) { var p = at(q[1], q[2]); var t = lbl(g, p[0], p[1], q[0], MUT, 'middle', 13, 700); t.setAttribute('opacity', .75); });
+    var cbp = at(244, 183); lbl(g, cbp[0], cbp[1], '小脑', MUT, 'middle', 12, 700);
     S('ellipse', { cx: at(244, 178)[0], cy: at(244, 178)[1], rx: 40 * s, ry: 22 * s, fill: 'var(--gm)', opacity: .7, stroke: 'var(--edge)' }, g);
-    return { at: at, hl: hl, poly: function (pp, attrs) { var a = attrs || {}; a.d = 'M' + pp.map(function (p) { return at(p[0], p[1]).map(function (v) { return v.toFixed(1); }).join(','); }).join(' L') + 'Z'; return S('path', a, hl); } };
+    return { at: at, hl: hl, poly: function (pp, attrs) { var a = attrs || {}; a.d = Sh.smooth(pp.map(function (p) { return at(p[0], p[1]); }), true, .55); return S('path', a, hl); } };
   }
   // 通用：脑叶分区 + 右侧编号说明，依次高亮
   function lobeItem(ttl, regions, rows, extra) {
@@ -955,14 +962,14 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     var nums = regions.map(function (r) { var c = r[2], p = B.at(c[0], c[1]), gg = G(g); S('circle', { cx: p[0], cy: p[1], r: 11, fill: r[1] }, gg); lbl(gg, p[0], p[1] + 4.5, r[3], '#fff', 'middle', 12.5); return gg; });
     if (extra) extra(g, B);
     panel(506, 48, 434, 484, '', MUT);
-    var y = 70, cards = [];
+    var hs = rows.map(function (r) { return 43 + 17.5 * Sh.wrap(r[2][1], 382 / 13).length; }), sum = hs.reduce(function (a, b) { return a + b; }, 0), gp = Math.max(4, Math.min(12, (468 - sum) / (rows.length - 1))), y = 48 + (484 - sum - gp * (rows.length - 1)) / 2, cards = [];
     rows.forEach(function (r, i) {
-      var gg = G(g), h = r[3] || 66;
+      var gg = G(g), h = hs[i];
       card(gg, 520, y, 406, h);
       S('circle', { cx: 540, cy: y + 22, r: 11, fill: r[0] }, gg); lbl(gg, 540, y + 26.5, r[1], '#fff', 'middle', 12.5);
       lbl(gg, 560, y + 27, r[2][0], r[0], 'start', 14);
-      blk(gg, 534, y + 50, r[2][1], 12.5, 382);
-      cards.push(gg); y += h + 8;
+      blk(gg, 534, y + 49, r[2][1], 13, 382);
+      cards.push(gg); y += h + gp;
     });
     seq.k = -1;
     seq.tick = function (t) {
@@ -1078,7 +1085,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     if (k === 'cmd') { H.rr(g, x - 128, y - 24, 120, 50, { fill: 'var(--pan2)', stroke: LES, rx: 8 }); lbl(g, x - 68, y - 4, '“请张口”', INK, 'middle', 12.5); lbl(g, x - 68, y + 16, '✗ 做不到', LES, 'middle', 12.5); H.rr(g, x + 8, y - 24, 120, 50, { fill: 'var(--pan2)', stroke: OK, rx: 8 }); S('circle', { cx: x + 40, cy: y, r: 12, fill: '#d24c44' }, g); lbl(g, x + 86, y - 4, '给苹果', INK, 'middle', 12.5); lbl(g, x + 86, y + 16, '✓ 张嘴就咬', OK, 'middle', 12.5); }
     if (k === 'fine') { for (var i = 0; i < 9; i++) S('rect', { x: x - 90 + i * 20, y: y - 22, width: 18, height: 48, rx: 2, fill: '#f2f2f2', stroke: '#888' }, g); [0, 1, 3, 4, 5, 7].forEach(function (i) { S('rect', { x: x - 78 + i * 20, y: y - 22, width: 12, height: 28, fill: '#222' }, g); }); lbl(g, x + 110, y + 6, '✗', LES, 'middle', 20); }
     if (k === 'cube') { S('path', { d: 'M' + (x - 70) + ',' + (y - 10) + ' l30,-20 l40,0 l-30,20 z M' + (x - 70) + ',' + (y - 10) + ' l0,40 l40,0 l0,-40 M' + (x - 30) + ',' + (y + 30) + ' l30,-20 l0,-40', fill: 'none', stroke: OK, 'stroke-width': 2 }, g); lbl(g, x - 40, y + 46, '要画的', MUT, 'middle', 11.5, 600); S('path', { d: 'M' + (x + 30) + ',' + (y - 20) + ' l40,0 l-10,30 M' + (x + 46) + ',' + (y + 4) + ' l30,6 l-6,22 l-30,-4 M' + (x + 30) + ',' + (y + 28) + ' l14,-30', fill: 'none', stroke: LES, 'stroke-width': 2 }, g); lbl(g, x + 54, y + 46, '画出来的', MUT, 'middle', 11.5, 600); }
-    if (k === 'shirt') { S('path', { d: 'M' + (x - 40) + ',' + (y + 26) + ' l-26,-18 l14,-18 l16,8 l0,-26 l72,0 l0,26 l16,-8 l14,18 l-26,18 z', fill: c, opacity: .5, stroke: c, transform: 'rotate(180 ' + x + ' ' + (y + 6) + ')' }, g); lbl(g, x, y + 48, '上下颠倒', MUT, 'middle', 11.5, 600); }
+    if (k === 'shirt') { S('path', { d: 'M' + (x - 40) + ',' + (y + 26) + ' l-26,-18 l14,-18 l16,8 l0,-26 l72,0 l0,26 l16,-8 l14,18 l-26,18 z', fill: c, opacity: .5, stroke: c, transform: 'rotate(180 ' + x + ' ' + (y + 6) + ')' }, g); lbl(g, x, y + 52, '上下颠倒', INK, 'middle', 12.5, 700); }
   }
 
   /* ---------- 失认 ---------- */

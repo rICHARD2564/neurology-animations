@@ -13,9 +13,9 @@
 .vgcc{fill:#3f86d8;stroke:var(--edge)}
 .ab{fill:none;stroke:var(--lesion);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .ves{fill:color-mix(in srgb,#3cd17a 20%,var(--pan));stroke:#3cd17a;stroke-width:1.6}
-.rec{fill:none;stroke:var(--edge);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rec{fill:none;stroke:color-mix(in srgb,var(--edge) 70%,var(--ink));stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .rec.on{stroke:#3cd17a}
-.rec.lost{stroke:var(--line);stroke-dasharray:3 4;opacity:.6}
+.rec.lost{stroke:var(--mut);stroke-dasharray:3 3;opacity:.45}
 .ach{fill:#3cd17a}
 .ap{fill:#ffb341}
 .barbg{fill:var(--pan2);stroke:var(--line)}
@@ -25,6 +25,12 @@
 .ecgbg{fill:#0b1418;stroke:var(--line)}
 .ecg{fill:none;stroke:#3cd17a;stroke-width:1.8}
 .thr{stroke:var(--lesion);stroke-width:1.5;stroke-dasharray:5 4}
+.fib{fill:color-mix(in srgb,var(--mot) 24%,var(--pan));stroke:var(--mot);stroke-width:2.4;stroke-linejoin:round}
+.myo{fill:color-mix(in srgb,var(--mot) 40%,var(--pan));stroke:var(--mot);stroke-width:1.2}
+.zl{fill:none;stroke:color-mix(in srgb,var(--mot) 70%,var(--ink));stroke-width:2;opacity:.75}
+.xx{fill:none;stroke:var(--lesion);stroke-width:3.4;stroke-linecap:round}
+.epp{stroke-width:2.2;fill-opacity:.28;stroke-linejoin:round}
+.hotrow{fill:var(--pan);stroke:var(--mut);stroke-width:1}
 </style>
 <script>if(/[?&](embed|shot)\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>

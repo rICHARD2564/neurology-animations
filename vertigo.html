@@ -661,7 +661,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
     [['1 秒', 1], ['10 秒', 10], ['1 分', 60], ['10 分', 600], ['1 小时', 3600], ['', 43200], ['1 天', 86400], ['1 周', 604800], ['1 月', 2.6e6]].forEach(function (tk) { var x = xs(tk[1]); S('line', { x1: x, y1: 70, x2: x, y2: 424, class: 'gridl' }, g); T(g, x, 440, tk[0], { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' }); });
     var B = [
       ['BPPV', 5, 60, '#2b6fc4', '体位诱发，反复发作'],
-      ['后循环 TIA', 120, 3600, '#c2410c', '常伴其他脑干症状'],
+      ['后循环 TIA', 120, 10800, '#c2410c', '常伴其他脑干症状'],
       ['前庭性偏头痛', 300, 259200, '#8e63d6', '偏头痛史，畏光畏声'],
       ['梅尼埃病', 1200, 43200, '#0b8794', '+ 波动性耳聋、耳鸣、耳闷'],
       ['前庭神经炎', 86400, 1209600, '#e8962e', '持续性，无耳聋'],
@@ -749,7 +749,7 @@ svg .skin{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
       '<li><b>Dix-Hallpike 试验</b>：头转 45° 后迅速仰卧悬头 → 潜伏数秒后出现旋转向上眼震，持续 <1 分钟，反复检查减弱（疲劳性）</li>' +
       '<li>治疗：<b>耳石复位</b>（Epley 手法）；前庭抑制剂只短期使用</li></ul>',
     duration: '<h2>按时长快速分诊</h2><div class="tw"><table><tr><th>疾病</th><th>时长</th><th>特点</th></tr>' +
-      '<tr><td>BPPV</td><td>数秒至 1 分钟</td><td>体位诱发</td></tr><tr><td>后循环 TIA</td><td>数分钟至 1 小时</td><td>伴其他脑干症状</td></tr>' +
+      '<tr><td>BPPV</td><td>数秒至 1 分钟</td><td>体位诱发</td></tr><tr><td>后循环 TIA</td><td>数分钟至数小时</td><td>伴其他脑干症状</td></tr>' +
       '<tr><td>梅尼埃病</td><td>20 分钟至 12 小时</td><td>波动性感音神经性耳聋、耳鸣、耳闷胀</td></tr><tr><td>前庭性偏头痛</td><td>5 分钟至 72 小时</td><td>偏头痛病史</td></tr>' +
       '<tr><td>前庭神经炎</td><td>持续数天</td><td>前驱感染，无耳聋</td></tr><tr><td>后循环卒中</td><td>持续</td><td>中枢体征</td></tr></table></div>',
     hearing: '<h2>Rinne 与 Weber 试验</h2><div class="tw"><table><tr><th></th><th>传导性耳聋</th><th>感音神经性耳聋</th></tr>' +

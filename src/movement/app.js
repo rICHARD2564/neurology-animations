@@ -63,7 +63,7 @@
     Object.keys(N).forEach(function (k) {
       var n = N[k], G = S('g', null, g), h = k === 'ctx' ? 36 : 40;
       var r = S('rect', { x: n[0] - n[2] / 2, y: n[1] - h / 2, width: n[2], height: h, rx: 10, class: 'node' }, G);
-      T(G, n[0], n[1] + 5, n[3], { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' });
+      T(G, n[0], n[1] + 5, n[3], { 'font-size': 14, 'text-anchor': 'middle', class: 't-b nodeT' });
       var ring = S('rect', { x: n[0] - n[2] / 2 - 4, y: n[1] - h / 2 - 4, width: n[2] + 8, height: h + 8, rx: 13, class: 'nring', opacity: 0 }, G);
       var bx = n[0] + n[2] / 2 - 4, by = n[1] - h / 2, bd = S('g', { opacity: 0 }, G);
       var bc = S('circle', { cx: bx, cy: by, r: 11, class: 'badge' }, bd), bt = T(bd, bx, by + 5.5, '', { 'font-size': 15, 'text-anchor': 'middle', class: 't-b t-w' });
@@ -72,7 +72,7 @@
     T(g, 36, 500, '绿箭头 = 兴奋　红横杠 = 抑制　线越粗、框越亮 = 越活跃', { 'font-size': 12.5, class: 't-mut' });
     return {
       nodes: nodes, edges: edges, bandD: bandD, bandI: bandI,
-      set: function (vals) { Object.keys(nodes).forEach(function (k) { nodes[k].v = vals[k]; nodes[k].r.style.setProperty('--a', vals[k].toFixed(3)); }); },
+      set: function (vals) { Object.keys(nodes).forEach(function (k) { nodes[k].v = vals[k]; nodes[k].r.parentNode.style.setProperty('--a', vals[k].toFixed(3)); }); },
       flow: function (t, focus) {
         edges.forEach(function (e, i) {
           var a = nodes[e.from].v, w = 1.2 + 6 * a, o = focus ? (focus.indexOf(i) >= 0 ? 1 : .22) : .35 + .65 * a;

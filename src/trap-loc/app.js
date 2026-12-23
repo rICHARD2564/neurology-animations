@@ -227,7 +227,7 @@
         var ws = G(g); var bands = [];
         ['T4', 'L1'].forEach(function (n) {
           bands.push(S('rect', { x: sp.x - 8, y: sp.top(n) - 2, width: sp.w + 16, height: sp.sh + 4, rx: 4, fill: LES, opacity: .45 }, ws));
-          H.path(ws, 'M' + (sp.x - 10) + ',' + sp.mid(n) + ' L96,' + sp.mid(n), { stroke: LES, sw: 1.4 });
+          H.path(ws, 'M' + (sp.x - 10) + ',' + sp.mid(n) + (n === 'T4' ? ' L140,' + sp.mid(n) + ' M106,' + sp.mid(n) : '') + ' L96,' + sp.mid(n), { stroke: LES, sw: 1.4 });
         });
         note(ws, 4, sp.mid('T4') - 10, 'T4：相邻根动脉交界区，最易缺血', 92, 12, LES);
         note(ws, 4, sp.mid('L1') + 4, 'L1：另一个薄弱区', 92, 12, LES);

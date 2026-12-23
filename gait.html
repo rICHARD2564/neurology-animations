@@ -1037,8 +1037,10 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
       icons['trm' + s] = { g: tg };
     });
     var marks = S('g', { class: 'b-marks' }, g);
-    S('text', { x: 20, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '右';
-    S('text', { x: 220, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '左';
+    if ((o.s || 1) >= .4) {   // 缩得很小的人形不写左右，字小到看不清，还会压住下面的说明
+      S('text', { x: 20, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '右';
+      S('text', { x: 220, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '左';
+    }
 
     var st = { face: {}, tongue: null, nyst: false, tremor: {}, ataxia: {}, smile: 0, browUp: 0, closeTry: 0 };
 
@@ -1457,7 +1459,7 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
     cerebellar: { view: 'front', c: 'var(--stt)', site: '小脑（尤其蚓部）', mark: 'cb', feat: ['两脚分开很宽（宽基）', '左右摇晃、步幅不等、方向偏斜', '睁眼也不稳，不能走直线'], see: '小脑肿瘤、卒中、变性；酒精中毒', dif: '睁眼也不稳，步基增宽，走路向病灶侧偏斜倾倒。上蚓部病变向前倒，下蚓部病变向后倒（p78、p80）。', why: '躯干平衡协调中枢失灵，只能加宽支撑面来防跌倒。' },
     sensory: { view: 'side', c: 'var(--dcml)', site: '脊髓后索 / 深感觉通路', mark: 'post', feat: ['抬腿过高，落地沉重（跺脚、踵步）', '眼睛紧盯地面，有踩棉花感', '闭眼或在暗处明显加重，Romberg 征阳性'], see: '亚急性联合变性、脊髓痨、感觉性周围神经病', dif: '睁眼靠视觉代偿，闭眼、夜间显著加重，闭目难立征阳性。小脑性则睁眼闭眼都不稳。', why: '脚底感受不到落地，只能靠眼睛看、用力跺脚来获得反馈。' },
     steppage: { view: 'side', c: 'var(--org)', site: '腓总神经（周围神经）', mark: 'nerve', feat: ['足下垂（足背屈不能）', '迈步时高抬膝，足尖先着地', '形似跨门槛（鸡步）'], see: '腓总神经麻痹（腓骨小头受压）、L5 神经根病、腓骨肌萎缩症', dif: '单侧多为腓总神经损伤；双侧对称的想腓骨肌萎缩症、多发性神经病。足尖先着地是关键。', why: '胫前肌群瘫痪，足尖下垂，只能把膝抬高防止足尖拖地。' },
-    waddling: { view: 'front', c: '#c2410c', site: '骨盆带肌（肌肉）', mark: 'muscle', feat: ['行走时骨盆向摆动腿一侧下沉', '躯干左右摇摆如鸭行', '腰椎前凸；蹲起困难，Gowers 征阳性'], see: '进行性肌营养不良（DMD）、多发性肌炎、髋关节脱位', dif: '没有感觉障碍，也没有病理征。骨盆摇摆 + Gowers 征 + CK 升高 → 肌肉病。', why: '臀中肌等髋外展肌无力，单腿支撑时稳不住骨盆。' }
+    waddling: { view: 'front', c: 'var(--mot)', site: '骨盆带肌（肌肉）', mark: 'muscle', feat: ['行走时骨盆向摆动腿一侧下沉', '躯干左右摇摆如鸭行', '腰椎前凸；蹲起困难，Gowers 征阳性'], see: '进行性肌营养不良（DMD）、多发性肌炎、髋关节脱位', dif: '没有感觉障碍，也没有病理征。骨盆摇摆 + Gowers 征 + CK 升高 → 肌肉病。', why: '臀中肌等髋外展肌无力，单腿支撑时稳不住骨盆。' }
   };
   var POSE = {
     hemiplegic: function (t) {

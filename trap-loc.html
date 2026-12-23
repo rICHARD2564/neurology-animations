@@ -1002,8 +1002,10 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
       icons['trm' + s] = { g: tg };
     });
     var marks = S('g', { class: 'b-marks' }, g);
-    S('text', { x: 20, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '右';
-    S('text', { x: 220, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '左';
+    if ((o.s || 1) >= .4) {   // 缩得很小的人形不写左右，字小到看不清，还会压住下面的说明
+      S('text', { x: 20, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '右';
+      S('text', { x: 220, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '左';
+    }
 
     var st = { face: {}, tongue: null, nyst: false, tremor: {}, ataxia: {}, smile: 0, browUp: 0, closeTry: 0 };
 
@@ -1403,14 +1405,17 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
     },
     // 脊髓节段尺：返回 y(节段名) 与区段辅助
     spine: function (g, x, y, h, o) {
-      o = o || {}; var segs = [], names = [];
+      o = o || {}; var segs = [], names = [], LB = [];
       [['C', 8], ['T', 12], ['L', 5], ['S', 5]].forEach(function (p) { for (var i = 1; i <= p[1]; i++) names.push(p[0] + i); });
       var sh = h / names.length, w = o.w || 26;
       var cols = { C: 'color-mix(in srgb,var(--stt) 18%,var(--pan))', T: 'color-mix(in srgb,var(--sym) 16%,var(--pan))', L: 'color-mix(in srgb,var(--dcml) 18%,var(--pan))', S: 'color-mix(in srgb,var(--cn) 16%,var(--pan))' };
       names.forEach(function (n, i) {
         S('rect', { x: x, y: y + i * sh, width: w, height: sh, fill: cols[n[0]], stroke: 'var(--line)', 'stroke-width': .6 }, g);
-        if ((o.labels || ['C1', 'C4', 'C8', 'T1', 'T4', 'T8', 'T12', 'L1', 'L5', 'S1', 'S5']).indexOf(n) >= 0) H.lbl(g, x - 5, y + i * sh + sh / 2 + 4, n, { size: 11, anchor: 'end', color: 'var(--mut)', w: 600 });
+        if ((o.labels || ['C1', 'C4', 'C8', 'T1', 'T4', 'T8', 'T12', 'L1', 'L5', 'S1', 'S5']).indexOf(n) >= 0) LB.push([y + i * sh + sh / 2 + 4, n]);
       });
+      // 相邻节段的标签太挤时自动拉开，至少隔 12
+      for (var q = 0; q < 14; q++) for (var m = 1; m < LB.length; m++) { var d = 12 - (LB[m][0] - LB[m - 1][0]); if (d > .05) { LB[m - 1][0] -= d / 2; LB[m][0] += d / 2; } }
+      LB.forEach(function (l) { H.lbl(g, x - 5, l[0], l[1], { size: 11, anchor: 'end', color: 'var(--mut)', w: 600 }); });
       function idx(n) { return names.indexOf(n); }
       return { top: function (n) { return y + idx(n) * sh; }, bot: function (n) { return y + (idx(n) + 1) * sh; }, mid: function (n) { return y + (idx(n) + .5) * sh; }, x: x, w: w, sh: sh };
     },
@@ -1782,7 +1787,7 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
         var ws = G(g); var bands = [];
         ['T4', 'L1'].forEach(function (n) {
           bands.push(S('rect', { x: sp.x - 8, y: sp.top(n) - 2, width: sp.w + 16, height: sp.sh + 4, rx: 4, fill: LES, opacity: .45 }, ws));
-          H.path(ws, 'M' + (sp.x - 10) + ',' + sp.mid(n) + ' L96,' + sp.mid(n), { stroke: LES, sw: 1.4 });
+          H.path(ws, 'M' + (sp.x - 10) + ',' + sp.mid(n) + (n === 'T4' ? ' L140,' + sp.mid(n) + ' M106,' + sp.mid(n) : '') + ' L96,' + sp.mid(n), { stroke: LES, sw: 1.4 });
         });
         note(ws, 4, sp.mid('T4') - 10, 'T4：相邻根动脉交界区，最易缺血', 92, 12, LES);
         note(ws, 4, sp.mid('L1') + 4, 'L1：另一个薄弱区', 92, 12, LES);

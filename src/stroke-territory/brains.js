@@ -194,7 +194,7 @@ var BRAINS = (function () {
     list.forEach(function (x) { var n = Math.max(1, Math.round(x.len / 26)); for (var i = 0; i < n; i++) parts.push({ x: x, off: i / n, c: S('circle', { r: 2.3, class: 'flow' }, dots) }); });
     var labs = [
       ['前交通动脉', 250, 82, 'middle'], ['大脑前动脉', 274, 34, 'start'], ['大脑中动脉', 432, 84, 'start'], ['颈内动脉', 300, 186, 'start'], ['后交通动脉', 306, 168, 'start'],
-      ['大脑后动脉', 420, 246, 'start'], ['基底动脉', 260, 262, 'start'], ['小脑上动脉', 340, 240, 'start'], ['小脑前下动脉', 340, 292, 'start'], ['椎动脉', 292, 372, 'start'], ['小脑后下动脉', 352, 364, 'start'], ['眼动脉', 340, 108, 'start'], ['豆纹动脉', 330, 108, 'none']
+      ['大脑后动脉', 414, 236, 'start'], ['基底动脉', 260, 262, 'start'], ['小脑上动脉', 328, 256, 'start'], ['小脑前下动脉', 340, 292, 'start'], ['椎动脉', 292, 372, 'start'], ['小脑后下动脉', 352, 364, 'start'], ['眼动脉', 340, 108, 'start'], ['豆纹动脉', 330, 108, 'none']
     ];
     var labG = S('g', null, g);
     labs.forEach(function (l) { if (l[3] === 'none') return; T(labG, l[1], l[2], l[0], { 'font-size': 13, 'text-anchor': l[3], class: 'halo' }); });

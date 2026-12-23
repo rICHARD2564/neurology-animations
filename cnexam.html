@@ -1115,14 +1115,17 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
     },
     // 脊髓节段尺：返回 y(节段名) 与区段辅助
     spine: function (g, x, y, h, o) {
-      o = o || {}; var segs = [], names = [];
+      o = o || {}; var segs = [], names = [], LB = [];
       [['C', 8], ['T', 12], ['L', 5], ['S', 5]].forEach(function (p) { for (var i = 1; i <= p[1]; i++) names.push(p[0] + i); });
       var sh = h / names.length, w = o.w || 26;
       var cols = { C: 'color-mix(in srgb,var(--stt) 18%,var(--pan))', T: 'color-mix(in srgb,var(--sym) 16%,var(--pan))', L: 'color-mix(in srgb,var(--dcml) 18%,var(--pan))', S: 'color-mix(in srgb,var(--cn) 16%,var(--pan))' };
       names.forEach(function (n, i) {
         S('rect', { x: x, y: y + i * sh, width: w, height: sh, fill: cols[n[0]], stroke: 'var(--line)', 'stroke-width': .6 }, g);
-        if ((o.labels || ['C1', 'C4', 'C8', 'T1', 'T4', 'T8', 'T12', 'L1', 'L5', 'S1', 'S5']).indexOf(n) >= 0) H.lbl(g, x - 5, y + i * sh + sh / 2 + 4, n, { size: 11, anchor: 'end', color: 'var(--mut)', w: 600 });
+        if ((o.labels || ['C1', 'C4', 'C8', 'T1', 'T4', 'T8', 'T12', 'L1', 'L5', 'S1', 'S5']).indexOf(n) >= 0) LB.push([y + i * sh + sh / 2 + 4, n]);
       });
+      // 相邻节段的标签太挤时自动拉开，至少隔 12
+      for (var q = 0; q < 14; q++) for (var m = 1; m < LB.length; m++) { var d = 12 - (LB[m][0] - LB[m - 1][0]); if (d > .05) { LB[m - 1][0] -= d / 2; LB[m][0] += d / 2; } }
+      LB.forEach(function (l) { H.lbl(g, x - 5, l[0], l[1], { size: 11, anchor: 'end', color: 'var(--mut)', w: 600 }); });
       function idx(n) { return names.indexOf(n); }
       return { top: function (n) { return y + idx(n) * sh; }, bot: function (n) { return y + (idx(n) + 1) * sh; }, mid: function (n) { return y + (idx(n) + .5) * sh; }, x: x, w: w, sh: sh };
     },

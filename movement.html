@@ -437,6 +437,7 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
 </style>
 <style>
 .node{fill:color-mix(in srgb,#ffb341 calc(var(--a) * 85%),var(--pan));stroke:var(--edge);stroke-width:1.4}
+.nodeT{fill:color-mix(in srgb,#10162e clamp(0%,calc((var(--a,0) - .62)*4000%),100%),var(--ink))}
 .node.dead{fill:color-mix(in srgb,var(--lesion) 22%,var(--pan));stroke:var(--lesion);stroke-width:2.4;stroke-dasharray:5 3}
 .nring{fill:none;stroke:var(--acc);stroke-width:3}
 .stri{fill:color-mix(in srgb,var(--gm) 26%,transparent);stroke:var(--edge);stroke-width:1;stroke-dasharray:4 3}
@@ -1057,8 +1058,10 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
       icons['trm' + s] = { g: tg };
     });
     var marks = S('g', { class: 'b-marks' }, g);
-    S('text', { x: 20, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '右';
-    S('text', { x: 220, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '左';
+    if ((o.s || 1) >= .4) {   // 缩得很小的人形不写左右，字小到看不清，还会压住下面的说明
+      S('text', { x: 20, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '右';
+      S('text', { x: 220, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '左';
+    }
 
     var st = { face: {}, tongue: null, nyst: false, tremor: {}, ataxia: {}, smile: 0, browUp: 0, closeTry: 0 };
 
@@ -1354,7 +1357,7 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
     Object.keys(N).forEach(function (k) {
       var n = N[k], G = S('g', null, g), h = k === 'ctx' ? 36 : 40;
       var r = S('rect', { x: n[0] - n[2] / 2, y: n[1] - h / 2, width: n[2], height: h, rx: 10, class: 'node' }, G);
-      T(G, n[0], n[1] + 5, n[3], { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' });
+      T(G, n[0], n[1] + 5, n[3], { 'font-size': 14, 'text-anchor': 'middle', class: 't-b nodeT' });
       var ring = S('rect', { x: n[0] - n[2] / 2 - 4, y: n[1] - h / 2 - 4, width: n[2] + 8, height: h + 8, rx: 13, class: 'nring', opacity: 0 }, G);
       var bx = n[0] + n[2] / 2 - 4, by = n[1] - h / 2, bd = S('g', { opacity: 0 }, G);
       var bc = S('circle', { cx: bx, cy: by, r: 11, class: 'badge' }, bd), bt = T(bd, bx, by + 5.5, '', { 'font-size': 15, 'text-anchor': 'middle', class: 't-b t-w' });
@@ -1363,7 +1366,7 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
     T(g, 36, 500, '绿箭头 = 兴奋　红横杠 = 抑制　线越粗、框越亮 = 越活跃', { 'font-size': 12.5, class: 't-mut' });
     return {
       nodes: nodes, edges: edges, bandD: bandD, bandI: bandI,
-      set: function (vals) { Object.keys(nodes).forEach(function (k) { nodes[k].v = vals[k]; nodes[k].r.style.setProperty('--a', vals[k].toFixed(3)); }); },
+      set: function (vals) { Object.keys(nodes).forEach(function (k) { nodes[k].v = vals[k]; nodes[k].r.parentNode.style.setProperty('--a', vals[k].toFixed(3)); }); },
       flow: function (t, focus) {
         edges.forEach(function (e, i) {
           var a = nodes[e.from].v, w = 1.2 + 6 * a, o = focus ? (focus.indexOf(i) >= 0 ? 1 : .22) : .35 + .65 * a;

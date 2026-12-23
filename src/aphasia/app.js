@@ -81,7 +81,7 @@
     Object.keys(PATHS).forEach(function (k) {
       var pts = PATHS[k].pts.map(function (n) { return NODES[n]; });
       var p = S('path', { d: Sh.smooth(pts, false, .6), class: 'lp', stroke: PATHS[k].c }, pg);
-      paths[k] = { p: p, len: p.getTotalLength(), dot: S('circle', { r: 5.5, fill: PATHS[k].c, class: 'ldot' }, pg), x: S('text', { 'font-size': 18, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)', opacity: 0 }, pg) };
+      paths[k] = { p: p, len: p.getTotalLength(), dot: S('circle', { r: 5.5, fill: PATHS[k].c, class: 'ldot' }, pg), x: S('text', { 'font-size': 18, 'text-anchor': 'middle', class: 't-b halo', fill: 'var(--lesion)', opacity: 0 }, pg) };
       paths[k].x.textContent = '✗';
       var b = type && TYPES[type].block[k];
       if (b) { var tgt = NODES[b] || NODES.wernicke, best = 1e9, at = 0; for (var l = 0; l <= paths[k].len; l += 2) { var q = p.getPointAtLength(l), d = (q.x - tgt[0]) * (q.x - tgt[0]) + (q.y - tgt[1]) * (q.y - tgt[1]); if (d < best) { best = d; at = l; } } paths[k].block = at; var bp = p.getPointAtLength(at); paths[k].off = b === 'concept' ? [-32, 14] : [0, 6]; paths[k].dup = used.some(function (u) { return Math.abs(u[0] - bp.x) < 16 && Math.abs(u[1] - bp.y) < 16; }); used.push([bp.x, bp.y]); }   // 同一处断两条路只画一个叉

@@ -1051,8 +1051,10 @@ svg.main rect[stroke="var(--tipline)"]:is([stroke-width="1"],[stroke-width="1.1"
       icons['trm' + s] = { g: tg };
     });
     var marks = S('g', { class: 'b-marks' }, g);
-    S('text', { x: 20, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '右';
-    S('text', { x: 220, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '左';
+    if ((o.s || 1) >= .4) {   // 缩得很小的人形不写左右，字小到看不清，还会压住下面的说明
+      S('text', { x: 20, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '右';
+      S('text', { x: 220, y: 476, class: 't-mut', 'font-size': 13, 'text-anchor': 'middle' }, g).textContent = '左';
+    }
 
     var st = { face: {}, tongue: null, nyst: false, tremor: {}, ataxia: {}, smile: 0, browUp: 0, closeTry: 0 };
 
@@ -1706,7 +1708,7 @@ var CORD = (function () {
     var C = [
       { t: '感觉缺失 / 减退', s: '抑制性：完全性或分离性', c: 'var(--stt)' },
       { t: '感觉过敏', s: '轻微刺激 → 强烈感受（阈值降低）', c: 'var(--lesion)' },
-      { t: '感觉过度', s: '阈值高、潜伏期长、爆发、弥散、持续', c: '#c2410c' },
+      { t: '感觉过度', s: '阈值高、潜伏期长、爆发、弥散、持续', c: 'var(--mot)' },
       { t: '感觉倒错', s: '冷当成热、触摸当成疼痛', c: 'var(--cn)' },
       { t: '感觉异常', s: '没有刺激也有麻木、蚁走、针刺、电击感', c: 'var(--sym)' },
       { t: '放射痛 vs 牵涉痛', s: '神经根痛沿分布放射；内脏痛投射到体表', c: 'var(--acc)' }

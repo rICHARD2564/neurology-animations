@@ -142,7 +142,7 @@
     var n = Palm(g, 104, 300, .82), a = Palm(g, 244, 300, .82);
     T(g, 104, 116, '正常', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--ok)' });
     T(g, 244, 116, '猿手', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
-    panel(g, 330, 50, 300, 330, '腕管综合征：两个诱发试验', '#c2410c');
+    panel(g, 330, 50, 300, 330, '腕管综合征：两个诱发试验', 'var(--mot)');
     // Tinel
     var tp = Palm(g, 420, 272, .62); tp.shade(['thumb', '0', '1', '2:L'], .0);
     var ham = S('g', null, g); S('line', { x1: 470, y1: 236, x2: 438, y2: 300, stroke: '#7d8a90', 'stroke-width': 4, 'stroke-linecap': 'round' }, ham); S('rect', { x: 424, y: 296, width: 24, height: 12, rx: 3, class: 'ham', transform: 'rotate(-30 436 302)' }, ham);
@@ -231,7 +231,7 @@
     T(g, 742, 500, '拇趾', { 'font-size': 11.5, class: 't-mut' }); T(g, 620, 500, '小趾侧', { 'font-size': 11.5, class: 't-mut' });
     T(g, 692, 180, 'L2–3', { 'font-size': 12, 'text-anchor': 'middle', class: 't-b' });
     var LB = { C5: [272, 144], T1: [272, 168], C6: [160, 146], C8: [160, 164], C7: [88, 152], L4: [702, 360], L5: [676, 360], S1: [654, 476] };
-    for (var k in LB) T(/^C|^T/.test(k) ? AG : g, LB[k][0], LB[k][1], k, { 'font-size': /^C|^T/.test(k) ? 9.5 : 12, 'text-anchor': 'middle', class: 't-b' });
+    for (var k in LB) T(/^C|^T/.test(k) ? AG : g, LB[k][0], LB[k][1], k, { 'font-size': /^C|^T/.test(k) ? 9.5 : 12, 'text-anchor': 'middle', class: 't-b halo', style: 'stroke-width:' + (/^C|^T/.test(k) ? 2 : 3) });
     var INFO = [
       ['C5', '上臂外侧', '三角肌（肩外展）、肱二头肌', '肱二头肌反射', 'C4/5 椎间盘'],
       ['C6', '前臂外侧、拇指', '肱二头肌、桡侧伸腕肌', '桡骨膜反射', 'C5/6 椎间盘（最常见之一）'],

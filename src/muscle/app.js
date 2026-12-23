@@ -139,7 +139,7 @@
     S('path', { d: 'M' + (fx - 22) + ',' + (fy + 56) + ' Q' + fx + ',' + (fy + 66) + ' ' + (fx + 22) + ',' + (fy + 56), fill: 'none', stroke: '#9c4b42', 'stroke-width': 3, 'stroke-linecap': 'round' }, F);
     T(g, 470, 330, '上眼睑紫红色水肿性斑', { 'font-size': 13, 'text-anchor': 'middle' });
     T(g, 470, 350, '另有 V 字征、披肩征（颈胸部红斑）', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
-    panel(g, 630, 50, 310, 330, 'Gottron 征（皮肌炎）', '#d64550');
+    panel(g, 630, 50, 310, 330, 'Gottron 征（皮肌炎）', 'var(--lesion)');
     var Hd = S('g', null, g), hx = 785, hy = 300;
     S('rect', { x: hx - 54, y: hy - 110, width: 108, height: 110, rx: 22, class: 'skinF' }, Hd);
     [[-42, 76], [-16, 86], [10, 82], [34, 66]].forEach(function (f) { S('rect', { x: hx + f[0], y: hy - 110 - f[1], width: 22, height: f[1] + 14, rx: 11, class: 'skinF' }, Hd); });
@@ -175,7 +175,7 @@
     T(g, 120, 240, '正常：立刻张开', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--ok)' });
     T(g, 330, 240, '患者：数秒才慢慢张开', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
     var cmd = T(g, 245, 274, '', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
-    panel(g, 490, 50, 450, 240, '叩击性肌强直：叩大鱼际', '#c2410c');
+    panel(g, 490, 50, 450, 240, '叩击性肌强直：叩大鱼际', 'var(--mot)');
     var th = S('g', null, g);
     S('rect', { x: 600, y: 120, width: 140, height: 120, rx: 30, class: 'skinF' }, th);
     S('ellipse', { cx: 640, cy: 190, rx: 30, ry: 38, fill: 'var(--skin2)', stroke: 'var(--skin-edge)' }, th);

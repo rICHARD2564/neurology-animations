@@ -61,7 +61,19 @@
     title('动眼、滑车、展神经：可同时检查（教材 p100）');
     panel(20, 48, 470, 484, '眼前 30 cm，向 8 个方向移动手指', MUT);
     var ex = [175, 335], ey = 170, irises = [];
-    ex.forEach(function (x) { S('ellipse', { cx: x, cy: ey, rx: 52, ry: 30, fill: '#fff', stroke: '#8a98aa', 'stroke-width': 1.6 }, g); var gg = S('g', null, g); S('circle', { cx: x, cy: ey, r: 17, fill: 'var(--stt)' }, gg); S('circle', { cx: x, cy: ey, r: 7, fill: '#111' }, gg); irises.push(gg); });
+    // 脸部底子：只取眼周一块，眼珠在睑裂里转
+    S('rect', { x: 56, y: 84, width: 398, height: 178, rx: 30, class: 'skin' }, g);
+    S('path', { d: 'M243,140 C238,172 229,204 231,222 C234,240 246,236 255,241 C264,236 276,240 279,222 C281,204 272,172 267,140', fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': 1.8, 'stroke-linecap': 'round', opacity: .5 }, g);
+    ex.forEach(function (x, i) {
+      var y = ey + 3, al = 'M' + (x - 55) + ',' + y + ' Q' + x + ',' + (y - 58) + ' ' + (x + 55) + ',' + y + ' Q' + x + ',' + (y + 48) + ' ' + (x - 55) + ',' + y + ' Z';
+      S('path', { d: al }, S('clipPath', { id: 'eomc' + i }, g));
+      S('path', { d: al, fill: '#fff', stroke: '#5a3430', 'stroke-width': 1 }, g);
+      var gg = S('g', null, S('g', { 'clip-path': 'url(#eomc' + i + ')' }, g));
+      S('circle', { cx: x, cy: ey, r: 22, fill: '#7a4d31' }, gg); S('circle', { cx: x, cy: ey, r: 9, fill: '#0d0d12' }, gg); S('circle', { cx: x + 7, cy: ey - 8, r: 3.6, fill: '#fff' }, gg);
+      S('path', { d: 'M' + (x - 57) + ',' + (y + 2) + ' Q' + x + ',' + (y - 61) + ' ' + (x + 57) + ',' + (y + 2), fill: 'none', stroke: '#33211f', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+      S('path', { d: 'M' + (x - 58) + ',' + (y - 46) + ' Q' + x + ',' + (y - 80) + ' ' + (x + 58) + ',' + (y - 46), fill: 'none', stroke: '#3a2830', 'stroke-width': 9, 'stroke-linecap': 'round' }, g);
+      irises.push(gg);
+    });
     var dirs = [[1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1]];
     var tx = 255, ty = 340;
     S('rect', { x: tx - 90, y: ty - 60, width: 180, height: 120, rx: 4, fill: 'none', stroke: 'var(--line)', 'stroke-dasharray': '3 5' }, g);
@@ -72,7 +84,7 @@
     lbl(g, tx, ty + 96, '观察：运动是否受限、有无复视、有无眼震', MUT, 'middle', 12.5, 600);
     var pu = G(g);
     lbl(pu, 40, 474, '瞳孔', INK, 'start', 13.5);
-    [[2, '<2 mm 缩小', LES], [3.5, '正常 3～4 mm', OK], [5.5, '>5 mm 扩大', ORG]].forEach(function (p, i) { var x = 130 + i * 120; S('circle', { cx: x, cy: 468, r: 16, fill: 'var(--stt)' }, pu); S('circle', { cx: x, cy: 468, r: p[0] * 2.4, fill: '#111' }, pu); lbl(pu, x, 506, p[1], p[2], 'middle', 12); });
+    [[2, '<2 mm 缩小', LES], [3.5, '正常 3～4 mm', OK], [5.5, '>5 mm 扩大', ORG]].forEach(function (p, i) { var x = 130 + i * 120; S('circle', { cx: x, cy: 468, r: 17, fill: '#a06a45', stroke: '#fff', 'stroke-width': 1.6 }, pu); S('circle', { cx: x, cy: 468, r: p[0] * 2.4, fill: '#111' }, pu); lbl(pu, x, 506, p[1], p[2], 'middle', 12); });
     panel(506, 48, 434, 484, '', MUT);
     var rows = [
       ['外观', '睑裂是否对称、有无上睑下垂；眼球前突或内陷、斜视、同向偏斜、眼震', ORG],

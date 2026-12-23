@@ -311,16 +311,19 @@
     S('rect', { x: 490, y: 232, width: 450, height: 270, rx: 12, class: 'pc' }, c2);
     T(c2, 506, 260, '抗 LGI1 脑炎', { 'font-size': 16, class: 't-b' });
     y = 288; ['中老年男性多见', '面-臂肌张力障碍发作（FBDS）：同侧面部与上肢短暂抽动，每日数十次', '顽固性低钠血症（SIADH）', '近事记忆障碍为主的边缘性脑炎'].forEach(function (s) { y = Sh.block(c2, 506, y, '• ' + s, { size: 14, width: 420 }) + 6; });
-    seq.face = S('g', { transform: 'translate(820,450)' }, g);
-    S('circle', { cx: 0, cy: 0, r: 22, fill: 'var(--skin)', stroke: 'var(--skin-edge)' }, seq.face);
-    seq.arm = S('path', { d: 'M18,14 L60,30 L84,10', fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': 8, 'stroke-linecap': 'round' }, seq.face);
-    seq.mouth = S('path', { d: 'M-8,8 Q0,12 8,8', fill: 'none', stroke: '#a33', 'stroke-width': 2 }, seq.face);
+    seq.face = S('g', { transform: 'translate(800,416)' }, g);   // 半身像：发作时同侧口角和上肢一起抽
+    seq.arm = S('path', { d: 'M38,56 L72,72 L98,48', fill: 'none', stroke: 'var(--skin2)', 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, seq.face);
+    S('rect', { x: -9, y: 20, width: 18, height: 26, rx: 6, fill: 'var(--skin2)' }, seq.face);
+    S('path', { d: 'M-50,84 C-50,52 -30,43 -11,38 Q0,48 11,38 C30,43 50,52 50,84 Z', fill: '#7480e0', stroke: '#aab3ff', 'stroke-width': 1 }, seq.face);
+    Sh.headBase(seq.face, 0, 0, 23, 29);
+    Sh.eye(seq.face, -9, -3, 6); Sh.eye(seq.face, 9, -3, 6);
+    seq.mouth = S('path', { d: 'M-8,15 Q0,19 8,15', fill: 'none', stroke: '#c2474f', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, seq.face);
     seq.tick = function (t) {
       var k = Math.min(4, Math.floor(t / 2000));
       seq.st.forEach(function (e, i) { e.setAttribute('opacity', i <= k ? (i === k ? 1 : .7) : .3); });
       var jerk = (t % 1800) < 260;
-      seq.arm.setAttribute('d', jerk ? 'M18,14 L56,0 L70,-24' : 'M18,14 L60,30 L84,10');
-      seq.mouth.setAttribute('d', jerk ? 'M-8,4 Q6,2 12,-2' : 'M-8,8 Q0,12 8,8');
+      seq.arm.setAttribute('d', jerk ? 'M38,56 L74,44 L84,12' : 'M38,56 L72,72 L98,48');
+      seq.mouth.setAttribute('d', jerk ? 'M-7,15 Q4,15 12,8' : 'M-8,15 Q0,19 8,15');
     };
   }
   /* ---------- 题眼速认 ---------- */

@@ -142,7 +142,7 @@
     var n = Palm(g, 104, 300, .82), a = Palm(g, 244, 300, .82);
     T(g, 104, 116, '正常', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--ok)' });
     T(g, 244, 116, '猿手', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
-    panel(g, 330, 50, 300, 330, '腕管综合征：两个诱发试验', 'var(--mot)');
+    panel(g, 330, 50, 300, 330, '腕管综合征：两个诱发试验', 'var(--dor)');
     // Tinel
     var tp = Palm(g, 420, 272, .62); tp.shade(['thumb', '0', '1', '2:L'], .0);
     var ham = S('g', null, g); S('line', { x1: 470, y1: 236, x2: 438, y2: 300, stroke: '#7d8a90', 'stroke-width': 4, 'stroke-linecap': 'round' }, ham); S('rect', { x: 424, y: 296, width: 24, height: 12, rx: 3, class: 'ham', transform: 'rotate(-30 436 302)' }, ham);

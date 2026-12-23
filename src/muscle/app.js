@@ -175,7 +175,7 @@
     T(g, 120, 240, '正常：立刻张开', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--ok)' });
     T(g, 330, 240, '患者：数秒才慢慢张开', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
     var cmd = T(g, 245, 274, '', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
-    panel(g, 490, 50, 450, 240, '叩击性肌强直：叩大鱼际', 'var(--mot)');
+    panel(g, 490, 50, 450, 240, '叩击性肌强直：叩大鱼际', 'var(--dor)');
     var th = S('g', null, g);
     S('rect', { x: 600, y: 120, width: 140, height: 120, rx: 30, class: 'skinF' }, th);
     S('ellipse', { cx: 640, cy: 190, rx: 30, ry: 38, fill: 'var(--skin2)', stroke: 'var(--skin-edge)' }, th);

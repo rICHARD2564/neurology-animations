@@ -57,7 +57,7 @@
     S('path', { d: 'M384,134 L398,140 L374,232 L360,228 Z', class: 'capb' }, B);
     T(B, 312, 196, '丘脑', { 'font-size': 11, 'text-anchor': 'middle', class: 'halo' });
     T(B, 440, 186, '豆状核', { 'font-size': 11, 'text-anchor': 'middle', class: 't-mut' });
-    T(B, 404, 130, '内囊', { 'font-size': 11.5, class: 't-b', fill: 'var(--mot)' });
+    T(B, 420, 132, '内囊', { 'font-size': 11.5, class: 't-b halo', fill: 'var(--mot)' });
     T(B, 206, 84, '右', { 'font-size': 12, class: 't-mut' }); T(B, 446, 84, '左', { 'font-size': 12, class: 't-mut' });
     S('path', { d: 'M304,238 L356,238 C360,256 362,268 358,280 L302,280 C298,268 300,256 304,238 Z', class: 'stem' }, B);
     S('path', { d: 'M302,280 L358,280 C382,292 386,322 362,338 L298,338 C274,322 278,292 302,280 Z', class: 'stem' }, B);
@@ -298,8 +298,8 @@
     var MK = [[112, 62], [112, 104], [117, 166], [117, 216], [117, 256], [117, 320], [117, 390], [170, 300]];
     var mks = MK.map(function (p, i) { var G = S('g', null, N); var c = S('circle', { cx: p[0], cy: p[1], r: 10, class: 'mk' }, G); var tt = T(G, p[0], p[1] + 4.3, String(i + 1), { 'font-size': 12, 'text-anchor': 'middle', class: 't-b' }); return { c: c, t: tt }; });
     // 图例
-    S('rect', { x: 20, y: 488, width: 14, height: 11, rx: 2, fill: 'var(--mot)', opacity: .6 }, g); T(g, 40, 498, '硬瘫（上运动神经元）', { 'font-size': 12 });
-    S('rect', { x: 20, y: 506, width: 14, height: 11, rx: 2, fill: 'var(--org)', opacity: .7 }, g); T(g, 40, 516, '软瘫（下运动神经元）', { 'font-size': 12 });
+    S('rect', { x: 20, y: 488, width: 14, height: 11, rx: 2, fill: 'var(--umn)', opacity: .85 }, g); T(g, 40, 498, '硬瘫（上运动神经元）', { 'font-size': 12 });
+    S('rect', { x: 20, y: 506, width: 14, height: 11, rx: 2, fill: 'var(--lmn)', opacity: .85 }, g); T(g, 40, 516, '软瘫（下运动神经元）', { 'font-size': 12 });
     S('rect', { x: 20, y: 524, width: 14, height: 11, rx: 2, fill: 'url(#mHatch)', stroke: 'var(--stt)', 'stroke-width': .6 }, g); T(g, 40, 534, '感觉障碍', { 'font-size': 12 });
     var C = [
       ['单瘫', '大脑皮质', '对侧单肢瘫；刺激性病灶 → Jackson 癫痫', function (b) { b.set('motor', ['armR'], 1, 0); }],

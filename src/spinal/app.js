@@ -10,7 +10,7 @@
     S('line', { x1: 692, y1: 30, x2: 692, y2: 524, stroke: 'var(--line)' }, svg);
     body = Body.create(L.bodyG, { x: 480, y: 52, s: 0.84 });
     var lg = S('g', null, svg);
-    [['var(--mot)', '硬瘫', 486], ['var(--org)', '软瘫', 536]].forEach(function (a) { S('rect', { x: a[2], y: 500, width: 12, height: 12, rx: 3, fill: a[0], 'fill-opacity': .7 }, lg); T(lg, a[2] + 16, 510, a[1], { 'font-size': 11.5, class: 't-mut' }); });
+    [['var(--umn)', '硬瘫', 486], ['var(--lmn)', '软瘫', 536]].forEach(function (a) { S('rect', { x: a[2], y: 500, width: 12, height: 12, rx: 3, fill: a[0], 'fill-opacity': .85 }, lg); T(lg, a[2] + 16, 510, a[1], { 'font-size': 11.5, class: 't-mut' }); });
     S('rect', { x: 586, y: 500, width: 12, height: 12, rx: 3, fill: 'url(#lgpt)' }, lg); T(lg, 602, 510, '痛温', { 'font-size': 11.5, class: 't-mut' });
     S('rect', { x: 634, y: 500, width: 12, height: 12, rx: 3, fill: 'url(#lgdp)' }, lg); T(lg, 650, 510, '深感', { 'font-size': 11.5, class: 't-mut' });
     var defs = S('defs', null, svg);

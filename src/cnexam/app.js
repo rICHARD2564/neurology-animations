@@ -2,7 +2,7 @@
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T, H = Trap.H;
   var OK = 'var(--ok)', BLUE = 'var(--stt)', PUR = 'var(--cn)', ORG = 'var(--sym)', MUT = 'var(--mut)', LES = 'var(--lesion)', INK = 'var(--ink)', GRN = 'var(--dcml)', MOT = 'var(--mot)';
-  var SKIN = '#d9b08c', SKIN2 = '#a87d5a';
+  var SKIN = 'var(--skin)', SKIN2 = 'var(--skin-edge)';
   var ITEMS = [
     { id: 'vision', name: '嗅神经与视神经：嗅觉、视力、视野、眼底', short: '嗅觉与视觉', group: '脑神经检查', cap: '嗅觉不用醋酸、乙醇等刺激物；正常视野鼻侧约 60°、颞侧约 90°、上方约 55°、下方约 70°，外下方最大', tourMs: 11000 },
     { id: 'eom', name: '动眼、滑车、展神经：眼球运动与瞳孔', short: '眼球运动与瞳孔', group: '脑神经检查', cap: '8 个方向看手指；瞳孔 3～4 mm 正常，<2 mm 缩小、>5 mm 扩大；看近物瞳孔缩小、两眼会聚', tourMs: 11000 },
@@ -25,10 +25,7 @@
   function seqIn(list, t, t0, gap) { list.forEach(function (el, i) { if (t > t0 + i * gap && !el.__on) { el.__on = 1; Sh.fade(el, 1, 400); } }); }
   function card(g, x, y, w, h, o) { o = o || {}; return H.rr(g, x, y, w, h, { fill: o.fill || 'var(--pan)', stroke: o.stroke || 'var(--line)', sw: o.sw || (o.stroke ? 1.8 : 1.2), rx: 10 }); }
   function head(g, x, y, s) {
-    var f = S('g', null, g);
-    S('ellipse', { cx: x, cy: y, rx: 70 * s, ry: 88 * s, fill: SKIN, stroke: SKIN2, 'stroke-width': 1.6 }, f);
-    S('path', { d: 'M' + (x - 70 * s) + ',' + (y - 20 * s) + ' C' + (x - 72 * s) + ',' + (y - 110 * s) + ' ' + (x + 72 * s) + ',' + (y - 110 * s) + ' ' + (x + 70 * s) + ',' + (y - 20 * s) + ' C' + (x + 50 * s) + ',' + (y - 64 * s) + ' ' + (x - 50 * s) + ',' + (y - 64 * s) + ' ' + (x - 70 * s) + ',' + (y - 20 * s) + ' Z', fill: '#3a2a20' }, f);
-    return f;
+    return Sh.headBase(g, x, y, 66 * s, 86 * s);
   }
 
   /* ---------- 视觉 ---------- */
@@ -64,7 +61,7 @@
     title('动眼、滑车、展神经：可同时检查（教材 p100）');
     panel(20, 48, 470, 484, '眼前 30 cm，向 8 个方向移动手指', MUT);
     var ex = [175, 335], ey = 170, irises = [];
-    ex.forEach(function (x) { S('ellipse', { cx: x, cy: ey, rx: 52, ry: 30, fill: '#fff', stroke: '#8a98aa', 'stroke-width': 1.6 }, g); var gg = S('g', null, g); S('circle', { cx: x, cy: ey, r: 17, fill: '#3b6ea8' }, gg); S('circle', { cx: x, cy: ey, r: 7, fill: '#111' }, gg); irises.push(gg); });
+    ex.forEach(function (x) { S('ellipse', { cx: x, cy: ey, rx: 52, ry: 30, fill: '#fff', stroke: '#8a98aa', 'stroke-width': 1.6 }, g); var gg = S('g', null, g); S('circle', { cx: x, cy: ey, r: 17, fill: 'var(--stt)' }, gg); S('circle', { cx: x, cy: ey, r: 7, fill: '#111' }, gg); irises.push(gg); });
     var dirs = [[1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1]];
     var tx = 255, ty = 340;
     S('rect', { x: tx - 90, y: ty - 60, width: 180, height: 120, rx: 4, fill: 'none', stroke: 'var(--line)', 'stroke-dasharray': '3 5' }, g);
@@ -75,7 +72,7 @@
     lbl(g, tx, ty + 96, '观察：运动是否受限、有无复视、有无眼震', MUT, 'middle', 12.5, 600);
     var pu = G(g);
     lbl(pu, 40, 474, '瞳孔', INK, 'start', 13.5);
-    [[2, '<2 mm 缩小', LES], [3.5, '正常 3～4 mm', OK], [5.5, '>5 mm 扩大', ORG]].forEach(function (p, i) { var x = 130 + i * 120; S('circle', { cx: x, cy: 468, r: 16, fill: '#3b6ea8' }, pu); S('circle', { cx: x, cy: 468, r: p[0] * 2.4, fill: '#111' }, pu); lbl(pu, x, 506, p[1], p[2], 'middle', 12); });
+    [[2, '<2 mm 缩小', LES], [3.5, '正常 3～4 mm', OK], [5.5, '>5 mm 扩大', ORG]].forEach(function (p, i) { var x = 130 + i * 120; S('circle', { cx: x, cy: 468, r: 16, fill: 'var(--stt)' }, pu); S('circle', { cx: x, cy: 468, r: p[0] * 2.4, fill: '#111' }, pu); lbl(pu, x, 506, p[1], p[2], 'middle', 12); });
     panel(506, 48, 434, 484, '', MUT);
     var rows = [
       ['外观', '睑裂是否对称、有无上睑下垂；眼球前突或内陷、斜视、同向偏斜、眼震', ORG],
@@ -101,10 +98,10 @@
     panel(20, 48, 470, 484, '张口时下颌偏向患侧（右侧三叉神经损害）', MUT);
     var fx = 255, fy = 250;
     head(g, fx, fy, 1.6);
-    [[-34, -10], [34, -10]].forEach(function (e) { S('ellipse', { cx: fx + e[0], cy: fy + e[1], rx: 13, ry: 7, fill: '#fff', stroke: '#5a3e2b' }, g); S('circle', { cx: fx + e[0], cy: fy + e[1], r: 4.5, fill: '#222' }, g); });
-    S('path', { d: 'M' + fx + ',' + (fy + 4) + ' l-8,34 l16,0', fill: 'none', stroke: SKIN2, 'stroke-width': 2 }, g);
+    [[-42, -14], [42, -14]].forEach(function (e) { Sh.eye(g, fx + e[0], fy + e[1], 19); });
+    S('path', { d: 'M' + (fx + 3) + ',' + (fy - 2) + ' c2,14 10,24 9,33 c-1,7 -11,8 -20,4', fill: 'none', stroke: '#8a4b40', 'stroke-opacity': .7, 'stroke-width': 2.2, 'stroke-linecap': 'round' }, g);
     var jaw = S('g', null, g);
-    S('ellipse', { cx: fx, cy: fy + 82, rx: 30, ry: 12, fill: '#7a2a2a' }, jaw);
+    S('ellipse', { cx: fx, cy: fy + 82, rx: 34, ry: 15, fill: '#5e1720', stroke: '#cf6a70', 'stroke-width': 5 }, jaw); S('path', { d: 'M' + (fx - 20) + ',' + (fy + 89) + ' q20,7 40,0 l-3,-5 q-17,5 -34,0 Z', fill: '#f6f1ea' }, jaw);
     S('path', { d: 'M' + (fx - 70) + ',' + (fy + 70) + ' C' + (fx - 60) + ',' + (fy + 130) + ' ' + (fx + 60) + ',' + (fy + 130) + ' ' + (fx + 70) + ',' + (fy + 70), fill: 'none', stroke: SKIN2, 'stroke-width': 2 }, jaw);
     var mid = S('path', { d: 'M' + fx + ',' + (fy - 120) + ' L' + fx + ',' + (fy + 160), stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': '4 4', opacity: .5 }, g);
     lbl(g, fx - 120, fy + 170, '右', MUT, 'middle', 13); lbl(g, fx + 120, fy + 170, '左', MUT, 'middle', 13);
@@ -134,8 +131,8 @@
     panel(20, 48, 470, 484, '', MUT);
     var fx = 220, fy = 250;
     head(g, fx, fy, 1.6);
-    [[-34, -10], [34, -10]].forEach(function (e) { S('ellipse', { cx: fx + e[0], cy: fy + e[1], rx: 13, ry: 7, fill: '#fff', stroke: '#5a3e2b' }, g); S('circle', { cx: fx + e[0], cy: fy + e[1], r: 4.5, fill: '#222' }, g); });
-    S('path', { d: 'M' + (fx - 26) + ',' + (fy + 70) + ' Q' + fx + ',' + (fy + 84) + ' ' + (fx + 26) + ',' + (fy + 70), fill: 'none', stroke: '#7a2a2a', 'stroke-width': 3 }, g);
+    [[-42, -14], [42, -14]].forEach(function (e) { Sh.eye(g, fx + e[0], fy + e[1], 19); });  
+    S('path', { d: 'M' + (fx - 26) + ',' + (fy + 70) + ' Q' + fx + ',' + (fy + 84) + ' ' + (fx + 26) + ',' + (fy + 70), fill: 'none', stroke: '#b4525a', 'stroke-width': 4, 'stroke-linecap': 'round' }, g); S('path', { d: 'M' + (fx + 3) + ',' + (fy - 2) + ' c2,14 10,24 9,33 c-1,7 -11,8 -20,4', fill: 'none', stroke: '#8a4b40', 'stroke-opacity': .7, 'stroke-width': 2.2, 'stroke-linecap': 'round' }, g);
     var br = [['颞支', '皱眉、蹙额', fx + 30, fy - 64, ORG], ['颧支', '用力闭目', fx + 68, fy + 10, BLUE], ['颊支', '笑、露齿、鼓腮', fx + 56, fy + 40, OK], ['下颌缘支', '噘嘴、吹哨', fx + 30, fy + 96, PUR], ['颈支', '口角伸向外下、冷笑', fx + 10, fy + 136, GRN]];
     var bs = [];
     br.forEach(function (b, i) { var gg = G(g); S('circle', { cx: b[2], cy: b[3], r: 6, fill: b[4] }, gg); H.path(gg, 'M' + (b[2] + 6) + ',' + b[3] + ' L' + 340 + ',' + (96 + i * 70), { stroke: b[4], sw: 1.4 }); lbl(gg, 346, 92 + i * 70, b[0], b[4], 'start', 14); lbl(gg, 346, 110 + i * 70, b[1], MUT, 'start', 12, 600); bs.push(gg); });

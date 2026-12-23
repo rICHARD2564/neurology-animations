@@ -208,7 +208,7 @@
       S('rect', { x: 46, y: 104, width: 232, height: 240, rx: 26, class: 'mat' }, g); var B = S('g', { transform: 'translate(162,226) scale(1.16)' }, g);
       function limb(w) { return [S('path', { class: 'wl limbE', 'stroke-width': w + 2 }, B), S('path', { class: 'wl limbS', 'stroke-width': w }, B)]; }
       var lg = [limb(15), limb(15)], body = S('path', { class: 'suit' }, B), am = [limb(12), limb(12)], hd = S('g', null, B);
-      S('ellipse', { cx: -31, cy: 2, rx: 5, ry: 7, class: 'headc' }, hd); S('ellipse', { cx: 31, cy: 2, rx: 5, ry: 7, class: 'headc' }, hd); S('ellipse', { cx: 0, cy: 0, rx: 31, ry: 29, class: 'headc' }, hd); S('path', { d: 'M-10,-28 q8,-9 14,-1 q-4,6 -14,1 M-24,-17 C-12,-27 12,-27 24,-17', fill: 'none', stroke: '#5b4638', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, hd);
+      S('ellipse', { cx: -31, cy: 2, rx: 5, ry: 7, class: 'headc' }, hd); S('ellipse', { cx: 31, cy: 2, rx: 5, ry: 7, class: 'headc' }, hd); S('ellipse', { cx: 0, cy: 0, rx: 31, ry: 29, class: 'headc' }, hd); S('path', { d: 'M-10,-28 q8,-9 14,-1 q-4,6 -14,1 M-24,-17 C-12,-27 12,-27 24,-17', fill: 'none', stroke: '#4a3238', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, hd);
       var ey = [S('circle', { cx: -11, cy: 3, r: 3, class: 'eyeo' }, hd), S('circle', { cx: 11, cy: 3, r: 3, class: 'eyeo' }, hd)], ec = [S('path', { d: 'M-15,1 L-7,4', class: 'eyec' }, hd), S('path', { d: 'M15,1 L7,4', class: 'eyec' }, hd)], mo = S('ellipse', { cx: 0, cy: 15, rx: 5, ry: 2, fill: '#8a3a32' }, hd);
       function dir(a) { return [Math.sin(a * D), Math.cos(a * D)]; }
       function put(l, d) { l[0].setAttribute('d', d); l[1].setAttribute('d', d); }
@@ -264,15 +264,15 @@
     var g = L.root; title('癫痫持续状态：5 分钟就动手，不要等 30 分钟');
     var X0 = 196, PX = 12.1; function x(m) { return X0 + m * PX; }
     panel(g, 20, 50, 920, 346);
-    S('rect', { x: x(5), y: 78, width: x(30) - x(5), height: 14, fill: '#ef8f2f', 'fill-opacity': .3 }, g); S('rect', { x: x(30), y: 78, width: x(60) - x(30), height: 14, fill: 'var(--lesion)', 'fill-opacity': .35 }, g); S('rect', { x: x(0), y: 78, width: x(5) - x(0), height: 14, fill: 'var(--ok)', 'fill-opacity': .3 }, g);
+    S('rect', { x: x(5), y: 78, width: x(30) - x(5), height: 14, fill: 'var(--org)', 'fill-opacity': .3 }, g); S('rect', { x: x(30), y: 78, width: x(60) - x(30), height: 14, fill: 'var(--lesion)', 'fill-opacity': .35 }, g); S('rect', { x: x(0), y: 78, width: x(5) - x(0), height: 14, fill: 'var(--ok)', 'fill-opacity': .3 }, g);
     S('line', { x1: x(0), y1: 92, x2: x(60), y2: 92, class: 'axis' }, g); [0, 5, 10, 20, 30, 40, 60].forEach(function (m) { S('line', { x1: x(m), y1: 88, x2: x(m), y2: 97, class: 'axis' }, g); T(g, x(m), 113, m + (m === 60 ? ' 分钟' : ''), { 'font-size': 12.5, 'text-anchor': m === 60 ? 'end' : 'middle', class: 't-mut' }); });
-    T(g, x(5) + 4, 72, 't₁ = 5 分钟：开始治疗', { 'font-size': 13.5, class: 't-b', fill: '#ef8f2f' }); T(g, x(30) + 4, 72, 't₂ = 30 分钟：可能留下长期损伤', { 'font-size': 13.5, class: 't-b', fill: 'var(--lesion)' });
+    T(g, x(5) + 4, 72, 't₁ = 5 分钟：开始治疗', { 'font-size': 13.5, class: 't-b', fill: 'var(--org)' }); T(g, x(30) + 4, 72, 't₂ = 30 分钟：可能留下长期损伤', { 'font-size': 13.5, class: 't-b', fill: 'var(--lesion)' });
     S('path', { d: 'M' + x(5) + ',62 V97 M' + x(30) + ',62 V97', stroke: 'var(--ink)', 'stroke-width': 1.6 }, g); T(g, 36, 92, '发作持续时间', { 'font-size': 13, class: 't-b' });
     var S4 = [
-      [0, 10, '#2f9e6a', '一般处理', '一开始就做', '保持气道、吸氧、监护；开放静脉；查血糖、电解质、血药浓度，找病因'],
-      [5, 20, '#3f86d8', '第一阶段', '苯二氮䓬类', '地西泮或劳拉西泮静脉注射，或咪达唑仑肌内注射；注意呼吸抑制'],
-      [20, 40, '#8e63d6', '第二阶段', '静脉二线药', '丙戊酸、左乙拉西坦、苯巴比妥、苯妥英、磷苯妥英，选一种静脉给'],
-      [40, 60, '#e0533d', '第三阶段', '难治性：全身麻醉', '咪达唑仑、丙泊酚、戊巴比妥、硫喷妥；气管插管，进重症监护']
+      [0, 10, 'var(--ok)', '一般处理', '一开始就做', '保持气道、吸氧、监护；开放静脉；查血糖、电解质、血药浓度，找病因'],
+      [5, 20, 'var(--stt)', '第一阶段', '苯二氮䓬类', '地西泮或劳拉西泮静脉注射，或咪达唑仑肌内注射；注意呼吸抑制'],
+      [20, 40, 'var(--cn)', '第二阶段', '静脉二线药', '丙戊酸、左乙拉西坦、苯巴比妥、苯妥英、磷苯妥英，选一种静脉给'],
+      [40, 60, 'var(--mot)', '第三阶段', '难治性：全身麻醉', '咪达唑仑、丙泊酚、戊巴比妥、硫喷妥；气管插管，进重症监护']
     ];
     var rows = S4.map(function (s, i) {
       var y = 124 + i * 66, G = S('g', { opacity: .3 }, g); S('rect', { x: 30, y: y, width: 900, height: 60, rx: 9, class: 'row on0' }, G); T(G, 44, y + 25, s[3], { 'font-size': 15, class: 't-b', fill: s[2] }); T(G, 44, y + 46, s[4], { 'font-size': 13, class: 't-b' });
@@ -280,7 +280,7 @@
     });
     var now = S('line', { y1: 58, y2: 388, class: 'now' }, g), nl = T(g, 0, 392, '', { 'font-size': 12.5, class: 't-b halo', fill: 'var(--acc)' });
     panel(g, 20, 406, 452, 124, '定义要写两个', 'var(--acc)'); bullets(g, 36, 456, ['传统：单次发作超过 30 分钟，或频繁发作、间期意识不清', '2015 年：t₁ 该开始治疗，t₂ 可能造成长期不良后果'], 426, 13, 4); T(g, 36, 520, '院前：咪达唑仑鼻腔或口腔黏膜给药，地西泮直肠给药', { 'font-size': 13, class: 't-mut' });
-    panel(g, 484, 406, 456, 124); [['类型', 't₁', 't₂'], ['强直-阵挛', '5 分钟', '30 分钟'], ['局灶性，伴意识受损', '10 分钟', '超过 60 分钟'], ['失神', '10～15 分钟', '尚不明确']].forEach(function (r, i) { var y = 429 + i * 24; T(g, 500, y, r[0], { 'font-size': 13.5, class: i ? '' : 't-b' }); T(g, 690, y, r[1], { 'font-size': 13.5, class: 't-b', fill: i ? '#ef8f2f' : null }); T(g, 812, y, r[2], { 'font-size': 13.5, class: 't-b', fill: i ? 'var(--lesion)' : null }); }); T(g, 500, 522, '分段时间按常用指南，教材只写先后次序（p318）', { 'font-size': 12, class: 't-mut' });
+    panel(g, 484, 406, 456, 124); [['类型', 't₁', 't₂'], ['强直-阵挛', '5 分钟', '30 分钟'], ['局灶性，伴意识受损', '10 分钟', '超过 60 分钟'], ['失神', '10～15 分钟', '尚不明确']].forEach(function (r, i) { var y = 429 + i * 24; T(g, 500, y, r[0], { 'font-size': 13.5, class: i ? '' : 't-b' }); T(g, 690, y, r[1], { 'font-size': 13.5, class: 't-b', fill: i ? 'var(--org)' : null }); T(g, 812, y, r[2], { 'font-size': 13.5, class: 't-b', fill: i ? 'var(--lesion)' : null }); }); T(g, 500, 522, '分段时间按常用指南，教材只写先后次序（p318）', { 'font-size': 12, class: 't-mut' });
     seq.tick = function (t) { var m = Math.min(60, (t % 18000) / 15000 * 60), xx = x(m); now.setAttribute('x1', xx); now.setAttribute('x2', xx); nl.textContent = Math.floor(m) + ' 分'; nl.setAttribute('x', Math.min(xx + 4, 900)); rows.forEach(function (r, i) { r.setAttribute('opacity', m >= S4[i][0] ? 1 : .3); }); };
   }
 

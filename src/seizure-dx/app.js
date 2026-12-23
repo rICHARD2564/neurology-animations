@@ -2,7 +2,7 @@
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T, H = Trap.H;
   var OK = 'var(--ok)', BLUE = 'var(--stt)', PUR = 'var(--cn)', ORG = 'var(--sym)', MUT = 'var(--mut)', LES = 'var(--lesion)', INK = 'var(--ink)';
-  var SKIN = '#d9b08c', SKIN2 = '#a87d5a';
+  var SKIN = 'var(--skin)', SKIN2 = 'var(--skin-edge)';
   var ITEMS = [
     { id: 'def', name: '先分清三个概念：癫痫发作、癫痫、癫痫综合征', short: '三个概念', group: '先确定是不是癫痫', cap: '2 次非诱发性发作、间隔 ≥24 小时即可诊断癫痫；发作间期脑电图正常不能否定', tourMs: 11000 },
     { id: 'pnes', name: '假性癫痫发作（心因性非癫痫性发作）', short: '假性发作', group: '五类鉴别', cap: '关键：发作时无癫痫样放电、抗癫痫药无效；眼睑紧闭、能对抗被动运动', tourMs: 11000 },
@@ -38,8 +38,7 @@
   // 脸
   function face(g, x, y, kind) {
     var f = S('g', null, g), pale = kind === 'syncope';
-    S('ellipse', { cx: x, cy: y, rx: 44, ry: 52, fill: pale ? '#eadfd2' : SKIN, stroke: SKIN2, 'stroke-width': 1.5 }, f);
-    S('path', { d: 'M' + (x - 44) + ',' + (y - 8) + ' C' + (x - 46) + ',' + (y - 62) + ' ' + (x + 46) + ',' + (y - 62) + ' ' + (x + 44) + ',' + (y - 8) + ' C' + (x + 30) + ',' + (y - 40) + ' ' + (x - 30) + ',' + (y - 40) + ' ' + (x - 44) + ',' + (y - 8) + ' Z', fill: '#3a2a20' }, f);
+    Sh.headBase(f, x, y, 43, 53, { skin: pale ? '#e6d8cf' : SKIN, blush: !pale });
     [-1, 1].forEach(function (k) {
       var ex = x + k * 17, ey = y - 4;
       if (kind === 'epi') { S('ellipse', { cx: ex, cy: ey, rx: 9, ry: 6, fill: '#fff', stroke: '#5a3e2b' }, f); S('circle', { cx: ex, cy: ey - 5, r: 4.2, fill: '#222' }, f); }

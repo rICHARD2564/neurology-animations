@@ -1,7 +1,7 @@
 /* 脊髓定位：体征操作 ops = [类型, ...]
    ['motor'|'lmn'|'pt'|'deep', 区域[], 强度] · ['band', 类型, 侧, y1, y2, 强度] · ['ataxia', 侧] · ['horner', 'B'|'L'|'R']
    人形躯干高度：T2≈140 T4≈165 T6≈188 T8≈208 T10≈232 T12≈268 */
-var K = { mot: 'var(--mot)', lmn: '#e8962e', dc: 'var(--dcml)', st: 'var(--stt)', sy: 'var(--sym)', cn: 'var(--cn)', mut: 'var(--mut)', cb: 'var(--cb)', ok: 'var(--ok)' };
+var K = { mot: 'var(--mot)', lmn: 'var(--org)', dc: 'var(--dcml)', st: 'var(--stt)', sy: 'var(--sym)', cn: 'var(--cn)', mut: 'var(--mut)', cb: 'var(--cb)', ok: 'var(--ok)' };
 function PT(y1, sides, legs) { var o = []; (sides || ['R', 'L']).forEach(function (s) { o.push(['band', 'pt', s, y1, 280, 1]); if (legs !== false) o.push(['pt', ['leg' + s], 1]); }); return o; }
 function DP(y1, sides, v) { var o = []; (sides || ['R', 'L']).forEach(function (s) { o.push(['band', 'deep', s, y1, 280, v || 1]); o.push(['deep', ['leg' + s], v || 1]); }); return o; }
 

@@ -30,8 +30,8 @@ var COLUMN = (function () {
       S('ellipse', { cx: 80 * s, cy: 142, rx: 19, ry: 26, class: 'col-gm' }, g);
       S('ellipse', { cx: 30 * s, cy: 152, rx: 17, ry: 19, class: 'col-gm' }, g);
     });
-    T(g, 80, 146, '豆状核', { 'font-size': 11, 'text-anchor': 'middle', class: 't-mut' });
-    T(g, 30, 156, '丘脑', { 'font-size': 11, 'text-anchor': 'middle', class: 't-mut' });
+    T(g, 80, 146, '豆状核', { 'font-size': 11, 'text-anchor': 'middle', class: 'halo' });
+    T(g, 30, 156, '丘脑', { 'font-size': 11, 'text-anchor': 'middle', class: 'halo' });
     T(g, 112, 40, '中央前回', { 'font-size': 12, class: 't-mut' });
     // 脑干与脊髓
     var mid = [[0, 196], [28, 194], [44, 204], [46, 222], [40, 238], [0, 240]];

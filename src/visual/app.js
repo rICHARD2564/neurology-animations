@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T, esc = Sh.esc;
-  var BLUE = '#3f86d8', ORG = '#ef8f2f';
+  var BLUE = 'var(--stt)', ORG = 'var(--org)';
   // 纤维：右视野（蓝，入左半球）、左视野（橙，入右半球）。坐标：患者视角，从头顶看，患者左眼在左
   var F = {
     Lt: { c: BLUE, pts: [[166, 142], [198, 172], [258, 226], [232, 270], [210, 310]] },

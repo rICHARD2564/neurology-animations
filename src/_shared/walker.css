@@ -1,9 +1,12 @@
 /* 关节小人样式（walker.js） */
 .wl{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.pantF{stroke:#5b7391}.pantB{stroke:#3f5168}
-.shirt{stroke:#c98b4f}.shirtB{stroke:#9a6837}
-.headc{fill:var(--skin);stroke:var(--skin-edge);stroke-width:1.2}
-.hair{fill:#5b4638}
-.shoe{fill:#2d2d2d}
-.eyeo{fill:#222}
-.eyec{fill:none;stroke:#222;stroke-width:2;stroke-linecap:round}
+.pantF{stroke:#6172b4}.pantB{stroke:#414f86}
+.shirt{stroke:#9aa5ff}.shirtB{stroke:#6a74cf}
+.torso{fill:url(#g-shirt)}
+.neck{stroke:color-mix(in srgb,var(--skin) 84%,#5a2a22)}
+.headc{fill:url(#g-skin);stroke:var(--skin-edge);stroke-width:1.1;stroke-opacity:.7}
+.hair{fill:url(#g-hair)}
+.shoe{fill:#e4eaff;stroke:#7f8dc4;stroke-width:.8}
+.eyeo{fill:#2b1f27}
+.eyec{fill:none;stroke:#2b1f27;stroke-width:2;stroke-linecap:round}
+@media (prefers-color-scheme:light){.pantF{stroke:#4c5c9e}.pantB{stroke:#34417a}.shirt{stroke:#7a80f0}.shirtB{stroke:#565cc9}.shoe{fill:#2f3a6b;stroke:none}}

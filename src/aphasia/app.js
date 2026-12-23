@@ -49,10 +49,10 @@
     concept: [370, 64], front: [214, 54], angular: [350, 116], eye: [468, 214], occ: [430, 156]
   };
   var PATHS = {
-    comp: { name: '听理解', c: '#3f86d8', pts: ['ear', 'aud', 'wernicke', 'concept'] },
-    rep: { name: '复述', c: '#e0533d', pts: ['ear', 'aud', 'wernicke', 'arc', 'broca', 'motor', 'mouth'] },
-    spont: { name: '自发言语', c: '#2f9e6a', pts: ['concept', 'front', 'broca', 'motor', 'mouth'] },
-    name: { name: '命名', c: '#d39a1f', pts: ['eye', 'occ', 'angular', 'wernicke'] }
+    comp: { name: '听理解', c: 'var(--stt)', pts: ['ear', 'aud', 'wernicke', 'concept'] },
+    rep: { name: '复述', c: 'var(--mot)', pts: ['ear', 'aud', 'wernicke', 'arc', 'broca', 'motor', 'mouth'] },
+    spont: { name: '自发言语', c: 'var(--ok)', pts: ['concept', 'front', 'broca', 'motor', 'mouth'] },
+    name: { name: '命名', c: 'var(--sym)', pts: ['eye', 'occ', 'angular', 'wernicke'] }
   };
   function init(svg) { L.brain = S('g', null, svg); L.tree = S('g', null, svg); L.talk = S('g', null, svg); S('line', { x1: 500, y1: 30, x2: 500, y2: 524, stroke: 'var(--line)' }, svg); Sh.onTick(tick); }
   var OUT = [[40, 150], [26, 118], [34, 82], [60, 52], [100, 30], [150, 16], [210, 10], [270, 12], [326, 24], [374, 46], [412, 78], [438, 114], [448, 150], [440, 178], [418, 196], [392, 206], [360, 212], [318, 218], [270, 222], [222, 220], [182, 212], [150, 198], [128, 182], [118, 168], [110, 158], [90, 162], [62, 160]];

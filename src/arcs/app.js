@@ -117,9 +117,9 @@
     [['R', 170], ['L', 390]].forEach(function (e) {
       var x = e[1], gg = S('g', null, d);
       S('ellipse', { cx: x, cy: y, rx: 46, ry: 26, fill: '#fff', stroke: '#8a98aa', 'stroke-width': 1.6 }, gg);
-      S('circle', { cx: x, cy: y, r: 17, fill: '#3b6ea8' }, gg);
+      S('circle', { cx: x, cy: y, r: 17, fill: 'var(--stt)' }, gg);
       var pu = S('circle', { cx: x, cy: y, r: 9, fill: '#111' }, gg);
-      var lid = S('path', { d: '', fill: '#d9b08c', stroke: '#a87d5a' }, gg);
+      var lid = S('path', { d: '', fill: 'var(--skin)', stroke: 'var(--skin-edge)' }, gg);
       lbl(d, x, y - 36, e[0] === 'R' ? '右眼' : '左眼', MUT, 'middle', 12.5);
       E[e[0]] = { x: x, y: y, pu: pu, lid: lid };
     });
@@ -270,9 +270,9 @@
     title('病理反射：锥体束损害的指征（教材 p59、p111）');
     panel(20, 48, 470, 484, 'Babinski 征', LES);
     var fg = S('g', null, g);
-    S('path', { d: 'M150,120 L200,120 L206,236 C214,262 250,280 320,286 C338,288 340,304 326,310 L160,312 C140,310 132,290 136,268 Z', fill: '#d9b08c', stroke: '#a87d5a', 'stroke-width': 1.6 }, fg);
-    var toe = S('rect', { x: 318, y: 290, width: 44, height: 18, rx: 9, fill: '#d9b08c', stroke: '#a87d5a', 'stroke-width': 1.6 }, g);
-    var fan = S('g', { opacity: 0 }, g); [[300, 300, 318, 326], [284, 302, 294, 330], [268, 304, 270, 332]].forEach(function (p) { S('path', { d: 'M' + p[0] + ',' + p[1] + ' L' + p[2] + ',' + p[3], stroke: '#a87d5a', 'stroke-width': 7, 'stroke-linecap': 'round' }, fan); });
+    S('path', { d: 'M150,120 L200,120 L206,236 C214,262 250,280 320,286 C338,288 340,304 326,310 L160,312 C140,310 132,290 136,268 Z', fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.6 }, fg);
+    var toe = S('rect', { x: 318, y: 290, width: 44, height: 18, rx: 9, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.6 }, g);
+    var fan = S('g', { opacity: 0 }, g); [[300, 300, 318, 326], [284, 302, 294, 330], [268, 304, 270, 332]].forEach(function (p) { S('path', { d: 'M' + p[0] + ',' + p[1] + ' L' + p[2] + ',' + p[3], stroke: 'var(--skin-edge)', 'stroke-width': 7, 'stroke-linecap': 'round' }, fan); });
     var strokeP = S('path', { d: 'M150,318 L300,318 C316,318 320,308 316,298', fill: 'none', stroke: ORG, 'stroke-width': 3, 'stroke-dasharray': '6 5', opacity: 0 }, g);
     lbl(g, 230, 112, '小腿', MUT, 'middle', 11.5, 600); lbl(g, 150, 340, '足跟', MUT, 'middle', 11.5, 600); lbl(g, 376, 304, '踇趾', MUT, 'start', 11.5, 600);
     lbl(g, 255, 368, '沿足底外侧缘由后向前划，转向内侧', MUT, 'middle', 12, 600);

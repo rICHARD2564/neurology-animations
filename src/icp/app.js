@@ -307,7 +307,7 @@
     var C = coronal(g, 30, 62, 1.0), A = C.at;
     lbl(g, 40, 74, '冠状面（患者右侧在左）', MUT, 'start', 12, 600);
     function tag(x, y, s, tx, ty, c, an) { var p = A(x, y), q = A(tx, ty); lead(g, p[0], p[1], q[0], q[1], c); lbl(g, p[0] + (an === 'end' ? -4 : an === 'middle' ? 0 : 4), p[1] + (an === 'middle' ? -5 : 4), s, c || INK, an || 'start', 12.8, 700, 'halo'); }
-    lbl(g, A(330, 160)[0], A(330, 160)[1], '血肿', '#fff', 'middle', 13.5);
+    lbl(g, A(330, 160)[0], A(330, 160)[1], '血肿', '#fdfdfd', 'middle', 13.5);
     tag(330, 262, '颞叶钩回', 276, 294, INK); tag(364, 356, '动眼神经', 300, 330, PUR); tag(120, 292, '中脑', 194, 316, INK, 'end'); tag(72, 346, '小脑幕', 100, 328, MUT, 'end'); tag(150, 60, '中线向健侧移位', 204, 112, MUT, 'middle');
     // 右侧
     panel(494, 48, 446, 196, '患者的眼睛和意识', PUR);

@@ -55,7 +55,7 @@
     S('path', { d: 'M262,152 C244,170 246,202 266,212 C276,194 278,170 262,152 Z', class: 'nuc' }, B);
     S('path', { d: 'M398,152 C416,170 414,202 394,212 C384,194 382,170 398,152 Z', class: 'nuc' }, B);
     S('path', { d: 'M384,134 L398,140 L374,232 L360,228 Z', class: 'capb' }, B);
-    T(B, 312, 196, '丘脑', { 'font-size': 11, 'text-anchor': 'middle', class: 't-mut' });
+    T(B, 312, 196, '丘脑', { 'font-size': 11, 'text-anchor': 'middle', class: 'halo' });
     T(B, 440, 186, '豆状核', { 'font-size': 11, 'text-anchor': 'middle', class: 't-mut' });
     T(B, 404, 130, '内囊', { 'font-size': 11.5, class: 't-b', fill: 'var(--mot)' });
     T(B, 206, 84, '右', { 'font-size': 12, class: 't-mut' }); T(B, 446, 84, '左', { 'font-size': 12, class: 't-mut' });
@@ -84,13 +84,13 @@
     var pU = S('path', { d: dU, class: 'tr-u0' }, g), pU1 = S('path', { d: dU, class: 'tr-u' }, g);
     var pL = S('path', { d: dL, class: 'tr-l0' }, g), pL1 = S('path', { d: dL, class: 'tr-l' }, g);
     var lu = drawOn(pU1), ll = drawOn(pL1);
-    S('circle', { cx: 326, cy: 492, r: 5.5, fill: '#e8962e', stroke: 'var(--pan)', 'stroke-width': 1.5 }, g);
+    S('circle', { cx: 326, cy: 492, r: 5.5, fill: 'var(--org)', stroke: 'var(--pan)', 'stroke-width': 1.5 }, g);
     var STP = [[440, 88], [371, 205], [350, 262], [348, 312], [331, 403], [326, 492], [198, 460]];
     var MKP = [[440, 88], [371, 205], [350, 262], [348, 312], [331, 403], [362, 500], [206, 424]];
     var stl = STP.map(function (p, i) { return i < 5 ? nearLen(pU, p[0], p[1]) : lu + nearLen(pL, p[0], p[1]); });
     MKP.forEach(function (p, i) {
       if (i >= 5) S('line', { x1: STP[i][0], y1: STP[i][1], x2: p[0], y2: p[1], class: 'lead' }, g);
-      num(g, p[0], p[1], i + 1, i < 5 ? 'var(--mot)' : '#e8962e', 10);
+      num(g, p[0], p[1], i + 1, i < 5 ? 'var(--mot)' : 'var(--org)', 10);
     });
     var dot = S('g', null, g);
     S('circle', { r: 13, fill: 'var(--mot)', opacity: .28 }, dot);
@@ -100,7 +100,7 @@
     var hl = S('rect', { x: 498, y: 0, width: 446, height: 56, rx: 9, class: 'rowhl', opacity: 0 }, g);
     var rows = RW.map(function (r, i) {
       var y = 72 + i * 62, G = S('g', { opacity: .45 }, g);
-      num(G, 516, y - 5, i + 1, i < 5 ? 'var(--mot)' : '#e8962e');
+      num(G, 516, y - 5, i + 1, i < 5 ? 'var(--mot)' : 'var(--org)');
       T(G, 536, y, r[0], { 'font-size': 15, class: 't-b' });
       Sh.block(G, 536, y + 20, r[1], { size: 13, width: 396, attrs: { class: 't-mut' } });
       return G;
@@ -118,7 +118,7 @@
       var q = s <= lu ? pU.getPointAtLength(s) : pL.getPointAtLength(Math.min(ll, s - lu));
       dot.setAttribute('transform', 'translate(' + q.x.toFixed(1) + ',' + q.y.toFixed(1) + ')');
       dot.setAttribute('opacity', u < 5600 ? 1 : 0);
-      dc.setAttribute('stroke', s <= lu ? 'var(--mot)' : '#e8962e');
+      dc.setAttribute('stroke', s <= lu ? 'var(--mot)' : 'var(--org)');
       var fl = u < 5400 ? 0 : u < 6200 ? ease((u - 5400) / 800) : u < 7800 ? 1 : u < 8600 ? 1 - ease((u - 7800) / 800) : 0;
       fore.setAttribute('transform', 'rotate(' + (160 + 90 * fl).toFixed(1) + ' ' + E.x + ' ' + E.y + ')');
       bic.setAttribute('ry', (9 + 6 * fl).toFixed(1));
@@ -150,7 +150,7 @@
     var segs = PARTS.map(function (p, pi) {
       var d = '', l;
       for (l = p[0] * len; l <= p[1] * len + .5; l += 3) { var q = arc.getPointAtLength(Math.min(l, len)); d += (d ? 'L' : 'M') + q.x.toFixed(1) + ',' + q.y.toFixed(1); }
-      var el = S('path', { d: d, class: 'seg', stroke: p[3] === 'a' ? '#8e63d6' : '#ef8f2f' }, H);
+      var el = S('path', { d: d, class: 'seg', stroke: p[3] === 'a' ? 'var(--cn)' : 'var(--org)' }, H);
       var lm = (p[0] + p[1]) / 2 * len, a = arc.getPointAtLength(Math.max(0, lm - 3)), b = arc.getPointAtLength(Math.min(len, lm + 3)), m = arc.getPointAtLength(lm);
       var tx = b.x - a.x, ty = b.y - a.y, tl = Math.hypot(tx, ty) || 1, nx = -ty / tl, ny = tx / tl;
       if ((m.x - 300) * nx + (m.y - 230) * ny < 0) { nx = -nx; ny = -ny; }
@@ -161,9 +161,9 @@
     // 分隔线
     PARTS.forEach(function (p) { if (!p[0]) return; var l = p[0] * len, a = arc.getPointAtLength(Math.max(0, l - 2)), b = arc.getPointAtLength(l + 2), m = arc.getPointAtLength(l); var tx = b.x - a.x, ty = b.y - a.y, tl = Math.hypot(tx, ty) || 1; S('line', { x1: m.x - ty / tl * 9, y1: m.y + tx / tl * 9, x2: m.x + ty / tl * 9, y2: m.y - tx / tl * 9, stroke: 'var(--pan)', 'stroke-width': 2 }, H); });
     // 图例
-    S('rect', { x: 24, y: 488, width: 16, height: 12, rx: 3, fill: '#8e63d6' }, g);
+    S('rect', { x: 24, y: 488, width: 16, height: 12, rx: 3, fill: 'var(--cn)' }, g);
     T(g, 48, 499, '大脑前动脉（ACA）：内侧面 + 上缘 → 下肢、足、膀胱', { 'font-size': 13 });
-    S('rect', { x: 24, y: 512, width: 16, height: 12, rx: 3, fill: '#ef8f2f' }, g);
+    S('rect', { x: 24, y: 512, width: 16, height: 12, rx: 3, fill: 'var(--org)' }, g);
     T(g, 48, 523, '大脑中动脉（MCA）：外侧面 → 面、舌、手、上肢', { 'font-size': 13 });
     // 患者
     var b = Body.create(g, { x: 664, y: 56, s: .84 });
@@ -181,12 +181,12 @@
       b.reset();
       if (m === 0) {
         b.set('motor', ['faceLoR', 'armR'], .95); b.set('motor', ['legR'], .32); b.face('R', 'cent', true);
-        ttl.textContent = '大脑中动脉（皮层支）闭塞'; ttl.setAttribute('fill', '#ef8f2f');
+        ttl.textContent = '大脑中动脉（皮层支）闭塞'; ttl.setAttribute('fill', 'var(--org)');
         l2.textContent = '对侧面部、上肢瘫重，下肢轻'; l3.textContent = '优势半球受累 → 失语；偏身感觉障碍';
         Sh.fade(inc, 0, 300);
       } else {
         b.set('motor', ['legR', 'footR'], .95); b.set('motor', ['armR'], .28);
-        ttl.textContent = '大脑前动脉闭塞'; ttl.setAttribute('fill', '#8e63d6');
+        ttl.textContent = '大脑前动脉闭塞'; ttl.setAttribute('fill', 'var(--cn)');
         l2.textContent = '对侧下肢瘫重，上肢轻（近端为主）'; l3.textContent = '尿失禁、精神症状、强握反射';
         Sh.fade(inc, 1, 400);
       }
@@ -214,7 +214,7 @@
     var K = [
       { t: '正常', c: 'var(--ok)', s: '下行抑制像“刹车”，牵张反射适度', amp: 26, rows: [['肌张力', '正常'], ['腱反射', '正常'], ['病理征', '阴性'], ['肌萎缩', '无']] },
       { t: '上运动神经元损伤', c: 'var(--mot)', s: '刹车断了：脊髓反射被释放', amp: 50, rows: [['肌张力', '增高（折刀样）'], ['腱反射', '亢进，可有阵挛'], ['病理征', '阳性'], ['肌萎缩', '无（晚期废用性）']] },
-      { t: '下运动神经元损伤', c: '#e8962e', s: '反射弧的传出端断了：反射消失', amp: 0, rows: [['肌张力', '降低'], ['腱反射', '减弱或消失'], ['病理征', '阴性'], ['肌萎缩', '早期明显，有肌束颤动']] }
+      { t: '下运动神经元损伤', c: 'var(--org)', s: '反射弧的传出端断了：反射消失', amp: 0, rows: [['肌张力', '降低'], ['腱反射', '减弱或消失'], ['病理征', '阴性'], ['肌萎缩', '早期明显，有肌束颤动']] }
     ];
     seq.p = K.map(function (k, i) { return kneePanel(g, 20 + i * 310, 50, k, i); });
     seq.tick = function (t) { seq.p.forEach(function (f) { f(t); }); };
@@ -249,16 +249,16 @@
     var pa = S('path', { d: 'M' + (x0 + 104) + ',' + (y0 + 246) + ' C' + (x0 + 100) + ',' + (y0 + 176) + ' ' + (C.x - 86) + ',' + (C.y - 40) + ' ' + D.x + ',' + D.y, class: 'aff' }, G);
     var pe = S('path', { d: 'M' + V.x + ',' + V.y + ' C' + (C.x - 26) + ',' + (C.y + 70) + ' ' + (x0 + 152) + ',' + (y0 + 196) + ' ' + (x0 + 142) + ',' + (y0 + 244), class: 'eff' }, G);
     T(G, x0 + 58, y0 + 176, '传入', { 'font-size': 12, fill: 'var(--stt)' });
-    T(G, x0 + 210, y0 + 228, '传出', { 'font-size': 12, fill: '#e8962e' });
+    T(G, x0 + 210, y0 + 228, '传出', { 'font-size': 12, fill: 'var(--org)' });
     var la = pa.getTotalLength(), le = pe.getTotalLength();
-    var dA = S('circle', { r: 5, fill: 'var(--stt)', opacity: 0 }, G), dE = S('circle', { r: 5, fill: '#e8962e', opacity: 0 }, G);
+    var dA = S('circle', { r: 5, fill: 'var(--stt)', opacity: 0 }, G), dE = S('circle', { r: 5, fill: 'var(--org)', opacity: 0 }, G);
     if (kind === 1) { var q = dsc.getPointAtLength(dsc.getTotalLength() * .45); S('path', { d: 'M' + (q.x - 9) + ',' + (q.y - 9) + ' l18,18 m0,-18 l-18,18', class: 'xx' }, G); T(G, q.x + 14, q.y + 2, '刹车失灵', { 'font-size': 12.5, class: 't-b', fill: 'var(--lesion)' }); }
     var fas = [];
     if (kind === 2) {
       var q2 = pe.getPointAtLength(le * .45); S('path', { d: 'M' + (q2.x - 9) + ',' + (q2.y - 9) + ' l18,18 m0,-18 l-18,18', class: 'xx' }, G);
       T(G, q2.x - 14, q2.y - 10, '断', { 'font-size': 13, 'text-anchor': 'end', class: 't-b halo', fill: 'var(--lesion)' });
       [[96, 250], [112, 247], [130, 252], [148, 249]].forEach(function (p) { fas.push(S('circle', { cx: x0 + p[0], cy: y0 + p[1], r: 2.6, fill: '#ffd36b', opacity: 0 }, G)); });
-      T(G, x0 + 70, y0 + 236, '萎缩 + 束颤', { 'font-size': 12, fill: '#e8962e' });
+      T(G, x0 + 70, y0 + 236, '萎缩 + 束颤', { 'font-size': 12, fill: 'var(--org)' });
     }
     k.rows.forEach(function (r, j) {
       var y = y0 + 404 + j * 22;
@@ -292,14 +292,14 @@
     S('path', { d: 'M106,136 L126,136 L124,196 L110,196 Z', class: 'stem' }, N);
     S('path', { d: 'M110,196 L124,196 C125,212 127,226 128,238 C129,252 128,264 125,274 L125,366 C127,378 128,390 127,400 C126,412 122,428 117,440 C112,428 108,412 107,400 C106,390 107,378 109,366 L109,274 C106,264 105,252 106,238 C107,226 109,212 110,196 Z', class: 'stem' }, N);
     S('path', { d: 'M113,432 L108,472 M117,440 L117,476 M121,432 L126,472', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.4 }, N);
-    S('path', { d: 'M128,258 C150,266 166,284 178,318', fill: 'none', stroke: '#e8962e', 'stroke-width': 2.4 }, N);
+    S('path', { d: 'M128,258 C150,266 166,284 178,318', fill: 'none', stroke: 'var(--org)', 'stroke-width': 2.4 }, N);
     T(N, 146, 342, '周围神经', { 'font-size': 12, class: 't-mut' });
     [['皮质', 34, 66], ['内囊', 34, 108], ['脑干', 96, 170], ['C1–4', 96, 220], ['C5–T2', 96, 260], ['T3–12', 96, 324], ['L1–S2', 96, 394]].forEach(function (r) { T(N, r[1], r[2], r[0], { 'font-size': 12, 'text-anchor': r[1] < 50 ? 'start' : 'end', class: 't-mut' }); });
     var MK = [[112, 62], [112, 104], [117, 166], [117, 216], [117, 256], [117, 320], [117, 390], [170, 300]];
     var mks = MK.map(function (p, i) { var G = S('g', null, N); var c = S('circle', { cx: p[0], cy: p[1], r: 10, class: 'mk' }, G); var tt = T(G, p[0], p[1] + 4.3, String(i + 1), { 'font-size': 12, 'text-anchor': 'middle', class: 't-b' }); return { c: c, t: tt }; });
     // 图例
     S('rect', { x: 20, y: 488, width: 14, height: 11, rx: 2, fill: 'var(--mot)', opacity: .6 }, g); T(g, 40, 498, '硬瘫（上运动神经元）', { 'font-size': 12 });
-    S('rect', { x: 20, y: 506, width: 14, height: 11, rx: 2, fill: '#e8962e', opacity: .7 }, g); T(g, 40, 516, '软瘫（下运动神经元）', { 'font-size': 12 });
+    S('rect', { x: 20, y: 506, width: 14, height: 11, rx: 2, fill: 'var(--org)', opacity: .7 }, g); T(g, 40, 516, '软瘫（下运动神经元）', { 'font-size': 12 });
     S('rect', { x: 20, y: 524, width: 14, height: 11, rx: 2, fill: 'url(#mHatch)', stroke: 'var(--stt)', 'stroke-width': .6 }, g); T(g, 40, 534, '感觉障碍', { 'font-size': 12 });
     var C = [
       ['单瘫', '大脑皮质', '对侧单肢瘫；刺激性病灶 → Jackson 癫痫', function (b) { b.set('motor', ['armR'], 1, 0); }],
@@ -398,7 +398,7 @@
   /* ---------- 肌力分级 ---------- */
   function rPower() {
     var g = L.root;
-    var G = [['0 级', '完全瘫痪，看不到肌肉收缩', '#d63a2f'], ['1 级', '可见肌肉收缩，但无肢体运动', '#e8622e'], ['2 级', '能在床面上平移，不能抬离床面', '#ef8f2f'], ['3 级', '能抗重力抬离床面，不能抗阻力', '#c99a12'], ['4 级', '能抗部分阻力，但比正常弱', '#6fa83c'], ['5 级', '正常肌力', 'var(--ok)']];
+    var G = [['0 级', '完全瘫痪，看不到肌肉收缩', '#d63a2f'], ['1 级', '可见肌肉收缩，但无肢体运动', '#e8622e'], ['2 级', '能在床面上平移，不能抬离床面', 'var(--org)'], ['3 级', '能抗重力抬离床面，不能抗阻力', 'var(--sym)'], ['4 级', '能抗部分阻力，但比正常弱', '#6fa83c'], ['5 级', '正常肌力', 'var(--ok)']];
     seq.p = G.map(function (d, i) { return powerPanel(g, 20 + (i % 3) * 310, 50 + Math.floor(i / 3) * 244, d, i); });
     seq.tick = function (t) { seq.p.forEach(function (f) { f(t); }); };
   }
@@ -458,8 +458,8 @@
     var g = L.root;
     var C = [
       { t: '折刀样（痉挛）', c: 'var(--mot)', s: '锥体束损害（上运动神经元）', n: ['开始阻力大，随后突然减小', '速度依赖：拉得越快阻力越大', '上肢屈肌、下肢伸肌明显'] },
-      { t: '铅管样（强直）', c: '#8e63d6', s: '锥体外系损害（帕金森病）', n: ['全程阻力均匀一致', '与速度无关，屈肌伸肌都增高', '像弯曲一根铅管'] },
-      { t: '齿轮样（强直）', c: '#2b6fc4', s: '铅管样强直 + 静止性震颤', n: ['均匀阻力中断续停顿', '像转动一个齿轮', '帕金森病典型体征'] }
+      { t: '铅管样（强直）', c: 'var(--cn)', s: '锥体外系损害（帕金森病）', n: ['全程阻力均匀一致', '与速度无关，屈肌伸肌都增高', '像弯曲一根铅管'] },
+      { t: '齿轮样（强直）', c: 'var(--stt)', s: '铅管样强直 + 静止性震颤', n: ['均匀阻力中断续停顿', '像转动一个齿轮', '帕金森病典型体征'] }
     ];
     seq.p = C.map(function (c, i) { return tonePanel(g, 20 + i * 310, 50, c, i); });
     seq.tick = function (t) { seq.p.forEach(function (f) { f(t); }); };
@@ -588,8 +588,8 @@
       var set = foot(g, p.x + 56, 252, .95), dset = dorsal(g, p.x + 378, 92);
       var tr = S('path', { d: 'M' + (p.x + 82) + ',' + 264 + ' L' + (p.x + 236) + ',' + 262, fill: 'none', stroke: 'var(--acc)', 'stroke-width': 2, 'stroke-dasharray': '5 4', 'marker-end': 'url(#mA)' }, g);
       var pin = S('g', null, g);
-      S('line', { x1: 0, y1: 0, x2: 14, y2: 26, stroke: '#5c686d', 'stroke-width': 3, 'stroke-linecap': 'round' }, pin);
-      S('circle', { cx: 0, cy: 0, r: 3, fill: '#5c686d' }, pin);
+      S('line', { x1: 0, y1: 0, x2: 14, y2: 26, stroke: 'var(--mut)', 'stroke-width': 3, 'stroke-linecap': 'round' }, pin);
+      S('circle', { cx: 0, cy: 0, r: 3, fill: 'var(--mut)' }, pin);
       T(g, p.x + 160, 282, '沿足底外侧由后向前划', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
       return { set: set, dset: dset, pin: pin, p: p };
     });
@@ -727,7 +727,7 @@
     items: ITEMS, defaultId: 'umn', viewBox: '0 0 960 540',
     init: function (svg) {
       var d = S('defs', null, svg);
-      [['mA', 'var(--acc)'], ['mB', 'var(--stt)'], ['mO', '#e8962e'], ['mM', 'var(--mut)']].forEach(function (m) {
+      [['mA', 'var(--acc)'], ['mB', 'var(--stt)'], ['mO', 'var(--org)'], ['mM', 'var(--mut)']].forEach(function (m) {
         var mk = S('marker', { id: m[0], viewBox: '0 0 10 10', refX: 7, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' }, d);
         S('path', { d: 'M0,0 L10,5 L0,10 Z', style: 'fill:' + m[1] }, mk);
       });

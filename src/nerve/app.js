@@ -108,7 +108,7 @@
     title('尺神经：手内在肌瘫痪 → 爪形手');
     panel(g, 20, 50, 300, 330, '爪形手（右手掌面）', 'var(--lesion)');
     var p = Palm(g, 170, 300, 1);
-    panel(g, 330, 50, 300, 330, 'Froment 征：夹纸试验', '#8e63d6');
+    panel(g, 330, 50, 300, 330, 'Froment 征：夹纸试验', 'var(--cn)');
     var FR = [{ y: 190, t: '正常：拇指伸直，用指腹夹紧', c: 'var(--ok)', bend: 0 }, { y: 316, t: '尺神经麻痹：拇指末节屈曲', c: 'var(--lesion)', bend: 1 }].map(function (o) {
       var x0 = 350, y = o.y;
       S('rect', { x: x0 + 120, y: y - 8, width: 140, height: 8, class: 'paper' }, g);
@@ -183,7 +183,7 @@
   function rFoot() {
     var g = L.root;
     title('腓总神经管“勾脚”，胫神经管“踮脚”');
-    var C = [{ x: 20, t: '腓总神经麻痹', s: '腓骨小头处受压（盘腿、石膏、外伤）', c: 'var(--lesion)' }, { x: 490, t: '胫神经麻痹', s: '腘窝、内踝后（踝管）损伤', c: '#8e63d6' }];
+    var C = [{ x: 20, t: '腓总神经麻痹', s: '腓骨小头处受压（盘腿、石膏、外伤）', c: 'var(--lesion)' }, { x: 490, t: '胫神经麻痹', s: '腘窝、内踝后（踝管）损伤', c: 'var(--cn)' }];
     C.forEach(function (c) { panel(g, c.x, 50, 450, 330, c.t, c.c); T(g, c.x + 16, 98, c.s, { 'font-size': 12.5, class: 't-mut' }); });
     var p1 = SideFoot(g, 140, 330, .95), p1n = SideFoot(g, 330, 330, .95); p1.shade('lat', .85); p1.shade('dor', .85);
     var p2 = SideFoot(g, 610, 330, .95), p2n = SideFoot(g, 800, 330, .95); p2.shade('sole', .9);
@@ -193,7 +193,7 @@
     var tb = S('g', null, g);
     S('rect', { x: 20, y: 392, width: 920, height: 138, rx: 12, class: 'pc' }, tb);
     var rows = [['', '腓总神经', '胫神经'], ['运动', '足背屈、伸趾、足外翻不能 → 足下垂内翻（马蹄内翻足）', '足跖屈、屈趾、足内翻不能 → 不能用足尖站立（仰趾足）'], ['步态', '跨阈步态（高抬腿、足尖先着地）', '足跟着地行走，推进无力'], ['感觉', '小腿前外侧、足背', '足底'], ['反射', '一般正常', '踝反射减弱或消失']];
-    rows.forEach(function (r, i) { var y = 414 + i * 25; T(tb, 36, y, r[0], { 'font-size': 13, class: i ? 't-mut' : 't-b' }); T(tb, 96, y, r[1], { 'font-size': 13.5, class: i ? '' : 't-b', fill: i ? null : 'var(--lesion)' }); T(tb, 540, y, r[2], { 'font-size': 13.5, class: i ? '' : 't-b', fill: i ? null : '#8e63d6' }); });
+    rows.forEach(function (r, i) { var y = 414 + i * 25; T(tb, 36, y, r[0], { 'font-size': 13, class: i ? 't-mut' : 't-b' }); T(tb, 96, y, r[1], { 'font-size': 13.5, class: i ? '' : 't-b', fill: i ? null : 'var(--lesion)' }); T(tb, 540, y, r[2], { 'font-size': 13.5, class: i ? '' : 't-b', fill: i ? null : 'var(--cn)' }); });
     seq.tick = function (t) {
       var u = t % 6000, up = u < 3000, f = up ? (u < 400 ? 0 : u < 1300 ? ease((u - 400) / 900) : u < 2600 ? 1 : 1 - ease((u - 2600) / 400)) : (u < 3400 ? 0 : u < 4300 ? ease((u - 3400) / 900) : u < 5600 ? 1 : 1 - ease((u - 5600) / 400));
       if (up) { p1.set(lerp(28, 30, f)); p1n.set(lerp(0, -24, f)); p2.set(lerp(0, -22, f)); p2n.set(lerp(0, -24, f)); l1.textContent = '用力勾脚（背屈）：患侧抬不起来'; l1.setAttribute('fill', 'var(--lesion)'); l2.textContent = '用力勾脚：两侧都能'; l2.setAttribute('fill', 'var(--ok)'); }
@@ -208,7 +208,7 @@
     var B = {};
     var AG = S('g', { transform: 'translate(-6,-50) scale(1.5)' }, g);
     function band(k, d, col, P) { B[k] = B[k] || []; var e = S('path', { d: d, class: 'band', fill: col, 'fill-opacity': .55 }, P || g); B[k].push(e); return e; }
-    var C = { C5: '#e07a5f', C6: '#f2cc8f', C7: '#81b29a', C8: '#3d85c6', T1: '#9b7fd1', L4: '#e07a5f', L5: '#81b29a', S1: '#3d85c6', L23: '#c9b28a' };
+    var C = { C5: 'var(--mot)', C6: 'var(--sym)', C7: 'var(--ok)', C8: 'var(--stt)', T1: 'var(--cn)', L4: 'var(--mot)', L5: 'var(--ok)', S1: 'var(--stt)', L23: 'var(--bg2)' };
     // 上肢（外展、掌心向前，拇指朝上）
     S('rect', { x: 330, y: 96, width: 40, height: 120, rx: 14, class: 'skinF' }, AG);
     band('C5', 'M330,126 L214,132 L214,150 L330,150 Z', C.C5, AG); band('T1', 'M330,150 L214,150 L214,170 L330,176 Z', C.T1, AG);
@@ -316,7 +316,7 @@
     S('ellipse', { cx: 890, cy: 132, rx: 26, ry: 14, class: 'mus' }, NV); T(NV, 890, 162, '记录', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
     [['肘部刺激', 360], ['腕部刺激', 760]].forEach(function (s) { S('path', { d: 'M' + s[1] + ',112 l-6,-10 l12,0 Z', fill: 'var(--acc)' }, NV); T(NV, s[1], 98, s[0], { 'font-size': 12, 'text-anchor': 'middle', fill: 'var(--acc)' }); });
     var pulse = S('circle', { r: 6, fill: '#ffd54a', stroke: 'var(--pan)' }, g);
-    var CASES = [{ t: '正常', c: 'var(--ok)', w: [3.5, 8], e: [7.5, 7.6], ew: .9, note: '波幅高、速度快' }, { t: '轴索损害', c: '#e8962e', w: [3.7, 2.2], e: [7.8, 2.1], ew: .9, note: '波幅↓，速度基本正常' }, { t: '脱髓鞘', c: 'var(--lesion)', w: [6.5, 6], e: [16, 2.6], ew: 2.1, note: '速度↓、潜伏期↑、离散、传导阻滞' }];
+    var CASES = [{ t: '正常', c: 'var(--ok)', w: [3.5, 8], e: [7.5, 7.6], ew: .9, note: '波幅高、速度快' }, { t: '轴索损害', c: 'var(--org)', w: [3.7, 2.2], e: [7.8, 2.1], ew: .9, note: '波幅↓，速度基本正常' }, { t: '脱髓鞘', c: 'var(--lesion)', w: [6.5, 6], e: [16, 2.6], ew: 2.1, note: '速度↓、潜伏期↑、离散、传导阻滞' }];
     var traces = CASES.map(function (c, i) {
       var x0 = 300 + i * 214, y0 = 190, W = 196, H = 300;
       S('rect', { x: x0, y: y0, width: W, height: H - 30, rx: 10, fill: 'var(--pan)', stroke: 'var(--line)' }, g);
@@ -349,22 +349,22 @@
     T(g, X0 + 6, Y1 - 6, '无力程度', { 'font-size': 12.5, class: 't-mut' });
     [0, 4, 8, 12, 16, 20, 24, 28].forEach(function (w) { S('line', { x1: wk(w), y1: Y0, x2: wk(w), y2: Y0 + 5, class: 'ax' }, g); T(g, wk(w), Y0 + 20, w + ' 周', { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-mut' }); });
     S('rect', { x: wk(0), y: Y1, width: wk(4) - wk(0), height: Y0 - Y1, fill: 'var(--lesion)', opacity: .08 }, g);
-    S('rect', { x: wk(8), y: Y1, width: wk(30) - wk(8), height: Y0 - Y1, fill: '#8e63d6', opacity: .07 }, g);
+    S('rect', { x: wk(8), y: Y1, width: wk(30) - wk(8), height: Y0 - Y1, fill: 'var(--cn)', opacity: .07 }, g);
     T(g, wk(2), Y1 + 18, '≤4 周', { 'font-size': 12.5, 'text-anchor': 'middle', fill: 'var(--lesion)', class: 't-b' });
-    T(g, wk(19), Y1 + 18, '>8 周', { 'font-size': 12.5, 'text-anchor': 'middle', fill: '#8e63d6', class: 't-b' });
+    T(g, wk(19), Y1 + 18, '>8 周', { 'font-size': 12.5, 'text-anchor': 'middle', fill: 'var(--cn)', class: 't-b' });
     function curve(f) { var d = ''; for (var i = 0; i <= 150; i++) { var w = i / 150 * 30; d += (i ? 'L' : 'M') + wk(w).toFixed(1) + ',' + (Y0 - (Y0 - Y1 - 30) * f(w)).toFixed(1); } return d; }
     function gbs(w) { return w < .5 ? 0 : w < 3 ? Math.pow((w - .5) / 2.5, .7) * .9 : w < 6 ? .9 : Math.max(.08, .9 - (w - 6) * .045); }
     function cidp(w) { return w < 1 ? 0 : w < 10 ? (w - 1) / 9 * .55 : w < 14 ? .55 - (w - 10) * .06 : w < 20 ? .31 + (w - 14) / 6 * .45 : .76 - (w - 20) * .03; }
     var cp = S('clipPath', { id: 'cidpc' }, g), cr = S('rect', { x: X0, y: 0, width: 0, height: 540 }, cp);
     S('path', { d: curve(gbs), class: 'curve', stroke: 'var(--lesion)', 'clip-path': 'url(#cidpc)' }, g);
-    S('path', { d: curve(cidp), class: 'curve', stroke: '#8e63d6', 'clip-path': 'url(#cidpc)' }, g);
+    S('path', { d: curve(cidp), class: 'curve', stroke: 'var(--cn)', 'clip-path': 'url(#cidpc)' }, g);
     T(g, wk(4.5), Y0 - (Y0 - Y1 - 30) * .95, 'GBS：单相，4 周内到最重', { 'font-size': 13, class: 't-b', fill: 'var(--lesion)' });
-    T(g, wk(17), Y0 - (Y0 - Y1 - 30) * .86, 'CIDP：进展 >8 周或反复', { 'font-size': 13, class: 't-b', fill: '#8e63d6' });
+    T(g, wk(17), Y0 - (Y0 - Y1 - 30) * .86, 'CIDP：进展 >8 周或反复', { 'font-size': 13, class: 't-b', fill: 'var(--cn)' });
     var rows = [['', 'GBS（AIDP）', 'CIDP'], ['起病', '急性，常有前驱感染', '隐袭或亚急性'], ['高峰', '≤4 周（多在 2 周内）', '进展 >8 周，或复发-缓解'], ['脑神经、呼吸肌', '常受累，可呼吸衰竭', '较少'], ['脑脊液', '蛋白-细胞分离（第 2–4 周最明显）', '蛋白-细胞分离'], ['治疗', 'IVIG 或血浆交换；激素无效', '激素有效；IVIG、血浆交换也有效']];
     var TB = S('g', null, g);
     S('rect', { x: 600, y: 50, width: 340, height: 480, rx: 12, class: 'pc' }, TB);
     T(TB, 616, 78, '对比', { 'font-size': 15, class: 't-b' });
-    rows.slice(1).forEach(function (r, i) { var y = 112 + i * 82; T(TB, 616, y, r[0], { 'font-size': 13, class: 't-b' }); Sh.block(TB, 616, y + 21, 'GBS：' + r[1], { size: 13, width: 312, lh: 17, attrs: { fill: 'var(--lesion)' } }); Sh.block(TB, 616, y + 42, 'CIDP：' + r[2], { size: 13, width: 312, lh: 17, attrs: { fill: '#8e63d6' } }); });
+    rows.slice(1).forEach(function (r, i) { var y = 112 + i * 82; T(TB, 616, y, r[0], { 'font-size': 13, class: 't-b' }); Sh.block(TB, 616, y + 21, 'GBS：' + r[1], { size: 13, width: 312, lh: 17, attrs: { fill: 'var(--lesion)' } }); Sh.block(TB, 616, y + 42, 'CIDP：' + r[2], { size: 13, width: 312, lh: 17, attrs: { fill: 'var(--cn)' } }); });
     bullets(g, 36, 384, ['两者都是免疫介导的脱髓鞘性多发性神经根神经病：对称性弛缓性瘫痪、腱反射减弱或消失、脑脊液蛋白-细胞分离', 'GBS 起病 4–8 周之间仍在进展者，叫亚急性炎性脱髓鞘性多发性神经病；GBS 治疗后又反复者要想到 CIDP', 'GBS 的完整动画（上升性瘫痪、蛋白-细胞分离）见神经肌肉接头页'], 540, 13.5);
     seq.tick = function (t) { var f = Math.min(1, t / 6000); cr.setAttribute('width', ((X1 - X0) * f).toFixed(1)); };
   }

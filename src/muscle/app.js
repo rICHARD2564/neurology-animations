@@ -105,9 +105,9 @@
     title('四种肌营养不良：遗传、起病和受累肌群');
     var C = [
       { t: 'Duchenne（DMD）', c: 'var(--lesion)', f: function (b) { b.set('lmn', ['legR', 'legL'], 1, 0); b.set('lmn', ['armR', 'armL', 'trunkR', 'trunkL'], .55, 0); }, calf: true, n: ['X 连锁隐性，男孩', '3–5 岁起病，进展快', '约 12 岁不能行走', 'CK 极高；假性肥大'] },
-      { t: 'Becker（BMD）', c: '#e8962e', f: function (b) { b.set('lmn', ['legR', 'legL'], .6, 0); b.set('lmn', ['armR', 'armL'], .3, 0); }, calf: true, n: ['X 连锁隐性', '5–15 岁起病，进展慢', '12 岁以后仍能行走', 'dystrophin 减少'] },
-      { t: '面肩肱型（FSHD）', c: '#8e63d6', f: function (b) { b.set('lmn', ['faceUpR', 'faceLoR', 'faceUpL', 'faceLoL'], .8, 0); b.set('lmn', ['armR', 'armL'], .85, 0); b.face('R', 'peri', true); b.face('L', 'peri', true); }, n: ['常染色体显性', '面肌：闭眼、吹口哨无力', '肩胛带：翼状肩胛', '进展缓慢'] },
-      { t: '肢带型（LGMD）', c: '#2b6fc4', f: function (b) { b.set('lmn', ['armR', 'armL', 'legR', 'legL'], .75, 0); }, n: ['多为常染色体隐性', '骨盆带、肩胛带无力', '男女均可患病', '面肌不受累'] }
+      { t: 'Becker（BMD）', c: 'var(--org)', f: function (b) { b.set('lmn', ['legR', 'legL'], .6, 0); b.set('lmn', ['armR', 'armL'], .3, 0); }, calf: true, n: ['X 连锁隐性', '5–15 岁起病，进展慢', '12 岁以后仍能行走', 'dystrophin 减少'] },
+      { t: '面肩肱型（FSHD）', c: 'var(--cn)', f: function (b) { b.set('lmn', ['faceUpR', 'faceLoR', 'faceUpL', 'faceLoL'], .8, 0); b.set('lmn', ['armR', 'armL'], .85, 0); b.face('R', 'peri', true); b.face('L', 'peri', true); }, n: ['常染色体显性', '面肌：闭眼、吹口哨无力', '肩胛带：翼状肩胛', '进展缓慢'] },
+      { t: '肢带型（LGMD）', c: 'var(--stt)', f: function (b) { b.set('lmn', ['armR', 'armL', 'legR', 'legL'], .75, 0); }, n: ['多为常染色体隐性', '骨盆带、肩胛带无力', '男女均可患病', '面肌不受累'] }
     ];
     seq.c = C.map(function (c, i) {
       var x = 20 + i * 232, G = S('g', { opacity: 0 }, g);
@@ -129,7 +129,7 @@
     panel(g, 20, 50, 290, 330, '近端对称无力、肌痛', 'var(--lesion)');
     var b = Body.create(g, { x: 92, y: 80, s: .56 });
     T(g, 165, 364, '蹲起、上楼、梳头困难', { 'font-size': 13, 'text-anchor': 'middle' });
-    panel(g, 320, 50, 300, 330, '向阳疹（皮肌炎）', '#9b3fb5');
+    panel(g, 320, 50, 300, 330, '向阳疹（皮肌炎）', 'var(--cn)');
     var F = S('g', null, g), fx = 470, fy = 200;
     S('ellipse', { cx: fx, cy: fy, rx: 78, ry: 96, class: 'skinF' }, F);
     S('path', { d: 'M' + (fx - 78) + ',' + (fy - 20) + ' C' + (fx - 80) + ',' + (fy - 110) + ' ' + (fx + 80) + ',' + (fy - 110) + ' ' + (fx + 78) + ',' + (fy - 20) + ' C' + (fx + 60) + ',' + (fy - 70) + ' ' + (fx - 60) + ',' + (fy - 70) + ' ' + (fx - 78) + ',' + (fy - 20) + ' Z', class: 'hair' }, F);
@@ -182,14 +182,14 @@
     var dent = S('ellipse', { cx: 640, cy: 188, rx: 14, ry: 10, class: 'dent', opacity: 0 }, th);
     var ham = S('g', null, g); S('line', { x1: 760, y1: 110, x2: 664, y2: 178, stroke: '#7d8a90', 'stroke-width': 5, 'stroke-linecap': 'round' }, ham); S('rect', { x: 650, y: 166, width: 26, height: 16, rx: 4, class: 'ham', transform: 'rotate(-35 663 174)' }, ham);
     T(g, 830, 170, '叩击后局部', { 'font-size': 13, class: 't-b' }); T(g, 830, 190, '肌球、凹陷', { 'font-size': 13, class: 't-b' }); T(g, 830, 210, '持续数秒', { 'font-size': 13, class: 't-mut' });
-    panel(g, 20, 300, 300, 230, '面容：斧头脸', '#8e63d6');
+    panel(g, 20, 300, 300, 230, '面容：斧头脸', 'var(--cn)');
     var Fc = S('g', null, g), cx = 170, cy = 420;
     S('path', { d: 'M' + (cx - 52) + ',' + (cy - 60) + ' C' + (cx - 54) + ',' + (cy + 10) + ' ' + (cx - 40) + ',' + (cy + 80) + ' ' + cx + ',' + (cy + 92) + ' C' + (cx + 40) + ',' + (cy + 80) + ' ' + (cx + 54) + ',' + (cy + 10) + ' ' + (cx + 52) + ',' + (cy - 60) + ' C' + (cx + 40) + ',' + (cy - 98) + ' ' + (cx - 40) + ',' + (cy - 98) + ' ' + (cx - 52) + ',' + (cy - 60) + ' Z', class: 'skinF' }, Fc);
     S('path', { d: 'M' + (cx - 52) + ',' + (cy - 62) + ' C' + (cx - 46) + ',' + (cy - 96) + ' ' + (cx + 46) + ',' + (cy - 96) + ' ' + (cx + 52) + ',' + (cy - 62) + ' C' + (cx + 40) + ',' + (cy - 80) + ' ' + (cx + 20) + ',' + (cy - 84) + ' ' + (cx + 4) + ',' + (cy - 86) + ' C' + (cx - 20) + ',' + (cy - 84) + ' ' + (cx - 40) + ',' + (cy - 80) + ' ' + (cx - 52) + ',' + (cy - 62) + ' Z', class: 'hair' }, Fc);
     [-1, 1].forEach(function (sd) { S('ellipse', { cx: cx + sd * 46, cy: cy - 18, rx: 8, ry: 20, fill: '#8a5a3c', opacity: .35 }, Fc); S('ellipse', { cx: cx + sd * 40, cy: cy + 34, rx: 9, ry: 22, fill: '#8a5a3c', opacity: .3 }, Fc); S('ellipse', { cx: cx + sd * 20, cy: cy - 14, rx: 11, ry: 5, fill: '#fbfaf7', stroke: 'var(--skin-edge)' }, Fc); S('circle', { cx: cx + sd * 20, cy: cy - 13, r: 3.6, fill: '#9aa7ad' }, Fc); S('path', { d: 'M' + (cx + sd * 20 - 12) + ',' + (cy - 18) + ' Q' + (cx + sd * 20) + ',' + (cy - 14) + ' ' + (cx + sd * 20 + 12) + ',' + (cy - 18), fill: 'none', stroke: '#3b2c22', 'stroke-width': 2 }, Fc); });
     S('path', { d: 'M' + (cx - 14) + ',' + (cy + 52) + ' Q' + cx + ',' + (cy + 56) + ' ' + (cx + 14) + ',' + (cy + 52), fill: 'none', stroke: '#9c4b42', 'stroke-width': 3 }, Fc);
     T(g, 250, 340, '前额秃', { 'font-size': 12, class: 't-mut' }); T(g, 236, 404, '颞肌萎缩', { 'font-size': 12, class: 't-mut' }); T(g, 230, 460, '咬肌萎缩', { 'font-size': 12, class: 't-mut' }); T(g, 36, 402, '白内障', { 'font-size': 12, class: 't-mut' });
-    panel(g, 330, 300, 610, 230, '肌电图：肌强直放电', '#2b6fc4');
+    panel(g, 330, 300, 610, 230, '肌电图：肌强直放电', 'var(--stt)');
     S('rect', { x: 346, y: 340, width: 578, height: 110, rx: 8, class: 'scope' }, g);
     var tr = S('path', { class: 'trace', stroke: '#5ee39a' }, g);
     bullets(g, 346, 472, ['频率、波幅时增时减（扩音器里像“轰炸机俯冲”声）', '常染色体显性，DMPK 基因 CTG 重复扩增，有遗传早现；还可有心脏传导阻滞、糖尿病、睾丸萎缩'], 580, 13);
@@ -210,7 +210,7 @@
   function rEmg() {
     var g = L.root;
     title('肌电图：神经源性与肌源性损害');
-    var COLS = [['正常', 'var(--ok)'], ['神经源性损害', '#e8962e'], ['肌源性损害', '#8e63d6']], ROWS = ['静息', '轻收缩：运动单位电位', '大力收缩：募集'];
+    var COLS = [['正常', 'var(--ok)'], ['神经源性损害', 'var(--org)'], ['肌源性损害', 'var(--cn)']], ROWS = ['静息', '轻收缩：运动单位电位', '大力收缩：募集'];
     COLS.forEach(function (c, i) { T(g, 270 + i * 230, 70, c[0], { 'font-size': 15.5, 'text-anchor': 'middle', class: 't-b', fill: c[1] }); });
     ROWS.forEach(function (r, j) { Sh.block(g, 24, 132 + j * 140, r, { size: 13.5, width: 120, attrs: { class: 't-b' } }); });
     var cells = [];
@@ -244,7 +244,7 @@
   function rApp() {
     var g = L.root;
     title('肢体无力：一步一步问出病变层面');
-    var Q = [['有感觉障碍吗？', '周围神经病 / 神经根病', '远端为主、腱反射减弱、感觉障碍（手套-袜套样或节段性）', '#2b6fc4'], ['无力有波动吗？（晨轻暮重、疲劳试验）', '神经肌肉接头：重症肌无力', '眼外肌常先受累；新斯的明试验阳性；低频 RNS 递减', '#8e63d6'], ['近端为主、CK 升高？', '肌病', '近端对称、无感觉障碍、腱反射存在；肌源性 EMG', 'var(--lesion)'], ['远端萎缩 + 肌束颤动？', '前角细胞：运动神经元病', '感觉正常；可合并上运动神经元体征；广泛神经源性 EMG', '#e8962e']];
+    var Q = [['有感觉障碍吗？', '周围神经病 / 神经根病', '远端为主、腱反射减弱、感觉障碍（手套-袜套样或节段性）', 'var(--stt)'], ['无力有波动吗？（晨轻暮重、疲劳试验）', '神经肌肉接头：重症肌无力', '眼外肌常先受累；新斯的明试验阳性；低频 RNS 递减', 'var(--cn)'], ['近端为主、CK 升高？', '肌病', '近端对称、无感觉障碍、腱反射存在；肌源性 EMG', 'var(--lesion)'], ['远端萎缩 + 肌束颤动？', '前角细胞：运动神经元病', '感觉正常；可合并上运动神经元体征；广泛神经源性 EMG', 'var(--org)']];
     var steps = [];
     Q.forEach(function (q, i) {
       var y = 52 + i * 72, G = S('g', { opacity: .35 }, g);

@@ -181,6 +181,7 @@
     const p = geo.attributes.position.array, nr = geo.attributes.normal.array, n = p.length / 3;
     const L = { lobe: new Uint8Array(n), func: new Uint8Array(n), terr: new Uint8Array(n) };
     const R = { lobe: L.lobe, func: new Uint8Array(n), terr: L.terr };
+    L.deep = R.deep = new Float32Array(n);   // 脑沟深度，0 为脑回表面
     for (let i = 0; i < n; i++) {
       const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2], nx = nr[i * 3], ny = nr[i * 3 + 1];
       const c = comps(x, y, z), lobe = lobeOf(x, y, z, nx, ny, c);
@@ -189,6 +190,7 @@
       R.func[i] = FUNCS.indexOf(funcOf(x, y, z, nx, ny, lobe, false));
       L.terr[i] = TERRS.indexOf(terrOf(x, y, z, nx, ny, lobe));
       const d = sulci(x, y, z, nx, c, lobe);
+      L.deep[i] = Math.max(0, 0.05 - d);
       p[i * 3] += nr[i * 3] * d; p[i * 3 + 1] += ny * d; p[i * 3 + 2] += nr[i * 3 + 2] * d;
       if (p[i * 3] < 0.12) p[i * 3] = 0.12;
     }
@@ -207,7 +209,7 @@
   }
   function buildCerebellum() {
     const geo = geoOf(nets(cb, [-5.2, -6.0, -8.0], [5.2, -1.2, -1.0], 0.085));
-    const p = geo.attributes.position.array, nr = geo.attributes.normal.array, n = p.length / 3, part = new Uint8Array(n);
+    const p = geo.attributes.position.array, nr = geo.attributes.normal.array, n = p.length / 3, part = new Uint8Array(n), deep = new Float32Array(n);
     for (let i = 0; i < n; i++) {
       const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2], ax = Math.abs(x);
       part[i] = ax < 1.05 ? 1 : 0;
@@ -217,10 +219,11 @@
       d += groove(dh, 0.07, 0.32) * ss(0.9, 1.6, ax);
       d += groove(ax - 1.08, 0.16, 0.18) * ss(-2.4, -3.2, z);
       if (z > -2.6) d *= 0.3;
+      deep[i] = Math.max(0, -d);
       p[i * 3] += nr[i * 3] * d; p[i * 3 + 1] += nr[i * 3 + 1] * d; p[i * 3 + 2] += nr[i * 3 + 2] * d;
     }
     geo.computeVertexNormals();
-    return { geo, part };
+    return { geo, part, deep };
   }
 
   // 把控制点贴到皮层表面（血管走行用）

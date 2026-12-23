@@ -13,7 +13,7 @@
     var Lt = 84, Ls = 82, Lf = 30, Ltr = 108, Lu = 54, La = 50, Hr = 19;
     function pth(cls, w) { return S('path', { class: 'wl ' + cls, 'stroke-width': w }, G); }
     var aB = pth('shirtB', 13), hB = S('circle', { r: 7.5, class: 'headc' }, G), lB = pth('pantB', 18), fB = S('path', { class: 'shoe' }, G);
-    var tr = pth('shirt', 34), hd = S('g', null, G);
+    var nk = pth('neck', 12), tr = pth('shirt', 34), hd = S('g', null, G);
     S('circle', { cx: 0, cy: 0, r: Hr, class: 'headc' }, hd); S('path', { d: 'M-18,6 C-22,-14 -4,-24 12,-17 C4,-12 -6,-6 -18,6 Z', class: 'hair' }, hd); S('circle', { cx: 9, cy: -2, r: 2.4, fill: '#222' }, hd);
     if (o && o.nose) S('path', { d: 'M17.5,-3 L25,6 L16.5,8.5', class: 'headc', 'stroke-linejoin': 'round' }, hd);
     var lF = pth('pantF', 18), fF = S('path', { class: 'shoe' }, G), aF = pth('shirt', 13), hF = S('circle', { r: 7.5, class: 'headc' }, G);
@@ -36,6 +36,7 @@
       shoe(fB, B, hy); shoe(fF, F, hy);
       var lean = P.lean || 0, sh = [hip[0] + Ltr * sn(lean), hip[1] - Ltr * cs(lean)];
       tr.setAttribute('d', pl([[hip[0] + 4 * sn(lean), hip[1] - 4], sh]));
+      nk.setAttribute('d', pl([sh, [sh[0] + 22 * sn(lean + (P.head || 0) * .5), sh[1] - 22 * cs(lean + (P.head || 0) * .5)]]));
       var ht = lean + (P.head || 0), hc = [sh[0] + (Hr + 10) * sn(ht), sh[1] - (Hr + 10) * cs(ht)];
       hd.setAttribute('transform', 'translate(' + hc[0].toFixed(1) + ',' + hc[1].toFixed(1) + ') rotate(' + ht.toFixed(1) + ')');
       function arm(path, hand, a) { var el = [sh[0] + Lu * sn(a.s), sh[1] + Lu * cs(a.s)], ha = [el[0] + La * sn(a.s + a.e), el[1] + La * cs(a.s + a.e)]; path.setAttribute('d', pl([sh, el, ha])); hand.setAttribute('cx', ha[0].toFixed(1)); hand.setAttribute('cy', ha[1].toFixed(1)); }
@@ -60,7 +61,7 @@
     var Lg = 162, hw = 17, Ltr = 106, sw = 30, Lu = 56, La = 50, Hr = 20, H = 36;
     function pth(cls, w) { return S('path', { class: 'wl ' + cls, 'stroke-width': w }, G); }
     var legR = pth('pantF', 20), legL = pth('pantF', 20), shR = S('ellipse', { rx: 14, ry: 7, class: 'shoe' }, G), shL = S('ellipse', { rx: 14, ry: 7, class: 'shoe' }, G);
-    var pel = pth('pantF', 26), tr = pth('shirt', 40), aR = pth('shirt', 13), aL = pth('shirt', 13), hR = S('circle', { r: 8, class: 'headc' }, G), hL = S('circle', { r: 8, class: 'headc' }, G);
+    var nk = S('path', { class: 'wl neck', 'stroke-width': 13 }, G), pel = pth('pantF', 24), tr = S('path', { class: 'torso' }, G), aR = pth('shirt', 13), aL = pth('shirt', 13), hR = S('circle', { r: 8, class: 'headc' }, G), hL = S('circle', { r: 8, class: 'headc' }, G);
     var hd = S('g', null, G);
     S('circle', { cx: 0, cy: 0, r: Hr, class: 'headc' }, hd); S('path', { d: 'M-19,-4 C-20,-20 -8,-24 0,-24 C8,-24 20,-20 19,-4 C14,-14 6,-16 0,-16 C-6,-16 -14,-14 -19,-4 Z', class: 'hair' }, hd);
     var eo = [S('circle', { cx: -7, cy: -1, r: 2.6, class: 'eyeo' }, hd), S('circle', { cx: 7, cy: -1, r: 2.6, class: 'eyeo' }, hd)];
@@ -80,7 +81,9 @@
       drawLeg('R', legR, shR); drawLeg('L', legL, shL);
       pel.setAttribute('d', pl([hip.R, hip.L]));
       var lean = P.lean || 0, sc = [px + Ltr * sn(lean), py - Ltr * cs(lean)];
-      tr.setAttribute('d', pl([[px, py - 8], sc]));
+      var ux = sn(lean), uy = -cs(lean), rx = cs(lean), ry = sn(lean), Q = function (a, b) { return (px + rx * a + ux * b).toFixed(1) + ',' + (py + ry * a + uy * b).toFixed(1); };
+      tr.setAttribute('d', 'M' + Q(-9, Ltr + 11) + ' C' + Q(-20, Ltr + 9) + ' ' + Q(-35, Ltr + 7) + ' ' + Q(-37, Ltr - 8) + ' C' + Q(-33, 72) + ' ' + Q(-23, 48) + ' ' + Q(-24, 30) + ' C' + Q(-25, 16) + ' ' + Q(-29, 4) + ' ' + Q(-28, -7) + ' L' + Q(28, -7) + ' C' + Q(29, 4) + ' ' + Q(25, 16) + ' ' + Q(24, 30) + ' C' + Q(23, 48) + ' ' + Q(33, 72) + ' ' + Q(37, Ltr - 8) + ' C' + Q(35, Ltr + 7) + ' ' + Q(20, Ltr + 9) + ' ' + Q(9, Ltr + 11) + ' Z');
+      nk.setAttribute('d', pl([[px + ux * (Ltr + 4), py + uy * (Ltr + 4)], [px + ux * (Ltr + 20), py + uy * (Ltr + 20)]]));
       var sR = [sc[0] - sw * cs(lean), sc[1] - sw * sn(lean)], sL = [sc[0] + sw * cs(lean), sc[1] + sw * sn(lean)];
       function arm(path, hand, sh, a, side) { var e = [sh[0] + side * Lu * sn(a.abd), sh[1] + Lu * cs(a.abd)], an = a.abd - a.elb, h = [e[0] + side * La * sn(an), e[1] + La * cs(an)]; path.setAttribute('d', pl([sh, e, h])); hand.setAttribute('cx', h[0].toFixed(1)); hand.setAttribute('cy', h[1].toFixed(1)); return [e, h]; }
       var pR = arm(aR, hR, sR, P.aR || { abd: 8, elb: 10 }, -1), pL = arm(aL, hL, sL, P.aL || { abd: 8, elb: 10 }, 1);

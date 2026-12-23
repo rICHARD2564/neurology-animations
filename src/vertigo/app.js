@@ -121,8 +121,8 @@
     S('circle', { cx: 0, cy: 0, r: 58, class: 'face' }, H);
     S('path', { d: 'M52,-8 L72,4 L52,12', fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.3 }, H);
     S('circle', { cx: 24, cy: -16, r: 4, fill: '#222' }, H);
-    S('path', { d: 'M-58,-6 C-58,-50 -20,-64 10,-60 C-10,-48 -30,-30 -44,6 Z', fill: '#5b4638' }, H);
-    S('ellipse', { cx: -6, cy: 6, rx: 10, ry: 14, fill: 'var(--skin2)', stroke: '#e0352b', 'stroke-width': 2.5 }, H);
+    S('path', { d: 'M-58,-6 C-58,-50 -20,-64 10,-60 C-10,-48 -30,-30 -44,6 Z', fill: 'url(#g-hair)' }, H);
+    S('ellipse', { cx: -6, cy: 6, rx: 10, ry: 14, fill: 'var(--skin2)', stroke: 'var(--lesion)', 'stroke-width': 2.5 }, H);
     T(g, 240, 290, '（侧面观，红圈 = 右耳）', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
     var STEPS = ['坐位，头向右转 45°', '快速仰卧、头悬垂 20°：诱发眩晕 + 眼震（Dix-Hallpike）', '头向左转 90°', '身体左侧卧，头再向左转 90°（面朝下）', '缓慢坐起：耳石回到椭圆囊'];
     var hl = S('rect', { x: 28, y: 0, width: 424, height: 40, rx: 8, class: 'rowhl', opacity: 0 }, g);
@@ -166,11 +166,11 @@
     S('line', { x1: X0, y1: 420, x2: X1, y2: 420, class: 'ax' }, g);
     [['1 秒', 1], ['10 秒', 10], ['1 分', 60], ['10 分', 600], ['1 小时', 3600], ['', 43200], ['1 天', 86400], ['1 周', 604800], ['1 月', 2.6e6]].forEach(function (tk) { var x = xs(tk[1]); S('line', { x1: x, y1: 70, x2: x, y2: 424, class: 'gridl' }, g); T(g, x, 440, tk[0], { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' }); });
     var B = [
-      ['BPPV', 5, 60, '#2b6fc4', '体位诱发，反复发作'],
+      ['BPPV', 5, 60, 'var(--stt)', '体位诱发，反复发作'],
       ['后循环 TIA', 120, 10800, '#c2410c', '常伴其他脑干症状'],
-      ['前庭性偏头痛', 300, 259200, '#8e63d6', '偏头痛史，畏光畏声'],
+      ['前庭性偏头痛', 300, 259200, 'var(--cn)', '偏头痛史，畏光畏声'],
       ['梅尼埃病', 1200, 43200, '#0b8794', '+ 波动性耳聋、耳鸣、耳闷'],
-      ['前庭神经炎', 86400, 1209600, '#e8962e', '持续性，无耳聋'],
+      ['前庭神经炎', 86400, 1209600, 'var(--org)', '持续性，无耳聋'],
       ['后循环卒中', 3600, 2.6e6, 'var(--lesion)', '持续 + 中枢体征']
     ];
     var bars = B.map(function (b, i) {
@@ -194,12 +194,12 @@
   /* ---------- 听力 ---------- */
   function rHear() {
     var g = L.root;
-    var C = [{ t: '正常', c: 'var(--ok)', web: 0, ac: 40, bc: 20, rin: 'Rinne 阳性：气导 > 骨导' }, { t: '右耳传导性耳聋', c: '#2b6fc4', web: -1, ac: 14, bc: 26, rin: 'Rinne 阴性：骨导 > 气导' }, { t: '右耳感音神经性耳聋', c: 'var(--lesion)', web: 1, ac: 18, bc: 9, rin: 'Rinne 阳性，但气导、骨导都缩短' }];
+    var C = [{ t: '正常', c: 'var(--ok)', web: 0, ac: 40, bc: 20, rin: 'Rinne 阳性：气导 > 骨导' }, { t: '右耳传导性耳聋', c: 'var(--stt)', web: -1, ac: 14, bc: 26, rin: 'Rinne 阴性：骨导 > 气导' }, { t: '右耳感音神经性耳聋', c: 'var(--lesion)', web: 1, ac: 18, bc: 9, rin: 'Rinne 阳性，但气导、骨导都缩短' }];
     seq.cols = C.map(function (c, i) {
       var x = 20 + i * 310, G = S('g', null, g);
       S('rect', { x: x, y: 18, width: 300, height: 512, rx: 12, class: 'pc' }, G);
       T(G, x + 150, 46, c.t, { 'font-size': 16, 'text-anchor': 'middle', class: 't-b', fill: c.c });
-      T(G, x + 16, 76, 'Weber 试验：音叉放在额部正中', { 'font-size': 12.5, class: 't-mut' });
+      T(G, x + 16, 76, 'Weber 试验：', { 'font-size': 12.5, class: 't-mut' }); T(G, x + 16, 94, '音叉放在额部正中', { 'font-size': 12.5, class: 't-mut' });
       var hx = x + 150, hy = 176;
       S('circle', { cx: hx, cy: hy, r: 58, class: 'face' }, G);
       S('ellipse', { cx: hx - 60, cy: hy + 6, rx: 9, ry: 16, class: 'face' }, G); S('ellipse', { cx: hx + 60, cy: hy + 6, rx: 9, ry: 16, class: 'face' }, G);

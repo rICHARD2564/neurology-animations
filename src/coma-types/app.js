@@ -2,7 +2,7 @@
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T, H = Trap.H;
   var OK = 'var(--ok)', BLUE = 'var(--stt)', PUR = 'var(--cn)', ORG = 'var(--sym)', MUT = 'var(--mut)', LES = 'var(--lesion)', INK = 'var(--ink)', GRN = 'var(--dcml)';
-  var SKIN = '#d9b08c', SKIN2 = '#a87d5a';
+  var SKIN = 'var(--skin)', SKIN2 = 'var(--skin-edge)';
   var ITEMS = [
     { id: 'ras', name: '意识靠什么维持：网状激活系统与大脑皮质', short: '意识的结构基础', group: '先懂原理', cap: '上行网状激活系统或双侧大脑皮质损害都可导致意识障碍；觉醒度下降与意识内容改变是两回事', tourMs: 10000 },
     { id: 'map', name: '病灶在哪，出现哪种状态', short: '病灶与状态', group: '先懂原理', cap: '双侧皮质 → 去皮质；中脑、上位脑桥 → 去大脑强直；脑干上部和丘脑 → 无动性缄默；脑桥基底部 → 闭锁', tourMs: 11000 },
@@ -208,7 +208,7 @@
     var pons = S('ellipse', { cx: B.at(176, 252)[0], cy: B.at(176, 252)[1], rx: 16, ry: 22, fill: BLUE, opacity: .6 }, g);
     var eye = S('g', null, g), ex = 380, ey = 140;
     S('ellipse', { cx: ex, cy: ey, rx: 40, ry: 24, fill: '#fff', stroke: '#8a98aa', 'stroke-width': 1.5 }, eye);
-    var iris = S('circle', { cx: ex, cy: ey, r: 12, fill: '#3b6ea8' }, eye), pup = S('circle', { cx: ex, cy: ey, r: 5, fill: '#111' }, eye);
+    var iris = S('circle', { cx: ex, cy: ey, r: 12, fill: 'var(--stt)' }, eye), pup = S('circle', { cx: ex, cy: ey, r: 5, fill: '#111' }, eye);
     var lid = S('rect', { x: ex - 42, y: ey - 26, width: 84, height: 0, fill: SKIN }, eye);
     lbl(g, ex, ey + 46, '只能瞬目、眼球上下动', BLUE, 'middle', 12.5);
     var tx = G(g);

@@ -315,7 +315,7 @@
         var b = Body.create(bd, { x: 150, y: 20, s: .46 });
         b.set('lmn', ['arms', 'handR', 'handL'], 1, 0); b.set('motor', ['legs', 'footR', 'footL'], 1, 0);
         var lg = G(g);
-        dot(lg, 286, 60, '#e8962e', 6); note(lg, 298, 64, '双上肢：下运动神经元瘫（软瘫、肌萎缩）', 122, 12.5);
+        dot(lg, 286, 60, 'var(--org)', 6); note(lg, 298, 64, '双上肢：下运动神经元瘫（软瘫、肌萎缩）', 122, 12.5);
         dot(lg, 286, 140, MOT, 6); note(lg, 298, 144, '双下肢：上运动神经元瘫（硬瘫、病理征）', 122, 12.5);
         note(lg, 286, 214, '颈膨大前角 + 下行锥体束同时受损', 136, 12, MUT);
         return { els: els.concat([bd, lg]), gap: 300 };
@@ -434,13 +434,13 @@
       draw: function (g) {
         var nv = G(g, 1), X = 176;
         lbl(nv, X, 14, '脑桥（面神经核）', 12, MUT, 'middle', 600);
-        var trunk = H.path(nv, 'M' + X + ',22 L' + X + ',236', { stroke: '#e8962e', sw: 4 });
+        var trunk = H.path(nv, 'M' + X + ',22 L' + X + ',236', { stroke: 'var(--org)', sw: 4 });
         S('circle', { cx: X, cy: 62, r: 9, fill: LES, opacity: .85 }, nv);
         lbl(nv, X - 14, 66, '膝状神经节', 12, LES, 'end');
         S('rect', { x: X - 10, y: 210, width: 20, height: 8, rx: 3, fill: 'var(--edge)' }, nv);
         lbl(nv, X - 14, 218, '茎乳孔', 12, MUT, 'end', 600);
         var br = [[62, '岩大神经 → 泪腺分泌'], [112, '镫骨肌神经 → 听觉过敏'], [164, '鼓索 → 舌前 2/3 味觉、唾液'], [236, '出茎乳孔 → 面部表情肌']], els = [];
-        br.forEach(function (b) { var gg = G(g); H.path(gg, 'M' + X + ',' + b[0] + ' L' + (X + 34) + ',' + b[0], { stroke: '#e8962e', sw: 2.4 }); note(gg, X + 40, b[0] + 4, b[1], 196, 12.5); els.push(gg); });
+        br.forEach(function (b) { var gg = G(g); H.path(gg, 'M' + X + ',' + b[0] + ' L' + (X + 34) + ',' + b[0], { stroke: 'var(--org)', sw: 2.4 }); note(gg, X + 40, b[0] + 4, b[1], 196, 12.5); els.push(gg); });
         var bk = G(g);
         H.path(bk, 'M150,56 L144,56 L144,240 L150,240', { stroke: LES, sw: 2 });
         note(bk, 4, 92, '膝状神经节病变：以下全部 + 耳部疱疹、耳后痛 = Hunt 综合征', 132, 12.5, LES);
@@ -472,8 +472,8 @@
         [0, 60, 120].forEach(function (rot) { S('ellipse', { cx: 108, cy: 74, rx: 30, ry: 16, fill: 'none', stroke: BLUE, 'stroke-width': 3, transform: 'rotate(' + rot + ' 108 90)' }, ear); });
         S('ellipse', { cx: 110, cy: 118, rx: 16, ry: 11, fill: 'color-mix(in srgb,var(--stt) 25%,var(--pan))', stroke: BLUE, 'stroke-width': 2 }, ear);
         lbl(ear, 108, 22, '半规管、前庭', 12, BLUE, 'middle');
-        H.path(ear, 'M96,160 C140,160 150,148 176,142 M126,118 C150,124 160,136 176,142 L206,142', { stroke: '#e8962e', sw: 3 });
-        lbl(ear, 206, 160, 'Ⅷ', 14, '#e8962e', 'end');
+        H.path(ear, 'M96,160 C140,160 150,148 176,142 M126,118 C150,124 160,136 176,142 L206,142', { stroke: 'var(--org)', sw: 3 });
+        lbl(ear, 206, 160, 'Ⅷ', 14, 'var(--org)', 'end');
         var b1 = G(g); box(b1, 222, 6, 198, 70, '前庭神经：眩晕、恶心呕吐、眼震、站立不稳（倒向患侧）', { stroke: BLUE, size: 12.5 });
         H.path(b1, 'M134,104 C170,80 190,50 220,40', { stroke: BLUE, sw: 1.4, dash: '4 3' });
         var b2 = G(g); box(b2, 222, 90, 198, 50, '蜗神经：耳鸣、听力下降', { stroke: GRN, size: 12.5 });

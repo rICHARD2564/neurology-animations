@@ -346,7 +346,7 @@
     var a0 = Sh.block(c0.G, c0.x + 16, 312, '患侧：知道摸到了东西，却说不出是钥匙', { size: 13, width: 270, attrs: { fill: 'var(--lesion)' } });
     // 2 两点
     var c1 = cards[1]; hand(c1.G, c1.x + 110, 240, 1);
-    var cal = S('g', null, c1.G), legA = S('line', { stroke: '#5c686d', 'stroke-width': 3, 'stroke-linecap': 'round' }, cal), legB = S('line', { stroke: '#5c686d', 'stroke-width': 3, 'stroke-linecap': 'round' }, cal);
+    var cal = S('g', null, c1.G), legA = S('line', { stroke: 'var(--mut)', 'stroke-width': 3, 'stroke-linecap': 'round' }, cal), legB = S('line', { stroke: 'var(--mut)', 'stroke-width': 3, 'stroke-linecap': 'round' }, cal);
     var mmT = T(c1.G, c1.x + 210, 150, '', { 'font-size': 14, class: 't-b' });
     var ansN = T(c1.G, c1.x + 210, 176, '', { 'font-size': 13, fill: 'var(--ok)' }), ansL = T(c1.G, c1.x + 210, 198, '', { 'font-size': 13, fill: 'var(--lesion)' });
     Sh.block(c1.G, c1.x + 16, 312, '指尖正常约 2–4 mm 能分开；患侧要拉得很开才觉得是两点', { size: 13, width: 270 });
@@ -383,7 +383,7 @@
 
   /* ---------- 性质 ---------- */
   function feather(g, x, y) { var G = S('g', { transform: 'translate(' + x + ',' + y + ')' }, g); S('path', { d: 'M-22,14 C-10,-4 8,-16 24,-18 C14,-6 2,6 -22,14 Z', fill: 'var(--pan)', stroke: 'var(--mut)', 'stroke-width': 1.5 }, G); S('path', { d: 'M-24,16 L18,-14', stroke: 'var(--mut)', 'stroke-width': 1.2 }, G); return G; }
-  function pin(g, x, y) { var G = S('g', { transform: 'translate(' + x + ',' + y + ')' }, g); S('line', { x1: -6, y1: -22, x2: 6, y2: 14, stroke: '#5c686d', 'stroke-width': 3, 'stroke-linecap': 'round' }, G); S('circle', { cx: -7, cy: -24, r: 5, fill: 'var(--acc)' }, G); return G; }
+  function pin(g, x, y) { var G = S('g', { transform: 'translate(' + x + ',' + y + ')' }, g); S('line', { x1: -6, y1: -22, x2: 6, y2: 14, stroke: 'var(--mut)', 'stroke-width': 3, 'stroke-linecap': 'round' }, G); S('circle', { cx: -7, cy: -24, r: 5, fill: 'var(--acc)' }, G); return G; }
   function ice(g, x, y) { var G = S('g', { transform: 'translate(' + x + ',' + y + ')' }, g); S('rect', { x: -16, y: -16, width: 32, height: 32, rx: 6, fill: '#bfe6ff', stroke: '#4aa3df', 'stroke-width': 2 }, G); S('path', { d: 'M-8,-8 L2,-8', stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round' }, G); return G; }
   function flame(g, x, y) { var G = S('g', { transform: 'translate(' + x + ',' + y + ')' }, g); S('path', { d: 'M0,-22 C10,-8 16,0 12,10 C8,18 -8,18 -12,10 C-16,0 -6,-6 0,-22 Z', fill: '#ff8a3d', stroke: '#d4541a', 'stroke-width': 1.5 }, G); return G; }
   function rQual() {
@@ -393,8 +393,8 @@
       { t: '感觉缺失 / 减退', s: '抑制性：完全性或分离性', c: 'var(--stt)' },
       { t: '感觉过敏', s: '轻微刺激 → 强烈感受（阈值降低）', c: 'var(--lesion)' },
       { t: '感觉过度', s: '阈值高、潜伏期长、爆发、弥散、持续', c: '#c2410c' },
-      { t: '感觉倒错', s: '冷当成热、触摸当成疼痛', c: '#8e63d6' },
-      { t: '感觉异常', s: '没有刺激也有麻木、蚁走、针刺、电击感', c: '#c99a12' },
+      { t: '感觉倒错', s: '冷当成热、触摸当成疼痛', c: 'var(--cn)' },
+      { t: '感觉异常', s: '没有刺激也有麻木、蚁走、针刺、电击感', c: 'var(--sym)' },
       { t: '放射痛 vs 牵涉痛', s: '神经根痛沿分布放射；内脏痛投射到体表', c: 'var(--acc)' }
     ];
     var cards = C.map(function (c, i) {
@@ -420,7 +420,7 @@
     var k3 = cards[3]; var icG = ice(k3.G, k3.x + 40, k3.y + 152); var b3 = bars(k3, '正常：冷', '患者：烫'); var fl = flame(k3.G, k3.x + 270, k3.y + 176); fl.setAttribute('opacity', 0);
     var k4 = cards[4]; T(k4.G, k4.x + 40, k4.y + 158, '无刺激', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' }); var b4 = bars(k4, '正常：无感觉', '患者：麻、刺、蚁走感');
     var k5 = cards[5], bb = Body.create(k5.G, { x: k5.x + 18, y: k5.y + 62, s: .36 });
-    S('path', { d: 'M' + (k5.x + 64) + ',' + (k5.y + 132) + ' C' + (k5.x + 62) + ',' + (k5.y + 124) + ' ' + (k5.x + 56) + ',' + (k5.y + 124) + ' ' + (k5.x + 56) + ',' + (k5.y + 130) + ' C' + (k5.x + 56) + ',' + (k5.y + 136) + ' ' + (k5.x + 64) + ',' + (k5.y + 142) + ' ' + (k5.x + 64) + ',' + (k5.y + 142) + ' C' + (k5.x + 64) + ',' + (k5.y + 142) + ' ' + (k5.x + 72) + ',' + (k5.y + 136) + ' ' + (k5.x + 72) + ',' + (k5.y + 130) + ' C' + (k5.x + 72) + ',' + (k5.y + 124) + ' ' + (k5.x + 66) + ',' + (k5.y + 124) + ' ' + (k5.x + 64) + ',' + (k5.y + 132) + ' Z', fill: '#e0352b' }, k5.G);
+    S('path', { d: 'M' + (k5.x + 64) + ',' + (k5.y + 132) + ' C' + (k5.x + 62) + ',' + (k5.y + 124) + ' ' + (k5.x + 56) + ',' + (k5.y + 124) + ' ' + (k5.x + 56) + ',' + (k5.y + 130) + ' C' + (k5.x + 56) + ',' + (k5.y + 136) + ' ' + (k5.x + 64) + ',' + (k5.y + 142) + ' ' + (k5.x + 64) + ',' + (k5.y + 142) + ' C' + (k5.x + 64) + ',' + (k5.y + 142) + ' ' + (k5.x + 72) + ',' + (k5.y + 136) + ' ' + (k5.x + 72) + ',' + (k5.y + 130) + ' C' + (k5.x + 72) + ',' + (k5.y + 124) + ' ' + (k5.x + 66) + ',' + (k5.y + 124) + ' ' + (k5.x + 64) + ',' + (k5.y + 132) + ' Z', fill: 'var(--lesion)' }, k5.G);
     var ref = S('path', { d: 'M' + (k5.x + 74) + ',' + (k5.y + 112) + ' C' + (k5.x + 84) + ',' + (k5.y + 130) + ' ' + (k5.x + 86) + ',' + (k5.y + 150) + ' ' + (k5.x + 88) + ',' + (k5.y + 168), fill: 'none', stroke: '#ffb400', 'stroke-width': 4, 'stroke-linecap': 'round' }, k5.G);
     var rad = S('path', { d: 'M' + (k5.x + 50) + ',' + (k5.y + 162) + ' C' + (k5.x + 50) + ',' + (k5.y + 180) + ' ' + (k5.x + 50) + ',' + (k5.y + 200) + ' ' + (k5.x + 48) + ',' + (k5.y + 222), fill: 'none', stroke: 'var(--acc)', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-dasharray': '6 4' }, k5.G);
     var y5 = k5.y + 96;

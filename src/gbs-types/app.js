@@ -68,7 +68,7 @@
     H.rr(d, 40, 92, 86, 40, { fill: 'var(--tis)', stroke: 'var(--edge)', rx: 10 }); lbl(d, 83, 117, '脑干', MUT, 'middle', 12, 600);
     var cn = S('path', { d: 'M126,112 L360,112', fill: 'none', stroke: AX, 'stroke-width': 3 }, d);
     lbl(d, 240, 104, '脑神经（Ⅲ、Ⅳ、Ⅵ 等）', MUT, 'middle', 12, 600);
-    S('ellipse', { cx: 392, cy: 112, rx: 26, ry: 15, fill: '#fff', stroke: '#8a98aa' }, d); S('circle', { cx: 392, cy: 112, r: 8, fill: '#3b6ea8' }, d); S('circle', { cx: 392, cy: 112, r: 3.5, fill: '#111' }, d);
+    S('ellipse', { cx: 392, cy: 112, rx: 26, ry: 15, fill: '#fff', stroke: '#8a98aa' }, d); S('circle', { cx: 392, cy: 112, r: 8, fill: 'var(--stt)' }, d); S('circle', { cx: 392, cy: 112, r: 3.5, fill: '#111' }, d);
     lbl(d, 392, 146, '眼外肌', MUT, 'middle', 11, 600);
     // 图例
     var lg = S('g', null, g);

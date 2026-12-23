@@ -2,7 +2,7 @@
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T, H = Trap.H;
   var OK = 'var(--ok)', RED = 'var(--acc)', BLUE = 'var(--stt)', GRN = 'var(--dcml)', PUR = 'var(--cn)', ORG = 'var(--sym)', MUT = 'var(--mut)', MOT = 'var(--mot)', LES = 'var(--lesion)', GRY = 'var(--bg2)';
-  var ART = '#d24c44', ART2 = '#8f2a24', PLQ = '#e8b04a';
+  var ART = 'var(--blood)', ART2 = 'var(--lesion)', PLQ = '#e8b04a';
   var C = { laa: MOT, ce: PUR, sao: BLUE, other: ORG, und: GRY };
   var ITEMS = [
     { id: 'toast', name: 'TOAST 病因分型：五型与比例', short: 'TOAST 分型', group: '病因分型', cap: '小动脉闭塞约 34%、大动脉粥样硬化约 26%、心源性栓塞约 16%；另有其他明确病因型和不明原因型', tourMs: 11000 },
@@ -119,12 +119,12 @@
     lbl(tr, 220, 480, '主动脉弓', MUT, 'middle', 11.5, 600); lbl(tr, 120, 360, '颈总', MUT, 'end', 11.5, 600); lbl(tr, 100, 300, '颈外', MUT, 'end', 11.5, 600); lbl(tr, 228, 250, '椎', MUT, 'start', 11.5, 600); lbl(tr, 226, 182, '基底', MUT, 'start', 11.5, 600);
     var sites = [[140, 320, '颈总动脉分叉处'], [300, 320, ''], [160, 180, '大脑中、前动脉起始段'], [280, 180, ''], [100, 416, '椎动脉起始部'], [352, 428, ''], [220, 204, '基底动脉起始段、分叉部'], [220, 152, '']];
     var dots = [];
-    sites.forEach(function (s) { var d = S('circle', { cx: s[0], cy: s[1], r: 7, fill: PLQ, stroke: '#9a6516', 'stroke-width': 1.5, opacity: 0 }, g); dots.push(d); });
+    sites.forEach(function (s) { var d = S('circle', { cx: s[0], cy: s[1], r: 7, fill: PLQ, stroke: 'var(--sym)', 'stroke-width': 1.5, opacity: 0 }, g); dots.push(d); });
     var lb = G(g);
-    lead(lb, 330, 352, 300, 322, '#9a6516'); lbl(lb, 334, 366, '颈总动脉分叉处', '#b7791f', 'start', 12.5);
-    lead(lb, 372, 210, 282, 182, '#9a6516'); lbl(lb, 376, 214, '大脑中、前', '#b7791f', 'start', 12.5); lbl(lb, 376, 230, '动脉起始段', '#b7791f', 'start', 12.5);
-    lead(lb, 400, 470, 354, 430, '#9a6516'); lbl(lb, 404, 486, '椎动脉起始部', '#b7791f', 'end', 12.5);
-    lead(lb, 330, 126, 222, 152, '#9a6516'); lbl(lb, 334, 122, '基底动脉', '#b7791f', 'start', 12.5); lbl(lb, 334, 138, '起始段、分叉部', '#b7791f', 'start', 12.5);
+    lead(lb, 330, 352, 300, 322, 'var(--sym)'); lbl(lb, 334, 366, '颈总动脉分叉处', 'var(--sym)', 'start', 12.5);
+    lead(lb, 372, 210, 282, 182, 'var(--sym)'); lbl(lb, 376, 214, '大脑中、前', 'var(--sym)', 'start', 12.5); lbl(lb, 376, 230, '动脉起始段', 'var(--sym)', 'start', 12.5);
+    lead(lb, 400, 470, 354, 430, 'var(--sym)'); lbl(lb, 404, 486, '椎动脉起始部', 'var(--sym)', 'end', 12.5);
+    lead(lb, 330, 126, 222, 152, 'var(--sym)'); lbl(lb, 334, 122, '基底动脉', 'var(--sym)', 'start', 12.5); lbl(lb, 334, 138, '起始段、分叉部', 'var(--sym)', 'start', 12.5);
     panel(456, 48, 484, 384, '四种发病机制（教材 p174）', MOT);
     var mech = [
       ['① 原位血栓形成（最主要）', '大动脉急性闭塞，数小时至数天进展，多为大面积梗死', 'thr'],
@@ -207,7 +207,7 @@
       S('path', { d: 'M' + (235 + k * 40) + ',178 L' + (235 + k * 62) + ',262', stroke: 'var(--wm)', 'stroke-width': 9, fill: 'none' }, cr);
       S('ellipse', { cx: 235 + k * 30, cy: 246, rx: 22, ry: 24, fill: 'var(--gm)', opacity: .9 }, cr);
     });
-    lbl(cr, 333, 232, '壳核', MUT, 'middle', 11, 600); lbl(cr, 265, 286, '丘脑', MUT, 'middle', 11, 600); lbl(cr, 312, 196, '内囊', MUT, 'start', 11, 600); lbl(cr, 330, 128, '放射冠', MUT, 'start', 11, 600);
+    lbl(cr, 333, 232, '壳核', 'var(--ink)', 'middle', 11, 600); lbl(cr, 265, 286, '丘脑', 'var(--ink)', 'middle', 11, 600); lbl(cr, 312, 196, '内囊', 'var(--ink)', 'start', 11, 600); lbl(cr, 330, 128, '放射冠', MUT, 'start', 11, 600);
     S('path', { d: 'M195,330 C190,360 192,410 200,450 L270,450 C278,410 280,360 275,330 Z', fill: 'var(--tis2)', stroke: 'var(--edge)', 'stroke-width': 1.4 }, cr);
     S('path', { d: 'M200,410 C215,420 255,420 270,410 L268,446 L202,446 Z', fill: 'color-mix(in srgb,var(--mot) 18%,var(--tis2))' }, cr);
     lbl(cr, 286, 404, '脑桥', MUT, 'start', 11, 600); lbl(cr, 286, 438, '基底部', MUT, 'start', 11, 600);

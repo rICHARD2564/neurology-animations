@@ -39,9 +39,7 @@
   }
   function headFront(g, x, y, s) {
     var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (s || 1) + ')' }, g), id = 'hf' + Math.round(x) + '_' + Math.round(y);
-    [-1, 1].forEach(function (k) { S('ellipse', { cx: k * 58, cy: 8, rx: 8, ry: 14, class: 'hd' }, G); });
-    S('ellipse', { cx: 0, cy: 0, rx: 58, ry: 72, class: 'hd' }, G);
-    S('path', { d: 'M-59,-6 C-66,-98 66,-98 59,-6 C54,-34 34,-46 0,-46 C-34,-46 -54,-34 -59,-6 Z', class: 'hair' }, G);
+    Sh.headBase(G, 0, 0, 57, 72, { blush: false });
     var brow = [-1, 1].map(function (k) { return S('path', { fill: 'none', stroke: '#3a2a22', 'stroke-width': 3.6, 'stroke-linecap': 'round' }, G); });
     var cp = S('clipPath', { id: id }, G); [-22, 22].forEach(function (ex) { S('ellipse', { cx: ex, cy: 4, rx: 11.6, ry: 6.8 }, cp); });
     var eyes = [-22, 22].map(function (ex) { S('ellipse', { cx: ex, cy: 4, rx: 11, ry: 6, fill: '#f4efe8' }, G); return S('circle', { cx: ex, cy: 4, r: 4, fill: '#222' }, G); });
@@ -67,8 +65,8 @@
     [[[166, 12], [156, 44], [146, 80], [134, 114]], [[78, 122], [130, 108], [180, 106], [214, 96]], [[60, 40], [92, 52], [126, 46], [148, 36]], [[36, 78], [70, 88], [104, 84], [130, 88]], [[184, 14], [176, 42], [168, 72], [156, 104]], [[180, 62], [206, 54], [232, 56], [250, 64]], [[84, 146], [120, 138], [168, 132], [214, 122]], [[262, 84], [272, 104], [270, 128]]].forEach(function (q) { S('path', { d: Sh.smooth(q.map(at), false), fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.3, opacity: .6 }, inb); });
     T(g, 634, 208, '枕叶', { 'font-size': 12.5, class: 't-mut', 'text-anchor': 'middle' }); T(g, 322, 208, '额叶', { 'font-size': 12.5, class: 't-mut', 'text-anchor': 'end' });
     var stem = S('g', { opacity: 0 }, g), core = at([150, 168]); S('circle', { cx: core[0], cy: core[1], r: 22, fill: 'color-mix(in srgb,#ffb341 45%,transparent)' }, stem);
-    var vas = S('g', { opacity: 0 }, g), vv = S('path', { d: Sh.smooth([[60, 27], [100, 12], [152, 5], [206, 13], [244, 32]].map(at), false), fill: 'none', stroke: 'var(--lesion)', 'stroke-linecap': 'round' }, vas), tg = at([110, 196]); S('path', { d: 'M' + tg + ' C' + at([10, 190]) + ' ' + at([-6, 70]) + ' ' + at([58, 30]), fill: 'none', stroke: '#ffb341', 'stroke-width': 2.6, 'stroke-dasharray': '6 5' }, vas); S('circle', { cx: tg[0], cy: tg[1], r: 7, fill: '#ffb341' }, vas); T(vas, tg[0] + 12, tg[1] + 5, '三叉神经节', { 'font-size': 12.5, class: 't-b' });
-    var cg = [0, 1, 2, 3, 4, 5].map(function () { return S('circle', { r: 3.2, fill: '#ffb341' }, vas); }), bt = T(g, 640, 74, '', { 'font-size': 12.5, 'text-anchor': 'end', class: 't-b', fill: '#4a90d9' });
+    var vas = S('g', { opacity: 0 }, g), vv = S('path', { d: Sh.smooth([[60, 27], [100, 12], [152, 5], [206, 13], [244, 32]].map(at), false), fill: 'none', stroke: 'var(--lesion)', 'stroke-linecap': 'round' }, vas), tg = at([110, 196]); S('path', { d: 'M' + tg + ' C' + at([10, 190]) + ' ' + at([-6, 70]) + ' ' + at([58, 30]), fill: 'none', stroke: 'var(--org)', 'stroke-width': 2.6, 'stroke-dasharray': '6 5' }, vas); S('circle', { cx: tg[0], cy: tg[1], r: 7, fill: 'var(--org)' }, vas); T(vas, tg[0] + 12, tg[1] + 5, '三叉神经节', { 'font-size': 12.5, class: 't-b' });
+    var cg = [0, 1, 2, 3, 4, 5].map(function () { return S('circle', { r: 3.2, fill: 'var(--org)' }, vas); }), bt = T(g, 640, 74, '', { 'font-size': 12.5, 'text-anchor': 'end', class: 't-b', fill: '#4a90d9' });
     // 脸
     seq.head = headFront(g, 803, 182, 1.08); var throb = S('g', { opacity: 0 }, g); [0, 1, 2].forEach(function (k) { S('path', { d: 'M' + (730 - k * 11) + ',' + (124 - k * 7) + ' q-14,' + (22 + k * 5) + ' 0,' + (44 + k * 10), fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 3.2, 'stroke-linecap': 'round' }, throb); });
     var it = T(g, 803, 292, '', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b' });
@@ -97,7 +95,7 @@
     rows.forEach(function (r, j) {
       var y0 = 52 + j * 226;
       S('rect', { x: 20, y: y0, width: 920, height: 212, rx: 14, class: 'pc' }, g);
-      T(g, 40, y0 + 30, r[0], { 'font-size': 17, class: 't-b', fill: j ? '#8e63d6' : 'var(--acc)' });
+      T(g, 40, y0 + 30, r[0], { 'font-size': 17, class: 't-b', fill: j ? 'var(--cn)' : 'var(--acc)' });
       Sh.block(g, 520, y0 + 70, r[1], { size: 15, width: 400 });
       ['左眼', '右眼'].forEach(function (eN, i) {
         var cx = 130 + i * 220, cy = y0 + 120;
@@ -124,7 +122,7 @@
   function rTreat() {
     var g = L.root;
     T(g, 24, 36, '急性期按严重程度分层', { 'font-size': 18, class: 't-b' });
-    var steps = [['轻–中度', 'NSAIDs 或对乙酰氨基酚：布洛芬、萘普生、阿司匹林、散利痛（复方对乙酰氨基酚）', 'var(--ok)'], ['中–重度 / NSAIDs 无效', '曲普坦类（5-HT₁B/1D 激动剂）：舒马普坦、佐米曲普坦；CGRP 受体拮抗剂', '#ef8f2f'], ['禁忌', '曲普坦缩血管：冠心病、未控制的高血压、缺血性卒中禁用', 'var(--lesion)']];
+    var steps = [['轻–中度', 'NSAIDs 或对乙酰氨基酚：布洛芬、萘普生、阿司匹林、散利痛（复方对乙酰氨基酚）', 'var(--ok)'], ['中–重度 / NSAIDs 无效', '曲普坦类（5-HT₁B/1D 激动剂）：舒马普坦、佐米曲普坦；CGRP 受体拮抗剂', 'var(--org)'], ['禁忌', '曲普坦缩血管：冠心病、未控制的高血压、缺血性卒中禁用', 'var(--lesion)']];
     seq.st = steps.map(function (s, i) {
       var y = 60 + i * 88, G = S('g', { opacity: 0 }, g);
       S('rect', { x: 24, y: y, width: 440, height: 76, rx: 12, class: 'pc' }, G);
@@ -158,7 +156,7 @@
       var n = Math.max(0, Math.min(order.length, Math.floor((t - 4000) / 450)));
       seq.days.forEach(function (e, i) { e.setAttribute('opacity', order.indexOf(i) > -1 && order.indexOf(i) < n ? 1 : 0); });
       seq.cnt.textContent = n ? '本月 ' + n + ' 天' : '';
-      seq.cnt.setAttribute('fill', n >= 15 ? 'var(--lesion)' : n >= 10 ? '#ef8f2f' : 'var(--ink)');
+      seq.cnt.setAttribute('fill', n >= 15 ? 'var(--lesion)' : n >= 10 ? 'var(--org)' : 'var(--ink)');
       if (n >= 15 && !seq.moh.__on) { seq.moh.__on = 1; Sh.fade(seq.moh, 1, 400); }
     };
   }

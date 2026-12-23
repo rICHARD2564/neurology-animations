@@ -170,8 +170,8 @@
   function cross(g, x, y) { S('path', { d: 'M' + (x - 7) + ',' + (y - 7) + ' l14,14 M' + (x + 7) + ',' + (y - 7) + ' l-14,14', class: 'block' }, g); }
   function arrow(g, d, c) { var p = S('path', { d: d, class: 'path' }, g); if (c) p.setAttribute('style', 'stroke:' + c); var len = p.getTotalLength(), q = p.getPointAtLength(len), r = p.getPointAtLength(len - 4); S('path', { d: 'M-2,-5 L7,0 L-2,5 Z', fill: c || 'var(--mut)', transform: 'translate(' + q.x + ',' + q.y + ') rotate(' + Math.atan2(q.y - r.y, q.x - r.x) / D + ')' }, g); return p; }
   var DR = [
-    ['复方左旋多巴', '补原料，最基本、最有效', 'var(--ok)'], ['DR 激动剂', '普拉克索、罗匹尼罗；早发者首选，异动症少', '#3f86d8'], ['MAO-B 抑制剂', '司来吉兰、雷沙吉兰；司来吉兰不在晚上吃', '#8e63d6'],
-    ['COMT 抑制剂', '恩他卡朋须与左旋多巴同服，单用无效', '#d39a1f'], ['苯海索', '年轻、震颤明显者；青光眼、前列腺肥大禁用', '#b13f86'], ['金刚烷胺', '改善少动、强直、震颤，对异动症有效', '#2f9e6a']
+    ['复方左旋多巴', '补原料，最基本、最有效', 'var(--ok)'], ['DR 激动剂', '普拉克索、罗匹尼罗；早发者首选，异动症少', 'var(--stt)'], ['MAO-B 抑制剂', '司来吉兰、雷沙吉兰；司来吉兰不在晚上吃', 'var(--cn)'],
+    ['COMT 抑制剂', '恩他卡朋须与左旋多巴同服，单用无效', 'var(--sym)'], ['苯海索', '年轻、震颤明显者；青光眼、前列腺肥大禁用', 'var(--cb)'], ['金刚烷胺', '改善少动、强直、震颤，对异动症有效', 'var(--ok)']
   ];
   var CV = [
     ['蜜月期', '浓度波动都在治疗窗里 → 平稳', '尽量小剂量起步、剂量滴定'],
@@ -199,18 +199,18 @@
     seq.da = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function () { return S('circle', { r: 4.2, class: 'da' }, g); });
     // 突触后
     S('path', { d: 'M40,404 C40,392 60,388 90,388 L330,388 C356,388 366,398 366,414 L366,498 C366,510 356,518 340,518 L66,518 C48,518 40,510 40,498 Z', class: 'post' }, g); T(g, 52, 508, '纹状体神经元', { 'font-size': 13, class: 't-b' });
-    [100, 170, 240].forEach(function (x) { S('path', { d: 'M' + (x - 13) + ',378 L' + (x - 13) + ',396 Q' + x + ',406 ' + (x + 13) + ',396 L' + (x + 13) + ',378', fill: 'none', stroke: '#3f86d8', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g); });
+    [100, 170, 240].forEach(function (x) { S('path', { d: 'M' + (x - 13) + ',378 L' + (x - 13) + ',396 Q' + x + ',406 ' + (x + 13) + ',396 L' + (x + 13) + ',378', fill: 'none', stroke: 'var(--stt)', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g); });
     T(g, 170, 428, '多巴胺受体（DR）', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-b' }); num(g, 100, 428, 2, DR[1][2]); T(g, 52, 456, 'DR 激动剂直接激动受体，不靠残存的神经元', { 'font-size': 12.5 });
     // 胆碱能
     S('path', { d: 'M386,330 L466,330 L466,384 L426,396 L386,384 Z', class: 'ach' }, g); T(g, 426, 352, '胆碱能', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-b' }); T(g, 426, 369, '神经元', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-b' });
-    arrow(g, 'M424,398 C420,428 404,440 374,444', '#b13f86'); cross(g, 412, 424); num(g, 442, 424, 5, DR[4][2]); Sh.block(g, 376, 474, '多巴胺少了，乙酰胆碱相对过强 → 震颤', { size: 12.5, width: 104 });
+    arrow(g, 'M424,398 C420,428 404,440 374,444', 'var(--cb)'); cross(g, 412, 424); num(g, 442, 424, 5, DR[4][2]); Sh.block(g, 376, 474, '多巴胺少了，乙酰胆碱相对过强 → 震颤', { size: 12.5, width: 104 });
     // 右：六类药
     panel(g, 504, 50, 436, 252, '六类药，各记一句', 'var(--ink)');
     DR.forEach(function (r, i) { var y = 100 + i * 34; num(g, 526, y - 4, i + 1, r[2]); T(g, 544, y, r[0], { 'font-size': 13.5, class: 't-b' }); T(g, 652, y, r[1], { 'font-size': 12.5, class: 't-mut' }); });
     // 右下：浓度曲线
     panel(g, 504, 312, 436, 218); var tabs = CV.map(function (c, i) { var x = 516 + i * 105, G = S('g', { style: 'cursor:pointer' }, g), r = S('rect', { x: x, y: 322, width: 99, height: 24, rx: 12, class: 'phase' }, G), t = T(G, x + 49.5, 339, c[0], { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-b' }); G.addEventListener('click', function () { seq.pin = i; }); return { r: r, t: t }; });
     var X0 = 520, XW = 404, YB = 470, win = S('rect', { x: X0, width: XW, class: 'win' }, g), hi = S('line', { x1: X0, x2: X0 + XW, class: 'thr' }, g), lo = S('line', { x1: X0, x2: X0 + XW, class: 'thr' }, g);
-    S('line', { x1: X0, y1: YB, x2: X0 + XW, y2: YB, class: 'ax' }, g); var cv = S('path', { class: 'pk' }, g), dot = S('circle', { r: 5, fill: '#3f86d8' }, g), hot = S('path', { fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+    S('line', { x1: X0, y1: YB, x2: X0 + XW, y2: YB, class: 'ax' }, g); var cv = S('path', { class: 'pk' }, g), dot = S('circle', { r: 5, fill: 'var(--stt)' }, g), hot = S('path', { fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
     var hiT = T(g, X0 + XW, 0, '过高：异动', { 'font-size': 11.5, 'text-anchor': 'end', class: 't-mut' }), loT = T(g, X0 + XW, 0, '过低：关期', { 'font-size': 11.5, 'text-anchor': 'end', class: 't-mut' });
     var l1 = T(g, 520, 494, '', { 'font-size': 13, class: 't-b' }), l2 = T(g, 520, 515, '', { 'font-size': 12.5, class: 't-mut' });
     function conc(k, x) {   // x: 0–3 次服药
@@ -238,9 +238,9 @@
 
   /* ================= 震颤 ================= */
   var TR = [
-    { t: '静止性震颤', s: '帕金森病', c: '#3f86d8', a: function (p) { return p.k === 0 ? 5 : .5; }, w: 32, kp: ['肢体静止时出现，4–6 Hz 搓丸样', '一动就减轻，紧张时加剧，入睡后消失'] },
-    { t: '姿势性震颤', s: '特发性震颤', c: '#d39a1f', a: function (p) { return p.k === 0 ? 0 : p.k === 1 ? 4.5 : 3.6; }, w: 20, kp: ['保持姿势时出现，动作时也抖；4–12 Hz', '约半数有家族史，饮酒后减轻；普萘洛尔'] },
-    { t: '意向性震颤', s: '小脑病变', c: '#b13f86', a: function (p) { return p.k === 0 ? 0 : p.k === 1 ? .6 : 1 + 13 * p.near * p.near; }, w: 55, kp: ['越接近目标越抖，伴辨距不良', '丘脑、红核病变也可出现'] }
+    { t: '静止性震颤', s: '帕金森病', c: 'var(--stt)', a: function (p) { return p.k === 0 ? 5 : .5; }, w: 32, kp: ['肢体静止时出现，4–6 Hz 搓丸样', '一动就减轻，紧张时加剧，入睡后消失'] },
+    { t: '姿势性震颤', s: '特发性震颤', c: 'var(--sym)', a: function (p) { return p.k === 0 ? 0 : p.k === 1 ? 4.5 : 3.6; }, w: 20, kp: ['保持姿势时出现，动作时也抖；4–12 Hz', '约半数有家族史，饮酒后减轻；普萘洛尔'] },
+    { t: '意向性震颤', s: '小脑病变', c: 'var(--cb)', a: function (p) { return p.k === 0 ? 0 : p.k === 1 ? .6 : 1 + 13 * p.near * p.near; }, w: 55, kp: ['越接近目标越抖，伴辨距不良', '丘脑、红核病变也可出现'] }
   ];
   function rTremor() {
     var g = L.root; title('同一套动作让三个人做：看他在哪一步抖');
@@ -348,28 +348,28 @@
     var A = S('g', { transform: 'translate(' + x + ',0)' }, G);
     S('path', { d: bad ? 'M-44,-26 C-30,-24 -20,-22 -8,-17 C4,-20 14,-26 22,-24 C24,-14 20,-6 18,2 C18,20 16,34 10,46 L-4,46 C-6,38 -10,32 -18,28 C-34,20 -34,-2 -18,-10 C-26,-16 -36,-20 -44,-26 Z' : 'M-34,-22 C-24,-36 4,-42 20,-32 C26,-22 22,-8 18,2 C18,20 16,34 10,46 L-4,46 C-6,38 -10,32 -18,28 C-34,20 -34,-2 -18,-10 C-26,-12 -32,-16 -34,-22 Z', fill: '#8b8f91' }, A);
     S('path', { d: 'M26,-4 C40,-8 52,6 48,22 C44,36 28,36 22,26 C24,16 24,6 26,-4 Z', fill: '#6c7072' }, A);
-    if (bad) { S('circle', { cx: -22, cy: -18, r: 2, fill: '#0c0f10' }, A); }
+    if (bad) { S('circle', { cx: -22, cy: -18, r: 2, fill: 'var(--scr)' }, A); }
   }
   function cor(G, x, bad) {   // 冠状位：尾状核头与侧脑室前角
     var A = S('g', { transform: 'translate(' + x + ',0)' }, G);
     S('ellipse', { cx: 0, cy: 0, rx: 46, ry: 42, fill: '#7b7f81' }, A); S('line', { x1: 0, y1: -42, x2: 0, y2: -20, stroke: '#1b1f20', 'stroke-width': 2 }, A);
     [-1, 1].forEach(function (s) {
-      S('path', { d: bad ? 'M' + 2 * s + ',-18 C' + 12 * s + ',-24 ' + 24 * s + ',-22 ' + 27 * s + ',-12 C' + 27 * s + ',-2 ' + 20 * s + ',8 ' + 6 * s + ',8 C' + 3 * s + ',0 ' + 2 * s + ',-10 ' + 2 * s + ',-18 Z' : 'M' + 2 * s + ',-16 C' + 10 * s + ',-20 ' + 18 * s + ',-20 ' + 22 * s + ',-15 C' + 14 * s + ',-12 ' + 8 * s + ',-4 ' + 6 * s + ',6 C' + 3 * s + ',2 ' + 2 * s + ',-8 ' + 2 * s + ',-16 Z', fill: '#0c0f10' }, A);
+      S('path', { d: bad ? 'M' + 2 * s + ',-18 C' + 12 * s + ',-24 ' + 24 * s + ',-22 ' + 27 * s + ',-12 C' + 27 * s + ',-2 ' + 20 * s + ',8 ' + 6 * s + ',8 C' + 3 * s + ',0 ' + 2 * s + ',-10 ' + 2 * s + ',-18 Z' : 'M' + 2 * s + ',-16 C' + 10 * s + ',-20 ' + 18 * s + ',-20 ' + 22 * s + ',-15 C' + 14 * s + ',-12 ' + 8 * s + ',-4 ' + 6 * s + ',6 C' + 3 * s + ',2 ' + 2 * s + ',-8 ' + 2 * s + ',-16 Z', fill: 'var(--scr)' }, A);
       S('path', { d: bad ? 'M' + 28 * s + ',-13 C' + 31 * s + ',-6 ' + 28 * s + ',2 ' + 22 * s + ',7 C' + 26 * s + ',0 ' + 28 * s + ',-6 ' + 28 * s + ',-13 Z' : 'M' + 23 * s + ',-14 C' + 30 * s + ',-6 ' + 26 * s + ',8 ' + 14 * s + ',10 C' + 6 * s + ',4 ' + 12 * s + ',-10 ' + 23 * s + ',-14 Z', fill: '#d5d8da' }, A);
     });
   }
   function ax(G, x) {   // 轴位：一侧顶叶皮质萎缩
     var A = S('g', { transform: 'translate(' + x + ',0)' }, G);
     S('ellipse', { cx: 0, cy: 0, rx: 42, ry: 46, fill: '#7b7f81' }, A); S('line', { x1: 0, y1: -46, x2: 0, y2: 46, stroke: '#1b1f20', 'stroke-width': 2 }, A);
-    [[-42, -8, -22, -4], [-41, 8, -20, 6], [-37, 22, -19, 16], [-29, 34, -15, 24], [-39, -20, -22, -14]].forEach(function (q) { S('path', { d: 'M' + q[0] + ',' + (q[1] - 4) + ' L' + q[2] + ',' + q[3] + ' L' + q[0] + ',' + (q[1] + 4) + ' Z', fill: '#0c0f10' }, A); });
+    [[-42, -8, -22, -4], [-41, 8, -20, 6], [-37, 22, -19, 16], [-29, 34, -15, 24], [-39, -20, -22, -14]].forEach(function (q) { S('path', { d: 'M' + q[0] + ',' + (q[1] - 4) + ' L' + q[2] + ',' + q[3] + ' L' + q[0] + ',' + (q[1] + 4) + ' Z', fill: 'var(--scr)' }, A); });
     [[42, -6, 30, -4], [41, 10, 29, 8], [35, 25, 25, 18]].forEach(function (q) { S('path', { d: 'M' + q[0] + ',' + q[1] + ' L' + q[2] + ',' + q[3], stroke: '#2a2f31', 'stroke-width': 1.8 }, A); });
   }
   function rPlus() {
     var g = L.root; title('左旋多巴效果差、早期摔倒或早期自主神经衰竭 → 想到叠加综合征');
     var C = [
-      { t: '多系统萎缩（MSA）', c: '#d39a1f', d: function (G) { pons(G, -66, 0); pons(G, 66, 1); }, l: ['正常脑桥', '十字征（T2）'], b: ['早期严重自主神经衰竭：站起来收缩压下降 20 mmHg 以上，残余尿超过 100 ml', '帕金森为主 = MSA-P，小脑为主 = MSA-C'] },
-      { t: '进行性核上性麻痹（PSP）', c: '#3f86d8', d: function (G) { mid(G, -62, 0); mid(G, 66, 1); }, l: ['正常中脑', '蜂鸟征（中脑萎缩）'], b: ['颈和躯干向后挺，早期向后摔倒，后拉试验阳性', '垂直性核上性眼肌麻痹，尤其下视不能'] },
-      { t: '皮质基底节变性（CBD）', c: '#8e63d6', d: function (G) { ax(G, 0); }, l: ['', '一侧顶叶萎缩更重'], b: ['皮质复合感觉缺失 + 失用，左右明显不对称', '可有异己手（教材未写，了解即可）'] }
+      { t: '多系统萎缩（MSA）', c: 'var(--sym)', d: function (G) { pons(G, -66, 0); pons(G, 66, 1); }, l: ['正常脑桥', '十字征（T2）'], b: ['早期严重自主神经衰竭：站起来收缩压下降 20 mmHg 以上，残余尿超过 100 ml', '帕金森为主 = MSA-P，小脑为主 = MSA-C'] },
+      { t: '进行性核上性麻痹（PSP）', c: 'var(--stt)', d: function (G) { mid(G, -62, 0); mid(G, 66, 1); }, l: ['正常中脑', '蜂鸟征（中脑萎缩）'], b: ['颈和躯干向后挺，早期向后摔倒，后拉试验阳性', '垂直性核上性眼肌麻痹，尤其下视不能'] },
+      { t: '皮质基底节变性（CBD）', c: 'var(--cn)', d: function (G) { ax(G, 0); }, l: ['', '一侧顶叶萎缩更重'], b: ['皮质复合感觉缺失 + 失用，左右明显不对称', '可有异己手（教材未写，了解即可）'] }
     ];
     C.forEach(function (c, i) {
       var x = 20 + i * 310; panel(g, x, 50, 300, 270, c.t, c.c); var G = mriBox(g, x + 14, 86, 272, 106); c.d(G);

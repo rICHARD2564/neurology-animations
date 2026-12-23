@@ -3,7 +3,7 @@
   const V = a => new THREE.Vector3(a[0], a[1], a[2]);
   const flip = pts => pts.map(p => [-p[0], p[1], p[2]]);
   const radAt = (r, t) => { if (typeof r === 'number') return r; const f = t * (r.length - 1), i = Math.min(r.length - 2, Math.floor(f)); return r[i] + (r[i + 1] - r[i]) * (f - i); };
-  function mat(col, o) { return new THREE.MeshStandardMaterial(Object.assign({ color: col, roughness: 0.5, metalness: 0.02, side: THREE.DoubleSide }, o || {})); }
+  function mat(col, o) { return new THREE.MeshPhysicalMaterial(Object.assign({ color: new THREE.Color(col).convertSRGBToLinear(), roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.4, side: THREE.DoubleSide }, o || {})); }
 
   function tubeGeo(pts, radii, seg, rs) {
     seg = seg || 64; rs = rs || 14;

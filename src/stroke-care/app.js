@@ -42,17 +42,17 @@
     S('line', { x1: 70, y1: 110, x2: 910, y2: 110, class: 'axis' }, g);
     [0, 1, 2, 3, 4.5, 6, 12, 24].forEach(function (h) { S('line', { x1: hx(h), y1: 104, x2: hx(h), y2: 116, class: 'axis' }, g); T(g, hx(h), 96, h + ' h', { 'font-size': 12.5, 'text-anchor': 'middle', class: h === 4.5 || h === 6 || h === 24 ? 't-b' : 't-mut' }); });
     var bars = [
-      { name: 'rt-PA（阿替普酶）静脉溶栓', a: 0, b: 4.5, c: '#e0533d' },
-      { name: '尿激酶静脉溶栓', a: 0, b: 6, c: '#ef8f2f' },
-      { name: '血管内治疗（大血管闭塞）', a: 0, b: 6, c: '#3f86d8', ext: 24 },
-      { name: '不溶栓者尽早口服阿司匹林', a: 0, b: 24, c: '#2f9e6a', open: true }
+      { name: 'rt-PA（阿替普酶）静脉溶栓', a: 0, b: 4.5, c: 'var(--mot)' },
+      { name: '尿激酶静脉溶栓', a: 0, b: 6, c: 'var(--org)' },
+      { name: '血管内治疗（大血管闭塞）', a: 0, b: 6, c: 'var(--stt)', ext: 24 },
+      { name: '不溶栓者尽早口服阿司匹林', a: 0, b: 24, c: 'var(--ok)', open: true }
     ];
     seq.bars = bars.map(function (b, i) {
       var y = 146 + i * 50, bg = S('g', null, g);
       var r = S('rect', { x: hx(b.a), y: y, width: hx(b.b) - hx(b.a), height: 24, rx: 6, fill: b.c, class: 'bar' }, bg);
       if (b.ext) S('rect', { x: hx(b.b), y: y, width: hx(b.ext) - hx(b.b), height: 24, rx: 6, fill: b.c, class: 'bar ext' }, bg);
       T(bg, hx(b.a) + 8, y + 17, b.name, { 'font-size': 13.5, class: 't-w t-b' });
-      if (b.ext) T(bg, hx(b.b) + 8, y + 17, '6～24 h：影像评估核心梗死和半暗带', { 'font-size': 12, class: 't-w' });
+      if (b.ext) T(bg, hx(b.b) + 8, y + 17, '6～24 h：影像评估核心梗死和半暗带', { 'font-size': 12 });
       return { g: bg, b: b };
     });
     seq.now = S('line', { x1: 70, y1: 86, x2: 70, y2: 350, class: 'now' }, g);
@@ -68,7 +68,7 @@
       seq.now.setAttribute('x1', x); seq.now.setAttribute('x2', x);
       seq.nowT.setAttribute('x', Math.max(110, Math.min(860, x))); seq.nowT.textContent = '发病 ' + (h < 10 ? h.toFixed(1) : h.toFixed(0)) + ' h';
       var ok = [];
-      seq.bars.forEach(function (o) { var on = h <= (o.b.ext || o.b.b); o.g.setAttribute('opacity', on ? 1 : .25); if (on) ok.push(o.b.name + (o.b.ext && h > o.b.b ? '（需影像筛选）' : '')); });
+      seq.bars.forEach(function (o) { var on = h <= (o.b.ext || o.b.b); o.g.classList.toggle('off', !on); if (on) ok.push(o.b.name + (o.b.ext && h > o.b.b ? '（需影像筛选）' : '')); });
       var key = ok.join('|');
       if (key !== seq.last) {
         seq.last = key; seq.opts.innerHTML = '';
@@ -92,7 +92,7 @@
     });
     var cg = S('g', { opacity: 0 }, g); seq.rows.push(cg);
     S('line', { x1: 44, y1: 362, x2: 474, y2: 362, class: 'axis' }, cg);
-    T(cg, 44, 388, '绝对禁忌（3 h 内溶栓，择要）', { 'font-size': 15, class: 't-b', fill: '#e0533d' });
+    T(cg, 44, 388, '绝对禁忌（3 h 内溶栓，择要）', { 'font-size': 15, class: 't-b', fill: 'var(--mot)' });
     ['颅内出血史或现有颅内出血', '近 3 个月头颅外伤或卒中史', '可疑蛛网膜下腔出血', '颅内肿瘤、动静脉畸形、动脉瘤', '血压 ≥180/100 mmHg', '活动性内出血', '血小板 <100×10⁹/L、INR >1.7', '血糖 <2.8 或 >22.22 mmol/L', '大面积梗死（>1/3 MCA 区）'].forEach(function (x, i) {
       T(cg, 44 + (i % 2) * 222, 414 + Math.floor(i / 2) * 22, '× ' + x, { 'font-size': 12.5 });
     });
@@ -100,10 +100,10 @@
     T(g, 532, 110, '剂量（以 60 kg 为例）', { 'font-size': 16, class: 't-b' });
     T(g, 532, 138, '0.9 mg/kg，最大 90 mg → 54 mg', { 'font-size': 14 });
     S('rect', { x: 532, y: 160, width: 384, height: 30, rx: 8, class: 'tube' }, g);
-    seq.bolus = S('rect', { x: 532, y: 160, width: 0, height: 30, rx: 8, fill: '#e0533d' }, g);
-    seq.drip = S('rect', { x: 570.4, y: 160, width: 0, height: 30, fill: '#ef8f2f' }, g);
-    T(g, 532, 212, '10%（5.4 mg）1 min 静推', { 'font-size': 13, fill: '#e0533d', class: 't-b' });
-    T(g, 916, 212, '90%（48.6 mg）1 h 静滴', { 'font-size': 13, fill: '#ef8f2f', 'text-anchor': 'end', class: 't-b' });
+    seq.bolus = S('rect', { x: 532, y: 160, width: 0, height: 30, rx: 8, fill: 'var(--mot)' }, g);
+    seq.drip = S('rect', { x: 570.4, y: 160, width: 0, height: 30, fill: 'var(--org)' }, g);
+    T(g, 532, 212, '10%（5.4 mg）1 min 静推', { 'font-size': 13, fill: 'var(--mot)', class: 't-b' });
+    T(g, 916, 212, '90%（48.6 mg）1 h 静滴', { 'font-size': 13, fill: 'var(--org)', 'text-anchor': 'end', class: 't-b' });
     seq.clock = T(g, 532, 250, '', { 'font-size': 15, class: 't-b' });
     T(g, 532, 284, '溶栓中及溶栓后 24 h 内严密监测血压、神经功能', { 'font-size': 13, class: 't-mut' });
     T(g, 532, 306, '出现剧烈头痛、呕吐、病情加重 → 停药、急查 CT', { 'font-size': 13, class: 't-mut' });
@@ -135,7 +135,7 @@
     seq.rows = steps.map(function (s, i) {
       var y = 84 + i * 72, rg = S('g', { opacity: 0 }, g);
       S('rect', { x: 24, y: y, width: 540, height: 62, rx: 12, class: 'pc' }, rg);
-      S('circle', { cx: 56, cy: y + 31, r: 21, fill: i === 1 ? '#e0533d' : i === 5 ? '#ef8f2f' : 'var(--stt)' }, rg);
+      S('circle', { cx: 56, cy: y + 31, r: 21, fill: i === 1 ? 'var(--mot)' : i === 5 ? 'var(--org)' : 'var(--stt)' }, rg);
       T(rg, 56, y + 38, s[0], { 'font-size': 19, 'text-anchor': 'middle', class: 't-w t-b' });
       Sh.block(rg, 88, y + 25, s[1], { size: 14, width: 462 });
       return rg;
@@ -146,8 +146,8 @@
       var y = 144 + i * 52;
       T(g, 604, y, r[0], { 'font-size': 14 });
       S('rect', { x: 604, y: y + 8, width: 300, height: 14, rx: 7, class: 'tube' }, g);
-      var b = S('rect', { x: 604, y: y + 8, width: 0, height: 14, rx: 7, fill: '#ef8f2f', class: 'thr' }, g);
-      b.__w = r[1] * 9; T(g, 916, y, r[2], { 'font-size': 14, 'text-anchor': 'end', class: 't-b', fill: '#ef8f2f' });
+      var b = S('rect', { x: 604, y: y + 8, width: 0, height: 14, rx: 7, fill: 'var(--org)', class: 'thr' }, g);
+      b.__w = r[1] * 9; T(g, 916, y, r[2], { 'font-size': 14, 'text-anchor': 'end', class: 't-b', fill: 'var(--org)' });
     });
     T(g, 604, 302, '手术宜在发病后 6～24 h 内进行', { 'font-size': 12.5, class: 't-mut' });
     card(584, 336, 352, 184);
@@ -161,8 +161,8 @@
       reveal(seq.rows, t, 300, 1300);
       [].forEach.call(L.root.querySelectorAll('.thr'), function (b) { b.setAttribute('width', (b.__w * Math.min(1, t / 3000)).toFixed(1)); });
       var f = Math.min(1, Math.max(0, (t % 16000 - 2600) / 5000)), v = Math.round(200 - 65 * Sh.ease(f));
-      seq.bp.textContent = v; seq.bp.setAttribute('fill', v > 150 ? '#ef8f2f' : 'var(--ok)');
-      seq.bpT.textContent = v > 140 ? '→ 目标 130～140' : '✓ 已达目标'; seq.bpT.setAttribute('fill', v > 140 ? '#ef8f2f' : 'var(--ok)');
+      seq.bp.textContent = v; seq.bp.setAttribute('fill', v > 150 ? 'var(--org)' : 'var(--ok)');
+      seq.bpT.textContent = v > 140 ? '→ 目标 130～140' : '✓ 已达目标'; seq.bpT.setAttribute('fill', v > 140 ? 'var(--org)' : 'var(--ok)');
     };
   }
 
@@ -181,10 +181,10 @@
     S('line', { x1: 70, y1: 420, x2: 910, y2: 420, class: 'axis' }, g);
     [0, 1, 3, 7, 10, 14, 21].forEach(function (d) { S('line', { x1: dx(d), y1: 414, x2: dx(d), y2: 426, class: 'axis' }, g); T(g, dx(d), 444, d === 21 ? '第 21 天' : d === 0 ? '发病' : String(d), { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' }); });
     function curve(fn, c) { var d = ''; for (var x = 0; x <= 21; x += .25) { var y = 420 - 190 * fn(x); d += (x ? 'L' : 'M') + dx(x).toFixed(1) + ',' + y.toFixed(1); } return S('path', { d: d, fill: 'none', stroke: c, 'stroke-width': 3.4, class: 'crv' }, g); }
-    curve(function (x) { return .78 * Math.exp(-x / 1.1) + .2 * Math.exp(-x / 14); }, '#e0533d');
-    curve(function (x) { return .05 + .85 * Math.exp(-Math.pow((x - 8.5) / 3.6, 2)); }, '#3f86d8');
-    curve(function (x) { return .45 * Math.exp(-x / 2.2) + (x > 10 ? .25 * (1 - Math.exp(-(x - 10) / 4)) : 0); }, '#2f9e6a');
-    var leg = [['再出血：发病 24 h 内风险最高，4 周内仍较高 → 栓塞或夹闭动脉瘤最有效', '#e0533d'], ['脑血管痉挛：3～4 天出现、7～10 天高峰、14～21 天缓解 → 尼莫地平 60 mg q4h × 21 天', '#3f86d8'], ['脑积水：急性 → 脑脊液外引流；慢性 → 乙酰唑胺等，无效再做分流手术', '#2f9e6a']];
+    curve(function (x) { return .78 * Math.exp(-x / 1.1) + .2 * Math.exp(-x / 14); }, 'var(--mot)');
+    curve(function (x) { return .05 + .85 * Math.exp(-Math.pow((x - 8.5) / 3.6, 2)); }, 'var(--stt)');
+    curve(function (x) { return .45 * Math.exp(-x / 2.2) + (x > 10 ? .25 * (1 - Math.exp(-(x - 10) / 4)) : 0); }, 'var(--ok)');
+    var leg = [['再出血：发病 24 h 内风险最高，4 周内仍较高 → 栓塞或夹闭动脉瘤最有效', 'var(--mot)'], ['脑血管痉挛：3～4 天出现、7～10 天高峰、14～21 天缓解 → 尼莫地平 60 mg q4h × 21 天', 'var(--stt)'], ['脑积水：急性 → 脑脊液外引流；慢性 → 乙酰唑胺等，无效再做分流手术', 'var(--ok)']];
     seq.leg = leg.map(function (l, i) { var lg = S('g', { opacity: 0 }, g); S('rect', { x: 30, y: 466 + i * 24, width: 16, height: 6, rx: 3, fill: l[1] }, lg); T(lg, 54, 474 + i * 24, l[0], { 'font-size': 13.5 }); return lg; });
     T(g, 930, 196, '风险', { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' });
     seq.day = S('line', { x1: 70, y1: 220, x2: 70, y2: 420, class: 'now' }, g);
@@ -225,7 +225,7 @@
       seq.rows.forEach(function (r, i) { if (i <= k) { if (!r.__on) { r.__on = 1; Sh.fade(r.__v, 1, 300); } sum += r.__p; } });
       seq.total.textContent = k >= 0 ? '合计 ' + sum + ' 分' : '';
       seq.risk.textContent = k >= 4 ? '0～3 低危 · 4～5 中危 · 6～7 高危；24 h 内 ≥4 分 → 双抗 21 天' : '';
-      seq.risk.setAttribute('fill', '#e0533d');
+      seq.risk.setAttribute('fill', 'var(--mot)');
     };
   }
 
@@ -252,7 +252,7 @@
     seq.rows = steps.map(function (s, i) {
       var y = 80 + i * 112, rg = S('g', { opacity: 0 }, g);
       S('rect', { x: 372, y: y, width: 564, height: 102, rx: 12, class: 'pc' }, rg);
-      S('rect', { x: 372, y: y, width: 64, height: 102, rx: 12, fill: ['#e0533d', '#3f86d8', '#8e63d6', '#2f9e6a'][i] }, rg);
+      S('rect', { x: 372, y: y, width: 64, height: 102, rx: 12, fill: ['var(--mot)', 'var(--stt)', 'var(--cn)', 'var(--ok)'][i] }, rg);
       T(rg, 404, y + 58, s[0], { 'font-size': 18, 'text-anchor': 'middle', class: 't-w t-b' });
       var yy = Sh.block(rg, 452, y + 28, s[1], { size: 15, width: 466, attrs: { class: 't-b' } });
       Sh.block(rg, 452, yy + 2, s[2], { size: 13, width: 466, attrs: { class: 't-mut' } });

@@ -323,7 +323,7 @@
     S('ellipse', { cx: 72, cy: 116, rx: 23, ry: 16, class: 'ctw' }, I);
     var dim = S('g', { opacity: 0 }, I);
     S('path', { d: 'M48,116 L96,116 M72,99 L72,133', stroke: '#6fb8ff', 'stroke-width': 1.6, 'stroke-dasharray': '3 2' }, dim);
-    T(dim, 99, 113, 'A', { 'font-size': 11, fill: '#9fd0ff' }); T(dim, 75, 97, 'B', { 'font-size': 11, fill: '#9fd0ff' });
+    T(dim, 99, 113, 'A', { 'font-size': 11, fill: '#123a86', 'font-weight': 700 }); T(dim, 75, 97, 'B', { 'font-size': 11, fill: '#123a86', 'font-weight': 700 });
     add(M, 'ex', dim);
     var vol = S('g', { opacity: 0 }, G);
     T(vol, 342, 110, '血肿量', { 'font-size': 12.5, class: 't-b' }); T(vol, 342, 128, '≈ A×B×C/2', { 'font-size': 12.5, class: 't-b' }); T(vol, 342, 146, 'C：出血层数', { 'font-size': 11.5, class: 't-mut' }); T(vol, 342, 162, '× 层厚（cm）', { 'font-size': 11.5, class: 't-mut' });

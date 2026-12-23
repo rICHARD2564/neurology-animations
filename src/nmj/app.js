@@ -50,13 +50,13 @@
     var rec = []; cr.forEach(function (cx, k) { [7, 22, 37].forEach(function (o, j) { var lost = ill && (k * 3 + j) % 3 !== 0, G = S('g', { transform: 'translate(' + (cx + o) + ',' + (y0 - 2) + ')' }, g), p = S('path', { d: 'M-5,-10 L-3.4,-2 L-3.4,9 M5,-10 L3.4,-2 L3.4,9', class: 'rec' + (lost ? ' lost' : '') }, G); if (lost && (k * 3 + j) % 3 === 1) S('path', { d: 'M0,-12 v-8 m0,0 l-6,-7 m6,7 l6,-7', class: 'ab' }, G); rec.push({ p: p, lost: lost, x: cx + o, y: y0 - 8 }); }); });
     if (lems) [186, 410].forEach(function (vx) { S('path', { d: 'M' + vx + ',212 v10 m0,0 l-7,8 m7,-8 l7,8', class: 'ab' }, g); });
     // 胆碱酯酶
-    var AC = S('g', { opacity: neo ? .35 : 1 }, g); [1, 3].forEach(function (k) { T(AC, cr[k] + 55, y0 + 4, '✂', { 'font-size': 17, 'text-anchor': 'middle', fill: '#d39a1f' }); });
+    var AC = S('g', { opacity: neo ? .35 : 1 }, g); [1, 3].forEach(function (k) { T(AC, cr[k] + 55, y0 + 4, '✂', { 'font-size': 17, 'text-anchor': 'middle', fill: 'var(--sym)' }); });
     if (neo) [1, 3].forEach(function (k) { S('path', { d: 'M' + (cr[k] + 46) + ',' + (y0 - 11) + ' l18,18 m0,-18 l-18,18', class: 'xx' }, g); });
     var LB = function (x1, y1, x2, y2, s, c) { S('line', { x1: x1, y1: y1, x2: x2, y2: y2, class: 'lead' }, g); T(g, x2 + 3, y2 + 4.5, s, { 'font-size': 13, class: 't-b', fill: c || null }); };
-    LB(424, 200, 486, 178, lems ? '钙通道被堵' : 'Ca²⁺ 通道', lems ? 'var(--lesion)' : '#3f86d8'); LB(cr[5] + 42, y0 - 6, 500, y0 - 24, ill ? 'AChR 少了' : 'ACh 受体', ill ? 'var(--lesion)' : null);
-    T(g, cr[3] + 55, y0 + dep + 26, neo ? '胆碱酯酶被抑制' : '胆碱酯酶', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: neo ? 'var(--lesion)' : '#d39a1f' });
+    LB(424, 200, 486, 178, lems ? '钙通道被堵' : 'Ca²⁺ 通道', lems ? 'var(--lesion)' : 'var(--stt)'); LB(cr[5] + 42, y0 - 6, 500, y0 - 24, ill ? 'AChR 少了' : 'ACh 受体', ill ? 'var(--lesion)' : null);
+    T(g, cr[3] + 55, y0 + dep + 26, neo ? '胆碱酯酶被抑制' : '胆碱酯酶', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: neo ? 'var(--lesion)' : 'var(--sym)' });
     if (ill) T(g, 44, 232, '间隙加宽', { 'font-size': 13, class: 't-b', fill: 'var(--lesion)' }); if (ill) T(g, 160, y0 + dep + 26, '皱褶变浅、变少', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
-    var ap = S('circle', { r: 9, class: 'ap' }, g), aT = T(g, 334, 68, '动作电位', { 'font-size': 13, class: 't-b', fill: '#d39a1f' }), ca = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function () { return S('circle', { r: 3, fill: '#5ea3ff', opacity: 0 }, g); });
+    var ap = S('circle', { r: 9, class: 'ap' }, g), aT = T(g, 334, 68, '动作电位', { 'font-size': 13, class: 't-b halo', fill: 'var(--sym)' }), ca = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function () { return S('circle', { r: 3, fill: '#5ea3ff', opacity: 0 }, g); });
     var ach = []; for (i = 0; i < 27; i++) ach.push(S('circle', { r: 3.4, class: 'ach', opacity: 0 }, g)); var cont = T(g, 562, 384, '', { 'font-size': 14.5, 'text-anchor': 'end', class: 't-b' });
     // 终板电位
     S('rect', { x: 20, y: 414, width: 574, height: 116, rx: 12, class: 'pc' }, g); T(g, 34, 440, '每次刺激的', { 'font-size': 13, class: 't-b' }); T(g, 34, 458, '终板电位', { 'font-size': 13, class: 't-b' }); var Y1 = 518, HH = 62, thy = Y1 - TH * HH;
@@ -121,17 +121,17 @@
     S('rect', { x: 60, y: 90, width: 840, height: 34, rx: 17, class: 'barbg' }, g);
     S('rect', { x: 60, y: 90, width: 280, height: 34, rx: 17, fill: 'var(--lesion)', opacity: .35 }, g);
     S('rect', { x: 340, y: 90, width: 280, height: 34, fill: 'var(--ok)', opacity: .35 }, g);
-    S('rect', { x: 620, y: 90, width: 280, height: 34, rx: 17, fill: '#8e63d6', opacity: .35 }, g);
+    S('rect', { x: 620, y: 90, width: 280, height: 34, rx: 17, fill: 'var(--cn)', opacity: .35 }, g);
     T(g, 200, 112, 'ACh 作用不足', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' }); T(g, 480, 112, '合适', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' }); T(g, 760, 112, 'ACh 过多', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' });
     seq.pin = S('path', { class: 'pin' }, g);
-    var cols = [['肌无力危象（最常见）', '抗胆碱酯酶药剂量不足（感染、停药诱发）', '新斯的明试验：症状改善', '加量胆碱酯酶抑制剂 + 机械通气 + IVIg/PE', 'var(--lesion)'], ['胆碱能危象', '抗胆碱酯酶药过量：瞳孔缩小、多汗、流涎、腹痛腹泻、肌束颤动', '新斯的明试验：症状加重', '立即停药 + 静注阿托品 + 机械通气', '#8e63d6'], ['反拗危象（旧版分类）', '对药物不敏感，无胆碱能副作用', '新斯的明试验：无改善', '停用胆碱酯酶抑制剂 + 通气 + IVIg/PE/激素', 'var(--mut)']];
+    var cols = [['肌无力危象（最常见）', '抗胆碱酯酶药剂量不足（感染、停药诱发）', '新斯的明试验：症状改善', '加量胆碱酯酶抑制剂 + 机械通气 + IVIg/PE', 'var(--lesion)'], ['胆碱能危象', '抗胆碱酯酶药过量：瞳孔缩小、多汗、流涎、腹痛腹泻、肌束颤动', '新斯的明试验：症状加重', '立即停药 + 静注阿托品 + 机械通气', 'var(--cn)'], ['反拗危象（旧版分类）', '对药物不敏感，无胆碱能副作用', '新斯的明试验：无改善', '停用胆碱酯酶抑制剂 + 通气 + IVIg/PE/激素', 'var(--mut)']];
     var fy = 430;
     [['危象：呼吸肌无力', 30, 160], ['① 保气道：插管 + 机械通气', 222, 236], ['② 新斯的明试验', 490, 150]].forEach(function (f, i) {
       S('rect', { x: f[1], y: fy, width: f[2], height: 48, rx: 10, class: 'pc' }, g);
       T(g, f[1] + f[2] / 2, fy + 30, f[0], { 'font-size': 14.5, 'text-anchor': 'middle', class: 't-b' });
       if (i) T(g, f[1] - 16, fy + 31, '→', { 'font-size': 18, 'text-anchor': 'middle', class: 't-mut' });
     });
-    seq.outs = [['改善 → 肌无力危象', 'var(--lesion)'], ['加重 → 胆碱能危象', '#8e63d6'], ['无变化 → 反拗危象（旧版）', 'var(--mut)']].map(function (o, i) {
+    seq.outs = [['改善 → 肌无力危象', 'var(--lesion)'], ['加重 → 胆碱能危象', 'var(--cn)'], ['无变化 → 反拗危象（旧版）', 'var(--mut)']].map(function (o, i) {
       var y = fy - 4 + i * 28;
       S('path', { d: 'M640,' + (fy + 24) + ' L668,' + (y + 6), stroke: 'var(--line)', 'stroke-width': 1.5, fill: 'none' }, g);
       return T(g, 676, y + 11, o[0], { 'font-size': 14.5, fill: o[1], opacity: .4, class: 't-b' });
@@ -188,7 +188,7 @@
     var G = S('g', { transform: 'translate(560,70)' }, g);
     S('rect', { x: 0, y: 0, width: 370, height: 200, rx: 12, class: 'pc' }, G);
     T(G, 16, 26, '脑脊液：蛋白-细胞分离（2～4 周蛋白升高）', { 'font-size': 13.5, class: 't-b' });
-    seq.prot = S('rect', { x: 60, y: 170, width: 70, height: 0, fill: '#ef8f2f' }, G); seq.cell = S('rect', { x: 220, y: 170, width: 70, height: 0, fill: '#3f86d8' }, G);
+    seq.prot = S('rect', { x: 60, y: 170, width: 70, height: 0, fill: 'var(--org)' }, G); seq.cell = S('rect', { x: 220, y: 170, width: 70, height: 0, fill: 'var(--stt)' }, G);
     S('line', { x1: 40, y1: 120, x2: 330, y2: 120, class: 'thr' }, G); T(G, 330, 114, '正常上限', { 'font-size': 11, 'text-anchor': 'end', class: 't-mut' });
     T(G, 95, 190, '蛋白', { 'font-size': 13, 'text-anchor': 'middle' }); T(G, 255, 190, '白细胞', { 'font-size': 13, 'text-anchor': 'middle' });
     var pts = ['四肢对称、上升性弛缓性瘫，2 周内达峰（≤4 周）', '腱反射减弱或消失；手套-袜套样感觉异常（轻）', '脑神经：双侧周围性面瘫最常见', '最主要死因：呼吸肌麻痹 → 监测肺活量', '电生理：运动传导速度减慢、F 波异常', '治疗：IVIg（0.4 g/kg·d × 5 d）或血浆置换；单用激素无效'];
@@ -208,9 +208,9 @@
     var g = L.root; T(g, 24, 34, '四种急性软瘫：先看感觉和大小便，再看反射', { 'font-size': 18, class: 't-b' });
     var C = [
       { t: 'GBS', c: 'var(--acc)', r: [['诱因', '4 周内腹泻、上感或疫苗'], ['瘫痪', '对称，由下向上，数天到 2 周'], ['感觉', '手套-袜套样，较轻'], ['反射', '减弱或消失'], ['二便', '多正常'], ['关键', '脑脊液蛋白-细胞分离'], ['治疗', 'IVIg 或血浆置换']], f: function (b) { b.set('lmn', ['armR', 'armL', 'legR', 'legL'], .95, 0); b.set('pt', ['handR', 'handL', 'footR', 'footL'], 1, 0); b.face('R', 'peri', true); b.face('L', 'peri', true); } },
-      { t: '低钾型周期性瘫痪', c: '#d39a1f', r: [['诱因', '饱餐、剧烈运动，夜间发作'], ['瘫痪', '双下肢起，近端重'], ['感觉', '正常'], ['反射', '减弱或消失'], ['二便', '正常'], ['关键', '血钾 <3.5，心电图 U 波'], ['治疗', '口服补钾；查甲状腺功能']], f: function (b) { b.set('lmn', ['legR', 'legL'], 1, 0); b.set('lmn', ['armR', 'armL'], .4, 0); } },
-      { t: '急性脊髓炎', c: '#3f86d8', r: [['诱因', '感染或疫苗后，数小时到数天'], ['瘫痪', '截瘫，先软后硬'], ['感觉', '有平面，平面下全部消失'], ['反射', '休克期消失，以后亢进'], ['二便', '尿潴留，早期就有'], ['关键', '脊髓 MRI'], ['治疗', '甲泼尼龙冲击']], f: function (b) { b.set('lmn', ['legR', 'legL'], 1, 0); ['R', 'L'].forEach(function (s) { b.band('pt', s, 208, 280); b.band('deep', s, 208, 280); }); b.set('pt', ['legR', 'legL', 'saddleR', 'saddleL'], .8, 0); } },
-      { t: '重症肌无力', c: '#8e63d6', r: [['诱因', '感染、手术、停药'], ['瘫痪', '眼外肌先，晨轻暮重'], ['感觉', '正常'], ['反射', '通常正常'], ['二便', '正常'], ['关键', '新斯的明试验、低频递减'], ['治疗', '溴吡斯的明 + 免疫治疗']], f: function (b) { b.eye('R', { ptosis: .7 }); b.eye('L', { ptosis: .35 }); b.set('lmn', ['armR', 'armL'], .35, 0); } }
+      { t: '低钾型周期性瘫痪', c: 'var(--sym)', r: [['诱因', '饱餐、剧烈运动，夜间发作'], ['瘫痪', '双下肢起，近端重'], ['感觉', '正常'], ['反射', '减弱或消失'], ['二便', '正常'], ['关键', '血钾 <3.5，心电图 U 波'], ['治疗', '口服补钾；查甲状腺功能']], f: function (b) { b.set('lmn', ['legR', 'legL'], 1, 0); b.set('lmn', ['armR', 'armL'], .4, 0); } },
+      { t: '急性脊髓炎', c: 'var(--stt)', r: [['诱因', '感染或疫苗后，数小时到数天'], ['瘫痪', '截瘫，先软后硬'], ['感觉', '有平面，平面下全部消失'], ['反射', '休克期消失，以后亢进'], ['二便', '尿潴留，早期就有'], ['关键', '脊髓 MRI'], ['治疗', '甲泼尼龙冲击']], f: function (b) { b.set('lmn', ['legR', 'legL'], 1, 0); ['R', 'L'].forEach(function (s) { b.band('pt', s, 208, 280); b.band('deep', s, 208, 280); }); b.set('pt', ['legR', 'legL', 'saddleR', 'saddleL'], .8, 0); } },
+      { t: '重症肌无力', c: 'var(--cn)', r: [['诱因', '感染、手术、停药'], ['瘫痪', '眼外肌先，晨轻暮重'], ['感觉', '正常'], ['反射', '通常正常'], ['二便', '正常'], ['关键', '新斯的明试验、低频递减'], ['治疗', '溴吡斯的明 + 免疫治疗']], f: function (b) { b.eye('R', { ptosis: .7 }); b.eye('L', { ptosis: .35 }); b.set('lmn', ['armR', 'armL'], .35, 0); } }
     ];
     seq.cols = C.map(function (c, i) {
       var x = 20 + i * 232, G = S('g', null, g); var rc = S('rect', { x: x, y: 50, width: 224, height: 480, rx: 12, class: 'pc' }, G); T(G, x + 112, 77, c.t, { 'font-size': 16, 'text-anchor': 'middle', class: 't-b', fill: c.c });

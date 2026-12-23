@@ -99,7 +99,7 @@
 
   /* ---------- 六条眼外肌 ---------- */
   var MN = { LR: ['外直肌', 'Ⅵ'], MR: ['内直肌', 'Ⅲ'], SR: ['上直肌', 'Ⅲ'], IR: ['下直肌', 'Ⅲ'], IO: ['下斜肌', 'Ⅲ'], SO: ['上斜肌', 'Ⅳ'] };
-  var NC = { 'Ⅵ': '#ef8f2f', 'Ⅳ': '#8e63d6', 'Ⅲ': '#2b6fc4' };
+  var NC = { 'Ⅵ': 'var(--org)', 'Ⅳ': 'var(--cn)', 'Ⅲ': 'var(--stt)' };
   function musOf(eye, x, y) {
     var out = eye === 'R' ? -x : x; // >0 表示向外
     if (Math.abs(x) < .3 && Math.abs(y) < .3) return null;
@@ -114,7 +114,7 @@
     var cx = 290, cy = 178;
     S('path', { d: 'M' + (cx - 230) + ',' + (cy - 96) + ' L' + (cx - 230) + ',' + (cy + 96) + ' M' + (cx - 230) + ',' + cy + ' L' + (cx + 230) + ',' + cy + ' M' + (cx + 230) + ',' + (cy - 96) + ' L' + (cx + 230) + ',' + (cy + 96), class: 'hpath' }, g);
     var ey = Eyes(g, cx, cy, 1.0, true);
-    T(g, cx - 62, cy - 78, '右眼', { 'font-size': 12.5, 'text-anchor': 'middle', fill: '#5b4638' }); T(g, cx + 62, cy - 78, '左眼', { 'font-size': 12.5, 'text-anchor': 'middle', fill: '#5b4638' });
+    T(g, cx - 62, cy - 78, '右眼', { 'font-size': 12.5, 'text-anchor': 'middle', class: 'halo' }); T(g, cx + 62, cy - 78, '左眼', { 'font-size': 12.5, 'text-anchor': 'middle', class: 'halo' });
     var tgt = S('circle', { r: 9, class: 'tgt' }, g);
     var lR = T(g, cx - 72, cy + 104, '', { 'font-size': 14.5, 'text-anchor': 'middle', class: 't-b' }), lL = T(g, cx + 72, cy + 104, '', { 'font-size': 14.5, 'text-anchor': 'middle', class: 't-b' });
     // 右上：作用方向图
@@ -165,7 +165,7 @@
   function palsyScene(pal, base, keys, opts) {
     var g = L.root, cx = 245, cy = 150;
     var ey = Eyes(g, cx, cy, 1.2, true);
-    T(g, cx - 74, 40, '右眼', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' }); T(g, cx + 74, 40, '左眼', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
+    T(g, cx - 74, 40, '右眼', { 'font-size': 12.5, 'text-anchor': 'middle', fill: '#3b1f16' }); T(g, cx + 74, 40, '左眼', { 'font-size': 12.5, 'text-anchor': 'middle', fill: '#3b1f16' });
     var tgt = S('circle', { r: 9, class: 'tgt' }, g);
     var stl = T(g, cx, 262, '', { 'font-size': 14.5, 'text-anchor': 'middle', class: 't-b' });
     S('rect', { x: 508, y: 50, width: 432, height: 226, rx: 12, class: 'pc' }, g);
@@ -209,7 +209,7 @@
       var u = t % 11400; sc(t, u);
       var f = Math.min(1, t / 3500);
       seq.nv.forEach(function (n) {
-        if (n.comp) { n.an.setAttribute('r', (26 * f).toFixed(1)); n.ring.setAttribute('stroke', f > .5 ? 'var(--lesion)' : '#ef8f2f'); n.ring.setAttribute('stroke-dasharray', f > .5 ? '40 260' : 'none'); }
+        if (n.comp) { n.an.setAttribute('r', (26 * f).toFixed(1)); n.ring.setAttribute('stroke', f > .5 ? 'var(--lesion)' : 'var(--org)'); n.ring.setAttribute('stroke-dasharray', f > .5 ? '40 260' : 'none'); }
         else n.core.setAttribute('r', (30 * f).toFixed(1));
       });
     };
@@ -259,7 +259,7 @@
     var stem = S('g', null, g);
     S('path', { d: 'M600,340 C620,330 650,334 660,350 L652,470 C640,480 616,480 606,470 Z', class: 'stem' }, stem);
     T(stem, 628, 410, '脑桥', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
-    var nv = S('path', { d: 'M650,440 C680,420 700,380 724,350 C744,330 780,330 820,344 L880,356', class: 'nerve', stroke: '#ef8f2f' }, g);
+    var nv = S('path', { d: 'M650,440 C680,420 700,380 724,350 C744,330 780,330 820,344 L880,356', class: 'nerve', stroke: 'var(--org)' }, g);
     T(g, 884, 352, '→ 眼', { 'font-size': 12.5, class: 't-mut' });
     var arr = S('path', { d: 'M560,330 L560,380', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3, 'marker-end': 'url(#eA)' }, g);
     T(g, 560, 400, '颅压↑', { 'font-size': 12.5, 'text-anchor': 'middle', fill: 'var(--acc)' });
@@ -270,7 +270,7 @@
       var f = (t % 3000) / 3000, d = 18 * Math.sin(f * Math.PI);
       stem.setAttribute('transform', 'translate(0,' + d.toFixed(1) + ')');
       nv.setAttribute('d', 'M650,' + (440 + d).toFixed(1) + ' C680,' + (420 + d).toFixed(1) + ' 700,380 724,350 C744,330 780,330 820,344 L880,356');
-      nv.setAttribute('stroke', d > 12 ? 'var(--lesion)' : '#ef8f2f');
+      nv.setAttribute('stroke', d > 12 ? 'var(--lesion)' : 'var(--org)');
       arr.setAttribute('opacity', .4 + .6 * Math.sin(f * Math.PI));
     };
   }
@@ -280,8 +280,8 @@
     var g = L.root;
     title('复视像分析：分离最大的方向、周边的像');
     var cx = 245, cy = 176, ey = Eyes(g, cx, cy, 1.05, true);
-    S('path', { d: 'M' + (cx - 65 - 46) + ',' + cy + ' C' + (cx - 65 - 28) + ',' + (cy - 28) + ' ' + (cx - 65 + 28) + ',' + (cy - 28) + ' ' + (cx - 65 + 46) + ',' + cy + ' C' + (cx - 65 + 28) + ',' + (cy + 26) + ' ' + (cx - 65 - 28) + ',' + (cy + 26) + ' ' + (cx - 65 - 46) + ',' + cy + ' Z', fill: '#e0352b', 'fill-opacity': .25, stroke: '#e0352b', 'stroke-width': 2 }, g);
-    T(g, cx - 65, cy + 98, '右眼戴红玻璃', { 'font-size': 12.5, 'text-anchor': 'middle', fill: '#e0352b' });
+    S('path', { d: 'M' + (cx - 65 - 46) + ',' + cy + ' C' + (cx - 65 - 28) + ',' + (cy - 28) + ' ' + (cx - 65 + 28) + ',' + (cy - 28) + ' ' + (cx - 65 + 46) + ',' + cy + ' C' + (cx - 65 + 28) + ',' + (cy + 26) + ' ' + (cx - 65 - 28) + ',' + (cy + 26) + ' ' + (cx - 65 - 46) + ',' + cy + ' Z', fill: 'var(--lesion)', 'fill-opacity': .25, stroke: 'var(--lesion)', 'stroke-width': 2 }, g);
+    T(g, cx - 65, cy + 98, '右眼戴红玻璃', { 'font-size': 12.5, 'text-anchor': 'middle', fill: 'var(--lesion)' });
     var tgt = S('circle', { r: 9, class: 'tgt' }, g);
     var stl = T(g, cx + 50, cy + 98, '', { 'font-size': 14.5, class: 't-b' });
     S('rect', { x: 508, y: 50, width: 432, height: 226, rx: 12, class: 'view' }, g);
@@ -337,8 +337,8 @@
     S('ellipse', { cx: 204, cy: 378, rx: 15, ry: 10, class: 'pprf' }, g); S('ellipse', { cx: 306, cy: 378, rx: 15, ry: 10, class: 'pprf' }, g);
     T(g, 255, 244, 'Ⅲ 核', { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-mut' }); T(g, 255, 330, 'Ⅵ 核', { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-mut' }); T(g, 255, 398, 'PPRF', { 'font-size': 11.5, 'text-anchor': 'middle', class: 't-mut' });
     var P = {
-      n6R: S('path', { d: 'M206,340 C150,336 110,300 112,240 C114,200 128,180 136,172', class: 'nerve', style: 'stroke:#ef8f2f' }, g),
-      n6L: S('path', { d: 'M304,340 C360,336 400,300 398,240 C396,200 382,180 374,172', class: 'nerve', style: 'stroke:#ef8f2f' }, g),
+      n6R: S('path', { d: 'M206,340 C150,336 110,300 112,240 C114,200 128,180 136,172', class: 'nerve', style: 'stroke:var(--org)' }, g),
+      n6L: S('path', { d: 'M304,340 C360,336 400,300 398,240 C396,200 382,180 374,172', class: 'nerve', style: 'stroke:var(--org)' }, g),
       n3R: S('path', { d: 'M222,204 C206,190 180,180 164,172', class: 'nerve' }, g),
       n3L: S('path', { d: 'M288,204 C304,190 330,180 346,172', class: 'nerve' }, g),
       mlfL: S('path', { d: 'M226,334 C246,330 266,320 276,300 L284,226', class: 'mlf' }, g),
@@ -401,7 +401,7 @@
     var C = [
       { t: '额叶侧视中枢：破坏性', s: '例：右侧额叶/基底节大量出血', dir: -1, k: 'cx', rule: '双眼看向病灶（右）', rule2: '= 背离偏瘫侧（左）', c: 'var(--lesion)' },
       { t: '额叶侧视中枢：刺激性', s: '例：右侧额叶癫痫发作', dir: 1, k: 'cx', rule: '双眼看向病灶对侧（左）', rule2: '常伴头眼向左抽动', c: '#c2410c' },
-      { t: '脑桥侧视中枢（PPRF）', s: '例：右侧脑桥出血/梗死', dir: 1, k: 'pons', rule: '双眼看向病灶对侧（左）', rule2: '= 看向偏瘫侧（左）', c: '#8e63d6' }
+      { t: '脑桥侧视中枢（PPRF）', s: '例：右侧脑桥出血/梗死', dir: 1, k: 'pons', rule: '双眼看向病灶对侧（左）', rule2: '= 看向偏瘫侧（左）', c: 'var(--cn)' }
     ];
     seq.c = C.map(function (c, i) {
       var x = 20 + i * 310, G = S('g', null, g);
@@ -447,8 +447,8 @@
     S('path', { d: 'M262,170 C252,190 246,220 244,250', fill: 'none', stroke: 'var(--csf-edge)', 'stroke-width': 4 }, B);
     T(B, 318, 186, '上丘、顶盖前区', { 'font-size': 12.5, class: 't-b' });
     T(B, 140, 300, '中脑', { 'font-size': 12.5, class: 't-mut' }); T(B, 210, 232, '导水管', { 'font-size': 11.5, class: 't-mut' });
-    var tum = S('circle', { cx: 320, cy: 130, r: 0, fill: '#9c6ad6', 'fill-opacity': .5, stroke: '#9c6ad6', 'stroke-width': 2 }, g);
-    var tl = T(g, 350, 100, '松果体瘤', { 'font-size': 13, class: 't-b', fill: '#9c6ad6', opacity: 0 });
+    var tum = S('circle', { cx: 320, cy: 130, r: 0, fill: 'var(--cn)', 'fill-opacity': .5, stroke: 'var(--cn)', 'stroke-width': 2 }, g);
+    var tl = T(g, 350, 100, '松果体瘤', { 'font-size': 13, class: 't-b', fill: 'var(--cn)', opacity: 0 });
     T(g, 36, 76, '矢状面（面朝左）', { 'font-size': 12.5, class: 't-mut' });
     var ey = Eyes(g, 700, 170, 1.2, true);
     var tgt = S('circle', { r: 9, class: 'tgt' }, g);
@@ -498,11 +498,11 @@
     S('circle', { cx: 108, cy: 362, r: 9, class: 'scl', stroke: 'var(--edge)' }, H);
     var dP = 'M172,356 C178,384 182,410 188,440 L194,472 C204,478 214,482 228,488 C240,494 246,498 248,500 C240,470 236,440 232,412 C226,396 212,384 196,376 C170,368 140,364 114,362';
     S('path', { d: dP, class: 'chain0' }, g);
-    var seg = [S('path', { d: 'M172,356 C178,384 182,410 188,440 L194,472', class: 'chain', stroke: '#2b6fc4' }, g), S('path', { d: 'M194,472 C204,478 214,482 228,488 C240,494 246,498 248,500 C240,470 236,440 232,412', class: 'chain', stroke: '#e8962e' }, g), S('path', { d: 'M232,412 C226,396 212,384 196,376 C170,368 140,364 114,362', class: 'chain', stroke: '#8e63d6' }, g)];
+    var seg = [S('path', { d: 'M172,356 C178,384 182,410 188,440 L194,472', class: 'chain', stroke: 'var(--stt)' }, g), S('path', { d: 'M194,472 C204,478 214,482 228,488 C240,494 246,498 248,500 C240,470 236,440 232,412', class: 'chain', stroke: 'var(--org)' }, g), S('path', { d: 'M232,412 C226,396 212,384 196,376 C170,368 140,364 114,362', class: 'chain', stroke: 'var(--cn)' }, g)];
     [[172, 356, '下丘脑'], [194, 472, 'C8–T1'], [232, 412, '颈上神经节']].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 5, class: 'sig' }, g); T(g, p[0] + 10, p[1] - 6, p[2], { 'font-size': 11.5, class: 't-b halo' }); });
     var dot = S('circle', { r: 6, fill: '#fff', stroke: 'var(--acc)', 'stroke-width': 2.5 }, g);
     var full = S('path', { d: dP, fill: 'none', stroke: 'none' }, g), FL = full.getTotalLength();
-    var LV = [['一级（中枢）', '下丘脑 → 脑干 → 脊髓 C8–T1 侧角', '延髓背外侧综合征、脊髓空洞症、颈髓外伤', '#2b6fc4'], ['二级（节前）', 'C8–T1 → 交感干 → 颈上神经节', '肺尖肿瘤（Pancoast）、颈部手术、臂丛外伤', '#e8962e'], ['三级（节后）', '颈上神经节 → 颈内动脉壁 → 眼', '颈内动脉夹层、海绵窦病变（面部出汗多不受累）', '#8e63d6']];
+    var LV = [['一级（中枢）', '下丘脑 → 脑干 → 脊髓 C8–T1 侧角', '延髓背外侧综合征、脊髓空洞症、颈髓外伤', 'var(--stt)'], ['二级（节前）', 'C8–T1 → 交感干 → 颈上神经节', '肺尖肿瘤（Pancoast）、颈部手术、臂丛外伤', 'var(--org)'], ['三级（节后）', '颈上神经节 → 颈内动脉壁 → 眼', '颈内动脉夹层、海绵窦病变（面部出汗多不受累）', 'var(--cn)']];
     var lv = LV.map(function (r, i) { var G = S('g', { opacity: .35 }, g), y = 330 + i * 64; T(G, 350, y, r[0], { 'font-size': 15, class: 't-b', fill: r[3] }); T(G, 470, y, r[1], { 'font-size': 13.5 }); T(G, 470, y + 22, '常见：' + r[2], { 'font-size': 13, class: 't-mut' }); return G; });
     seq.tick = function (t) {
       var u = t % 6000, f = Math.min(1, u / 4500), q = full.getPointAtLength(FL * f);
@@ -535,8 +535,8 @@
     var LB = [['动眼神经 Ⅲ', 200, 'n3'], ['滑车神经 Ⅳ', 222, 'n4'], ['眼神经 V1', 246, 'v1'], ['上颌神经 V2', 272, 'v2']];
     LB.forEach(function (l) { var p = nodes[l[2]]; S('line', { x1: +p.getAttribute('cx') - 9, y1: l[1], x2: 130, y2: l[1], class: 'lead' }, g); T(g, 126, l[1] + 4, l[0], { 'font-size': 13, 'text-anchor': 'end' }); });
     S('line', { x1: 181, y1: 270, x2: 196, y2: 320, class: 'lead' }, g); T(g, 206, 336, '展神经 Ⅵ（窦内）', { 'font-size': 13, 'text-anchor': 'middle', class: 'halo' });
-    T(g, 213, 247 + 4, '颈内', { 'font-size': 11, 'text-anchor': 'middle', class: 't-w t-b' }); T(g, 213, 260 + 4, '动脉', { 'font-size': 11, 'text-anchor': 'middle', class: 't-w t-b' });
-    T(g, 208, 176, '海绵窦', { 'font-size': 12.5, 'text-anchor': 'middle', fill: '#6b8fb8' });
+    T(g, 213, 247 + 4, '颈内', { 'font-size': 11, 'text-anchor': 'middle', class: 't-white t-b' }); T(g, 213, 260 + 4, '动脉', { 'font-size': 11, 'text-anchor': 'middle', class: 't-white t-b' });
+    T(g, 208, 176, '海绵窦', { 'font-size': 12.5, 'text-anchor': 'middle', fill: 'var(--stt)' });
     var CS = [
       { t: '眶尖综合征', n: ['chi', 'n3', 'n4', 'n6', 'v1'], a: 'Ⅱ、Ⅲ、Ⅳ、Ⅵ、V1', b: '视力障碍 + 全眼肌麻痹 + 眼部感觉减退' },
       { t: '眶上裂综合征', n: ['n3', 'n4', 'n6', 'v1'], a: 'Ⅲ、Ⅳ、Ⅵ、V1', b: '全眼肌麻痹 + 额部感觉减退，视力正常' },

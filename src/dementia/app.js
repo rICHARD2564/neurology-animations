@@ -39,9 +39,9 @@
   // 冠状位（经海马）：f = 萎缩程度 0–1
   function coronal(g, x, y, s) {
     var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g);
-    S('ellipse', { cx: 0, cy: 0, rx: 122, ry: 110, fill: '#0c0f10', stroke: '#dcdcdc', 'stroke-width': 7 }, G);
-    var gm = S('path', { fill: '#8d8d8d' }, G), wm = S('path', { fill: '#c4c4c4' }, G), vl = S('path', { fill: '#0c0f10' }, G), vr = S('path', { fill: '#0c0f10' }, G), v3 = S('ellipse', { cx: 0, cy: 14, fill: '#0c0f10' }, G);
-    var th = [-1, 1].map(function (k) { return S('ellipse', { cx: k * 17, cy: 14, rx: 13, ry: 11, fill: '#989898' }, G); }), H = [-1, 1].map(function (k) { return { horn: S('ellipse', { fill: '#0c0f10' }, G), hip: S('path', { class: 'hip' }, G), k: k }; });
+    S('ellipse', { cx: 0, cy: 0, rx: 122, ry: 110, fill: 'var(--scr)', stroke: '#dcdcdc', 'stroke-width': 7 }, G);
+    var gm = S('path', { fill: '#8d8d8d' }, G), wm = S('path', { fill: '#c4c4c4' }, G), vl = S('path', { fill: 'var(--scr)' }, G), vr = S('path', { fill: 'var(--scr)' }, G), v3 = S('ellipse', { cx: 0, cy: 14, fill: 'var(--scr)' }, G);
+    var th = [-1, 1].map(function (k) { return S('ellipse', { cx: k * 17, cy: 14, rx: 13, ry: 11, fill: '#989898' }, G); }), H = [-1, 1].map(function (k) { return { horn: S('ellipse', { fill: 'var(--scr)' }, G), hip: S('path', { class: 'hip' }, G), k: k }; });
     var NOTCH = [[28, 14, 1.5], [50, 13, 1.5], [70, 12, 1.4], [110, 12, 1.4], [130, 13, 1.5], [152, 14, 1.5], [-30, 11, 1.4], [-44, 10, 1.4], [210, 11, 1.4], [224, 10, 1.4]];
     function prof(f, inner) {
       var d = ''; for (var a = 0; a < 360; a += 1) {
@@ -67,8 +67,8 @@
     function X(u) { return X0 + u * (X1 - X0) / 6; }
     var C = [
       { u0: 1.15, k: 4.2, h: .96, c: 'var(--lesion)', t: '数秒～数小时', n: '血管病、外伤、癫痫', d: '脑梗死、脑出血、蛛网膜下腔出血' },
-      { u0: 3.45, k: 3.4, h: .84, c: '#ef8f2f', t: '数天～数周', n: '感染、免疫、脱髓鞘', d: '脑膜炎、脊髓炎、GBS、多发性硬化' },
-      { u0: 5.15, k: 2.7, h: .74, c: '#8e63d6', t: '数月～数年', n: '变性、肿瘤、遗传代谢', d: '帕金森病、阿尔茨海默病、ALS、Wilson 病' }
+      { u0: 3.45, k: 3.4, h: .84, c: 'var(--org)', t: '数天～数周', n: '感染、免疫、脱髓鞘', d: '脑膜炎、脊髓炎、GBS、多发性硬化' },
+      { u0: 5.15, k: 2.7, h: .74, c: 'var(--cn)', t: '数月～数年', n: '变性、肿瘤、遗传代谢', d: '帕金森病、阿尔茨海默病、ALS、Wilson 病' }
     ];
     function sv(c, u) { var a = 1 / (1 + Math.exp((c.u0) * c.k)), b = 1 / (1 + Math.exp(-(u - c.u0) * c.k)); return c.h * Math.max(0, (b - a) / (1 - a)); }
     S('path', { d: 'M' + X0 + ',' + (Y0 - H - 8) + ' V' + Y0 + ' H' + (X1 + 8), class: 'ax' }, g); T(g, X0 - 26, 88, '严重程度', { 'font-size': 12.5, class: 't-mut' }); U.forEach(function (s, i) { S('line', { x1: X(i), y1: Y0, x2: X(i), y2: Y0 + 5, class: 'ax' }, g); T(g, X(i), Y0 + 23, s, { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-mut' }); });
@@ -80,7 +80,7 @@
     });
     var cur = S('line', { y1: 92, y2: Y0, class: 'curline' }, g), lab = T(g, 0, 88, '', { 'font-size': 14.5, 'text-anchor': 'middle', class: 't-b' });
     var NM = [[.35, '数秒'], [1, '1 分钟'], [1.6, '几十分钟'], [2.3, '几小时'], [3, '1 天'], [3.6, '3～5 天'], [4.2, '1～2 周'], [4.8, '1 个月'], [5.4, '几个月'], [6.1, '1 年以上']];
-    var M = [['发作性', '癫痫、TIA、偏头痛、周期性瘫痪', 'var(--lesion)', function (u) { return Math.exp(-Math.pow((u - 1.2) / .16, 2)) * .92 + Math.exp(-Math.pow((u - 3.4) / .16, 2)) * .92 + Math.exp(-Math.pow((u - 5.1) / .16, 2)) * .92; }], ['复发-缓解', '多发性硬化', '#ef8f2f', function (u) { return .82 * Math.exp(-Math.pow((u - 1.2) / .45, 2)) + .9 * Math.exp(-Math.pow((u - 3.9) / .5, 2)) + .12 * cl((u - 1.6) / .4) + .14 * cl((u - 4.4) / .4); }], ['阶梯式加重', '多发梗死所致的血管性痴呆', '#3f86d8', function (u) { return [1, 2.4, 3.6, 5].reduce(function (a, q) { return a + .22 * cl((u - q) / .12); }, .04); }], ['持续加重', '变性病、肿瘤', '#8e63d6', function (u) { return .9 * Math.pow(u / 6, 1.35); }]];
+    var M = [['发作性', '癫痫、TIA、偏头痛、周期性瘫痪', 'var(--lesion)', function (u) { return Math.exp(-Math.pow((u - 1.2) / .16, 2)) * .92 + Math.exp(-Math.pow((u - 3.4) / .16, 2)) * .92 + Math.exp(-Math.pow((u - 5.1) / .16, 2)) * .92; }], ['复发-缓解', '多发性硬化', 'var(--org)', function (u) { return .82 * Math.exp(-Math.pow((u - 1.2) / .45, 2)) + .9 * Math.exp(-Math.pow((u - 3.9) / .5, 2)) + .12 * cl((u - 1.6) / .4) + .14 * cl((u - 4.4) / .4); }], ['阶梯式加重', '多发梗死所致的血管性痴呆', 'var(--stt)', function (u) { return [1, 2.4, 3.6, 5].reduce(function (a, q) { return a + .22 * cl((u - q) / .12); }, .04); }], ['持续加重', '变性病、肿瘤', 'var(--cn)', function (u) { return .9 * Math.pow(u / 6, 1.35); }]];
     seq.m = M.map(function (m, i) { var x = 20 + i * 232, w = 224; panel(g, x, 368, w, 162); T(g, x + 14, 393, m[0], { 'font-size': 15, class: 't-b', fill: m[2] }); T(g, x + 14, 413, m[1], { 'font-size': 12.5, class: 't-mut' }); S('path', { d: 'M' + (x + 14) + ',428 V514 H' + (x + w - 12), class: 'ax' }, g); return { p: S('path', { class: 'cur', stroke: m[2] }, g), x: x + 14, w: w - 28, f: m[3] }; });
     seq.tick = function (t) {
       var u = Math.min(6, (t % 14000) / 11500 * 6), best = -1, bv = .05;
@@ -94,7 +94,7 @@
   function rAd() {
     var g = L.root; title('阿尔茨海默病：脑里先坏 15～20 年，人才开始忘事');
     panel(g, 20, 50, 300, 300, 'MRI 冠状位（示意）'); var br = coronal(g, 170, 203, 1);
-    S('path', { d: 'M116,256 L64,320 M230,242 L272,320', stroke: '#ffd36b', 'stroke-width': 1.3, fill: 'none' }, g); T(g, 62, 334, '海马', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: '#d39a1f' }); T(g, 272, 334, '颞角', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: '#d39a1f' }); var mk = T(g, 170, 334, '', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
+    S('path', { d: 'M116,256 L64,320 M230,242 L272,320', stroke: '#ffd36b', 'stroke-width': 1.3, fill: 'none' }, g); T(g, 62, 334, '海马', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: 'var(--sym)' }); T(g, 272, 334, '颞角', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: 'var(--sym)' }); var mk = T(g, 170, 334, '', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
     // 显微镜
     panel(g, 332, 50, 292, 300, '显微镜下（示意）'); S('rect', { x: 346, y: 86, width: 264, height: 206, rx: 8, class: 'micro' }, g);
     seq.neu = [[384, 136], [474, 122], [566, 140], [402, 236], [506, 214], [582, 244]].map(function (p) {
@@ -107,10 +107,10 @@
     panel(g, 636, 50, 304, 300); var st = T(g, 652, 80, '', { 'font-size': 18, class: 't-b' }), adl = T(g, 924, 80, '', { 'font-size': 13, 'text-anchor': 'end', class: 't-b' }), q1 = S('g', null, g), body = S('g', null, g);
     var ST = [
       [-20, -3, '没有症状', '生活正常', '“我挺好的。”', ['Aβ 异常沉积、tau 过度磷酸化已经开始', '客观的记忆测验正常，或只有极轻的主诉'], 'var(--ok)'],
-      [-3, 0, '轻度认知功能障碍', '生活能自理', '“新事记不住，得写下来。”', ['记忆力轻度受损，测验有减退', '不影响基本日常生活，还够不上痴呆'], '#d39a1f'],
-      [0, 3, '轻度痴呆', '复杂的事吃力', '“我的钥匙呢？刚才放哪了？”', ['近事记忆减退最先、最突出', '出门找不到回家的路，画不好立体图'], '#ef8f2f'],
-      [3, 7, '中度痴呆', '需要人帮', '“你是谁呀？”', ['学过的本领明显衰退，失语、失用、失认', '家里也找不到自己的房间；行为和精神异常'], '#e0533d'],
-      [7, 10, '重度痴呆', '完全依赖', '“……”', ['言语丧失、终日卧床、大小便失禁', '多死于肺部感染、泌尿系感染、压疮'], '#b3261e']
+      [-3, 0, '轻度认知功能障碍', '生活能自理', '“新事记不住，得写下来。”', ['记忆力轻度受损，测验有减退', '不影响基本日常生活，还够不上痴呆'], 'var(--sym)'],
+      [0, 3, '轻度痴呆', '复杂的事吃力', '“我的钥匙呢？刚才放哪了？”', ['近事记忆减退最先、最突出', '出门找不到回家的路，画不好立体图'], 'var(--org)'],
+      [3, 7, '中度痴呆', '需要人帮', '“你是谁呀？”', ['学过的本领明显衰退，失语、失用、失认', '家里也找不到自己的房间；行为和精神异常'], 'var(--mot)'],
+      [7, 10, '重度痴呆', '完全依赖', '“……”', ['言语丧失、终日卧床、大小便失禁', '多死于肺部感染、泌尿系感染、压疮'], 'var(--lesion)']
     ];
     function show(i) { var s = ST[i]; st.textContent = s[2]; st.setAttribute('fill', s[6]); adl.textContent = s[3]; q1.innerHTML = ''; body.innerHTML = ''; S('path', { d: 'M664,100 h248 q10,0 10,10 v32 q0,10 -10,10 h-206 l-14,14 l2,-14 h-30 q-10,0 -10,-10 v-32 q0,-10 10,-10 Z', class: 'bub' }, q1); T(q1, 788, 131, s[4], { 'font-size': 15, 'text-anchor': 'middle', class: 't-b' }); bullets(body, 652, 194, s[5], 272, 13.5, 8); T(body, 652, 294, '脑脊液：Aβ42 降低，总 tau 和磷酸化 tau 增高', { 'font-size': 12.5, class: 't-mut' }); T(body, 652, 316, '病程约 5～10 年（p229）', { 'font-size': 12.5, class: 't-mut' }); }
     // 时间轴
@@ -129,10 +129,10 @@
   function rCmp() {
     var g = L.root; title('四大痴呆：先坏哪里、怎么变坏、家属怎么说');
     var DZ = [
-      { t: '阿尔茨海默病', c: '#e0533d', q: ['“刚说完的事', '转头就忘。”'], a: '海马、颞顶叶萎缩', r: [['起病', '隐袭，持续加重；65 岁后多'], ['核心', '近事记忆最早受损'], ['用药', '胆碱酯酶抑制剂，中重度美金刚']] },
-      { t: '血管性痴呆', c: '#3f86d8', q: ['“每中风一次，', '就更差一截。”'], a: '多发梗死、白质病变', r: [['起病', '急或慢；多发梗死呈阶梯式'], ['核心', '执行功能差 + 卒中证据'], ['用药', '治脑血管病和危险因素']] },
-      { t: '路易体痴呆', c: '#8e63d6', q: ['“他说屋里有小狗，', '过会儿又清醒了。”'], a: '枕叶代谢下降', r: [['起病', '波动：几分钟到几天'], ['核心', '视幻觉、帕金森、RBD'], ['用药', '多奈哌齐、卡巴拉汀；禁氟哌啶醇']] },
-      { t: '额颞叶变性', c: '#d39a1f', q: ['“脾气全变了，', '做事不顾场合。”'], a: '额叶、前颞叶萎缩', r: [['起病', '45～65 岁多见，隐袭'], ['核心', '先变性格或先失语，记忆较好'], ['用药', '对症；胆碱酯酶抑制剂通常无效']] }
+      { t: '阿尔茨海默病', c: 'var(--mot)', q: ['“刚说完的事', '转头就忘。”'], a: '海马、颞顶叶萎缩', r: [['起病', '隐袭，持续加重；65 岁后多'], ['核心', '近事记忆最早受损'], ['用药', '胆碱酯酶抑制剂，中重度美金刚']] },
+      { t: '血管性痴呆', c: 'var(--stt)', q: ['“每中风一次，', '就更差一截。”'], a: '多发梗死、白质病变', r: [['起病', '急或慢；多发梗死呈阶梯式'], ['核心', '执行功能差 + 卒中证据'], ['用药', '治脑血管病和危险因素']] },
+      { t: '路易体痴呆', c: 'var(--cn)', q: ['“他说屋里有小狗，', '过会儿又清醒了。”'], a: '枕叶代谢下降', r: [['起病', '波动：几分钟到几天'], ['核心', '视幻觉、帕金森、RBD'], ['用药', '多奈哌齐、卡巴拉汀；禁氟哌啶醇']] },
+      { t: '额颞叶变性', c: 'var(--sym)', q: ['“脾气全变了，', '做事不顾场合。”'], a: '额叶、前颞叶萎缩', r: [['起病', '45～65 岁多见，隐袭'], ['核心', '先变性格或先失语，记忆较好'], ['用药', '对症；胆碱酯酶抑制剂通常无效']] }
     ];
     seq.cols = DZ.map(function (d, i) {
       var x = 20 + i * 232, cx = x + 112; panel(g, x, 50, 224, 480); T(g, cx, 78, d.t, { 'font-size': 16.5, 'text-anchor': 'middle', class: 't-b', fill: d.c });
@@ -157,16 +157,16 @@
   }
   /* ================= 可治性痴呆 ================= */
   function axialCT(g, x, y, s, vent, gap) {   // vent 脑室大小，gap 脑沟宽度
-    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g), d = '', a, i; S('ellipse', { cx: 0, cy: 0, rx: 74, ry: 90, fill: '#0c0f10', stroke: '#efefef', 'stroke-width': 7 }, G);
+    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g), d = '', a, i; S('ellipse', { cx: 0, cy: 0, rx: 74, ry: 90, fill: 'var(--scr)', stroke: '#efefef', 'stroke-width': 7 }, G);
     var N = [14, 38, 62, 118, 142, 166, 190, 214, 240, 300, 326, 350]; for (a = 0; a < 360; a += 1.5) { var c = Math.cos(a * D), n = Math.sin(a * D), r = 1 / Math.sqrt(c * c / 4761 + n * n / 7225) - 1.5 * gap; N.forEach(function (q) { var w = Math.min(Math.abs(a - q), 360 - Math.abs(a - q)) / (1 + 1.2 * gap); r -= (7 + 5 * gap) * Math.exp(-w * w); }); [90, 270].forEach(function (q) { var w = (a - q) / (1.4 + gap); r -= 14 * Math.exp(-w * w); }); d += (a ? 'L' : 'M') + (r * c).toFixed(1) + ',' + (-r * n).toFixed(1); }
     S('path', { d: d + 'Z', fill: '#8b8b8b' }, G);
-    [-1, 1].forEach(function (k) { S('path', { d: 'M' + k * 2 + ',' + -16 * vent + ' C' + k * 8 * vent + ',' + -34 * vent + ' ' + k * 20 * vent + ',' + -36 * vent + ' ' + k * 21 * vent + ',' + -26 * vent + ' C' + k * 17 * vent + ',' + -12 * vent + ' ' + k * 13 * vent + ',' + 4 * vent + ' ' + k * 21 * vent + ',' + 26 * vent + ' C' + k * 17 * vent + ',' + 32 * vent + ' ' + k * 9 * vent + ',' + 20 * vent + ' ' + k * 5 * vent + ',' + 2 * vent + ' Z', fill: '#0c0f10' }, G); }); return G;
+    [-1, 1].forEach(function (k) { S('path', { d: 'M' + k * 2 + ',' + -16 * vent + ' C' + k * 8 * vent + ',' + -34 * vent + ' ' + k * 20 * vent + ',' + -36 * vent + ' ' + k * 21 * vent + ',' + -26 * vent + ' C' + k * 17 * vent + ',' + -12 * vent + ' ' + k * 13 * vent + ',' + 4 * vent + ' ' + k * 21 * vent + ',' + 26 * vent + ' C' + k * 17 * vent + ',' + 32 * vent + ' ' + k * 9 * vent + ',' + 20 * vent + ' ' + k * 5 * vent + ',' + 2 * vent + ' Z', fill: 'var(--scr)' }, G); }); return G;
   }
   function rNph() {
     var g = L.root; title('可治的痴呆别放过：脑室特别大、脑沟不宽，先想正常压力脑积水');
     panel(g, 20, 50, 420, 262, 'CT 对比（示意）'); [[92, 1, .25, '正常老人', '', ''], [230, 1.35, 1.7, '阿尔茨海默病', '脑沟宽，脑室跟着大', ''], [368, 1.9, .1, '正常压力脑积水', '脑室大得不成比例', 1]].forEach(function (r) { axialCT(g, r[0], 180, .82, r[1], r[2]); T(g, r[0], 276, r[3], { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: r[5] ? 'var(--lesion)' : null }); T(g, r[0], 295, r[4], { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' }); });
     panel(g, 452, 50, 256, 262); var hd = T(g, 468, 76, '', { 'font-size': 15, class: 't-b' }); S('line', { x1: 464, y1: 292, x2: 696, y2: 292, class: 'gnd' }, g); var dash = S('line', { x1: 464, y1: 301, x2: 696, y2: 301, class: 'gdash' }, g), man = W.side(g, 566, 292, .6, { nose: 1 }), mag = S('path', { d: 'M548,305 h42', stroke: 'var(--lesion)', 'stroke-width': 5, 'stroke-linecap': 'round' }, g), tp = T(g, 692, 112, '', { 'font-size': 13, 'text-anchor': 'end', class: 't-mut' }), tp2 = T(g, 692, 131, '', { 'font-size': 13, 'text-anchor': 'end', class: 't-mut' });
-    panel(g, 20, 324, 688, 206); var tri = [['摇', '步态障碍', '起步难、小步、脚像被磁铁吸住；常最早出现', '#ef8f2f'], ['傻', '认知障碍', '反应慢、记忆差，淡漠', '#8e63d6'], ['湿', '尿失禁', '尿急，后来失禁', '#3f86d8']];
+    panel(g, 20, 324, 688, 206); var tri = [['摇', '步态障碍', '起步难、小步、脚像被磁铁吸住；常最早出现', 'var(--org)'], ['傻', '认知障碍', '反应慢、记忆差，淡漠', 'var(--cn)'], ['湿', '尿失禁', '尿急，后来失禁', 'var(--stt)']];
     seq.tri = tri.map(function (s, i) { var y = 362 + i * 42, G = S('g', { opacity: .25 }, g); S('circle', { cx: 48, cy: y, r: 17, fill: s[3] }, G); T(G, 48, y + 6, s[0], { 'font-size': 17, 'text-anchor': 'middle', class: 't-b', fill: '#fff' }); T(G, 78, y + 5, s[1], { 'font-size': 15, class: 't-b' }); T(G, 150, y + 5, s[2], { 'font-size': 13, class: 't-mut' }); return G; });
     S('line', { x1: 448, y1: 342, x2: 448, y2: 462, stroke: 'var(--line)' }, g); bullets(g, 464, 362, ['脑脊液压力正常（p191）', '可在蛛网膜下腔出血后出现，也可找不到原因', '放液后步态好转 → 分流手术有希望'], 232, 13, 6); T(g, 36, 510, '记法：“摇、傻、湿”三联征 + 压力正常 + 脑室大 = 可以手术改善的痴呆', { 'font-size': 14, class: 't-b', fill: 'var(--acc)' });
     panel(g, 720, 50, 220, 480, '痴呆先筛可治病因', 'var(--acc)'); seq.list = [['甲状腺功能减退', '甲状腺功能'], ['维生素 B₁₂ 缺乏', '血清 B₁₂'], ['神经梅毒', '梅毒血清学'], ['慢性硬膜下血肿', '头颅 CT'], ['正常压力脑积水', '头颅 CT、MRI'], ['抑郁（假性痴呆）', '情绪量表'], ['药物', '抗胆碱能药、镇静药']].map(function (r, i) { var y = 106 + i * 59, G = S('g', { opacity: .3 }, g); S('circle', { cx: 744, cy: y - 5, r: 8, fill: 'none', stroke: 'var(--ok)', 'stroke-width': 2 }, G); S('path', { d: 'M740,' + (y - 5) + ' l3,4 l6,-7', fill: 'none', stroke: 'var(--ok)', 'stroke-width': 2 }, G); T(G, 760, y, r[0], { 'font-size': 14.5, class: 't-b' }); T(G, 760, y + 21, '查：' + r[1], { 'font-size': 13, class: 't-mut' }); return G; });

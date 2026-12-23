@@ -52,7 +52,7 @@
     S('ellipse', { cx: 66, cy: 66, rx: 18, ry: 10, class: 'cbS' }, G);
     S('path', { d: 'M38,54 L50,54 L48,88 L40,88 Z', class: 'stem' }, G);
     S('path', { d: 'M40,88 L48,88 L47,186 L41,186 Z', class: 'stem' }, G);
-    S('path', { d: 'M47,156 C70,166 84,182 92,200', fill: 'none', stroke: '#e8962e', 'stroke-width': 2 }, G);
+    S('path', { d: 'M47,156 C70,166 84,182 92,200', fill: 'none', stroke: 'var(--org)', 'stroke-width': 2 }, G);
     S('ellipse', { cx: 100, cy: 210, rx: 13, ry: 7, class: 'mus' }, G);
     var MK = { cortex: [22, 10, '大脑'], basal: [46, 36, '基底节'], cb: [66, 66, '小脑'], cord: [44, 120, '脊髓侧索'], post: [44, 156, '脊髓后索'], nerve: [84, 186, '周围神经'], muscle: [100, 210, '肌肉'] };
     for (var k in MK) { var on = k === mark; S('circle', { cx: MK[k][0], cy: MK[k][1], r: on ? 8 : 4, class: 'mk' + (on ? ' on' : '') }, G); if (on) T(G, MK[k][0] - 14, MK[k][1] + 4, MK[k][2], { 'font-size': 12.5, 'text-anchor': 'end', class: 't-b', fill: 'var(--lesion)' }); }
@@ -69,12 +69,12 @@
     var verm = S('path', { d: 'M244,128 C234,180 234,290 246,336 L274,336 C286,290 286,180 276,128 Z', class: 'verm' }, C);
     var floc = S('g', null, C); S('ellipse', { cx: 260, cy: 356, rx: 18, ry: 11, class: 'floc' }, floc); S('ellipse', { cx: 150, cy: 360, rx: 22, ry: 10, class: 'floc' }, floc); S('ellipse', { cx: 370, cy: 360, rx: 22, ry: 10, class: 'floc' }, floc);
     for (var i = 0; i < 6; i++) { var yy = 160 + i * 30; S('path', { d: 'M' + (96 + i * 4) + ',' + (yy + 20) + ' C160,' + (yy - 6) + ' 220,' + (yy - 8) + ' 244,' + yy, class: 'fold' }, C); S('path', { d: 'M' + (424 - i * 4) + ',' + (yy + 20) + ' C360,' + (yy - 6) + ' 300,' + (yy - 8) + ' 276,' + yy, class: 'fold' }, C); }
-    T(C, 140, 160, '小脑半球（右）', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b halo', fill: '#2b6fc4' });
-    T(C, 380, 160, '小脑半球（左）', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b halo', fill: '#2b6fc4' });
-    T(C, 260, 116, '蚓部', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: '#ef8f2f' });
-    T(C, 260, 392, '绒球小结叶', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: '#8e63d6' });
+    T(C, 140, 160, '小脑半球（右）', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b halo', fill: 'var(--stt)' });
+    T(C, 380, 160, '小脑半球（左）', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b halo', fill: 'var(--stt)' });
+    T(C, 260, 116, '蚓部', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--org)' });
+    T(C, 260, 392, '绒球小结叶', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--cn)' });
     T(C, 260, 80, '背面观（面对患者：右侧在画面左边）', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
-    var RW = [['小脑半球', '同侧肢体共济失调：指鼻、跟膝胫不准，意向性震颤，轮替笨拙；肌张力低、眼震、吟诗样语言', '#2b6fc4'], ['蚓部', '躯干共济失调：站立、坐位摇晃，醉汉步态；四肢可大致正常', '#ef8f2f'], ['绒球小结叶', '平衡障碍、眼球震颤（与前庭联系密切）', '#8e63d6']];
+    var RW = [['小脑半球', '同侧肢体共济失调：指鼻、跟膝胫不准，意向性震颤，轮替笨拙；肌张力低、眼震、吟诗样语言', 'var(--stt)'], ['蚓部', '躯干共济失调：站立、坐位摇晃，醉汉步态；四肢可大致正常', 'var(--org)'], ['绒球小结叶', '平衡障碍、眼球震颤（与前庭联系密切）', 'var(--cn)']];
     var hl = S('rect', { x: 22, y: 0, width: 466, height: 44, rx: 8, class: 'rowhl', opacity: 0 }, g);
     var rows = RW.map(function (r, i) { var G = S('g', { opacity: .45 }, g), y = 426 + i * 36; T(G, 36, y, r[0], { 'font-size': 14, class: 't-b', fill: r[2] }); Sh.block(G, 120, y, r[1], { size: 12.5, width: 360, lh: 15 }); return G; });
     var BG = S('g', null, g), b = Body.create(BG, { x: 620, y: 56, s: .8 });
@@ -87,9 +87,9 @@
       rows.forEach(function (r, i) { r.setAttribute('opacity', i === k ? 1 : .45); });
       hl.setAttribute('y', 426 + k * 36 - 20); hl.setAttribute('opacity', 1);
       b.reset(); b.ataxia('R', false); b.nyst(false);
-      if (k === 0) { b.ataxia('R', true); b.nyst(true, 1); st1.textContent = '右侧小脑半球病变'; st1.setAttribute('fill', '#2b6fc4'); st2.textContent = '右侧肢体共济失调（同侧）'; st3.textContent = '小脑传出纤维两次交叉 → 体征在同侧'; }
-      if (k === 1) { st1.textContent = '小脑蚓部病变'; st1.setAttribute('fill', '#ef8f2f'); st2.textContent = '躯干摇晃、宽基醉汉步态'; st3.textContent = '如儿童髓母细胞瘤、酒精中毒'; }
-      if (k === 2) { b.nyst(true, 1); st1.textContent = '绒球小结叶病变'; st1.setAttribute('fill', '#8e63d6'); st2.textContent = '平衡障碍 + 眼球震颤'; st3.textContent = '站立行走不稳，肢体共济可正常'; }
+      if (k === 0) { b.ataxia('R', true); b.nyst(true, 1); st1.textContent = '右侧小脑半球病变'; st1.setAttribute('fill', 'var(--stt)'); st2.textContent = '右侧肢体共济失调（同侧）'; st3.textContent = '小脑传出纤维两次交叉 → 体征在同侧'; }
+      if (k === 1) { st1.textContent = '小脑蚓部病变'; st1.setAttribute('fill', 'var(--org)'); st2.textContent = '躯干摇晃、宽基醉汉步态'; st3.textContent = '如儿童髓母细胞瘤、酒精中毒'; }
+      if (k === 2) { b.nyst(true, 1); st1.textContent = '绒球小结叶病变'; st1.setAttribute('fill', 'var(--cn)'); st2.textContent = '平衡障碍 + 眼球震颤'; st3.textContent = '站立行走不稳，肢体共济可正常'; }
     }
     seq.tick = function (t) {
       var k = Math.floor(t / 4300) % 3; if (k !== cur) setP(k);
@@ -162,7 +162,7 @@
   /* ---------- Romberg ---------- */
   function rRom() {
     var g = L.root;
-    var F = [{ x: 160, t: '小脑性', c: '#2b6fc4', s1: '睁眼就不稳', s2: '闭眼不明显加重（Romberg 阴性）' }, { x: 480, t: '感觉性', c: 'var(--dcml)', s1: '睁眼能站稳，闭眼摇晃欲倒', s2: 'Romberg 征阳性（后索、周围神经）' }, { x: 800, t: '前庭性', c: '#8e63d6', s1: '闭眼向患侧（左）倾倒', s2: '伴眩晕、眼震；指鼻试验正常' }];
+    var F = [{ x: 160, t: '小脑性', c: 'var(--stt)', s1: '睁眼就不稳', s2: '闭眼不明显加重（Romberg 阴性）' }, { x: 480, t: '感觉性', c: 'var(--dcml)', s1: '睁眼能站稳，闭眼摇晃欲倒', s2: 'Romberg 征阳性（后索、周围神经）' }, { x: 800, t: '前庭性', c: 'var(--cn)', s1: '闭眼向患侧（左）倾倒', s2: '伴眩晕、眼震；指鼻试验正常' }];
     F.forEach(function (f, i) { var x = 20 + i * 310; S('rect', { x: x, y: 18, width: 300, height: 444, rx: 12, class: 'pc' }, g); T(g, x + 16, 46, f.t + '共济失调', { 'font-size': 16.5, class: 't-b', fill: f.c }); T(g, f.x, 410, f.s1, { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b' }); T(g, f.x, 434, f.s2, { 'font-size': 12.5, 'text-anchor': 'middle' }); S('line', { x1: x + 40, y1: 382, x2: x + 260, y2: 382, class: 'gnd' }, g); });
     var W = F.map(function (f) { return FrontWalker(g, f.x, 382, .95); });
     var state = T(g, 480, 500, '', { 'font-size': 16, 'text-anchor': 'middle', class: 't-b' });
@@ -182,10 +182,10 @@
   var GA = {
     hemiplegic: { view: 'front', c: 'var(--mot)', site: '单侧锥体束（上运动神经元）', mark: 'cortex', feat: ['患侧上肢屈曲、内收、旋前，不摆动', '患侧下肢伸直、足下垂内翻', '迈步时骨盆上提，下肢向外划半圈（划圈）'], see: '脑卒中后遗症、脑外伤', dif: '只有一侧：上肢屈曲不摆、下肢伸直划圈。双下肢都僵硬、两膝相碰的是剪刀步态。', why: '下肢伸肌张力高、屈膝屈踝困难，只能提骨盆、向外甩腿避免足尖拖地。' },
     scissor: { view: 'front', c: 'var(--mot)', site: '双侧锥体束', mark: 'cord', feat: ['双下肢强直内收', '两膝相互摩擦，交叉前行如剪刀', '足尖着地，步子小'], see: '脑性瘫痪、遗传性痉挛性截瘫、脊髓压迫或损伤恢复期', dif: '双侧对称，两大腿强烈内收、足尖着地。只有一侧划圈的是偏瘫步态。', why: '双下肢内收肌痉挛，迈步时两腿向中线交叉。' },
-    festinating: { view: 'side', c: '#8e63d6', site: '基底节（黑质-纹状体）', mark: 'basal', feat: ['躯干前倾、屈膝屈髋', '起步困难，小碎步，越走越快，难以止步', '上肢协同摆动消失'], see: '帕金森病、帕金森综合征', dif: '步子小、停不下来，但两脚不分宽。两脚分宽、左右摇晃的是小脑性。', why: '重心前移 + 姿势反射障碍，只能用越来越快的小步追赶重心。' },
-    cerebellar: { view: 'front', c: '#2b6fc4', site: '小脑（尤其蚓部）', mark: 'cb', feat: ['两脚分开很宽（宽基）', '左右摇晃、步幅不等、方向偏斜', '睁眼也不稳，不能走直线'], see: '小脑肿瘤、卒中、变性；酒精中毒', dif: '睁眼也不稳，步基增宽，走路向病灶侧偏斜倾倒。上蚓部病变向前倒，下蚓部病变向后倒（p78、p80）。', why: '躯干平衡协调中枢失灵，只能加宽支撑面来防跌倒。' },
+    festinating: { view: 'side', c: 'var(--cn)', site: '基底节（黑质-纹状体）', mark: 'basal', feat: ['躯干前倾、屈膝屈髋', '起步困难，小碎步，越走越快，难以止步', '上肢协同摆动消失'], see: '帕金森病、帕金森综合征', dif: '步子小、停不下来，但两脚不分宽。两脚分宽、左右摇晃的是小脑性。', why: '重心前移 + 姿势反射障碍，只能用越来越快的小步追赶重心。' },
+    cerebellar: { view: 'front', c: 'var(--stt)', site: '小脑（尤其蚓部）', mark: 'cb', feat: ['两脚分开很宽（宽基）', '左右摇晃、步幅不等、方向偏斜', '睁眼也不稳，不能走直线'], see: '小脑肿瘤、卒中、变性；酒精中毒', dif: '睁眼也不稳，步基增宽，走路向病灶侧偏斜倾倒。上蚓部病变向前倒，下蚓部病变向后倒（p78、p80）。', why: '躯干平衡协调中枢失灵，只能加宽支撑面来防跌倒。' },
     sensory: { view: 'side', c: 'var(--dcml)', site: '脊髓后索 / 深感觉通路', mark: 'post', feat: ['抬腿过高，落地沉重（跺脚、踵步）', '眼睛紧盯地面，有踩棉花感', '闭眼或在暗处明显加重，Romberg 征阳性'], see: '亚急性联合变性、脊髓痨、感觉性周围神经病', dif: '睁眼靠视觉代偿，闭眼、夜间显著加重，闭目难立征阳性。小脑性则睁眼闭眼都不稳。', why: '脚底感受不到落地，只能靠眼睛看、用力跺脚来获得反馈。' },
-    steppage: { view: 'side', c: '#e8962e', site: '腓总神经（周围神经）', mark: 'nerve', feat: ['足下垂（足背屈不能）', '迈步时高抬膝，足尖先着地', '形似跨门槛（鸡步）'], see: '腓总神经麻痹（腓骨小头受压）、L5 神经根病、腓骨肌萎缩症', dif: '单侧多为腓总神经损伤；双侧对称的想腓骨肌萎缩症、多发性神经病。足尖先着地是关键。', why: '胫前肌群瘫痪，足尖下垂，只能把膝抬高防止足尖拖地。' },
+    steppage: { view: 'side', c: 'var(--org)', site: '腓总神经（周围神经）', mark: 'nerve', feat: ['足下垂（足背屈不能）', '迈步时高抬膝，足尖先着地', '形似跨门槛（鸡步）'], see: '腓总神经麻痹（腓骨小头受压）、L5 神经根病、腓骨肌萎缩症', dif: '单侧多为腓总神经损伤；双侧对称的想腓骨肌萎缩症、多发性神经病。足尖先着地是关键。', why: '胫前肌群瘫痪，足尖下垂，只能把膝抬高防止足尖拖地。' },
     waddling: { view: 'front', c: '#c2410c', site: '骨盆带肌（肌肉）', mark: 'muscle', feat: ['行走时骨盆向摆动腿一侧下沉', '躯干左右摇摆如鸭行', '腰椎前凸；蹲起困难，Gowers 征阳性'], see: '进行性肌营养不良（DMD）、多发性肌炎、髋关节脱位', dif: '没有感觉障碍，也没有病理征。骨盆摇摆 + Gowers 征 + CK 升高 → 肌肉病。', why: '臀中肌等髋外展肌无力，单腿支撑时稳不住骨盆。' }
   };
   var POSE = {

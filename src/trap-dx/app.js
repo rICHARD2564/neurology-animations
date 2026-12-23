@@ -124,7 +124,7 @@
         lbl(a, 96, 190, 'T1：脑脊液黑', 13, BLUE, 'middle'); lbl(b, 312, 190, 'T2：脑脊液白', 13, PUR, 'middle');
         var nt = G(g);
         note(nt, 4, 214, '出血：急性期 T1 等、T2 低；亚急性期 T1 高；慢性期含铁血黄素 T2 低。梗死：T1 低、T2 高、DWI 高', 416, 12, MUT);
-        var lb = G(g); lbl(lb, p1[0], p1[1] - 22, '亚急性出血', 12, LES, 'middle');
+        var lb = G(g); lbl(lb, p1[0], p1[1] - 22, '亚急性出血', 12, '#ff8b98', 'middle').setAttribute('style', 'fill:#ff8b98;paint-order:stroke;stroke:#0a0e1c;stroke-width:4px');
         return { els: [l1, lb, l2, nt], gap: 450 };
       }
     },
@@ -372,8 +372,8 @@
         rows.forEach(function (r, i) {
           var gg = G(g), y = 30 + i * 74;
           lbl(gg, 4, y - 14, r[0] + '：' + r[1], 13, r[2]);
-          if (i === 2) { H.path(gg, 'M10,' + y + ' L190,' + y + ' M214,' + y + ' L410,' + y, { stroke: '#e8962e', sw: 3 }); H.path(gg, 'M196,' + (y - 8) + ' L208,' + (y + 8), { stroke: RED, sw: 2.2 }); }
-          else H.path(gg, 'M10,' + y + ' L410,' + y, { stroke: '#e8962e', sw: 3 });
+          if (i === 2) { H.path(gg, 'M10,' + y + ' L190,' + y + ' M214,' + y + ' L410,' + y, { stroke: 'var(--org)', sw: 3 }); H.path(gg, 'M196,' + (y - 8) + ' L208,' + (y + 8), { stroke: RED, sw: 2.2 }); }
+          else H.path(gg, 'M10,' + y + ' L410,' + y, { stroke: 'var(--org)', sw: 3 });
           for (var k = 0; k < 7; k++) {
             var x = 18 + k * 56, m = S('rect', { x: x, y: y - 9, width: 46, height: 18, rx: 9, fill: 'color-mix(in srgb,var(--stt) 35%,var(--pan))', stroke: BLUE, 'stroke-width': 1.2, opacity: i === 2 && k > 3 ? .35 : 1 }, gg);
             if (i === 1 && k >= 2 && k <= 5) my.push(m);

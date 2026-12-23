@@ -41,10 +41,10 @@
   /* ---------- 脑脊液鉴别 ---------- */
   var COLS = [
     { n: '正常', c: 'var(--ok)', tube: ['#cfe6ff', .12], app: '无色透明' },
-    { n: '化脓性', c: '#ef8f2f', tube: ['#e8d9a8', .95], app: '浑浊、米汤样' },
+    { n: '化脓性', c: 'var(--org)', tube: ['#e8d9a8', .95], app: '浑浊、米汤样' },
     { n: '结核性', c: 'var(--lesion)', tube: ['#d9d4c3', .45], app: '毛玻璃、薄膜', film: 1 },
     { n: '病毒性', c: 'var(--stt)', tube: ['#cfe6ff', .14], app: '无色清亮' },
-    { n: '隐球菌', c: '#8e63d6', tube: ['#ddd6c6', .28], app: '透明或微混' }
+    { n: '隐球菌', c: 'var(--cn)', tube: ['#ddd6c6', .28], app: '透明或微混' }
   ];
   var ROWS = [
     ['压力', ['80–180 mmH₂O', 'n'], ['↑↑', 'u'], ['↑↑ 200～400', 'u'], ['正常/轻↑', 'n'], ['↑ 常增高', 'u']],
@@ -68,7 +68,7 @@
       T(G, cx, 186, c.app, { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
       ROWS.forEach(function (r, j) {
         var v = r[i + 1], y = 226 + j * 38, a = { 'font-size': j === 6 ? 12.5 : 14, 'text-anchor': 'middle' };
-        if (v[1] === 'u') a.fill = 'var(--lesion)'; else if (v[1] === 'd') a.fill = '#3f86d8'; else if (v[1] === 'ok') a.fill = 'var(--ok)'; else if (v[1] === 'k') a.class = 't-b'; else a.class = 't-mut';
+        if (v[1] === 'u') a.fill = 'var(--lesion)'; else if (v[1] === 'd') a.fill = 'var(--stt)'; else if (v[1] === 'ok') a.fill = 'var(--ok)'; else if (v[1] === 'k') a.class = 't-b'; else a.class = 't-mut';
         T(G, cx, y, v[0], a);
       });
       return G;
@@ -101,7 +101,7 @@
     seq.v3 = S('path', { d: 'M298,236 C298,236 318,236 318,240 L320,296 C316,304 302,304 300,296 Z', class: 'vent' }, vG);
     seq.aq = S('path', { d: 'M316,298 L348,338', class: 'aq' }, vG);
     seq.v4 = S('path', { d: 'M346,336 L392,350 L374,392 L344,374 Z', class: 'vent' }, vG);
-    [['侧脑室', 250, 196], ['第三脑室', 268, 318], ['导水管', 352, 320], ['第四脑室', 396, 372]].forEach(function (l) { T(g, l[1], l[2], l[0], { 'font-size': 12, class: 't-mut' }); });
+    [['侧脑室', 250, 196], ['第三脑室', 268, 318], ['导水管', 352, 320], ['第四脑室', 396, 372]].forEach(function (l) { T(g, l[1], l[2], l[0], { 'font-size': 12, class: 'halo' }); });
     S('circle', { cx: 300, cy: 84, r: 7, class: 'gran' }, g); S('circle', { cx: 270, cy: 88, r: 5, class: 'gran' }, g); S('circle', { cx: 330, cy: 88, r: 5, class: 'gran' }, g);
     var P = [[236, 214], [292, 232], [308, 262], [320, 300], [346, 336], [372, 366], [384, 410], [420, 452], [500, 430], [548, 330], [540, 200], [470, 112], [380, 82], [304, 82]];
     var path = S('path', { d: Sh.smooth(P, false), fill: 'none', stroke: 'none' }, g);
@@ -268,7 +268,7 @@
       S('ellipse', { cx: 292, cy: 334, rx: 18, ry: 34, class: 'hsel' }, g)
     ];
     T(g, 60, 112, '右', { 'font-size': 14, class: 't-b' }); T(g, 390, 112, '左', { 'font-size': 14, class: 't-b' });
-    [['额叶眶面', 200, 222, 40, 150], ['岛叶', 178, 268, 40, 196], ['颞叶内侧', 172, 330, 30, 500]].forEach(function (l) { S('line', { x1: l[1], y1: l[2], x2: l[3] + 52, y2: l[4] - 6, stroke: '#ffd36b', 'stroke-width': 1.2 }, g); T(g, l[3], l[4], l[0], { 'font-size': 13, fill: '#ffd36b', class: 't-b' }); });
+    [['额叶眶面', 200, 222, 40, 150], ['岛叶', 178, 268, 40, 196], ['颞叶内侧', 172, 330, 30, 500]].forEach(function (l) { S('line', { x1: l[1], y1: l[2], x2: l[3] + 52, y2: l[4] - 6, stroke: 'var(--sym)', 'stroke-width': 1.2 }, g); T(g, l[3], l[4], l[0], { 'font-size': 13, fill: 'var(--sym)', class: 't-b' }); });
     T(g, 230, 530, 'FLAIR 轴位示意：不对称分布', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
     // EEG
     S('rect', { x: 450, y: 56, width: 490, height: 150, rx: 10, class: 'eegbg' }, g);
@@ -334,7 +334,7 @@
     S('ellipse', { cx: 0, cy: 0, rx: 92, ry: 50, class: 'scl' }, e);
     S('circle', { cx: 0, cy: 0, r: 40, class: 'irisw' }, e);
     seq.pupil = S('circle', { cx: 0, cy: 0, r: 13, fill: '#0b0b0b' }, e);
-    seq.sun = T(g, 64, 150, '☀ 光照', { 'font-size': 15, fill: '#ffd36b', class: 't-b', opacity: 0 });
+    seq.sun = T(g, 64, 150, '☀ 光照', { 'font-size': 15, fill: 'var(--sym)', class: 't-b', opacity: 0 });
     seq.pen = S('g', { opacity: 0 }, g); S('line', { x1: 0, y1: 0, x2: 0, y2: -60, stroke: 'var(--ink)', 'stroke-width': 4 }, seq.pen); T(seq.pen, 10, -30, '看近处', { 'font-size': 14, class: 't-b' });
     seq.res = T(g, 170, 318, '', { 'font-size': 15, 'text-anchor': 'middle', class: 't-b' });
     // 2 EEG

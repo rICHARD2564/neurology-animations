@@ -8,7 +8,7 @@ var CORD = (function () {
     { k: 'scb', name: '脊髓小脑束', c: C.cb, el: 'ellipse', a: [140, 8, 8, 44], lab: [158, 12] },
     { k: 'stt', name: '脊髓丘脑束', c: C.st, el: 'ellipse', a: [110, 54, 16, 24], lab: [154, 84] },
     { k: 'acst', name: '皮质脊髓前束', c: C.mot, el: 'ellipse', a: [14, 98, 9, 13], lab: [60, 150] },
-    { k: 'vh', name: '前角', c: '#e8962e', el: 'ellipse', a: [62, 58, 20, 27], lab: [128, 128] },
+    { k: 'vh', name: '前角', c: 'var(--org)', el: 'ellipse', a: [62, 58, 20, 27], lab: [128, 128] },
     { k: 'dh', name: '后角', c: C.st, el: 'ellipse', a: [52, -70, 10, 30, 12], lab: null },
     { k: 'lh', name: '侧角', c: C.sy, el: 'ellipse', a: [78, 0, 6, 8], lab: null }
   ];

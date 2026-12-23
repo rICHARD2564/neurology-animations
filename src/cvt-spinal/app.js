@@ -2,7 +2,7 @@
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T, H = Trap.H;
   var OK = 'var(--ok)', RED = 'var(--acc)', BLUE = 'var(--stt)', GRN = 'var(--dcml)', PUR = 'var(--cn)', ORG = 'var(--sym)', MUT = 'var(--mut)', MOT = 'var(--mot)', LES = 'var(--lesion)';
-  var VEIN = '#4f7fbf', CLOT = '#b3261e', NERVE = '#e8a33a';
+  var VEIN = 'var(--stt)', CLOT = 'var(--lesion)', NERVE = 'var(--org)';
   var ITEMS = [
     { id: 'sss', name: '上矢状窦血栓：高颅压为主', short: '上矢状窦血栓', group: '脑静脉血栓形成', cap: '最常见的 CVT，多为非感染性；静脉回流和脑脊液吸收受阻 → 高颅压，可伴癫痫和局灶体征', tourMs: 12000 },
     { id: 'cav', name: '海绵窦血栓：眼球突出 + 眼肌麻痹', short: '海绵窦血栓', group: '脑静脉血栓形成', cap: '多为感染性（面部危险三角区）；眶周水肿、眼球突出，窦内Ⅲ、Ⅳ、Ⅵ、Ⅴ1 受损', tourMs: 11000 },
@@ -22,7 +22,7 @@
   function title(s) { T(L.root, 24, 34, s, { 'font-size': 18, class: 't-b' }); }
   function panel(x, y, w, h, t, c) { S('rect', { x: x, y: y, width: w, height: h, rx: 12, class: 'pc' }, L.root); if (t) T(L.root, x + 16, y + 26, t, { 'font-size': 15, class: 't-b', fill: c || 'var(--ink)' }); }
   function bullets(g, x, y, list, w, size) { list.forEach(function (s) { y = Sh.block(g, x, y, '• ' + s, { size: size || 13.5, width: w, lh: Math.round((size || 13.5) * 1.45) }) + 4; }); return y; }
-  function lbl(g, x, y, s, color, anchor, size, w) { var t = T(g, x, y, s, { 'font-size': size || 12.5, 'text-anchor': anchor || 'start', 'font-weight': w || 700 }); t.style.fill = color || 'var(--ink)'; return t; }
+  function lbl(g, x, y, s, color, anchor, size, w) { var t = T(g, x, y, s, { class: 'halo', 'font-size': size || 12.5, 'text-anchor': anchor || 'start', 'font-weight': w || 700 }); t.style.fill = color || 'var(--ink)'; return t; }
   function G(g, op) { return S('g', { opacity: op == null ? 0 : op }, g); }
   function lead(g, x1, y1, x2, y2, color) { S('path', { d: 'M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2, fill: 'none', stroke: color || 'var(--mut)', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }, g); S('circle', { cx: x2, cy: y2, r: 3, fill: color || 'var(--mut)' }, g); }
   function seqIn(list, t, t0, gap) { list.forEach(function (el, i) { if (t > t0 + i * gap && !el.__on) { el.__on = 1; Sh.fade(el, 1, 400); } }); }
@@ -56,7 +56,7 @@
     [[220, 146], [300, 133], [384, 144]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1] - 12, r: 6, fill: 'var(--csf)', stroke: 'var(--csf-edge)' }, g); });
     var lb = S('g', null, g);
     lbl(lb, 300, 102, '上矢状窦', VEIN, 'middle', 13); lbl(lb, 240, 236, '下矢状窦', VEIN, 'middle', 12); lbl(lb, 446, 300, '直窦', VEIN, 'start', 12);
-    lbl(lb, 492, 404, '窦汇', VEIN, 'start', 12); lbl(lb, 372, 452, '横窦 → 乙状窦', VEIN, 'end', 12); lbl(lb, 400, 520, '颈内静脉', VEIN, 'start', 12);
+    lbl(lb, 492, 404, '窦汇', VEIN, 'start', 12); lbl(lb, 372, 452, '横窦 → 乙状窦', VEIN, 'end', 12); lbl(lb, 412, 520, '颈内静脉', VEIN, 'start', 12);
     lead(lb, 196, 96, 220, 132, 'var(--csf-edge)'); lbl(lb, 60, 92, '蛛网膜颗粒：吸收脑脊液', 'var(--csf-edge)', 'start', 12);
     var clot = S('ellipse', { cx: 416, cy: 156, rx: 2, ry: 2, fill: CLOT, transform: 'rotate(32 416 156)' }, g);
     var cong = S('path', { d: 'M150,250 C170,176 228,152 300,150 C370,148 420,168 446,196 L420,232 C392,206 352,196 300,196 C244,198 206,216 186,262 Z', fill: LES, opacity: 0 }, g);
@@ -91,7 +91,7 @@
     S('rect', { x: 186, y: 410, width: 118, height: 70, rx: 8, fill: 'var(--pan)', stroke: 'var(--edge)' }, cs);
     lbl(cs, 245, 452, '蝶窦', MUT, 'middle', 12, 600);
     S('ellipse', { cx: 245, cy: 356, rx: 40, ry: 26, fill: '#e7b0b0', stroke: '#a85a5a' }, cs);
-    lbl(cs, 245, 360, '垂体', '#7d332b', 'middle', 12);
+    lbl(cs, 245, 360, '垂体', 'var(--org)', 'middle', 12);
     var sin = [];
     [[150, 'R'], [340, 'L']].forEach(function (p) {
       var cx = p[0];
@@ -100,12 +100,12 @@
       S('circle', { cx: ix, cy: 360, r: 15, fill: '#d24c44', stroke: '#8f2a24' }, cs);
       S('circle', { cx: ix + (p[1] === 'R' ? 10 : -10), cy: 384, r: 5.5, fill: NERVE }, cs);
       var wx = cx + (p[1] === 'R' ? -38 : 38);
-      [312, 334, 356, 378].forEach(function (yy) { S('circle', { cx: wx, cy: yy, r: 6, fill: NERVE, stroke: '#9a6516' }, cs); });
+      [312, 334, 356, 378].forEach(function (yy) { S('circle', { cx: wx, cy: yy, r: 6, fill: NERVE, stroke: 'var(--sym)' }, cs); });
     });
     var lb = S('g', null, g);
     [['Ⅲ 动眼神经', 312], ['Ⅳ 滑车神经', 334], ['Ⅴ1 眼神经', 356], ['Ⅴ2 上颌神经', 378]].forEach(function (a) { lead(lb, 100, a[1] - 4, 106, a[1], NERVE); lbl(lb, 96, a[1], a[0], NERVE, 'end', 12); });
     lead(lb, 100, 430, 172, 386, NERVE); lbl(lb, 96, 434, 'Ⅵ（窦内）', NERVE, 'end', 12);
-    lead(lb, 150, 470, 162, 372, '#8f2a24'); lbl(lb, 150, 488, '颈内动脉（窦内）', '#b3261e', 'middle', 12);
+    lead(lb, 150, 470, 162, 372, '#8f2a24'); lbl(lb, 150, 488, '颈内动脉（窦内）', 'var(--lesion)', 'middle', 12);
     lbl(lb, 150, 292, '右海绵窦', VEIN, 'middle', 12.5); lbl(lb, 340, 292, '左海绵窦', VEIN, 'middle', 12.5);
     var clot = S('ellipse', { cx: 340, cy: 350, rx: 0, ry: 0, fill: CLOT, opacity: .55 }, g);
     var spread = G(g);
@@ -234,8 +234,8 @@
     S('circle', { cx: cx, cy: cy + 74 * s + 10, r: 10, fill: '#d24c44', stroke: '#8f2a24' }, g);
     S('path', { d: 'M' + cx + ',' + (cy + 74 * s) + ' L' + cx + ',' + (cy + 30), fill: 'none', stroke: '#d24c44', 'stroke-width': 3 }, g);
     [-1, 1].forEach(function (k) { S('circle', { cx: cx + k * 34 * s, cy: cy - 74 * s - 2, r: 7, fill: '#d24c44', stroke: '#8f2a24' }, g); });
-    lbl(g, cx + 18, cy + 74 * s + 30, '脊髓前动脉', '#b3261e', 'start', 13);
-    lbl(g, cx + 34 * s + 12, cy - 74 * s - 6, '脊髓后动脉', '#b3261e', 'start', 12.5);
+    lbl(g, cx + 18, cy + 74 * s + 30, '脊髓前动脉', 'var(--lesion)', 'start', 13);
+    lbl(g, cx + 34 * s + 12, cy - 74 * s - 6, '脊髓后动脉', 'var(--lesion)', 'start', 12.5);
     lbl(g, cx, cy - 92, '后 1/3：后索 → 深感觉保留', OK, 'middle', 13.5);
     lbl(g, cx, cy + 60, '前 2/3 缺血', LES, 'middle', 14);
     var tags = S('g', null, g);
@@ -301,7 +301,7 @@
     S('path', { d: d.replace('M200,120', 'M258,140'), fill: 'none', stroke: VEIN, 'stroke-width': 4, 'stroke-linecap': 'round', transform: 'translate(0,0)' }, vv);
     S('path', { d: 'M380,330 L330,330 C310,330 300,320 290,316', fill: 'none', stroke: NERVE, 'stroke-width': 4 }, cd);
     S('circle', { cx: 338, cy: 330, r: 8, fill: '#d24c44', stroke: '#8f2a24' }, g);
-    lbl(g, 392, 322, '瘘口', '#b3261e', 'start', 12.5);
+    lbl(g, 392, 322, '瘘口', 'var(--lesion)', 'start', 12.5);
     lbl(g, 440, 340, '（神经根袖处）', MUT, 'end', 11.5, 600);
     lbl(g, 92, 132, '髓周静脉', VEIN, 'start', 12);
     lbl(g, 92, 150, '扩张迂曲', VEIN, 'start', 12);
@@ -345,7 +345,7 @@
       Sh.block(gg, x + 16, 300, p[1], { size: 13, width: 272, lh: 18 });
       cards.push([bg, gg, p[2]]);
     });
-    lbl(g, 304, 74, '肿瘤：髓外硬膜内', '#8a5a32', 'end', 12);
+    lbl(g, 304, 74, '肿瘤：髓外硬膜内', 'var(--org)', 'end', 12);
     panel(20, 360, 455, 172, '髓外病变：感觉障碍自下而上', ORG);
     panel(485, 360, 455, 172, '髓内病变：自上而下，马鞍回避', PUR);
     var b1 = S('g', null, g), b2 = S('g', null, g);

@@ -117,11 +117,10 @@
   /* ---------- 结节性硬化症 / Sturge-Weber ---------- */
   function face(g, cx, cy) {
     var F = S('g', { transform: 'translate(' + cx + ',' + cy + ')' }, g);
-    S('ellipse', { cx: 0, cy: 0, rx: 66, ry: 84, class: 'skinF' }, F);
-    S('path', { d: 'M-66,-6 C-70,-70 -30,-92 0,-90 C34,-92 70,-70 66,-6 C56,-46 30,-62 0,-60 C-30,-62 -56,-46 -66,-6 Z', fill: '#4a3a30' }, F);
-    [-24, 24].forEach(function (x) { S('ellipse', { cx: x, cy: -8, rx: 11, ry: 6, fill: '#fbfaf7', stroke: 'var(--skin-edge)' }, F); S('circle', { cx: x, cy: -8, r: 4, fill: '#3a2a20' }, F); S('path', { d: 'M' + (x - 14) + ',-22 Q' + x + ',-28 ' + (x + 14) + ',-22', fill: 'none', stroke: '#4a3a30', 'stroke-width': 3 }, F); });
-    S('path', { d: 'M0,-4 L-7,24 Q0,30 7,24', fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': 2 }, F);
-    S('path', { d: 'M-20,46 Q0,56 20,46', fill: 'none', stroke: '#a0504a', 'stroke-width': 3, 'stroke-linecap': 'round' }, F);
+    Sh.headBase(F, 0, 0, 63, 84, { blush: false });
+    [-24, 24].forEach(function (x) { Sh.eye(F, x, -8, 12); });
+    S('path', { d: 'M2,-2 c1,10 7,18 6,25 c-1,6 -8,6 -14,3', fill: 'none', stroke: '#8a4b40', 'stroke-opacity': .7, 'stroke-width': 2, 'stroke-linecap': 'round' }, F);
+    S('path', { d: 'M-19,47 Q0,57 19,47', fill: 'none', stroke: '#b4525a', 'stroke-width': 3.4, 'stroke-linecap': 'round' }, F);
     return F;
   }
   function ctBox(g, x, y, w, h) {

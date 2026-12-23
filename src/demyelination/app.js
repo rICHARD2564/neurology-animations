@@ -52,12 +52,12 @@
     S('rect', { x: 382, y: 256, width: 210, height: 68, rx: 14, class: 'plq' }, g);
     // 小静脉 + 炎性细胞
     S('path', { d: 'M420,350 C450,340 520,340 560,352', fill: 'none', stroke: '#6b4aa8', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
-    [[430, 336], [455, 330], [500, 330], [530, 334], [548, 344], [470, 362], [515, 364]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 4.5, fill: '#ffb341' }, g); });
-    T(g, 576, 360, '小静脉周围炎性细胞浸润', { 'font-size': 12.5, fill: '#ffb341' });
+    [[430, 336], [455, 330], [500, 330], [530, 334], [548, 344], [470, 362], [515, 364]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 4.5, fill: 'var(--org)' }, g); });
+    T(g, 576, 360, '小静脉周围炎性细胞浸润', { 'font-size': 12.5, fill: 'var(--org)' });
     seq.p1 = S('circle', { r: 10, class: 'ap' }, g); seq.p2 = S('circle', { r: 10, class: 'ap' }, g);
     seq.t1 = T(g, 896, 146, '', { 'font-size': 13, class: 't-b', fill: 'var(--ok)' });
     seq.t2 = T(g, 896, 296, '', { 'font-size': 13, class: 't-b', fill: 'var(--lesion)' });
-    seq.heat = T(g, 640, 246, '', { 'font-size': 14, class: 't-b', fill: '#ef8f2f' });
+    seq.heat = T(g, 640, 246, '', { 'font-size': 14, class: 't-b', fill: 'var(--org)' });
     var pts = ['病理：白质为主、多发脱髓鞘斑块、小静脉周围炎性细胞浸润、髓鞘崩解而轴突相对保留', '脱髓鞘段传导减慢（VEP 潜伏期延长）甚至阻滞 → 症状；髓鞘修复后可缓解', '体温升高时脱髓鞘段更易阻滞 → Uhthoff 现象（热浴后一过性加重）'];
     var y = 410; pts.forEach(function (s, i) { y = Sh.block(g, 40, y, '• ' + s, { size: 15, width: 880, attrs: i === 0 ? { class: 't-b' } : {} }) + 6; });
     function jump(nodes, u) { var k = Math.min(nodes.length - 1, Math.floor(u)), f = u - k; var a = nodes[k], b = nodes[Math.min(nodes.length - 1, k + 1)]; return a + (b - a) * Math.min(1, f * 3); }
@@ -93,7 +93,7 @@
     seq.les = L1.map(function (l) {
       var G = S('g', { opacity: 0, transform: 'translate(' + l.x + ',' + l.y + ') rotate(' + l.a + ')' }, g);
       S('ellipse', { cx: 0, cy: 0, rx: 16, ry: 8, fill: '#f4f4f4' }, G);
-      var ring = S('ellipse', { cx: 0, cy: 0, rx: 18, ry: 10, fill: 'none', stroke: '#ffd36b', 'stroke-width': 2.4, opacity: 0 }, G);
+      var ring = S('ellipse', { cx: 0, cy: 0, rx: 18, ry: 10, fill: 'none', stroke: 'var(--sym)', 'stroke-width': 2.4, opacity: 0 }, G);
       return { g: G, ring: ring, t: l.t, k: l.k };
     });
     T(g, 330, 494, '颈髓', { 'font-size': 12, class: 't-mut' });
@@ -101,7 +101,7 @@
     T(g, 540, 70, '空间多发（DIS）：≥2 个部位', { 'font-size': 16, class: 't-b' });
     seq.dis = D.map(function (d, i) { var G = S('g', { opacity: .35 }, g); T(G, 560, 102 + i * 30, '✓ ' + d, { 'font-size': 15 }); return G; });
     T(g, 540, 248, '时间多发（DIT）', { 'font-size': 16, class: 't-b' });
-    seq.dit = T(g, 560, 278, '', { 'font-size': 14.5, fill: '#ffd36b' });
+    seq.dit = T(g, 560, 278, '', { 'font-size': 14.5, fill: 'var(--sym)' });
     Sh.block(g, 560, 304, '再次发作；或新发 T2 病灶；或强化（新）与不强化（旧）病灶并存；CSF 寡克隆区带阳性可替代', { size: 13.5, width: 370, attrs: { class: 't-mut' } });
     // OB 电泳
     T(g, 540, 400, 'CSF 寡克隆区带（OB）', { 'font-size': 15, class: 't-b' });
@@ -167,7 +167,7 @@
   function rCourse() {
     var g = L.root;
     T(g, 24, 36, '残疾程度随时间变化', { 'font-size': 18, class: 't-b' });
-    var C = [['复发-缓解型（RRMS，80%～85%）', 'var(--acc)', [[0, 0], [8, 0], [10, 55], [16, 10], [30, 10], [32, 70], [40, 25], [56, 25], [58, 80], [66, 35], [80, 35]]], ['继发进展型（SPMS，约半数 RRMS 在约 10 年后转入）', '#ef8f2f', [[0, 0], [8, 0], [10, 50], [16, 12], [30, 12], [32, 60], [40, 30], [50, 40], [80, 120]]], ['原发进展型（PPMS，约 15%）', 'var(--lesion)', [[0, 0], [80, 120]]]];
+    var C = [['复发-缓解型（RRMS，80%～85%）', 'var(--acc)', [[0, 0], [8, 0], [10, 55], [16, 10], [30, 10], [32, 70], [40, 25], [56, 25], [58, 80], [66, 35], [80, 35]]], ['继发进展型（SPMS，约半数 RRMS 在约 10 年后转入）', 'var(--org)', [[0, 0], [8, 0], [10, 50], [16, 12], [30, 12], [32, 60], [40, 30], [50, 40], [80, 120]]], ['原发进展型（PPMS，约 15%）', 'var(--lesion)', [[0, 0], [80, 120]]]];
     seq.c = C.map(function (c, i) {
       var y0 = 80 + i * 150, G = S('g', null, g);
       T(G, 40, y0, c[0], { 'font-size': 15, class: 't-b', fill: c[1] });
@@ -194,9 +194,9 @@
     var g = L.root;
     T(g, 24, 36, '脊髓 MRI 矢状位：病灶有多长', { 'font-size': 18, class: 't-b' });
     seq.ms = cord(g, 90, 'MS', 2, 3.1, 'var(--acc)');
-    seq.nm = cord(g, 270, 'NMOSD', 1.2, 6.3, '#8e63d6');
+    seq.nm = cord(g, 270, 'NMOSD', 1.2, 6.3, 'var(--cn)');
     seq.lab1 = T(g, 140, 470, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: 'var(--acc)' });
-    seq.lab2 = T(g, 300, 470, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: '#8e63d6' });
+    seq.lab2 = T(g, 300, 470, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: 'var(--cn)' });
     T(g, 220, 500, '短节段、偏心  vs  ≥3 个椎体节段、中央灰质', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
     var rows = [['', 'MS', 'NMOSD'], ['抗体', 'AQP4 阴性', 'AQP4-IgG 阳性'], ['人群', '欧美多；中位 29 岁', '女 : 男（5～11）: 1'], ['视神经', '单侧、较轻', '双侧、重，可致盲'], ['脊髓', '短节段、偏侧', '长节段：多 ≥3 个椎体节段'], ['脑', '脑室旁、近皮层、幕下', '极后区：顽固呃逆、呕吐'], ['CSF OB', '欧美约 90%，亚洲 60%～70%', '很少检出'], ['预防复发', 'β-干扰素、芬戈莫德等', '硫唑嘌呤、吗替麦考酚酯、利妥昔单抗等']];
     seq.rows = rows.map(function (r, i) {
@@ -204,7 +204,7 @@
       if (i) S('rect', { x: 430, y: y - 24, width: 510, height: 48, rx: 8, class: 'pc' }, G);
       T(G, 444, y + 4, r[0], { 'font-size': 13.5, class: 't-b' });
       Sh.block(G, 530, y + (i && r[1].length > 12 ? -4 : 4), r[1], { size: 13.5, width: 170, attrs: !i ? { class: 't-b', fill: 'var(--acc)' } : {} });
-      Sh.block(G, 714, y + (i && r[2].length > 15 ? -4 : 4), r[2], { size: 13.5, width: 220, attrs: !i ? { class: 't-b', fill: '#8e63d6' } : {} });
+      Sh.block(G, 714, y + (i && r[2].length > 15 ? -4 : 4), r[2], { size: 13.5, width: 220, attrs: !i ? { class: 't-b', fill: 'var(--cn)' } : {} });
       return G;
     });
     T(g, 430, 500, '治 MS 的 β-干扰素、芬戈莫德可能加重 NMOSD，先查 AQP4 抗体再用药', { 'font-size': 13.5, class: 't-b', fill: 'var(--lesion)' });

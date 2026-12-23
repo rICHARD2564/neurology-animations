@@ -5,109 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D 脑结构图谱</title>
 <meta name="claude:search" content="一个可旋转、可剖切的 3D 大脑模型，用于学习神经解剖和神经病学定位诊断。可按脑叶、皮层功能区或动脉供血区着色，显示基底节、丘脑、脑干、小脑、脑室、Willis 环、12 对脑神经和视觉通路；点击任意结构查看位置、功能、血供、损伤表现与记忆要点，可复制为 Markdown 笔记或跳转到 Obsidian，并用病例题练习病灶定位。深色医学影像风格，类似 3D 解剖图谱或交互式脑图谱。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'9'%20fill%3D'%23a3abff'%2F%3E%3Cpath%20d%3D'M12.5%209.5%2022.5%2016l-10%206.5z'%20fill%3D'%2310152c'%2F%3E%3C%2Fsvg%3E">
 <style>
-:root{color-scheme:dark;--bg:#0d1315;--pan:#131b1e;--pan2:#1a2428;--line:#27363c;--ink:#e9eff1;--mut:#9fb2b8;--acc:#ff5a5f;--tis:#e8b4a8}
+/* 3D 脑图谱：和其他图解同一套深色外观（主色靛紫） */
+:root{color-scheme:dark;--brand:#a3abff;--brand2:#dca4ff;--brand-ink:#10152c;--bg:#0a0f20;--pan:#151c37;--pan2:#1d2647;--line:rgba(150,168,255,.15);--ink:#ecf0fc;--mut:#a3afd1;--acc:#ff7f90;--ok:#63e2a8;--on:#0e142b;--glass:rgba(23,31,62,.66);--font:"Segoe UI","Noto Sans SC","MiSans","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden}
+html{scrollbar-width:thin;scrollbar-color:rgba(163,175,209,.4) transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--font);overflow:hidden;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--pan2);border-radius:8px;padding:6px 12px;min-height:36px}
-button:hover{border-color:#3f545c}
-button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#app{display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-template-rows:auto minmax(0,1fr);height:100%}
-header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--pan)}
-h1{font-size:22px;line-height:1.1;margin:0;font-weight:700;letter-spacing:.02em}
-h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:4px;letter-spacing:0}
-.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--bg);padding:4px;border-radius:10px;border:1px solid var(--line)}
-.seg button{border:0;background:none;border-radius:7px;padding:6px 14px}
-.seg button.on{background:var(--acc);color:#fff;font-weight:500}
+button{cursor:pointer;border:1px solid var(--line);background:rgba(163,175,209,.12);border-radius:11px;padding:6px 13px;min-height:36px;font-weight:500;transition:background .15s,border-color .15s,color .15s}
+button:hover{background:color-mix(in srgb,var(--brand) 20%,transparent);border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 396px;grid-template-rows:auto minmax(0,1fr);height:100%;background:radial-gradient(52rem 24rem at 4% -12%,rgba(163,171,255,.24),transparent 72%),radial-gradient(44rem 22rem at 102% -6%,rgba(220,164,255,.18),transparent 72%),var(--bg)}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:13px 18px}
+h1{font-size:23px;line-height:1.25;margin:0;font-weight:800;letter-spacing:.01em;background:linear-gradient(92deg,var(--ink) 30%,#c6caff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1 small{display:block;font-size:12.5px;font-weight:400;-webkit-text-fill-color:var(--mut);margin-top:2px;letter-spacing:0}
+.seg{display:flex;flex-wrap:wrap;gap:3px;background:rgba(163,175,209,.12);padding:4px;border-radius:14px}
+.seg button{border:0;background:none;border-radius:11px;padding:5px 15px;font-size:14px;color:var(--mut)}
+.seg button:hover{color:var(--ink)}
+.seg button.on,.qk button.on{background:linear-gradient(120deg,var(--brand),var(--brand2));color:var(--brand-ink);font-weight:700;border-color:transparent;box-shadow:0 8px 20px -10px var(--brand)}
 #modes{margin-left:auto}
-#stage{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1b272b 0%,var(--bg) 70%)}
+#stage{position:relative;min-height:0;overflow:hidden;background:radial-gradient(38% 9% at 50% 88%,rgba(120,136,255,.20),transparent 75%),radial-gradient(58% 56% at 50% 46%,#2a3570 0%,#161e40 48%,transparent 78%),radial-gradient(circle,rgba(160,178,255,.08) 1px,transparent 1.3px) 0 0/22px 22px,#0c1228}
 #c{display:block;width:100%;height:100%;touch-action:none;outline:none}
-#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px;pointer-events:none}
-#tools{position:absolute;left:12px;right:12px;top:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--mut);font-size:14px;pointer-events:none}
+#load::before{content:"";width:34px;height:34px;border-radius:50%;border:3px solid rgba(163,171,255,.22);border-top-color:var(--brand);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#tools{position:absolute;left:14px;right:14px;top:12px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
 #tools>*{pointer-events:auto}
-.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;min-height:34px;font-size:13px;background:rgba(19,27,30,.82);backdrop-filter:blur(6px)}
-.chip[aria-pressed=false]{color:var(--mut);opacity:.75}
-.chip[aria-pressed=true]{border-color:#4e666e}
-.chip i{width:9px;height:9px;border-radius:50%;background:var(--c,#888)}
-#bottom{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:3px 12px;min-height:32px;font-size:13px;background:var(--glass);backdrop-filter:blur(10px)}
+.chip[aria-pressed=false]{color:var(--mut);background:rgba(23,31,62,.4)}
+.chip[aria-pressed=false] i{opacity:.35;box-shadow:none}
+.chip[aria-pressed=true]{border-color:color-mix(in srgb,var(--brand) 42%,transparent)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c,#a3afd1);box-shadow:0 0 8px var(--c,transparent)}
+#bottom{position:absolute;left:14px;right:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;pointer-events:none}
 #bottom>*{pointer-events:auto}
-.box{background:rgba(19,27,30,.86);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:10px;padding:6px 8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.box b{font-weight:500;font-size:12px;color:var(--mut);padding:0 4px}
-.box button{min-height:32px;padding:4px 10px;font-size:13px;border-color:transparent;background:none}
-.box button.on{background:var(--pan2);border-color:#4e666e}
-#sl{width:130px;accent-color:var(--acc)}
+.box{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:4px 6px;display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+.box b{font-weight:500;font-size:12px;color:var(--mut);padding:0 5px}
+.box button{min-height:30px;padding:3px 9px;font-size:13px;border-color:transparent;background:none}
+.box button:hover{background:color-mix(in srgb,var(--brand) 20%,transparent)}
+.box button.on{background:color-mix(in srgb,var(--brand) 28%,transparent);border-color:color-mix(in srgb,var(--brand) 60%,transparent);font-weight:700}
+#sl{width:110px;accent-color:var(--brand);margin:0 6px}
 #legend{margin-left:auto;max-width:520px;justify-content:flex-end}
 #legend button{display:inline-flex;align-items:center;gap:6px}
-#legend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+#legend i{width:9px;height:9px;border-radius:3px;background:var(--c);box-shadow:0 0 8px -1px var(--c)}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#labels span{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.2;padding:2px 7px;border-radius:6px;background:rgba(10,15,17,.72);color:#f1f5f6;white-space:nowrap}
-#labels span.sel{font-size:14px;font-weight:700;background:var(--acc);color:#fff;z-index:2}
-#tip{position:absolute;pointer-events:none;padding:4px 9px;border-radius:6px;background:#000c;font-size:13px;display:none;white-space:nowrap}
-aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:var(--pan)}
-#tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line)}
-#tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--mut)}
-#tabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:500}
-.pane{display:none;overflow-y:auto;padding:16px;flex:1;min-height:0}
+#labels span{position:absolute;left:0;top:0;font-size:12px;line-height:1.25;font-weight:500;padding:2px 8px;border-radius:8px;background:rgba(13,19,42,.74);border:1px solid rgba(160,176,255,.16);color:#e6ebfb;white-space:nowrap;will-change:transform}
+#labels span.sel{font-size:14px;font-weight:700;padding:4px 12px;border:0;border-radius:10px;background:linear-gradient(120deg,var(--brand),var(--brand2));color:var(--brand-ink);z-index:2;box-shadow:0 8px 24px -8px rgba(163,171,255,.9)}
+#labels span.sel::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:33px;margin-left:-1px;background:linear-gradient(180deg,var(--brand2),#fff)}
+#labels span.sel::before{content:"";position:absolute;left:50%;top:calc(100% + 30px);width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(220,164,255,.34),0 0 16px 3px rgba(220,164,255,.8)}
+#labels span.sel.low::after{top:auto;bottom:100%;transform:scaleY(-1)}
+#labels span.sel.low::before{top:auto;bottom:calc(100% + 30px)}
+#tip{position:absolute;pointer-events:none;padding:4px 10px;border-radius:9px;background:rgba(10,15,34,.92);border:1px solid var(--line);font-size:13px;display:none;white-space:nowrap}
+aside{display:flex;flex-direction:column;min-height:0;background:var(--glass);border:1px solid var(--line);border-radius:20px 0 0 0;border-width:1px 0 0 1px}
+#tabs{display:flex;gap:4px;margin:12px 14px 0;padding:4px;border-radius:13px;background:rgba(163,175,209,.12)}
+#tabs button{flex:1 1 auto;border:0;border-radius:10px;background:none;padding:5px 10px;min-height:34px;color:var(--mut);font-size:13.5px}
+#tabs button:hover{color:var(--ink)}
+#tabs button.on{color:var(--ink);background:var(--pan2);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.2),inset 0 0 0 1px var(--line)}
+.pane{display:none;overflow-y:auto;padding:16px 18px 22px;flex:1;min-height:0;scrollbar-width:thin}
 .pane.on{display:block}
 .hd{display:flex;gap:12px;align-items:flex-start}
-.hd i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:9px;background:var(--c)}
-h2{font-size:24px;line-height:1.2;margin:0}
-.en{margin:2px 0 0;color:var(--mut);font-size:14px}
-.grp{display:inline-block;margin:10px 0 4px;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--pan2);color:var(--mut)}
-dl{margin:10px 0 0}
-dt{font-size:12px;color:var(--mut);margin-top:12px}
-dd{margin:2px 0 0}
-h3{font-size:14px;margin:18px 0 6px;color:var(--tis)}
+.hd i{flex:none;width:14px;height:14px;border-radius:5px;margin-top:10px;background:var(--c);box-shadow:0 0 14px var(--c)}
+h2{font-size:24px;line-height:1.3;margin:0;font-weight:800}
+.en{margin:1px 0 0;color:var(--mut);font-size:13px}
+.grp{display:inline-block;margin:10px 0 4px;font-size:12px;font-weight:600;padding:1px 10px;border-radius:8px;background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand)}
+dl{margin:10px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+dt{font-size:12px;font-weight:600;color:var(--brand);padding:9px 13px 0}
+dt:not(:first-child){border-top:1px solid var(--line)}
+dd{margin:0;padding:1px 13px 9px}
+h3{font-size:14.5px;font-weight:700;margin:18px 0 6px;color:var(--ink);display:flex;align-items:center;gap:8px}
+h3::before{content:"";flex:none;width:4px;height:15px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--brand2))}
 ul{margin:0;padding-left:1.2em}
 li{margin:4px 0}
-.tip{margin:18px 0 0;padding:10px 12px;border-radius:10px;background:#2a1c1d;border:1px solid #5a2f31}
-.tip b{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}
+li::marker{color:var(--brand)}
+.tip{margin:18px 0 0;padding:11px 14px;border-radius:14px;background:linear-gradient(120deg,rgba(255,201,107,.18),rgba(255,201,107,.05));border:1px solid rgba(255,201,107,.26)}
+.tip b{display:block;font-size:12.5px;color:#ffc96b;margin-bottom:1px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.acts .pri{background:var(--acc);border-color:var(--acc);color:#fff}
-.acts a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--pan2);color:var(--ink);text-decoration:none}
-.acts a:hover{border-color:#3f545c}
-.acts a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.acts .pri{background:linear-gradient(120deg,var(--brand),var(--brand2));border-color:transparent;color:var(--brand-ink);font-weight:700}
+.acts a{display:inline-flex;align-items:center;min-height:36px;padding:6px 13px;border:1px solid var(--line);border-radius:11px;background:rgba(163,175,209,.12);color:var(--ink);text-decoration:none;font-weight:500}
+.acts a:hover{background:color-mix(in srgb,var(--brand) 20%,transparent)}
 .empty{color:var(--mut)}
 .empty h2{color:var(--ink);font-size:20px;margin-bottom:8px}
-#q{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
-.gl{margin-top:14px}
-.gl h4{margin:0 0 4px;font-size:12px;color:var(--mut);font-weight:500}
-.it{display:flex;width:100%;text-align:left;align-items:center;gap:10px;border:0;border-radius:8px;background:none;padding:6px 8px;min-height:40px}
-.it:hover,.it.on{background:var(--pan2)}
-.it i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
+#q{width:100%;padding:9px 14px;border-radius:13px;border:1px solid var(--line);background:rgba(163,175,209,.09);font-size:15px}
+#q::placeholder{color:var(--mut)}
+.gl{margin-top:15px}
+.gl h4{margin:0 0 4px;font-size:12px;letter-spacing:.05em;color:var(--brand);font-weight:700}
+.it{display:flex;width:100%;text-align:left;align-items:center;gap:10px;border:0;border-radius:11px;background:none;padding:5px 9px;min-height:38px}
+.it:hover,.it.on{background:color-mix(in srgb,var(--brand) 15%,transparent)}
+.it i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px -1px var(--c)}
 .it span{flex:1}
 .it small{color:var(--mut);font-size:12px}
 .qk{display:flex;gap:6px;margin-bottom:14px}
-.qk button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .score{color:var(--mut);font-size:13px;margin-bottom:10px}
-.qt{font-size:17px;line-height:1.65;margin:0 0 14px}
+.qt{font-size:16.5px;line-height:1.75;margin:0 0 14px;font-weight:500}
 .opts{display:grid;gap:8px}
-.opts button{text-align:left;padding:10px 12px;min-height:44px}
-.opts button.ok{background:#173a2a;border-color:#3fbf7f}
-.opts button.no{background:#3a1b1c;border-color:var(--acc)}
-.why{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--pan2)}
+.opts button{text-align:left;padding:10px 14px;min-height:44px;border-radius:13px}
+.opts button.ok{background:rgba(99,226,168,.18);border-color:var(--ok)}
+.opts button.no{background:rgba(255,127,144,.18);border-color:var(--acc)}
+.why{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(163,175,209,.11)}
 @media (max-width:860px){
   body{overflow:auto}
   #app{display:block;height:auto}
-  #stage{height:66vh;min-height:420px}
-  aside{border-left:0;border-top:1px solid var(--line)}
+  #stage{height:66vh;min-height:420px;margin:0 12px;border-radius:20px;border:1px solid var(--line)}
+  aside{margin:14px 12px 16px;border-radius:20px;border-width:1px}
   .pane{overflow:visible}
   #legend{margin-left:0}
 }
-@media (max-width:600px){#legend{display:none}#tools{gap:4px;left:8px;right:8px}.chip{font-size:12px;min-height:30px;padding:2px 9px}#bottom{left:8px;right:8px;gap:6px}.box{padding:3px 5px;gap:2px}.box b{display:none}.box button{padding:2px 7px;min-height:30px}#sl{width:84px}h1{font-size:20px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:600px){#legend{display:none}#tools{gap:4px;left:8px;right:8px}.chip{font-size:12px;min-height:28px;padding:2px 9px}#bottom{left:8px;right:8px;gap:6px}.box{padding:3px 5px;gap:1px}.box b{display:none}.box button{padding:2px 7px;min-height:28px}#sl{width:84px}h1{font-size:20px}#stage{margin:0 8px}aside{margin:12px 8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #full{display:none}
 .embed body{overflow:hidden}
-.embed #app{display:block;height:100%}
+.embed #app{display:block;height:100%;background:none}
 .embed header,.embed aside,.embed #legend,.embed #tools{display:none}
-.embed #stage{height:100%;min-height:0}
+.embed #stage{height:100%;min-height:0;margin:0;border:0;border-radius:0}
 .embed .box b{display:none}
-.embed #full{display:block;position:absolute;top:10px;right:12px;padding:6px 12px;border-radius:999px;background:rgba(19,27,30,.86);border:1px solid var(--line);color:var(--ink);font-size:13px;text-decoration:none}
+.embed #bottom{justify-content:space-between}
+.embed .box button{padding:2px 9px;min-height:28px;font-size:12.5px}
+.embed #sl{width:92px}
+.embed #full{display:block;position:absolute;top:12px;right:14px;padding:4px 14px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--ink);font-size:12.5px;text-decoration:none}
+.embed #full:hover{border-color:var(--brand)}
+#labels .far{opacity:.62}
 </style>
 <script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
 </head>
@@ -1066,6 +1083,7 @@ window.MD = (function () {
     const p = geo.attributes.position.array, nr = geo.attributes.normal.array, n = p.length / 3;
     const L = { lobe: new Uint8Array(n), func: new Uint8Array(n), terr: new Uint8Array(n) };
     const R = { lobe: L.lobe, func: new Uint8Array(n), terr: L.terr };
+    L.deep = R.deep = new Float32Array(n);   // 脑沟深度，0 为脑回表面
     for (let i = 0; i < n; i++) {
       const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2], nx = nr[i * 3], ny = nr[i * 3 + 1];
       const c = comps(x, y, z), lobe = lobeOf(x, y, z, nx, ny, c);
@@ -1074,6 +1092,7 @@ window.MD = (function () {
       R.func[i] = FUNCS.indexOf(funcOf(x, y, z, nx, ny, lobe, false));
       L.terr[i] = TERRS.indexOf(terrOf(x, y, z, nx, ny, lobe));
       const d = sulci(x, y, z, nx, c, lobe);
+      L.deep[i] = Math.max(0, 0.05 - d);
       p[i * 3] += nr[i * 3] * d; p[i * 3 + 1] += ny * d; p[i * 3 + 2] += nr[i * 3 + 2] * d;
       if (p[i * 3] < 0.12) p[i * 3] = 0.12;
     }
@@ -1092,7 +1111,7 @@ window.MD = (function () {
   }
   function buildCerebellum() {
     const geo = geoOf(nets(cb, [-5.2, -6.0, -8.0], [5.2, -1.2, -1.0], 0.085));
-    const p = geo.attributes.position.array, nr = geo.attributes.normal.array, n = p.length / 3, part = new Uint8Array(n);
+    const p = geo.attributes.position.array, nr = geo.attributes.normal.array, n = p.length / 3, part = new Uint8Array(n), deep = new Float32Array(n);
     for (let i = 0; i < n; i++) {
       const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2], ax = Math.abs(x);
       part[i] = ax < 1.05 ? 1 : 0;
@@ -1102,10 +1121,11 @@ window.MD = (function () {
       d += groove(dh, 0.07, 0.32) * ss(0.9, 1.6, ax);
       d += groove(ax - 1.08, 0.16, 0.18) * ss(-2.4, -3.2, z);
       if (z > -2.6) d *= 0.3;
+      deep[i] = Math.max(0, -d);
       p[i * 3] += nr[i * 3] * d; p[i * 3 + 1] += nr[i * 3 + 1] * d; p[i * 3 + 2] += nr[i * 3 + 2] * d;
     }
     geo.computeVertexNormals();
-    return { geo, part };
+    return { geo, part, deep };
   }
 
   // 把控制点贴到皮层表面（血管走行用）
@@ -1129,7 +1149,7 @@ window.MD = (function () {
   const V = a => new THREE.Vector3(a[0], a[1], a[2]);
   const flip = pts => pts.map(p => [-p[0], p[1], p[2]]);
   const radAt = (r, t) => { if (typeof r === 'number') return r; const f = t * (r.length - 1), i = Math.min(r.length - 2, Math.floor(f)); return r[i] + (r[i + 1] - r[i]) * (f - i); };
-  function mat(col, o) { return new THREE.MeshStandardMaterial(Object.assign({ color: col, roughness: 0.5, metalness: 0.02, side: THREE.DoubleSide }, o || {})); }
+  function mat(col, o) { return new THREE.MeshPhysicalMaterial(Object.assign({ color: new THREE.Color(col).convertSRGBToLinear(), roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.4, side: THREE.DoubleSide }, o || {})); }
 
   function tubeGeo(pts, radii, seg, rs) {
     seg = seg || 64; rs = rs || 14;
@@ -1297,29 +1317,60 @@ window.APP = (function () {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
   renderer.localClippingEnabled = true;
+  renderer.outputEncoding = THREE.sRGBEncoding;            // 颜色按 sRGB 输出，和图例一致
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.98;
+  const lin = c => new THREE.Color(c).convertSRGBToLinear();
+  const vivid = c => { const k = new THREE.Color(c), h = {}; k.getHSL(h); return k.setHSL(h.h, Math.min(1, h.s * 1.18), h.l * 0.94).convertSRGBToLinear(); };   // 抵消色调映射的褪色
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(34, 1, 0.5, 300);
   cam.position.set(27, 6, 8); scene.add(cam);
   const ctl = new THREE.OrbitControls(cam, canvas);
   ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 6; ctl.maxDistance = 80; ctl.autoRotateSpeed = 1.2;
   ctl.target.set(0, -0.6, -0.3);
-  scene.add(new THREE.HemisphereLight(0xfff4ee, 0x2a2426, 0.72));
-  const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(6, 9, 6); cam.add(key);
-  const rim = new THREE.DirectionalLight(0xa8d8ff, 0.3); rim.position.set(-8, -5, -10); cam.add(rim);
+  scene.add(new THREE.HemisphereLight(lin('#dfe6ff'), lin('#1a1c3c'), 0.34));
+  const key = new THREE.DirectionalLight(lin('#fff3ea'), 1.06); key.position.set(6, 10, 7); cam.add(key);
+  const fill = new THREE.DirectionalLight(lin('#a9b4ff'), 0.24); fill.position.set(-9, -2, 4); cam.add(fill);
+  const rim = new THREE.DirectionalLight(lin('#c79bff'), 0.5); rim.position.set(-7, 5, -12); cam.add(rim);
+  // 环境光：自己搭一个小摄影棚（渐变天幕 + 两块柔光板），不用外部贴图
+  (function () {
+    const sc = new THREE.Scene(), geo = new THREE.SphereGeometry(40, 24, 16), pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
+    const up = lin('#8ea0ea'), mid = lin('#39457c'), low = lin('#12172f'), c = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) { const t = pos.getY(i) / 40; c.copy(mid).lerp(t > 0 ? up : low, Math.abs(t)); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    sc.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+    [[14, 20, 16, 14, 7, 5.5, 5.4, 5.2], [-22, 6, -10, 8, 16, 2.2, 1.7, 3]].forEach(b => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(b[3], b[4]), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); m.material.color.setRGB(b[5], b[6], b[7]); m.position.set(b[0], b[1], b[2]); m.lookAt(0, 0, 0); sc.add(m);
+    });
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(sc, 0.05).texture; pm.dispose();
+  })();
+  // 边缘光；uGlass=1 时中间透明、边缘发亮，像玻璃标本
+  const RIM = { value: lin('#97a6ff') };
+  function finish(mt) {
+    mt.envMapIntensity = 0.42; mt.userData.glass = { value: 0 };
+    mt.onBeforeCompile = sh => {
+      sh.uniforms.uGlass = mt.userData.glass; sh.uniforms.uRim = RIM;
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uGlass; uniform vec3 uRim;')
+        .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );', `
+        float fr = pow( 1.0 - saturate( abs( dot( normalize( normal ), normalize( vViewPosition ) ) ) ), 2.4 );
+        gl_FragColor = vec4( outgoingLight * mix( 1.0, 0.55, uGlass ) + uRim * fr * mix( 0.2, 0.62, uGlass ), mix( diffuseColor.a, clamp( diffuseColor.a * 0.3 + fr * 0.5, 0.0, 1.0 ), uGlass ) );`);
+    };
+    return mt;
+  }
   const clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
   const SL = { axial: { n: [0, 1, 0], k: -1, min: -6, max: 6 }, coronal: { n: [0, 0, -1], k: 1, min: -8.5, max: 8.5 }, sagittal: { n: [-1, 0, 0], k: 1, min: -7, max: 7 } };
 
   const CORTEX_MODE = { frontal: 'anat', parietal: 'anat', temporal: 'anat', occipital: 'anat', limbic: 'anat', aca: 'vasc', mca: 'vasc', pca: 'vasc' };
   BR.FUNCS.forEach(f => { if (f) CORTEX_MODE[f] = 'func'; });
   const modeOf = id => CORTEX_MODE[id] || null;
-  const XRAY_IDS = new Set(['sn', 'rn', 'lsa', 'ica', 'pcom', 'acom', 'v4', 'insula']);
-  const cache = {}, colorOf = id => cache[id] || (cache[id] = new THREE.Color(S[id].c));
-  const tissue = new THREE.Color('#d3bdb2'), white = new THREE.Color('#ffffff'), tmp = new THREE.Color();
+  const XRAY_IDS = new Set(['midbrain', 'pons', 'medulla', 'basilar', 'vert', 'sca', 'aica', 'pica', 'sn', 'rn', 'lsa', 'ica', 'pcom', 'acom', 'v4', 'insula']);
+  const cache = {}, colorOf = id => cache[id] || (cache[id] = vivid(S[id].c));
+  const tissue = lin('#c9b2b4'), quiet = lin('#5d6690'), glass = lin('#7d90dd'), tmp = new THREE.Color();
   const cortex = [], pick = [], byId = {}, anchors = {}, allMats = new Set();
+  setTimeout(() => allMats.add(haloMat), 0);
   let cbMesh = null, CB = null, anim = null, labelList = [];
 
   function reg(m) {
-    pick.push(m); allMats.add(m.material);
+    pick.push(m); if (!allMats.has(m.material)) { allMats.add(m.material); finish(m.material); }
     if (m.material.emissive) m.userData.em = m.material.emissive.clone();
     const id = m.userData.id; if (id) (byId[id] = byId[id] || []).push(m);
   }
@@ -1330,19 +1381,20 @@ window.APP = (function () {
     const H = BR.buildHemis();
     for (const [side, h] of [['L', H.L], ['R', H.R]]) {
       const g = h.geo; g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
-      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.66, metalness: 0, side: THREE.DoubleSide }));
+      const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.42, side: THREE.DoubleSide }));
       m.userData = { cortex: true, side, d: h, layer: side === 'L' ? 'hemiL' : 'hemiR' };
       scene.add(m); cortex.push(m); reg(m);
     }
     step('正在生成小脑、脑干与深部结构…'); await tick();
     CB = BR.buildCerebellum();
     CB.geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(CB.geo.attributes.position.count * 3), 3));
-    cbMesh = new THREE.Mesh(CB.geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: THREE.DoubleSide }));
+    cbMesh = new THREE.Mesh(CB.geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.52, clearcoat: 0.25, clearcoatRoughness: 0.45, side: THREE.DoubleSide }));
     cbMesh.userData = { cb: true, layer: 'cb' }; scene.add(cbMesh); reg(cbMesh);
     const parts = PARTS.build(S, BR.toSurf);
     scene.add(parts.stem);
     parts.meshes.forEach(m => { if (!m.parent) scene.add(m); reg(m); });
     scene.updateMatrixWorld(true);
+    pick.forEach(m => { if (!m.userData.id) return; m.geometry.computeBoundingSphere(); const cx = m.geometry.boundingSphere.center.clone().applyMatrix4(m.matrixWorld).x; m.userData.sx = cx > 0.3 ? 'L' : cx < -0.3 ? 'R' : ''; });
     computeAnchors();
     applyLayers(); applySlice(); refresh();
     resize();
@@ -1358,15 +1410,42 @@ window.APP = (function () {
     else return BR.LOBES[d.lobe[i]];
     return strict ? '' : BR.LOBES[d.lobe[i]];
   }
+  // 相邻顶点表（两半球拓扑相同，共用一份），用来柔化分区边界
+  let ADJ = null;
+  function adjacency(geo) {
+    const ix = geo.index.array, n = geo.attributes.position.count, off = new Uint32Array(n + 1);
+    for (let i = 0; i < ix.length; i++) off[ix[i] + 1]++;
+    for (let i = 0; i < n; i++) off[i + 1] += off[i];
+    const to = new Uint32Array(ix.length), at = off.slice();
+    for (let i = 0; i < ix.length; i += 3) for (let k = 0; k < 3; k++) to[at[ix[i + k]]++] = ix[i + (k + 1) % 3];
+    return { off, to };
+  }
+  function soften(arr, dim, times) {
+    const { off, to } = ADJ, n = off.length - 1; let src = arr, dst = new Float32Array(arr.length);
+    for (let t = 0; t < times; t++) {
+      for (let i = 0; i < n; i++) { const a = off[i], b = off[i + 1], w = b > a ? 0.6 / (b - a) : 0; for (let d = 0; d < dim; d++) { let s = 0; for (let j = a; j < b; j++) s += src[to[j] * dim + d]; dst[i * dim + d] = w ? src[i * dim + d] * 0.4 + s * w : src[i * dim + d]; } }
+      const q = src; src = dst; dst = q;
+    }
+    return src;
+  }
+  const step = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   function recolor() {
-    const sel = st.sel;
+    const sel = st.sel, x = wantX(), region = sel && modeOf(sel);
     for (const m of cortex) {
-      const col = m.geometry.attributes.color, n = col.count;
+      if (!ADJ) ADJ = adjacency(m.geometry);
+      const col = m.geometry.attributes.color, n = col.count, deep = m.userData.d.deep;
+      let C = new Float32Array(n * 3), M = new Float32Array(n);
       for (let i = 0; i < n; i++) {
-        const r = regionAt(m, i, true);
+        const r = regionAt(m, i, true), on = region && (r === sel || (!r && regionAt(m, i, false) === sel));
         if (r) tmp.copy(colorOf(r)); else tmp.copy(tissue);
-        if (sel) { if (r === sel || (!r && regionAt(m, i, false) === sel)) tmp.lerp(white, 0.16); else tmp.multiplyScalar(0.5); }
-        col.setXYZ(i, tmp.r, tmp.g, tmp.b);
+        if (x) tmp.lerp(glass, 0.7);                                   // 透视：退成冷色玻璃
+        else if (sel && !on) tmp.lerp(quiet, 0.82).multiplyScalar(0.7); // 有选中项时，其余区域退到背景
+        M[i] = on ? 1 : 0; C[i * 3] = tmp.r; C[i * 3 + 1] = tmp.g; C[i * 3 + 2] = tmp.b;
+      }
+      C = soften(C, 3, 4); if (region) M = soften(M, 1, 2);
+      for (let i = 0; i < n; i++) {
+        const f = (1 - 0.74 * step(0.02, 0.5, deep[i])) * (deep[i] < 0.03 ? 1.05 : 1), e = region ? 4 * M[i] * (1 - M[i]) * 0.13 : 0;   // 脑沟加暗；选中区描一圈亮边
+        col.setXYZ(i, C[i * 3] * f + e, C[i * 3 + 1] * f + e, C[i * 3 + 2] * f + e);
       }
       col.needsUpdate = true;
     }
@@ -1374,17 +1453,30 @@ window.APP = (function () {
       const col = cbMesh.geometry.attributes.color;
       for (let i = 0; i < col.count; i++) {
         const id = CB.part[i] ? 'verm' : 'cbh'; tmp.copy(colorOf(id));
-        if (sel) { if (id === sel) tmp.lerp(white, 0.3); else tmp.multiplyScalar(0.6); }
-        col.setXYZ(i, tmp.r, tmp.g, tmp.b);
+        if (x) tmp.lerp(glass, 0.6); else if (sel && id !== sel) tmp.lerp(quiet, 0.72).multiplyScalar(0.7);
+        const f = 1 - 0.6 * step(0.01, 0.13, CB.deep[i]);
+        col.setXYZ(i, tmp.r * f, tmp.g * f, tmp.b * f);
       }
       col.needsUpdate = true;
     }
   }
+  // 选中的部件：自身微微发亮，外面描一圈等宽亮边（把背面沿屏幕法线推出去几个像素）
+  const haloW = { value: new THREE.Vector2(1, 1) };
+  const haloMat = new THREE.MeshBasicMaterial({ color: lin('#e9e4ff'), side: THREE.BackSide, toneMapped: false });
+  haloMat.onBeforeCompile = sh => {
+    sh.uniforms.uPx = haloW;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform vec2 uPx;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvec2 hn = ( normalMatrix * normal ).xy; gl_Position.xy += hn / max( length( hn ), 1e-4 ) * uPx * gl_Position.w;');
+  };
+  let halos = [];
   function applyHL() {
+    halos.forEach(h => h.parent && h.parent.remove(h)); halos = [];
     for (const m of pick) {
       if (!m.userData.id || !m.material.emissive) continue;
-      if (m.userData.id === st.sel) m.material.emissive.copy(colorOf(st.sel)).multiplyScalar(0.55);
-      else m.material.emissive.copy(m.userData.em);
+      if (m.userData.id === st.sel) {
+        m.material.emissive.copy(colorOf(st.sel)).multiplyScalar(0.34);
+        const h = new THREE.Mesh(m.geometry, haloMat); h.renderOrder = -1; m.add(h); halos.push(h);
+      } else m.material.emissive.copy(m.userData.em);
     }
   }
   function wantX() {
@@ -1396,15 +1488,36 @@ window.APP = (function () {
   function setShell(m, op) {
     const mt = m.material, tr = op < 1;
     if (mt.transparent !== tr) { mt.transparent = tr; mt.depthWrite = !tr; mt.needsUpdate = true; }
-    mt.opacity = op;
+    mt.opacity = op; m.userData.thru = op < 0.5; mt.userData.glass.value = tr ? 1 : 0;
+    const sd = tr ? THREE.FrontSide : THREE.DoubleSide; if (mt.side !== sd) { mt.side = sd; mt.needsUpdate = true; }
   }
+  // 选中深部结构：旁边的结构变半透明，目标保持实心，不再互相遮挡
+  function ghost(m, op) {
+    const mt = m.material, u = mt.userData; if (!u.b) u.b = { t: mt.transparent, o: mt.opacity };
+    const tr = op < 1 || u.b.t; if (mt.transparent !== tr) { mt.transparent = tr; mt.needsUpdate = true; }
+    mt.depthWrite = op === 1; mt.opacity = u.b.o * op; u.glass.value = op < 1 ? 0.6 : 0;
+  }
+  const KEEP = { stem: { cn: 0.3 }, cn: { cn: 0.62 }, vessel: { vessel: 0.62 }, visual: { visual: 0.7 } };
+  let HID = '';   // 选中的区域在半球内侧面时，把对侧半球变成玻璃（值为被隐去的一侧）
   function applyX() {
-    const x = wantX(), inStem = ['sn', 'rn', 'v4'].includes(st.sel);
-    cortex.forEach(m => setShell(m, x ? 0.13 : 1));
-    if (cbMesh) setShell(cbMesh, x ? 0.18 : 1);
+    const x = wantX(), sel = st.sel, inStem = ['sn', 'rn', 'v4'].includes(sel), dim = x === 1;
+    const a = sel && !x && modeOf(sel) ? anchorOf(sel) : null;
+    HID = a && a.med ? (a.side === 'L' ? 'R' : 'L') : '';
+    cortex.forEach(m => setShell(m, x ? 0.2 : m.userData.side === HID ? 0.16 : 1));
+    if (cbMesh) setShell(cbMesh, x ? 0.24 : 1);
     ['midbrain', 'pons', 'medulla'].forEach(id => (byId[id] || []).forEach(m => setShell(m, (x === 2 || inStem) ? 0.3 : 1)));
+    const own = sel && byId[sel] ? byId[sel][0].userData.layer : '';
+    for (const m of pick) {
+      const L = m.userData.layer; if (!m.userData.id || L === 'stem') continue;
+      ghost(m, !dim || m.userData.id === sel ? 1 : (KEEP[own] && KEEP[own][L]) || (m.userData.id === 'ic' ? 0.12 : 0.26));
+    }
+    for (const m of pick) {   // 脑干保持实心（神经、动脉要有依附），没选中时退成冷灰
+      if (m.userData.layer !== 'stem') continue; const mt = m.material, u = mt.userData; if (!u.c) u.c = mt.color.clone();
+      mt.color.copy(u.c); if (dim && m.userData.id !== sel) mt.color.lerp(quiet, 0.6).multiplyScalar(0.62);
+    }
+    applyLayers();
   }
-  function applyLayers() { for (const m of pick) m.visible = !!st.layers[m.userData.layer]; }
+  function applyLayers() { for (const m of pick) m.visible = !!st.layers[m.userData.layer] && !(HID && m.userData.sx === HID); }
   function applySlice() {
     const on = st.slice !== 'none';
     for (const mt of allMats) {
@@ -1416,6 +1529,7 @@ window.APP = (function () {
   function refresh() { recolor(); applyHL(); applyX(); buildLabels(); }
 
   // ---------- 标签锚点 ----------
+  const MEDIAL = {};
   function computeAnchors() {
     for (const m of cortex) {
       const d = m.userData.d, pos = m.geometry.attributes.position, nor = m.geometry.attributes.normal, sg = m.userData.side === 'L' ? 1 : -1;
@@ -1423,20 +1537,25 @@ window.APP = (function () {
         const acc = {};
         for (let pass = 0; pass < 2; pass++) for (let i = 0; i < arr.length; i++) {
           const id = names[arr[i]]; if (!id) continue;
-          const a = acc[id] || (acc[id] = [{ x: 0, y: 0, z: 0, n: 0 }, { x: 0, y: 0, z: 0, n: 0 }]);
+          const a = acc[id] || (acc[id] = [0, 1].map(() => ({ x: 0, y: 0, z: 0, n: 0, v: new THREE.Vector3() })));
           if (pass === 0 && nor.getX(i) * sg < 0.35) continue;
-          const b = a[pass]; b.x += pos.getX(i); b.y += pos.getY(i); b.z += pos.getZ(i); b.n++;
+          const b = a[pass]; b.x += pos.getX(i); b.y += pos.getY(i); b.z += pos.getZ(i); b.n++; b.v.x += nor.getX(i); b.v.y += nor.getY(i); b.v.z += nor.getZ(i);
+        }
+        if (mode === 'vasc') {
+          let k = -1, bd = 1e9; const t = [sg * 0.12, 3.4, 1.6];
+          for (let i = 0; i < arr.length; i++) { if (names[arr[i]] !== 'aca' || nor.getX(i) * sg > -0.6) continue; const dd = (pos.getX(i) - t[0]) ** 2 + (pos.getY(i) - t[1]) ** 2 + (pos.getZ(i) - t[2]) ** 2; if (dd < bd) { bd = dd; k = i; } }
+          if (k >= 0) MEDIAL['aca' + m.userData.side] = { id: 'aca', mode, side: m.userData.side, med: true, p: new THREE.Vector3(pos.getX(k), pos.getY(k), pos.getZ(k)), n: new THREE.Vector3(-sg, 0.12, 0.1) };
         }
         for (const id in acc) {
-          const a = acc[id][0].n > 40 ? acc[id][0] : acc[id][1], cx = a.x / a.n, cy = a.y / a.n, cz = a.z / a.n;
+          const a = acc[id][0].n > 40 ? acc[id][0] : acc[id][1], av = a.v.normalize(), cx = a.x / a.n, cy = a.y / a.n, cz = a.z / a.n;
           let best = -1, bd = 1e9;
           for (let i = 0; i < arr.length; i++) {
             if (names[arr[i]] !== id) continue;
             const dd = (pos.getX(i) - cx) ** 2 + (pos.getY(i) - cy) ** 2 + (pos.getZ(i) - cz) ** 2;
             if (dd < bd) { bd = dd; best = i; }
           }
-          anchors[mode + '|' + id + '|' + m.userData.side] = { id, mode, side: m.userData.side, med: nor.getX(best) * sg < -0.5,
-            p: new THREE.Vector3(pos.getX(best), pos.getY(best), pos.getZ(best)), n: new THREE.Vector3(nor.getX(best), nor.getY(best), nor.getZ(best)) };
+          anchors[mode + '|' + id + '|' + m.userData.side] = { id, mode, side: m.userData.side, med: av.x * sg < -0.5,
+            p: new THREE.Vector3(pos.getX(best), pos.getY(best), pos.getZ(best)), n: av };
         }
       }
     }
@@ -1455,7 +1574,8 @@ window.APP = (function () {
     return { p: v, n: null };
   }
   function anchorOf(id) {
-    const md = modeOf(id);
+    const md = modeOf(id), mk = MEDIAL[id + (st.layers.hemiL ? 'L' : 'R')];
+    if (mk) return mk;
     if (md) return anchors[md + '|' + id + '|' + (st.layers.hemiL ? 'L' : 'R')] || anchors[md + '|' + id + '|R'] || anchors[md + '|' + id + '|L'];
     if (anchors['all|' + id + '|C']) return anchors['all|' + id + '|C'];
     if (byId[id]) return meshAnchor(byId[id][0]);
@@ -1468,21 +1588,23 @@ window.APP = (function () {
     const box = $('#labels'); box.textContent = ''; labelList = [];
     const addL = (id, a, sel, cn) => {
       if (!a) return; const el = document.createElement('span');
-      el.textContent = sel && st.hideName ? '？' : (cn ? S[id].num + ' ' : '') + short(id); if (sel) el.className = 'sel';
+      el.textContent = sel && st.hideName ? '？' : (cn ? S[id].num + ' ' : '') + short(id); if (sel) el.className = 'sel'; else if (wantX() === 1) el.className = 'far';
       box.appendChild(el); labelList.push({ el, p: a.p, n: a.n, sel, side: a.side, med: a.med, cn });
     };
     if (st.labels) {
       if (!wantX()) {
         for (const k in anchors) {
           const a = anchors[k];
-          if (a.mode === 'all') { if (st.layers.cb) addL(a.id, a); continue; }
+          if (a.mode === 'all') { if (st.layers.cb && a.id !== st.sel) addL(a.id, a); continue; }
+          if (HID && a.side) continue;
           if (a.mode !== st.mode || !st.layers[a.side === 'L' ? 'hemiL' : 'hemiR'] || a.id === st.sel) continue;
           if (st.mode === 'anat' && ['cc', 'thalamus', 'hypoth'].includes(a.id)) continue;
           if (a.med && st.layers[a.side === 'L' ? 'hemiR' : 'hemiL'] && st.slice !== 'sagittal') continue;
           addL(a.id, a);
         }
       } else {
-        LBL_DEEP.forEach(id => { const m = byId[id] && byId[id][0]; if (m && m.visible && id !== st.sel) addL(id, meshAnchor(m)); });
+        const own = st.sel && byId[st.sel] ? byId[st.sel][0].userData.layer : '';
+        if (st.xray || own !== 'cn') LBL_DEEP.forEach(id => { const m = byId[id] && byId[id][0]; if (m && m.visible && id !== st.sel) addL(id, meshAnchor(m)); });
       }
       if (st.layers.cn) Object.keys(S).forEach(id => {
         if (!S[id].nerve || id === st.sel || !byId[id]) return;
@@ -1492,9 +1614,14 @@ window.APP = (function () {
     }
     if (st.sel) { const a = st.selP ? { p: st.selP, n: null } : anchorOf(st.sel); addL(st.sel, a, true); }
   }
-  const pv = new THREE.Vector3(), tv = new THREE.Vector3();
+  const pv = new THREE.Vector3(), tv = new THREE.Vector3(), OFF = [0, -21, 21, -41, 41];
+  let fixed = [];
+  function fixedRects() {   // 控件占的地方不放标签
+    const o = stage.getBoundingClientRect();
+    fixed = Array.from(document.querySelectorAll('#bottom>*,#tools>*,#full')).map(e => e.getBoundingClientRect()).filter(r => r.width).map(r => [r.left - o.left - 4, r.top - o.top - 4, r.right - o.left + 4, r.bottom - o.top + 4]);
+  }
   function updateLabels() {
-    const w = stage.clientWidth, h = stage.clientHeight;
+    const w = stage.clientWidth, h = stage.clientHeight, vis = [];
     for (const L of labelList) {
       let show = true;
       if (L.n && !L.sel) { tv.copy(cam.position).sub(L.p); show = tv.dot(L.n) > 0; if (L.side === 'L' || L.side === 'R') { const sg = (L.side === 'L' ? 1 : -1) * (L.med ? -1 : 1); if (sg * cam.position.x < -3) show = false; } }
@@ -1502,7 +1629,20 @@ window.APP = (function () {
       if (show && !L.sel && st.slice !== 'none' && clip.distanceToPoint(L.p) < -0.2) show = false;
       if (show) { pv.copy(L.p).project(cam); if (pv.z > 1) show = false; }
       if (!show) { L.el.style.display = 'none'; continue; }
-      L.el.style.display = ''; L.el.style.left = ((pv.x + 1) / 2 * w) + 'px'; L.el.style.top = ((1 - pv.y) / 2 * h) + 'px';
+      L.x = (pv.x + 1) / 2 * w; L.y = (1 - pv.y) / 2 * h; L.z = L.sel ? -9 : pv.z; vis.push(L);
+    }
+    vis.sort((p, q) => p.z - q.z);
+    const put = fixed.slice();
+    for (const L of vis) {
+      L.el.style.display = '';
+      if (!L.w) { L.w = L.el.offsetWidth / 2 + 3; L.h = L.el.offsetHeight / 2 + 2; }
+      let dy = null;
+      if (L.sel) dy = L.y > 96 ? -52 : 52;
+      else for (const o of [L.dy || 0].concat(OFF)) { const y = L.y + o; if (!put.some(r => L.x - L.w < r[2] && L.x + L.w > r[0] && y - L.h < r[3] && y + L.h > r[1])) { dy = o; break; } }
+      if (dy == null) { L.el.style.display = 'none'; L.oy = null; continue; }
+      L.dy = dy; L.oy = L.oy == null ? dy : L.oy + (dy - L.oy) * 0.22;
+      put.push([L.x - L.w, L.y + dy - L.h, L.x + L.w, L.y + dy + L.h]); if (L.sel) { put.push([L.x - 9, L.y - 9, L.x + 9, L.y + 9]); L.el.classList.toggle('low', dy > 0); }
+      L.el.style.transform = 'translate(-50%,-50%) translate(' + L.x.toFixed(1) + 'px,' + (L.y + L.oy).toFixed(1) + 'px)';
     }
   }
 
@@ -1529,7 +1669,7 @@ window.APP = (function () {
     if (!quiet) { if (st.sel && modeOf(st.sel) && modeOf(st.sel) !== m) { st.sel = null; api.onSelect && api.onSelect(null, {}); } refresh(); }
     api.onMode && api.onMode(m);
   }
-  function setLayer(k, v) { st.layers[k] = v; applyLayers(); save(); buildLabels(); }
+  function setLayer(k, v) { st.layers[k] = v; applyX(); recolor(); save(); buildLabels(); }
   function setX(v) { st.xray = v; applyX(); buildLabels(); }
   function setLabels(v) { st.labels = v; buildLabels(); }
   function setSlice(s, v) {
@@ -1548,9 +1688,12 @@ window.APP = (function () {
   function focus(id) {
     const a = anchorOf(id); if (!a) return;
     const p = st.selP || a.p;
-    const dir = a.n ? a.n.clone() : S[id].nerve ? new THREE.Vector3(p.x >= 0 ? 0.75 : -0.75, -0.7, 0.55) : new THREE.Vector3(p.x >= 0 ? 1 : -1, 0.55, 0.6);
-    if (Math.abs(p.x) < 0.3 && !a.n) dir.set(1, 0.35, 0.25);
-    flyTo(p.clone().multiplyScalar(0.5).add(new THREE.Vector3(0, -0.3, 0)), dir, fitDist() * 0.82);
+    const LOOK = { cbh: [0.74, -0.02, -0.72], fusi: [0.42, -0.9, 0.2], basilar: [0.5, -0.22, 0.84], vert: [0.5, -0.22, 0.84], sca: [0.84, -0.3, 0.45], aica: [0.84, -0.35, 0.42], pica: [0.86, -0.3, -0.42], pcom: [0.5, -0.62, 0.6], acom: [0.4, -0.55, 0.73], sn: [0.9, 0.12, 0.42], rn: [0.9, 0.12, 0.42] }[id], glassy = wantX() === 1;
+    // 越小的结构镜头越近
+    const near = !glassy ? 0.82 : (() => { const g = byId[id][0], v = new THREE.Vector3().setFromMatrixScale(g.matrixWorld), r = g.geometry.boundingSphere.radius * Math.max(v.x, v.y, v.z); return r < 0.3 ? 0.4 : r < 0.62 ? 0.52 : r < 1.1 ? 0.62 : 0.7; })();
+    const dir = LOOK ? new THREE.Vector3(...LOOK) : a.n ? a.n.clone() : S[id].nerve ? new THREE.Vector3(p.x >= 0 ? 0.75 : -0.75, -0.7, 0.55) : new THREE.Vector3(p.x >= 0 ? 1 : -1, 0.55, 0.6);
+    if (!LOOK && Math.abs(p.x) < 0.3 && !a.n) dir.set(1, 0.35, 0.25);
+    flyTo(p.clone().multiplyScalar(near < 0.6 ? 0.86 : 0.5).add(new THREE.Vector3(0, -0.3, 0)), dir, fitDist() * near);
   }
   const VIEWS = { left: [1, 0.15, 0.04], right: [-1, 0.15, 0.04], top: [0.001, 1, -0.1], bottom: [0.001, -1, 0.1], front: [0.04, 0.12, 1], back: [0.04, 0.2, -1] };
   const fitDist = () => Math.max(30, 21 / (0.61 * Math.min(cam.aspect || 1, 1.6)));
@@ -1562,7 +1705,7 @@ window.APP = (function () {
     const r = canvas.getBoundingClientRect();
     ndc.set((ev.clientX - r.left) / r.width * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, cam);
-    const c = pick.filter(m => m.visible && !(m.material.transparent && m.material.opacity < 0.5));
+    const c = pick.filter(m => m.visible && !m.userData.thru);
     for (const h of ray.intersectObjects(c, false)) {
       if (st.slice !== 'none' && clip.distanceToPoint(h.point) < 0) continue;
       const m = h.object; let id;
@@ -1578,7 +1721,7 @@ window.APP = (function () {
 
   function resize() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); haloW.value.set(4.6 / w, 4.6 / h); setTimeout(fixedRects, 0);
   }
   const ro = new ResizeObserver(resize); ro.observe(stage);
   function loop() {

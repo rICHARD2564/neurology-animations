@@ -47,7 +47,7 @@
   function create(parent, o) {
     var Sh = window.Shell, S = Sh.S;
     var id = 'bd' + (++uid);
-    var g = S('g', { class: 'bodyfig', transform: 'translate(' + (o.x || 0) + ',' + (o.y || 0) + ') scale(' + (o.s || 1) + ')' }, parent);
+    var g = S('g', { class: 'bodyfig' + ((o.s || 1) > 1.2 ? '' : ' muted'), transform: 'translate(' + (o.x || 0) + ',' + (o.y || 0) + ') scale(' + (o.s || 1) + ')' }, parent);
     var defs = S('defs', null, g);
     var pt = S('pattern', { id: id + 'pt', width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
     S('rect', { x: 0, y: 0, width: 2.6, height: 7, class: 'b-ptl' }, pt);

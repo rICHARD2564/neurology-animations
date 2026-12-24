@@ -83,7 +83,7 @@ var BRAINS = (function () {
       def.cut.forEach(function (k) { S('path', { d: sm(def.terr[k], true, .7), fill: '#000' }, m); });
       mask = 'url(#' + uid + 'm)';
     }
-    S('path', { d: sm(def.outline, true, .8), class: 'tis' }, g);
+    S('path', { d: sm(def.outline, true, .8), class: 'tis cortex' }, g);
     var terr = {}, inf = {};
     var tg = S('g', { 'clip-path': clip }, g);
     Object.keys(def.terr).forEach(function (k) {
@@ -103,7 +103,7 @@ var BRAINS = (function () {
       S('path', { d: 'M126,126 C150,96 210,84 262,86 C312,88 346,102 352,124 C342,112 312,102 262,102 C212,102 166,112 140,132 Z', class: 'cc' }, g);
     }
     if (def.stem) S('path', { d: sm(def.stem, true, .5), class: 'tis' }, g);
-    def.sulci.forEach(function (p) { S('path', { d: sm(p, false), class: 'sulc' }, g); });
+    window.Atlas[def.thal ? 'brainMed' : 'brainLat'](g, { clip: sm(def.outline, true, .8) }); if (def.thal) { var AX = window.Atlas, cw = S('g', { class: 'flat' }, g); AX.shade(cw, 'M150,136 C146,120 166,106 262,96 C310,98 336,112 340,138 C330,160 300,180 262,196 C240,200 214,200 198,188 C186,170 158,156 150,136 Z', .26, 5); AX.tube(cw, 'M338,129 C312,119 276,117 246,125 C224,132 210,143 204,159', 6, 'var(--wm)'); AX.solid(cw, 'M172,152 C156,153 139,147 131,133 C124,118 134,104 152,97 C186,84 226,81 262,82 C306,83 340,91 354,109 C362,120 360,134 349,137 C340,139 334,132 331,124 C321,108 294,99 262,98 C226,97 190,101 165,111 C151,117 145,126 149,134 C153,142 162,147 172,152 Z', 'var(--wm)', { ao: 7, aoo: .4, rim: 1.8, sw: 1 }).setAttribute('opacity', .72); }
     (def.dashed || []).forEach(function (p) { S('path', { d: sm(p, false), class: 'sulc dash' }, g); });
     S('path', { d: sm(def.outline, true, .8), class: 'outl' }, g);
     var areas = {};
@@ -128,7 +128,8 @@ var BRAINS = (function () {
     ['R', 'L'].forEach(function (side) {
       var sg = S('g', { transform: side === 'R' ? 'translate(460,0) scale(-1,1)' : null }, g);
       var clip = clipPath(defs, uid + side, D.hemi, Sh);
-      S('path', { d: sm(D.hemi, true, .8), class: 'tis' }, sg);
+      S('path', { d: sm(D.hemi, true, .8), class: 'tis wmx' }, sg);
+      window.Atlas.ribbon(sg, sm(D.hemi, true, .8), { w: 6.5, step: 25, len: 19, seed: side === 'R' ? 11 : 29, skip: function (x, y) { return x < 262 && y > 36; } });
       var tg = S('g', { 'clip-path': clip }, sg);
       ['aca', 'mca', 'lsa', 'pca'].forEach(function (k) {
         terr[k + side] = S('path', { d: sm(D.terr[k], true, .7), class: 'terr', fill: COL[k] }, tg);

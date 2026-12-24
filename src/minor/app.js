@@ -37,16 +37,9 @@
     label(g, 88, 101, '寒冷、情绪激动诱发', 'var(--stt)', 'start', 13);
     label(g, 452, 101, '保暖后缓解', 'var(--ok)', 'end', 13);
     var H = S('g', { transform: 'translate(245,236)' }, g), tips = [];
-    S('path', { d: 'M-48,-8 C-50,34 -42,66 -24,80 L24,80 C42,66 50,34 48,-8 Z', class: 'skinF' }, H);
-    var th = S('g', { transform: 'translate(-50,18) rotate(-38)' }, H);
-    S('rect', { x: -10, y: -50, width: 20, height: 58, rx: 10, class: 'skinF' }, th);
-    tips.push([th, -10, -50, 20, 30]);
-    [[-46, 70], [-23, 84], [0, 80], [23, 64]].forEach(function (f) {
-      S('rect', { x: f[0], y: -f[1], width: 21, height: f[1] + 6, rx: 10.5, class: 'skinF' }, H);
-      tips.push([H, f[0], -f[1], 21, f[1] * .56]);
-    });
+    var RH = window.Atlas.hand(S('g', { transform: 'translate(0,30) scale(.74)' }, H));
     var COLS = ['#f4f6f8', '#7a6fd0', '#e0524a'], ov = [[], [], []];
-    tips.forEach(function (tp) { COLS.forEach(function (c, i) { ov[i].push(S('rect', { x: tp[1], y: tp[2], width: tp[3], height: tp[4], rx: 10, fill: c, opacity: 0 }, tp[0])); }); });
+    COLS.forEach(function (c, i) { RH.fingers.forEach(function (f) { ov[i].push(f.over(.62, c)); }); ov[i].push(RH.thumbOver(.5, c)); });
     var chips = ['① 苍白：小动脉痉挛', '② 青紫：缺氧淤血', '③ 潮红：再灌注'].map(function (s, i) {
       var G = S('g', null, g), y = 344 + i * 34;
       var r = S('rect', { x: 120, y: y - 20, width: 250, height: 28, rx: 14, fill: 'var(--pan)', stroke: 'var(--line)' }, G);
@@ -65,9 +58,7 @@
     var FT = 'M-24,46 C-32,6 -30,-44 -18,-74 C-10,-92 12,-92 20,-72 C30,-44 30,6 24,46 C16,62 -16,62 -24,46 Z', reds = [];
     [[772, 262], [866, 262]].forEach(function (p, i) {
       var F = S('g', { transform: 'translate(' + p[0] + ',' + p[1] + ')' + (i ? '' : ' scale(-1,1)') }, g);
-      S('path', { d: FT, class: 'skinF' }, F);
-      [[-16, -84, 7], [-4, -92, 6], [7, -91, 5.5], [16, -85, 5], [23, -76, 4.5]].forEach(function (c) { S('circle', { cx: c[0], cy: c[1], r: c[2], class: 'skinF' }, F); });
-      reds.push(S('path', { d: FT, fill: '#e0524a', opacity: 0 }, F));
+      reds.push(window.Atlas.footTop(S('g', { transform: 'translate(0,-10) scale(.94)' }, F)).tint('#e0524a'));
     });
     var waves = [0, 1, 2].map(function (i) { return S('path', { d: 'M' + (786 + i * 34) + ',150 c6,-8 -6,-14 0,-22 c6,-8 -6,-14 0,-22', fill: 'none', stroke: '#e8963a', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0 }, g); });
     label(g, 715, 362, '双足对称：发红、发热、烧灼样剧痛', 'var(--lesion)', 'middle', 13.5);
@@ -179,7 +170,7 @@
     var sp = S('g', { opacity: 0 }, g);
     for (i = 0; i < 9; i++) { var yy = 92 + i * 15, xx = 400 + Math.sin(i / 8 * Math.PI) * 18; S('rect', { x: xx - 12, y: yy, width: 24, height: 11, rx: 3, fill: 'var(--tis2)', stroke: 'var(--edge)' }, sp); }
     label(sp, 400, 240, '脊柱侧弯', 'var(--stt)', 'middle', 12);
-    S('path', { d: 'M470,214 C470,180 478,150 494,144 C506,140 512,150 512,160 C512,176 520,196 548,206 C566,212 576,220 570,228 L478,228 C472,226 470,220 470,214 Z', class: 'skinF' }, sp);
+    window.Atlas.footCavus(sp);
     S('path', { d: 'M486,228 C500,206 530,204 556,224', fill: 'none', stroke: 'var(--stt)', 'stroke-width': 2, 'stroke-dasharray': '3 2' }, sp);
     label(sp, 520, 248, '弓形足', 'var(--stt)', 'middle', 12);
     S('path', { d: 'M574,104 C566,92 548,94 548,110 C548,126 574,140 574,140 C574,140 600,126 600,110 C600,94 582,92 574,104 Z', fill: '#d9534a' }, sp);
@@ -187,12 +178,7 @@
     els.push(sp);
     bullets(g, 346, 290, ['常染色体隐性，FXN 基因 GAA 重复', '儿童或青少年起病，进行性共济失调', '腱反射消失 + Babinski 征阳性，深感觉障碍', '弓形足、脊柱侧弯、肥厚型心肌病、糖尿病'], 270, 13);
     panel(640, 48, 300, 484, '腓骨肌萎缩症（CMT）', 'var(--sym)');
-    function leg(x, thin) {
-      var G = S('g', null, g);
-      S('path', { d: 'M' + (x - 26) + ',86 C' + (x - 30) + ',130 ' + (x - 24) + ',170 ' + (x - 18) + ',196 C' + (x - (thin ? 10 : 24)) + ',236 ' + (x - (thin ? 7 : 18)) + ',270 ' + (x - 8) + ',300 L' + (x + 8) + ',300 C' + (x + (thin ? 7 : 16)) + ',270 ' + (x + (thin ? 10 : 22)) + ',236 ' + (x + 18) + ',196 C' + (x + 24) + ',170 ' + (x + 30) + ',130 ' + (x + 26) + ',86 Z', class: 'skinF' }, G);
-      S('path', { d: 'M' + (x - 10) + ',298 C' + (x - 12) + ',312 ' + (x - 4) + ',320 ' + (x + 26) + ',322 C' + (x + 34) + ',318 ' + (x + 30) + ',308 ' + (x + 12) + ',300 Z', class: 'skinF' }, G);
-      return G;
-    }
+    function leg(x, thin) { return window.Atlas.legSide(S('g', { transform: 'translate(' + x + ',86)' }, g), thin); }
     leg(712, false); var cm = leg(842, true);
     label(g, 712, 344, '正常', 'var(--mut)', 'middle', 12.5);
     label(g, 842, 344, '倒置香槟酒瓶样（鹤腿）', 'var(--sym)', 'middle', 12.5);
@@ -206,6 +192,189 @@
   }
 
   /* ---------- Chiari 畸形 ---------- */
+  /* ---------- 正中矢状切面的头：脑、脑室、颅骨、静脉窦。标准坐标前方在左（大脑 x 24–448、y 6–206，枕骨大孔约 x 279–349、y 316）；m 把标准坐标映射到画面 ---------- */
+  var Med = (function () {
+    var A = window.Atlas, Sh = window.Shell, S = Sh.S, mx = A.mx, DK = A.DK, uid = 0, WM = 'var(--wm)', CX = 'var(--cortex)', GM = 'var(--gm)', LT = '#fff3ea', BO = 'var(--bone)', DU = 'var(--dura)', VC = mx('var(--csf)', 52, '#6fb4d8');
+    var OUT = [[30, 140], [24, 104], [40, 64], [80, 34], [140, 14], [210, 6], [280, 10], [340, 26], [392, 54], [428, 92], [446, 132], [440, 166], [416, 186], [380, 196], [330, 200], [290, 204], [272, 206], [246, 206], [226, 198], [180, 190], [150, 172], [120, 160], [84, 166], [52, 160]];
+    var D = {   // 每项 [正常, 脑积水]，两条路径命令结构相同，可以逐点过渡
+      cc: ['M172,152 C156,153 139,147 131,133 C124,118 134,104 152,97 C186,84 226,81 262,82 C306,83 340,91 354,109 C362,120 360,134 349,137 C340,139 334,132 331,124 C321,108 294,99 262,98 C226,97 190,101 165,111 C151,117 145,126 149,134 C153,142 162,147 172,152 Z',
+        'M166,168 C146,168 127,158 120,142 C113,118 130,96 156,85 C190,71 226,66 262,66 C312,67 352,80 368,105 C376,118 373,132 363,135 C354,137 348,130 345,122 C334,98 300,79 262,78 C226,77 190,83 164,94 C145,103 133,118 136,135 C139,150 151,161 166,168 Z'],
+      lv: ['M152,132 C158,114 200,103 256,103 C300,103 332,111 346,132 C360,146 380,151 404,152 C388,161 360,163 342,156 C332,152 322,142 306,133 C286,123 246,122 214,131 C196,137 186,147 172,149 C160,149 150,142 152,132 Z',
+        'M136,140 C138,104 196,82 256,82 C308,82 350,97 366,128 C382,142 402,147 422,148 C406,170 366,178 340,170 C324,164 312,152 296,146 C276,138 248,138 222,148 C206,156 190,166 170,164 C148,162 136,154 136,140 Z'],
+      fx: ['M338,129 C312,119 276,117 246,125 C224,132 210,143 204,159', 'M348,138 C322,134 284,131 250,139 C226,146 211,155 204,168'],
+      v3: ['M208,152 C226,139 276,132 316,144 C322,147 322,152 314,155 C300,158 282,166 262,176 C250,182 240,184 232,185 C226,188 222,194 218,201 C215,195 210,188 203,185 C202,175 204,163 208,152 Z',
+        'M200,152 C220,136 280,128 322,138 C331,143 329,154 318,159 C306,166 292,177 272,189 C258,198 246,199 237,198 C230,200 225,206 219,213 C213,205 204,198 194,193 C192,180 194,165 200,152 Z'],
+      v4: ['M335,199 C331,222 321,250 317,286 C327,280 339,265 351,248 C359,240 364,233 362,228 C354,222 344,211 339,200 Z', 'M333,196 C325,220 312,250 309,292 C326,288 348,272 366,252 C377,242 382,233 377,226 C366,220 350,208 344,196 Z']
+    };
+    var BS = 'M248,186 C254,194 259,198 260,203 C242,207 235,222 238,236 C241,250 253,259 268,258 C268,272 281,294 291,312 C298,328 301,344 302,372 L327,372 C327,344 325,326 321,312 C316,298 314,286 317,272 C320,250 324,232 334,208 C338,204 347,203 349,196 C351,189 346,185 345,181 C349,175 347,166 339,163 C332,156 324,152 316,152 C296,159 270,170 248,186 Z';
+    var DI = 'M206,152 C222,137 276,129 318,143 C326,149 322,156 314,156 C296,162 270,176 253,192 C247,195 241,193 236,189 C230,191 224,195 220,203 L213,203 C213,195 208,191 200,188 C197,178 201,166 206,152 Z';
+    var CB = 'M347,205 C354,196 372,191 394,194 C420,198 439,211 445,231 C449,251 440,271 420,280 C400,288 376,285 362,273 C353,265 351,255 357,247 C365,239 369,232 365,226 C358,218 349,213 347,205 Z';
+    // 小脑扁桃体：原位、下疝到椎管上段
+    var TN = ['M350,262 C343,266 339,272 340,280 C342,287 346,291 352,291 C358,291 364,289 369,285 C375,281 377,274 372,268 C366,263 357,259 350,262 Z', 'M350,262 C339,271 331,288 328,308 C326,324 326,342 330,352 C334,357 338,350 338,338 C339,320 346,306 360,294 C372,285 377,275 371,267 C365,261 356,259 350,262 Z'];
+    function MP(d, m) { return d.replace(/(-?[\d.]+),(-?[\d.]+)/g, function (q, a, b) { var p = m(+a, +b); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }); }
+    function IV(x, y) { return [(x - 92) / 1.02 + 24, (y - 107) / 1.17 + 6]; }   // 颅骨这几条是按“脑脊液循环”那幅的画面坐标描的
+    var SK = MP('M424,470 L438,486 C486,454 528,416 549,380 C568,346 575,306 570,262 C559,138 444,58 298,60 C150,62 52,142 42,228 C37,262 40,292 50,314 C54,324 60,330 70,332 C92,334 120,328 148,327 C172,325 200,324 224,336 C234,344 234,368 232,392 C232,410 246,416 264,418 C288,422 310,436 326,456 C334,468 340,478 345,483 C351,486 357,478 352,468 C344,452 332,437 318,417 C304,396 294,372 293,348 C292,341 287,341 286,348 C286,362 282,372 272,373 C261,373 260,358 257,344 C254,334 244,328 230,324 C204,316 176,314 150,314 C144,302 136,300 134,312 C112,312 92,306 82,292 C66,272 61,252 64,232 C74,152 164,82 298,80 C430,78 534,150 547,262 C552,302 546,338 530,364 C508,402 466,438 424,470 Z', IV), CAV = MP('M424,470 C466,438 508,402 530,364 C546,338 552,302 547,262 C534,150 430,78 298,80 C164,82 74,152 64,232 C61,252 66,272 82,292 C92,306 112,312 134,312 L150,314 C176,314 204,316 230,324 C244,328 254,334 257,344 C260,358 261,373 272,373 C282,372 286,362 286,348 C287,341 292,341 293,348 C294,372 304,396 318,417 C332,437 344,452 352,468 C360,488 363,508 363,531 L412,531 C412,508 416,488 424,470 Z', IV), DIP = MP('M53,268 C48,156 156,72 298,70 C440,68 548,146 559,262 C562,304 554,344 536,370 C518,398 478,434 440,464', IV), DIP2 = MP('M246,392 C270,404 300,416 334,462', IV), SSS = MP('M66,224 C78,150 166,81 298,80 C430,78 534,150 547,262 C550,292 548,318 541,344 C538,349 531,347 532,340 C538,314 538,290 534,266 C520,164 420,93 298,93 C172,92 84,156 71,226 C70,229 66,228 66,224 Z', IV), SSL = MP('M69,228 C79,152 167,87 298,86.5 C426,86 528,158 540,262 C543,290 541,318 536,343', IV), TEN = MP('M541,343 C516,340 482,334 446,322', IV);
+    var AIR = [MP('M62,298 C70,296 78,304 82,316 C80,326 68,326 60,318 C56,310 57,300 62,298 Z', IV), MP('M242,376 C252,382 268,384 280,386 C288,392 288,404 278,406 C262,408 246,404 241,396 C239,388 238,378 242,376 Z', IV)], GR = [[250, 92], [286, 90], [322, 90], [358, 93]].map(function (p) { return IV(p[0], p[1]); });
+    function mix(a, b, k) { var B = b.match(/-?[\d.]+/g), i = 0; return a.replace(/-?[\d.]+/g, function (v) { var w = B[i++]; return (+v + (w - v) * k).toFixed(2); }); }
+    function speck(g, d, w, n, seed, c, r) { var p = S('path', { d: d, fill: 'none' }, g), L = p.getTotalLength(), s = '', i, q; function R() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; } R(); for (i = 0; i < n; i++) { q = p.getPointAtLength(L * (i + R() * .9) / n); s += 'M' + (q.x + (R() - .5) * w).toFixed(1) + ',' + (q.y + (R() - .5) * w).toFixed(1) + 'l' + (R() * 1.6).toFixed(1) + ',' + (R() * 1.2).toFixed(1); } p.setAttribute('d', s); p.setAttribute('stroke', c); p.setAttribute('stroke-width', r); p.setAttribute('stroke-linecap', 'round'); return p; }
+    // 半球内侧面中央：透明隔、穹窿、胼胝体（o.csf 时透出侧脑室）
+    function core(G, m, o, h) {
+      var k = o.k || 1, Q = function (d) { return MP(d, m); };
+      A.shade(G, Q('M150,136 C146,120 166,106 262,96 C310,98 336,112 340,138 C330,160 300,180 262,196 C240,200 214,200 198,188 C186,170 158,156 150,136 Z'), .34, (5 * k).toFixed(1));
+      S('path', { d: Q('M150,134 C150,118 176,106 262,98 C306,99 330,112 336,132 C326,156 296,176 258,192 C236,198 214,196 200,186 C196,164 160,152 150,134 Z'), fill: mx(CX, 80, DK), class: 'flat' }, G);
+      if (o.csf) h.lv = A.solid(G, Q(D.lv[0]), o.vc || VC, { ao: 7 * k, aoo: .35, rim: 1.6 * k, sw: 1.1, edge: 'var(--csf-edge)' });
+      h.fx = A.tube(G, Q(D.fx[0]), 6.4 * k, WM); h.cc = A.solid(G, Q(D.cc[0]), WM, { ao: 7 * k, aoo: .4, rim: 1.8 * k, sw: 1 });
+    }
+    // 间脑（丘脑、下丘脑）、垂体、松果体
+    function dienc(G, m, k, h, lite) {
+      var Q = function (d) { return MP(d, m); }; h.di = A.solid(G, Q(DI), mx(CX, 90, WM), { ao: 9 * k, aoo: .42, rim: 1.6 * k, sw: 1 });
+      A.soft(h.di.inner, Q('M206,166 C232,168 270,164 300,154'), DK, 2.4 * k, .3, 1.1 * k);   // 下丘脑沟
+      if (!lite) { A.solid(G, Q(A.ell(210, 217, 11.5, 7.6)), mx('var(--cortex)', 82, 'var(--blood)'), { ao: 5 * k, rim: 1.2 * k, sw: .9 }); A.tube(G, Q('M216,200 C215,206 213,210 212,213'), 4 * k, mx(CX, 86, DK)); }
+      A.solid(G, Q(A.ell(325, 147, 6.4, 4)), mx(CX, 78, DK), { ao: 3 * k, rim: 1 * k, sw: .8 });
+    }
+    // o: {csf 画脑室, k 线条粗细, ton 单独画小脑扁桃体, vc 脑室颜色, cp 脉络丛, hemi:false 不画半球}
+    function draw(g, m, o) {
+      o = o || {}; var k = o.k || 1, Q = function (d) { return MP(d, m); }, G = S('g', { class: 'flat' }, g), hemi = Sh.smooth(OUT.map(function (p) { return m(p[0], p[1]); }), true, .8), h = { g: G, m: m }, s = '', i;
+      S('path', { d: hemi, fill: CX }, G); A.brainMed(G, { clip: hemi, map: m, k: 1.02 * k, ao: 26 }); core(G, m, o, h);
+      A.shade(G, Q(BS), .3, 4).setAttribute('transform', 'translate(3,3)'); var b = h.stem = A.solid(G, Q(BS), mx(WM, 88, GM), { ao: 13 * k, aoo: .42, rim: 2 * k, sw: 1.1 }), I = b.inner;
+      A.soft(I, Q('M246,212 C262,212 280,222 288,238 C290,250 282,258 270,258'), DK, 5 * k, .22, 2.4 * k); for (i = 0; i < 6; i++) s += 'M' + (240 + i * 1.5) + ',' + (213 + i * 7) + ' C' + (254 + i) + ',' + (209 + i * 7) + ' ' + (270 + i) + ',' + (213 + i * 7) + ' ' + (284 + i * .6) + ',' + (221 + i * 6) + ' '; A.line(I, Q(s), mx(GM, 60, DK), 1.1 * k, .42);
+      A.line(I, Q('M300,170 C296,196 298,226 302,252 C305,276 310,296 314,320'), mx(GM, 60, DK), 1.2 * k, .34); A.soft(I, Q('M272,262 C276,284 290,304 298,330'), LT, 4 * k, .28, 1.8 * k); A.line(I, Q('M345,181 C340,180 336,181 333,183'), DK, 1.2 * k, .5);
+      var C = h.cb = S('g', null, G); A.shade(C, Q(CB), .3, 4).setAttribute('transform', 'translate(3,3)'); S('path', { d: Q(CB), fill: WM }, C); A.ribbon(C, Q(CB), { w: 4.6 * k, step: 9.5 * k, len: 17 * k, ao: 15 * k, seed: 3, skip: function (x, y) { var p = m(368, 232); return Math.hypot(x - p[0], (y - p[1]) * .9) < 24 * k; } }); S('path', { d: Q(CB), fill: 'none', stroke: mx(GM, 52, DK), 'stroke-width': 1.2 }, C);
+      A.line(C, Q('M366,231 C376,232 386,234 396,238 M372,231 C376,222 378,214 380,206 M380,233 C388,222 398,214 406,207 M390,236 C404,228 416,224 428,222 M394,238 C408,240 422,243 434,246 M388,238 C400,248 410,256 418,268 M380,236 C386,250 392,260 394,274 M372,236 C372,248 372,258 374,268'), mx(WM, 90, '#fff'), 2.6 * k, .8);
+      if (o.ton) { h.ton = A.solid(G, Q(TN[0]), mx(GM, 80, WM), { ao: 6 * k, rim: 1.4 * k, sw: 1.2 }); A.line(h.ton.inner, Q('M338,276 C350,280 362,278 374,272 M336,288 C348,292 358,290 368,284 M332,302 C340,304 348,302 354,296 M328,316 C334,318 340,316 344,312 M326,330 C332,332 336,330 340,328'), DK, 1.1 * k, .45); }
+      dienc(G, m, k, h);
+      if (o.csf) {
+        h.v3 = A.solid(G, Q(D.v3[0]), o.vc || VC, { ao: 6 * k, aoo: .35, rim: 1.4 * k, sw: 1.1, edge: 'var(--csf-edge)' }); A.solid(G, Q(A.ell(258, 154, 8, 5.4)), mx(CX, 88, WM), { ao: 3 * k, rim: 1 * k, sw: .8 });
+        h.aq0 = A.line(G, Q('M315,152 C324,160 332,176 337,202'), 'var(--csf-edge)', 6.2 * k); h.aq = A.line(G, Q('M315,152 C324,160 332,176 337,202'), o.vc || VC, 4 * k);
+        h.v4 = A.solid(G, Q(D.v4[0]), o.vc || VC, { ao: 6 * k, aoo: .35, rim: 1.4 * k, sw: 1.1, edge: 'var(--csf-edge)' });
+        if (o.cp !== false) {   // 脉络丛
+          var frill = function (x0, y0, x1, y1, bow, n) { var s = '', i; for (i = 0; i <= n; i++) { var u = i / n, x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u - bow * Math.sin(Math.PI * u); s += (i ? 'Q' + (x - (x1 - x0) / n * .5).toFixed(1) + ',' + (y - 4.6).toFixed(1) + ' ' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); } return s; };
+          h.cp = S('g', null, G); [frill(222, 128, 334, 150, 9, 15), frill(346, 236, 324, 268, 0, 5)].forEach(function (c) { A.line(h.cp, Q(c), '#7c1f22', 4 * k, .9); A.line(h.cp, Q(c), '#d8645c', 2.2 * k, 1); });
+        }
+      }
+      var last = '';
+      // up：幕上脑室扩大程度；low：第四脑室和导水管
+      h.set = function (up, low) {
+        var key = up.toFixed(2) + low.toFixed(2); if (key === last) return; last = key; h.cc.set(Q(mix(D.cc[0], D.cc[1], up))); h.fx.set(Q(mix(D.fx[0], D.fx[1], up))); if (!o.csf) return; h.lv.set(Q(mix(D.lv[0], D.lv[1], up))); h.v3.set(Q(mix(D.v3[0], D.v3[1], up))); if (!h.wv) h.v4.set(Q(mix(D.v4[0], D.v4[1], low)));
+        h.aq0.setAttribute('stroke-width', (6.2 + 2.4 * low) * k); h.aq.setAttribute('stroke-width', (4 + 2.4 * low) * k); if (h.cp) [0, 1].forEach(function (i) { h.cp.childNodes[i].setAttribute('transform', 'translate(0,' + (14 * up).toFixed(1) + ')'); });
+      };
+      // 推挤：w(x, y) 返回位移后的标准坐标；t 为扁桃体下疝程度
+      h.push = function (w, t) { h.wv = 1; h.stem.set(Q(MP(BS, w))); if (h.v4) h.v4.set(Q(MP(D.v4[0], w))); if (h.ton) h.ton.set(Q(mix(TN[0], TN[1], t))); };
+      return h;
+    }
+    // 整个头：颅腔、脑、小脑幕、颅骨、上矢状窦。o.clip [x, y, 宽, 高]；o.gran 蛛网膜颗粒；o.ext 椎管向下延长到的标准 y
+    function head(g, m, o) {
+      o = o || {}; var k = o.k || 1, Q = function (d) { return MP(d, m); }, c = o.clip, id = 'hd' + (++uid), W = S('g', { class: 'flat', style: o.move ? null : 'will-change:transform' }, g), G = W; if (c) { S('rect', { x: c[0], y: c[1], width: c[2], height: c[3], rx: o.rx || 0 }, S('clipPath', { id: id }, W)); G = S('g', { 'clip-path': 'url(#' + id + ')' }, W); }
+      S('path', { d: Q(CAV), fill: mx('var(--csf)', 74, '#0d2036') }, G); A.line(G, Q(CAV.replace(' Z', '').replace(/ L([\d.]+,[\d.]+) C/, ' M$1 C')), DU, 3.4 * k, .9);
+      if (o.ext) { S('path', { d: Q('M289.7,366 L289.7,' + o.ext + ' L337.7,' + o.ext + ' L337.7,366 Z'), fill: mx('var(--csf)', 74, '#0d2036') }, G); A.line(G, Q('M289.7,364 L289.7,' + o.ext + ' M337.7,364 L337.7,' + o.ext), DU, 3.4 * k, .9); A.solid(G, Q('M302,366 L302,' + o.ext + ' L327,' + o.ext + ' L327,366 Z'), mx(WM, 88, GM), { ao: 13 * k, aoo: .42, rim: 2 * k, sw: 1.1 }); }
+      var br = draw(G, m, o); A.line(G, Q(TEN), DU, 6.4 * k, .95); A.line(G, Q(TEN), mx('var(--vein)', 72, DK), 3.2 * k);
+      var sk = A.solid(G, Q(SK), BO, { ao: 9 * k, aoo: .4, rim: 2 * k, sw: 1.2 }), a = m(0, 0), b = m(100, 0), f = (b[0] - a[0]) / 102; A.line(sk.inner, Q(DIP), mx(BO, 66, '#7a3f2c'), 8.5 * f, .55); speck(sk.inner, Q(DIP), 8.5 * f, 230, 7, mx(BO, 42, DK), 1.7 * Math.max(.6, f)); speck(sk.inner, Q(DIP2), 15 * f, 70, 5, mx(BO, 42, DK), 1.7 * Math.max(.6, f));
+      AIR.forEach(function (d) { S('path', { d: Q(d), fill: '#1b0f0d', 'fill-opacity': .82, stroke: mx(BO, 48, DK), 'stroke-width': 1 }, sk.inner); });
+      if (o.sss !== false) A.solid(G, Q(SSS), mx('var(--vein)', 78, DK), { ao: 5 * k, rim: 1.2 * k, sw: 1, edge: mx('var(--vein)', 42, DK) });
+      if (o.gran) GR.forEach(function (p) { var q = m(p[0], p[1]), x = q[0], y = q[1]; A.solid(G, 'M' + (x - 5) + ',' + (y + 7) + ' C' + (x - 10) + ',' + (y + 5) + ' ' + (x - 10) + ',' + (y - 1) + ' ' + (x - 6) + ',' + (y - 1.6) + ' C' + (x - 7) + ',' + (y - 6) + ' ' + (x - 1.6) + ',' + (y - 8) + ' ' + x + ',' + (y - 4.4) + ' C' + (x + 2) + ',' + (y - 8) + ' ' + (x + 7) + ',' + (y - 5.6) + ' ' + (x + 6) + ',' + (y - 1.4) + ' C' + (x + 10.4) + ',' + (y - .6) + ' ' + (x + 10) + ',' + (y + 5.4) + ' ' + (x + 5) + ',' + (y + 7) + ' Z', VC, { ao: 4, aoo: .3, rim: 1.2, sw: .9, edge: 'var(--csf-edge)' }); });
+      return { br: br, g: G, W: W, m: m, Q: Q };
+    }
+    return { draw: draw, head: head, core: core, dienc: dienc, path: MP, mix: mix, OUT: OUT, D: D, SSL: SSL, SK: SK, GR: GR, hemi: function (m) { return Sh.smooth(OUT.map(function (p) { return m(p[0], p[1]); }), true, .8); } };
+  })();
+  /* ---------- Chiari 畸形：Ⅰ 型只有扁桃体下疝，Ⅱ 型延髓、第四脑室也下移并有脑积水 ---------- */
+  function plChiari(G, two) {
+    var A = window.Atlas, m = function (x, y) { return [2 + (x - 232) * .8, 250 + (y - 315) * .92]; }, H = Med.head(G, m, { k: .92, csf: 1, cp: false, ton: 1, move: 1, clip: [0, 44, 210, 374], ext: 500 }), h = H.br, last = -1, ln = two ? 1.5 : 1.12;
+    var hot = S('path', { d: '', fill: 'var(--lesion)', 'fill-opacity': .5, stroke: 'var(--lesion)', 'stroke-width': 1.4, 'stroke-dasharray': '4 3', class: 'flat' }, H.g), syr = two ? null : A.solid(H.g, A.ell(68, 346, 5.4, 44), 'color-mix(in srgb,var(--csf) 45%,#6fb4d8)', { ao: 4, rim: 1, sw: 1, edge: 'var(--csf-edge)' }); if (syr) syr.setAttribute('opacity', 0);
+    return { H: H, syr: syr, set: function (f) {
+      if (Math.abs(f - last) < .012 && f !== 0 && f !== 1) return; last = f;
+      h.push(function (x, y) { var u = Math.max(0, Math.min(1, (y - 206) / 90)); return [x, y + (two ? 44 * f * u * (y < 345 ? 1 : Math.max(0, (372 - y) / 27)) : 0)]; }, f * ln); h.cb.setAttribute('transform', 'translate(0,' + (two ? 12 * f : 0).toFixed(1) + ')'); if (two) h.set(f, 0);
+      hot.setAttribute('d', h.ton.body.getAttribute('d'));
+    } };
+  }
+  /* ---------- 解剖肺（和内科图解同一套画法）与出血斑 ---------- */
+  var PLM = (function () { var Sh = window.Shell, S = Sh.S, T = Sh.T, K = window.Kit, M = {}, uid = 700; M.rnd = function (seed) { var s = seed || 7; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
+  // 肺：默认是解剖图；o.fill 为 #2b3438 画成胸片，为 #4b7fa6 画成核素显像。锚点、叶区、病灶接口不变
+  var DR = 'M-44,-91 C-34,-92 -25,-85 -21,-73 C-17,-60 -15,-48 -14,-34 C-13,-20 -11,-8 -12,6 C-13,22 -18,34 -18,50 C-18,57 -19,61 -23,62 C-37,59 -52,64 -66,74 C-76,82 -85,91 -89,86 C-95,78 -96,52 -94,24 C-92,-8 -84,-42 -70,-68 C-63,-82 -54,-90 -44,-91 Z';
+  var DL = 'M46,-91 C36,-92 27,-85 23,-73 C19,-61 17,-49 15,-36 C13,-24 13,-14 17,-6 C27,2 37,14 39,28 C40,38 33,45 28,53 C26,58 28,62 33,62 C47,59 60,66 72,76 C80,84 88,92 91,87 C96,79 96,50 94,22 C92,-10 85,-44 72,-69 C65,-83 56,-90 46,-91 Z';
+  function bronchTree(seeds, dep, sd, spread) {   // 逐级分支：返回每一级的路径
+    var R = M.rnd(sd), lv = [];
+    (function go(L, d) { L.forEach(function (b) { var a = b[2], n = b[3], x = b[0], y = b[1], x2 = x + Math.cos(a) * n, y2 = y + Math.sin(a) * n, c = (R() - .5) * n * .3; lv[d] = (lv[d] || '') + 'M' + x.toFixed(1) + ',' + y.toFixed(1) + ' Q' + (x + Math.cos(a) * n * .5 - Math.sin(a) * c).toFixed(1) + ',' + (y + Math.sin(a) * n * .5 + Math.cos(a) * c).toFixed(1) + ' ' + x2.toFixed(1) + ',' + y2.toFixed(1); if (d < dep - 1) go([[x2, y2, a - spread * (.6 + R() * .7), n * (.66 + R() * .2)], [x2, y2, a + spread * (.6 + R() * .7), n * (.66 + R() * .2)]], d + 1); }); })(seeds, 0);
+    return lv;
+  }
+  M.lungs = function (g, cx, cy, s, o) {
+    o = o || {}; var AT = window.Atlas, mx = AT.mx, DK = AT.DK, W = S('g', { transform: 'translate(' + cx + ',' + cy + ') scale(' + s + ')' }, g), B = S('g', null, W), id = 'lg' + (++uid), film = o.fill === '#2b3438', scan = !!o.fill && !film, FL = S('g', { class: 'flat' }, B);
+    [['R', DR], ['L', DL]].forEach(function (a) { var c = S('clipPath', { id: id + a[0] }, W); S('path', { d: a[1] }, c); });
+    var both = S('clipPath', { id: id + 'B' }, W); S('path', { d: DR + DL }, both);
+    var LB = { RUL: ['R', 'M-100,-100H0V-1L-100,-9Z'], RML: ['R', 'M-100,-9L0,-1V80L-38,72L-74,34Z'], RLL: ['R', 'M-100,-9L-74,34L-38,72L-20,100H-100Z'], LUL: ['L', 'M0,-100H100V-6L60,40L30,90H0Z'], LLL: ['L', 'M100,-6L60,40L30,90L30,110H100Z'], R: ['R', 'M-100,-100H0V110H-100Z'], L: ['L', 'M0,-100H100V110H0Z'], RT: ['R', 'M-100,-100H0V-46H-100Z'], LT: ['L', 'M0,-100H100V-46H0Z'], RB: ['R', 'M-100,28H0V110H-100Z'], LB: ['L', 'M0,28H100V110H0Z'] };
+    var shade = {}, solid = {}, mid, line, SEG = [[-34, -47, -2.1, 13], [-36, -46, 3.35, 14], [-44, 9, 2.75, 15], [-45, 10, 1.7, 13], [-37, 28, 2.45, 16], [-36, 30, 1.65, 13], [42, -43, -1.05, 13], [43, -42, -.2, 14], [51, 6, .3, 13], [47, 34, .95, 15], [46, 34, .35, 14]];
+    if (film) {   // 胸片：越密实越白
+      var cp = S('clipPath', { id: id + 'F' }, W); S('rect', { x: -103, y: -108, width: 206, height: 207, rx: 2 }, cp);
+      var X = S('g', { 'clip-path': 'url(#' + id + 'F)' }, FL), bg = S('linearGradient', { id: id + 'g', x1: 0, y1: 0, x2: 1, y2: 0 }, X); [[0, '#3c454a'], [.3, '#7d898e'], [.5, '#c3cccf'], [.62, '#a5b0b4'], [1, '#3c454a']].forEach(function (p) { S('stop', { offset: p[0], 'stop-color': p[1] }, bg); });
+      S('rect', { x: -103, y: -108, width: 206, height: 207, fill: '#07090b' }, X);
+      S('path', { d: 'M-110,-62 C-84,-80 -52,-90 -25,-97 L-19,-112 H19 L25,-97 C52,-90 84,-80 110,-62 V104 H-110 Z', fill: 'url(#' + id + 'g)', filter: AT.blur(3) }, X);
+      S('path', { d: DR + DL, fill: '#12171a', filter: AT.blur(1.6) }, X); S('path', { d: DR + DL, fill: '#0b0f12', 'fill-opacity': .55, filter: AT.blur(6), transform: 'translate(0,-6)' }, X);
+      var VT = S('g', { 'clip-path': 'url(#' + id + 'B)', fill: 'none', stroke: '#aebabf', 'stroke-linecap': 'round' }, X);
+      bronchTree([[-15, -20, -2.2, 21], [-16, -14, 3.1, 20], [-16, -6, 2.4, 22], [-15, 0, 1.9, 24], [17, -24, -1, 21], [18, -18, -.2, 20], [24, -6, .5, 22], [30, 8, 1, 20]], 5, 21, .5).forEach(function (d, i) { S('path', { d: d, 'stroke-width': [3, 2, 1.3, .9, .6][i], 'stroke-opacity': [.34, .3, .26, .22, .18][i] }, VT); });
+      shade.R = shade.L = S('g', null, X); mid = S('g', null, X);
+      S('path', { d: 'M-12,-104 L-14,-44 C-17,-24 -27,-8 -31,18 C-33,42 -28,60 -16,70 L48,74 C60,68 62,50 53,32 C43,14 29,4 25,-10 C22,-24 28,-34 27,-46 C26,-57 17,-61 13,-68 L12,-104 Z', fill: '#d3dbde', 'fill-opacity': .74, filter: AT.blur(2.6) }, X);
+      S('path', { d: 'M0,-108 V-48 M0,-48 L-13,-30 M0,-48 L15,-28', fill: 'none', stroke: '#15191c', 'stroke-width': 7, 'stroke-opacity': .34, filter: AT.blur(1.6) }, X);
+      for (var v = 0; v < 13; v++) S('path', { d: 'M-8,' + (-98 + v * 15.5) + ' H8', stroke: '#fff', 'stroke-width': 1.1, 'stroke-opacity': .16, fill: 'none' }, X);
+      var RB = S('g', { fill: 'none', 'stroke-linecap': 'round' }, X), rib = '', fr = '';
+      for (var r = 0; r < 9; r++) { var ry = -80 + r * 17.5, rx = [62, 80, 92, 99, 102, 104, 105, 105, 104][r]; [-1, 1].forEach(function (k) { rib += 'M' + k * 9 + ',' + (ry + 6) + ' C' + k * rx * .34 + ',' + (ry - 9) + ' ' + k * rx * .82 + ',' + (ry - 6) + ' ' + k * rx + ',' + (ry + 24); if (r > 0 && r < 7) fr += 'M' + k * rx + ',' + (ry + 14) + ' C' + k * rx * .86 + ',' + (ry + 40) + ' ' + k * rx * .55 + ',' + (ry + 52) + ' ' + k * 34 + ',' + (ry + 58); }); }
+      S('path', { d: rib, stroke: '#dfe7ea', 'stroke-width': 7.6, 'stroke-opacity': .17 }, RB); S('path', { d: rib, stroke: '#dfe7ea', 'stroke-width': 1, 'stroke-opacity': .25, transform: 'translate(0,3.6)' }, RB); S('path', { d: fr, stroke: '#dfe7ea', 'stroke-width': 7, 'stroke-opacity': .065 }, RB);
+      S('path', { d: 'M-104,-74 C-78,-82 -46,-64 -10,-70 M104,-74 C78,-82 46,-64 10,-70', stroke: '#e6edef', 'stroke-width': 7.5, 'stroke-opacity': .24 }, RB);
+    } else {
+      var LC = scan ? o.fill : (o.fill || 'var(--lungf)');
+      [['R', DR], ['L', DL]].forEach(function (a) { var q = solid[a[0]] = AT.solid(FL, a[1], LC, { ao: scan ? 14 : 24, aoo: .55, rim: scan ? 1.6 : 3, sw: 1.1, edge: scan ? o.edge : null }); shade[a[0]] = S('g', null); q.insertBefore(shade[a[0]], q.body.nextSibling); });
+      mid = S('g', null, W);
+      var TX = S('g', { 'clip-path': 'url(#' + id + 'B)' }, FL), Rn = M.rnd(17), i;
+      if (scan) for (i = 0; i < 260; i++) S('circle', { cx: ((Rn() - .5) * 196).toFixed(1), cy: (-92 + Rn() * 184).toFixed(1), r: (1 + Rn() * 1.8).toFixed(1), fill: '#d9f0ff', 'fill-opacity': (.05 + Rn() * .16).toFixed(2) }, TX);
+      else {
+        // 小叶纹理：很淡的多边形网
+        var hx = ''; for (var yy = -96, k = 0; yy < 98; yy += 10.4, k++) for (var xx = -100 + (k % 2) * 6; xx < 100; xx += 12) { var jx = (Rn() - .5) * 3.4, jy = (Rn() - .5) * 3; hx += 'M' + (xx + jx).toFixed(1) + ',' + (yy + jy).toFixed(1) + ' l6,3.4 l0,7 M' + (xx + 6 + jx).toFixed(1) + ',' + (yy + 3.4 + jy).toFixed(1) + ' l6,-3.4'; }
+        S('path', { d: hx, fill: 'none', stroke: mx('var(--lungf)', 40, DK), 'stroke-width': .7, 'stroke-opacity': .2, 'stroke-linejoin': 'round' }, TX);
+        if (o.fissure !== false) {   // 叶间裂：一道暗沟，下缘一线亮
+          line = S('g', { 'clip-path': 'url(#' + id + 'B)' }, FL); var fd = 'M-98,-8 C-72,-10 -40,1 -10,-1 M-98,-6 C-90,12 -79,31 -64,48 C-54,60 -45,67 -36,74 M98,-4 C86,14 73,28 62,41 C51,54 41,61 30,66';
+          AT.line(line, fd, mx('var(--lungf)', 24, DK), 4, .28).setAttribute('filter', AT.blur(1.6)); AT.line(line, fd, mx('var(--lungf)', 34, DK), 1.3, .85); AT.line(line, fd, mx('var(--lungf)', 40, '#fff'), .9, .5).setAttribute('transform', 'translate(.6,1.4)');
+        }
+        // 肺血管与支气管树
+        var VG = S('g', { 'clip-path': 'url(#' + id + 'B)', fill: 'none', 'stroke-linecap': 'round' }, FL);
+        [[3, 'var(--vein)', 3], [8, 'var(--blood)', -3]].forEach(function (c) { bronchTree([[-15, -26 + c[2], -2.25, 20], [-16, -18 + c[2], 3.05, 19], [-15, -8 + c[2], 2.35, 21], [-14, 0 + c[2], 1.85, 22], [17, -28 + c[2], -.95, 20], [18, -20 + c[2], -.1, 19], [24, -8 + c[2], .55, 21], [32, 6 + c[2], 1.05, 18]], 4, c[0], .55).forEach(function (d, i) { S('path', { d: d, stroke: c[1], 'stroke-width': [2.4, 1.6, 1, .65][i], 'stroke-opacity': [.42, .36, .3, .24][i] }, VG); }); });
+        var CT = 'var(--cart)', TW = S('g', { class: 'flat' }, W), lv = bronchTree(SEG, 4, 5, .52);
+        [3, 2, 1, 0].forEach(function (i) { var w = [2.7, 1.9, 1.3, .9][i], C2 = S('g', { 'clip-path': 'url(#' + id + 'B)' }, TW); AT.line(C2, lv[i], mx(CT, 42, DK), w + 1, [.75, .65, .55, .45][i]); AT.line(C2, lv[i], CT, w, [.95, .85, .75, .65][i]); });
+        AT.tube(TW, 'M-15,-31 C-22,-38 -28,-43 -35,-47', 4.6, CT); AT.tube(TW, 'M-25,-16 C-32,-8 -38,0 -44,9', 4.4, CT); AT.tube(TW, 'M-25,-16 C-29,-2 -33,14 -37,29', 4.4, CT); AT.tube(TW, 'M21,-21 C28,-29 35,-37 42,-43', 4.6, CT); AT.tube(TW, 'M28,-10 C36,-6 44,0 51,6', 4, CT); AT.tube(TW, 'M29,-9 C36,4 42,19 47,34', 4.4, CT);
+        AT.tube(TW, 'M0,-50 C-5,-38 -15,-28 -26,-15', 8, CT); AT.tube(TW, 'M0,-50 C6,-36 17,-22 30,-8', 7.2, CT); AT.tube(TW, 'M0,-113 V-46', 11.5, CT, { ends: [1, 0] });
+        var rg = ''; for (i = 0; i < 10; i++) rg += 'M-5.2,' + (-107 + i * 6) + ' Q0,' + (-103.6 + i * 6) + ' 5.2,' + (-107 + i * 6);
+        AT.line(TW, rg, mx(CT, 40, DK), 1.2, .5).setAttribute('transform', 'translate(0,1.9)'); AT.line(TW, rg, mx(CT, 45, '#fff'), 2.2, .6);
+        AT.line(TW, 'M-8.6,-33 l5,3.4 M-13,-28.600 l5,3.6 M-17.600,-23.400 l5,3.6 M9,-33.400 l-4.600,3.8 M14,-28 l-4.600,3.8 M19,-22 l-4.600,3.8'.replace(/(\.\d)00/g, '$1'), mx(CT, 45, '#fff'), 1.5, .5);
+      }
+    }
+    var over = S('g', film ? { 'clip-path': 'url(#' + id + 'F)' } : null, W);
+    var PT = { trachea: [0, -84], carina: [0, -44], RUL: [-46, -48], RML: [-36, 30], RLL: [-66, 46], LUL: [46, -40], LLL: [66, 46], RT: [-42, -70], LT: [42, -70], Rhil: [-24, -18], Lhil: [28, -10], Rcpa: [-80, 70], Lcpa: [80, 72], Rbase: [-52, 58], Lbase: [58, 62], heart: [14, 38], Rlat: [-82, 12], Llat: [82, 12] };
+    var api = { g: W, body: B, over: over, clipR: 'url(#' + id + 'R)', clipL: 'url(#' + id + 'L)' };
+    api.at = function (n) { var a = PT[n] || n; return [cx + a[0] * s, cy + a[1] * s]; };
+    api.lobe = function (n, c, op) { return S('path', { d: LB[n][1], fill: c || C.red, 'fill-opacity': op == null ? .55 : op, 'clip-path': 'url(#' + id + LB[n][0] + ')', filter: film ? AT.blur(1) : null }, shade[LB[n][0]]); };
+    // 结节、空洞、斑片：在局部坐标画
+    api.spot = function (n, kind, p) {
+      p = p || {}; var a = PT[n] || n, x = a[0] + (p.dx || 0), y = a[1] + (p.dy || 0), r = p.r || 9, G2 = S('g', { class: 'flat' }, over), c = p.color || C.red, R = M.rnd(p.seed || 9), i;
+      function blob(k, sd) { var q = M.rnd(sd), pts = []; for (var j = 0; j < 11; j++) { var an = j / 11 * 6.283, rr = r * k * (.9 + q() * .22); pts.push([x + Math.cos(an) * rr, y + Math.sin(an) * rr]); } return Sh.smooth(pts, true, .9); }
+      if (kind === 'node') S('path', { d: blob(1, 4 + Math.round(x + 200)), fill: AT.grad(c), 'fill-opacity': Math.max(.86, p.op || 0), stroke: mx(c, 50, DK), 'stroke-width': .9, style: 'filter:' + AT.inner(5) }, G2);
+      else if (kind === 'cav') { S('path', { d: blob(1.04, 3), fill: AT.grad(c), 'fill-opacity': .9, stroke: mx(c, 50, DK), 'stroke-width': .9, style: 'filter:' + AT.inner(5) }, G2); S('path', { d: blob(.6, 6), fill: film ? '#0a0d0f' : mx(c, 26, DK), stroke: mx(c, 60, DK), 'stroke-width': .8 }, G2); if (p.fluid) S('path', { d: 'M' + (x - r * .56) + ',' + (y + 1) + 'H' + (x + r * .56) + 'A' + r * .57 + ',' + r * .57 + ' 0 0 1 ' + (x - r * .56) + ',' + (y + 1) + 'Z', fill: C.amber, 'fill-opacity': .95 }, G2); }
+      else if (kind === 'patch') for (i = 0; i < (p.n || 9); i++) S('circle', { cx: x + (R() - .5) * r * 2.4, cy: y + (R() - .5) * r * 2.4, r: 2.4 + R() * 3.8, fill: c, 'fill-opacity': .5, filter: AT.blur(.8) }, G2);
+      else if (kind === 'miliary') { ['R', 'L'].forEach(function (sd) { var MG = S('g', { 'clip-path': 'url(#' + id + sd + ')' }, G2), sg = sd === 'R' ? -1 : 1; for (i = 0; i < 90; i++) S('circle', { cx: sg * (10 + R() * 80), cy: -84 + R() * 162, r: 1.35, fill: c, 'fill-opacity': .88 }, MG); }); }
+      return G2;
+    };
+    // 胸腔积液：side 'R'|'L'，lv 液面高度（局部 y）；外高内低的弧形液面
+    api.fluid = function (side, lv, c) {
+      var sg = side === 'R' ? -1 : 1, d = 'M' + sg * 100 + ',' + (lv - 34) + 'Q' + sg * 70 + ',' + (lv + 8) + ' ' + sg * 8 + ',' + (lv + 10) + 'V110H' + sg * 100 + 'Z';
+      return S('path', { d: d, fill: c || C.blue, 'fill-opacity': film ? .8 : .62, 'clip-path': 'url(#' + id + side + ')', filter: film ? AT.blur(1.4) : null }, film ? mid : over);
+    };
+    // 气胸：肺向肺门压缩 k=0..1，返回可更新的对象
+    api.ptx = function (side) {
+      var sg = side === 'R' ? -1 : 1, hx = sg * 22, hy = -10, D = side === 'R' ? DR : DL, G2 = S('g', { class: 'flat' }, mid);
+      var air = S('path', { d: D, fill: film ? '#050708' : 'var(--cavity)', stroke: film ? 'none' : mx('var(--lungf)', 55, DK), 'stroke-width': 1.4 }, G2), lung = S('path', { d: D, fill: film ? '#59666c' : AT.grad(mx('var(--lungf)', 86, DK)), stroke: film ? '#eef3f5' : mx('var(--lungf)', 45, DK), 'stroke-width': film ? 1.8 : 1.4, style: 'filter:' + AT.inner(9) }, G2);
+      return { g: G2, air: air, lung: lung, set: function (k) { var z = 1 - .62 * k; lung.setAttribute('transform', 'translate(' + hx * (1 - z) + ',' + hy * (1 - z) + ') scale(' + z + ')'); } };
+    };
+    api.breathe = function (t, p) { var k = 1 + .028 * Math.sin(t / (p || 3400) * 6.283); B.setAttribute('transform', 'scale(' + (1 + (k - 1) * .7).toFixed(4) + ',' + k.toFixed(4) + ')'); };
+    return api;
+  };
+
+    return M; })();
   function rChiari() {
     var g = L.root;
     title('Chiari 畸形：小脑扁桃体掉进枕骨大孔');
@@ -215,23 +384,11 @@
       var G = S('g', { transform: 'translate(' + x + ',92)' }, g), o = { two: two };
       T(G, 106, 14, two ? 'Ⅱ 型（最常见）' : 'Ⅰ 型', { 'font-size': 15.5, 'text-anchor': 'middle', class: 't-b', fill: two ? 'var(--lesion)' : 'var(--ink)' });
       T(G, 106, 33, two ? '多见于婴儿' : '儿童与成人', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
-      if (two) { o.vent = S('ellipse', { cx: 116, cy: 68, rx: 24, ry: 8, fill: 'var(--csf)', stroke: 'var(--csf-edge)', 'stroke-width': 1.5 }, G); }
-      S('path', { d: 'M62,262 L66,416 M128,266 L120,416', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, G);
-      o.stem = S('g', null, G);
-      S('path', { d: 'M74,84 C66,98 55,112 57,134 C59,154 72,164 76,186 C80,208 82,226 82,246 L85,414 L99,414 L102,246 C103,214 104,176 100,140 C98,118 94,98 92,84 Z', class: 'tisF' }, o.stem);
-      o.v4 = S('path', { d: 'M101,140 L120,160 L103,186 C105,170 104,154 101,140 Z', fill: 'var(--csf)', stroke: 'var(--csf-edge)', 'stroke-width': 1.5 }, G);
-      o.cb = S('g', null, G);
-      S('path', { d: 'M112,126 C122,102 160,96 180,120 C196,142 192,178 172,196 C156,208 134,206 124,196 C130,184 126,172 120,160 C114,150 108,138 112,126 Z', class: 'gmF' }, o.cb);
-      S('path', { d: 'M126,124 C142,114 162,116 174,130 M128,144 C146,134 168,138 182,152 M134,164 C150,156 168,162 180,174 M136,184 C148,178 160,182 168,190', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.3, opacity: .7 }, o.cb); label(o.cb, 156, 157, '小脑', 'var(--ink)', 'middle', 12.5);
-      o.ton = S('path', { class: 'les' }, G);
-      if (!two) { o.syr = S('ellipse', { cx: 92, cy: 344, rx: 5, ry: 44, fill: 'var(--csf)', stroke: 'var(--csf-edge)', opacity: 0 }, G); }
-      else { o.sac = S('circle', { cx: 132, cy: 396, r: 0, fill: 'color-mix(in srgb,var(--csf) 70%,var(--pan))', stroke: 'var(--lesion)', 'stroke-width': 2 }, G); }
-      S('path', { d: 'M96,46 C150,36 198,62 208,120 C214,170 190,226 132,254', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 8, 'stroke-linecap': 'round' }, G);
-      S('path', { d: 'M34,84 C40,140 48,200 58,250', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 10, 'stroke-linecap': 'round' }, G);
-      S('path', { d: 'M58,252 L132,256', stroke: 'var(--ok)', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, G); label(G, 140, 262, '枕骨大孔', 'var(--ok)', 'start', 12.5); label(G, 78, 138, '脑干', 'var(--ink)', 'middle', 11.5);
+      o.pl = plChiari(G, two); if (two) o.sac = S('circle', { cx: 98, cy: 398, r: 0, fill: 'color-mix(in srgb,var(--csf) 45%,#6fb4d8)', stroke: 'var(--lesion)', 'stroke-width': 2 }, G);
+      S('path', { d: 'M38,250 L98,252', stroke: 'var(--ok)', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' }, G); label(G, 112, 282, '枕骨大孔', 'var(--ok)', 'start', 12.5); label(G, 34, 166, '脑干', 'var(--ink)', 'middle', 11.5); label(G, 142, 180, '小脑', 'var(--ink)', 'middle', 12.5);
       o.lab = S('g', { opacity: 0 }, G);
-      if (two) { label(o.lab, 136, 290, '延髓、第四脑室', 'var(--lesion)', 'start', 11.5); label(o.lab, 136, 307, '也一起下疝', 'var(--lesion)', 'start', 11.5); label(o.lab, 116, 72.5, '脑积水', 'var(--ink)', 'middle', 12.5); label(o.lab, 128, 370, '脊髓脊膜膨出', 'var(--lesion)', 'start', 12.5); }
-      else { label(o.lab, 140, 288, '只有扁桃体、', 'var(--lesion)', 'start', 12.5); label(o.lab, 140, 305, '下蚓部下疝', 'var(--lesion)', 'start', 12.5); lead(o.lab, 128, 344, 97, 344, 'var(--stt)'); label(o.lab, 132, 340, '可合并', 'var(--stt)', 'start', 12.5); label(o.lab, 132, 357, '脊髓空洞症', 'var(--stt)', 'start', 12.5); }
+      if (two) { label(o.lab, 112, 302, '延髓、第四脑室', 'var(--lesion)', 'start', 11.5); label(o.lab, 112, 318, '也一起下疝', 'var(--lesion)', 'start', 11.5); label(o.lab, 84, 88, '脑积水', 'var(--ink)', 'middle', 12.5); label(o.lab, 104, 376, '脊髓脊膜膨出', 'var(--lesion)', 'start', 12.5); }
+      else { label(o.lab, 112, 302, '只有扁桃体、', 'var(--lesion)', 'start', 12.5); label(o.lab, 112, 319, '下蚓部下疝', 'var(--lesion)', 'start', 12.5); lead(o.lab, 104, 350, 72, 350, 'var(--stt)'); label(o.lab, 108, 347, '可合并', 'var(--stt)', 'start', 12.5); label(o.lab, 108, 364, '脊髓空洞症', 'var(--stt)', 'start', 12.5); }
       return o;
     }
     var figs = [fig(28, false), fig(248, true)]; S('path', { d: 'M36,516 l12,-7 l0,14 Z', fill: 'var(--csf)', stroke: 'var(--csf-edge)', 'stroke-width': 1.5 }, g); T(g, 54, 521, '第四脑室', { 'font-size': 12, class: 't-mut' }); S('rect', { x: 118, y: 509, width: 12, height: 14, rx: 4, class: 'les' }, g); T(g, 136, 521, '小脑扁桃体', { 'font-size': 12, class: 't-mut' }); S('line', { x1: 246, y1: 92, x2: 246, y2: 496, stroke: 'var(--line)' }, g);
@@ -245,10 +402,8 @@
     seq.tick = function (t) {
       var u = t % 9000, f = ease((u - 700) / 2200);
       figs.forEach(function (o) {
-        var d = o.two ? 82 * f : 0, tip = 214 + (o.two ? 106 : 84) * f, top = 176 + (o.two ? 40 : 8) * f; o.v4.setAttribute('transform', 'translate(0,' + d.toFixed(1) + ')'); o.cb.setAttribute('transform', 'translate(0,' + (d * .34).toFixed(1) + ')');
-        o.ton.setAttribute('d', 'M106,' + top.toFixed(1) + ' C104,' + (tip - 26).toFixed(1) + ' 106,' + (tip - 4).toFixed(1) + ' 113,' + tip.toFixed(1) + ' C122,' + (tip - 2).toFixed(1) + ' 126,' + (tip - 30).toFixed(1) + ' 132,' + (top + 8).toFixed(1) + ' Z');
-        o.lab.setAttribute('opacity', u > 2700 ? 1 : 0); if (o.syr) o.syr.setAttribute('opacity', (.95 * ease((u - 2900) / 900)).toFixed(2));
-        if (o.vent) { o.vent.setAttribute('rx', (24 + 16 * f).toFixed(1)); o.vent.setAttribute('ry', (8 + 7 * f).toFixed(1)); } if (o.sac) o.sac.setAttribute('r', (15 * ease((u - 2900) / 900)).toFixed(1));
+        o.pl.set(f); o.lab.setAttribute('opacity', u > 2700 ? 1 : 0); if (o.pl.syr) o.pl.syr.setAttribute('opacity', (.95 * ease((u - 2900) / 900)).toFixed(2));
+        if (o.sac) o.sac.setAttribute('r', (15 * ease((u - 2900) / 900)).toFixed(1));
       });
     };
   }
@@ -306,9 +461,9 @@
     title('线粒体脑肌病（MELAS）：母系遗传 + 乳酸高 + 卒中样发作');
     panel(20, 48, 450, 252, '卒中样病灶：不符合血管分布', 'var(--lesion)');
     var B = S('g', { transform: 'translate(52,70) scale(.92)' }, g);
-    S('path', { d: 'M56,148 C40,92 86,30 186,24 C286,18 376,56 390,126 C398,170 368,204 312,200 C292,226 238,240 204,222 C176,236 132,232 110,206 C80,200 60,180 56,148 Z', fill: 'var(--tis)', stroke: 'var(--edge)', 'stroke-width': 1.5 }, B);
+    S('path', { d: 'M56,148 C40,92 86,30 186,24 C286,18 376,56 390,126 C398,170 368,204 312,200 C292,226 238,240 204,222 C176,236 132,232 110,206 C80,200 60,180 56,148 Z', fill: 'var(--cortex)', stroke: 'none', class: 'flat' }, B); window.Atlas.brainLat(B, { clip: B.lastChild.getAttribute('d'), k: .84, map: window.Atlas.latBox([42, 392, 20, 236]) });
     S('path', { d: 'M300,26 C290,90 300,150 330,198', fill: 'none', stroke: 'var(--mut)', 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }, B);
-    T(B, 200, 120, '大脑中动脉区', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' }); T(B, 352, 120, '大脑后', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' }); T(B, 352, 136, '动脉区', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
+    T(B, 180, 120, '大脑中动脉区', { 'font-size': 12.5, 'text-anchor': 'middle', class: 'halo' }); T(B, 352, 120, '大脑后', { 'font-size': 12.5, 'text-anchor': 'middle', class: 'halo' }); T(B, 352, 136, '动脉区', { 'font-size': 12.5, 'text-anchor': 'middle', class: 'halo' });
     var l1 = S('path', { d: 'M262,70 C286,58 330,64 346,90 C356,110 340,130 318,128 C298,126 290,110 268,108 C252,106 246,80 262,70 Z', class: 'les', opacity: 0 }, B);
     var l2 = S('path', { d: 'M214,170 C232,160 262,166 270,184 C274,198 256,206 238,202 C222,198 206,184 214,170 Z', class: 'les', opacity: 0 }, B);
     label(g, 245, 290, '以皮质为主，跨越血管分布区，可游走', 'var(--lesion)', 'middle', 12.5);
@@ -341,10 +496,7 @@
     title('内科疾病的神经系统并发症');
     panel(20, 48, 450, 268, '副肿瘤综合征：神经症状常先于肿瘤', 'var(--lesion)');
     var Lg = S('g', null, g);
-    S('path', { d: 'M86,96 C60,100 48,150 52,196 C56,226 80,232 98,220 C108,212 108,150 104,112 C102,100 96,94 86,96 Z', fill: '#e3a7a7', stroke: '#a85a5a' }, Lg);
-    S('path', { d: 'M130,96 C156,100 168,150 164,196 C160,226 136,232 118,220 C108,212 108,150 112,112 C114,100 120,94 130,96 Z', fill: '#e3a7a7', stroke: '#a85a5a' }, Lg);
-    S('path', { d: 'M108,70 L108,104', stroke: '#a85a5a', 'stroke-width': 6, 'stroke-linecap': 'round' }, Lg);
-    S('circle', { cx: 84, cy: 150, r: 10, fill: '#5b2b2b' }, Lg);
+    PLM.lungs(Lg, 108, 160, .62, {}); window.Atlas.solid(Lg, 'M76,146 C78,138 90,136 95,143 C100,150 96,162 87,163 C78,164 72,155 76,146 Z', '#7a2f33', { ao: 6, rim: 1.6, sw: 1.2 });
     label(g, 108, 252, '小细胞肺癌最常见', 'var(--lesion)', 'middle', 12.5);
     [['抗 Hu', '感觉神经元病、脑脊髓炎（小细胞肺癌）'], ['抗 Yo', '亚急性小脑变性（卵巢癌、乳腺癌）'], ['抗 Ri', '斜视性眼阵挛-肌阵挛（乳腺癌）'], ['抗 VGCC', 'Lambert-Eaton 综合征（小细胞肺癌）']].forEach(function (a, i) {
       var G = S('g', { opacity: 0 }, g), y = 98 + i * 46; els.push(G);

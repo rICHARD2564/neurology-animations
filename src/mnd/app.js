@@ -41,7 +41,7 @@
     P.bnn = S('path', { d: 'M150,274 L150,330 L110,370', stroke: 'var(--line)', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, g);
     P.ahn = S('path', { d: 'M330,404 L330,450 L290,480', stroke: 'var(--line)', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, g);
     S('path', { d: 'M76,372 C80,350 118,350 120,372 C118,392 80,396 76,372 Z', fill: '#d98a8a', stroke: '#9b3b3b' }, g); lbl(g, 98, 416, '舌、咽喉肌', MUT, 'middle', 11.5, 600);
-    S('path', { d: 'M250,486 l0,-30 l10,-14 l10,14 l0,-20 l10,0 l0,20 l10,-10 l10,12 l0,28 z', fill: 'var(--skin)', stroke: 'var(--skin-edge)' }, g); lbl(g, 274, 516, '手部小肌肉', MUT, 'middle', 11.5, 600);
+    window.Atlas.hand(S('g', { transform: 'translate(272,478) scale(.29)' }, g)); lbl(g, 274, 516, '手部小肌肉', MUT, 'middle', 11.5, 600);
     lbl(g, 440, 470, '红：上运动神经元', UMN, 'end', 12); lbl(g, 440, 490, '橙：下运动神经元', LMN, 'end', 12);
     panel(506, 48, 434, 484, '', MUT);
     var cards = [
@@ -68,11 +68,12 @@
     title('ALS：上、下运动神经元同时受损（教材 p236–237）');
     panel(20, 48, 450, 484, '手：先从小肌肉开始', MUT);
     var hand = S('g', null, g), hx = 150, hy = 300;
-    S('path', { d: 'M' + (hx - 70) + ',' + (hy + 150) + ' L' + (hx - 74) + ',' + (hy + 20) + ' C' + (hx - 76) + ',' + (hy - 10) + ' ' + (hx - 50) + ',' + (hy - 20) + ' ' + (hx - 40) + ',' + (hy - 10) + ' L' + (hx - 40) + ',' + (hy - 120) + ' C' + (hx - 40) + ',' + (hy - 140) + ' ' + (hx - 16) + ',' + (hy - 140) + ' ' + (hx - 16) + ',' + (hy - 120) + ' L' + (hx - 14) + ',' + (hy - 40) + ' L' + (hx - 6) + ',' + (hy - 150) + ' C' + (hx - 4) + ',' + (hy - 170) + ' ' + (hx + 20) + ',' + (hy - 170) + ' ' + (hx + 20) + ',' + (hy - 150) + ' L' + (hx + 18) + ',' + (hy - 40) + ' L' + (hx + 30) + ',' + (hy - 140) + ' C' + (hx + 32) + ',' + (hy - 158) + ' ' + (hx + 54) + ',' + (hy - 156) + ' ' + (hx + 54) + ',' + (hy - 136) + ' L' + (hx + 46) + ',' + (hy - 30) + ' L' + (hx + 62) + ',' + (hy - 100) + ' C' + (hx + 66) + ',' + (hy - 116) + ' ' + (hx + 86) + ',' + (hy - 112) + ' ' + (hx + 84) + ',' + (hy - 94) + ' L' + (hx + 70) + ',' + (hy + 20) + ' C' + (hx + 68) + ',' + (hy + 80) + ' ' + (hx + 60) + ',' + (hy + 120) + ' ' + (hx + 50) + ',' + (hy + 150) + ' Z', fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.6 }, hand);
-    var th = S('ellipse', { cx: hx - 44, cy: hy + 44, rx: 26, ry: 34, fill: '#7a5238', opacity: .0 }, hand);
-    var hy2 = S('ellipse', { cx: hx + 52, cy: hy + 60, rx: 18, ry: 36, fill: '#7a5238', opacity: .0 }, hand);
-    var ios = [[-28, -30], [2, -36], [32, -30]].map(function (p) { return S('path', { d: 'M' + (hx + p[0]) + ',' + (hy + p[1]) + ' l0,40', stroke: '#7a5238', 'stroke-width': 6, 'stroke-linecap': 'round', opacity: 0 }, hand); });
-    var fas = [[hx - 40, hy + 30], [hx - 30, hy + 60], [hx + 50, hy + 50], [hx + 10, hy + 10], [hx - 10, hy - 10]].map(function (p) { return S('circle', { cx: p[0], cy: p[1], r: 3, fill: '#fff', opacity: 0 }, hand); });
+    window.Atlas.hand(S('g', { transform: 'translate(' + (hx + 4) + ',' + (hy + 84) + ') scale(1.4)' }, hand));
+    var dent = window.Atlas.mx('var(--skin)', 34, '#3a160c');   // 萎缩处的凹陷：大小鱼际和掌骨间
+    var th = S('ellipse', { cx: hx - 35, cy: hy + 30, rx: 21, ry: 36, fill: dent, opacity: 0, class: 'flat', filter: window.Atlas.blur(7) }, hand);
+    var hy2 = S('ellipse', { cx: hx + 49, cy: hy + 26, rx: 13, ry: 34, fill: dent, opacity: 0, class: 'flat', filter: window.Atlas.blur(6) }, hand);
+    var ios = [[-28, -58], [0, -62], [28, -56]].map(function (p) { return S('path', { d: 'M' + (hx + p[0]) + ',' + (hy + p[1]) + ' l' + (p[0] < 0 ? 5 : p[0] > 0 ? -4 : 0) + ',44', stroke: dent, 'stroke-width': 8, 'stroke-linecap': 'round', opacity: 0, fill: 'none', class: 'flat', filter: window.Atlas.blur(3) }, hand); });
+    var fas = [[hx - 38, hy + 16], [hx - 26, hy + 46], [hx + 48, hy + 30], [hx + 8, hy - 6], [hx - 6, hy - 40]].map(function (p) { return S('circle', { cx: p[0], cy: p[1], r: 3, fill: '#fff', opacity: 0, class: 'flat' }, hand); });
     var hl = G(g);
     lbl(hl, 290, 290, '大、小鱼际肌，骨间肌，', LMN, 'start', 12.5); lbl(hl, 290, 308, '蚓状肌萎缩 → 鹰爪形', LMN, 'start', 12.5);
     lbl(hl, 290, 350, '白点：肌束颤动', MUT, 'start', 12, 600);

@@ -33,6 +33,17 @@
   function ease(x) { return Sh.ease(cl(x)); }
   function lerp(a, b, f) { return a + (b - a) * f; }
   var EPP = { normal: function () { return 1; }, mg: function (n) { return [.66, .58, .5, .43, .37, .33, .3, .28, .27, .26][n]; }, lems: function (n) { return [.24, .28, .34, .42, .52, .61, .69, .76, .81, .85][n]; } }, TH = .46;
+  /* ---------- 突触：末梢、肌膜皱褶、囊泡用有体积的画法 ---------- */
+  function plTerminal(g, d, o) {   // 神经末梢：半透明胞质，内有线粒体和微管
+    o = o || {}; var A = window.Atlas, mx = A.mx, DK = A.DK, c = o.c || mx('var(--cortex)', 72, 'var(--pan)'), q = A.solid(g, d, c, { ao: o.ao || 26, aoo: .5, rim: 4, sw: 1.8 });
+    (o.mito || []).forEach(function (m) { var G = S('g', { transform: 'translate(' + m[0] + ',' + m[1] + ') rotate(' + m[2] + ')', opacity: .9 }, q.inner), p = A.solid(G, 'M-15,-8 H15 C24,-8 24,8 15,8 H-15 C-24,8 -24,-8 -15,-8 Z', mx('#c47f5e', 60, 'var(--pan)'), { ao: 6, rim: 1.4, sw: 1 }); A.line(p.inner, 'M-17,-7 V3 M-10,7 V-3 M-3,-7 V3 M4,7 V-3 M11,-7 V3 M17,7 V-3', mx('#c47f5e', 36, DK), 3, .8); A.line(p.inner, 'M-17,-7 V3 M-10,7 V-3 M-3,-7 V3 M4,7 V-3 M11,-7 V3 M17,7 V-3', mx('#e0a883', 60, 'var(--pan)'), 1.3, .9); });
+    if (o.tub) A.line(q.inner, o.tub, mx(c, 58, DK), 1.3, .5); return q;
+  }
+  function plMuscle(g, d, y0, y1, x0, x1) {   // 肌纤维：皱褶边缘 + 纵行肌原纤维的横纹
+    var A = window.Atlas, mx = A.mx, DK = A.DK, c = mx('var(--musc)', 76, 'var(--pan)'), q = A.solid(g, d, c, { ao: 18, aoo: .55, rim: 3.4, sw: 2 }), s = '', t = '', y, x; for (y = y0; y < y1; y += 9) s += 'M' + x0 + ',' + y + ' H' + x1 + ' '; for (x = x0 + 5; x < x1; x += 11) t += 'M' + x + ',' + (y0 - 4) + ' V' + y1 + ' ';
+    A.line(q.inner, s, mx(c, 60, DK), 1.1, .42); A.line(q.inner, t, mx(c, 66, DK), 3.4, .16); return q;
+  }
+  function plVesicle(G, x, y, r, c) { var A = window.Atlas; S('circle', { cx: x, cy: y, r: r, fill: A.grad(c), stroke: A.mx(c, 50, A.DK), 'stroke-width': 1.2, class: 'flat' }, G); S('ellipse', { cx: x - r * .3, cy: y - r * .4, rx: r * .32, ry: r * .2, fill: '#fff', 'fill-opacity': .4, class: 'flat' }, G); }
   function rNmj(id) {
     var g = L.root, mg = id === 'mg', neo = id === 'neo', lems = id === 'lems', ill = mg || neo;
     T(g, 24, 34, { normal: '正常：一次冲动释放的 ACh 远远够用', mg: '重症肌无力：受体少了，连续用力就掉到阈值以下', neo: '新斯的明：不让 ACh 被剪断，剩下的受体够用了', lems: 'LEMS：钙通道被抗体堵住，放不出 ACh，越用反而越有力' }[id], { 'font-size': 18, class: 't-b' });
@@ -40,24 +51,24 @@
     // 肌细胞与皱褶
     var dep = ill ? 30 : 64, gap = ill ? 12 : 0, y0 = 246 + gap, d = 'M30,' + (y0 + 14) + ' L92,' + (y0 + 14) + ' C102,' + (y0 + 14) + ' 100,' + y0 + ' 110,' + y0, i, cr = [];
     for (i = 0; i < 6; i++) { var x = 110 + i * 66; cr.push(x); d += ' L' + (x + 44) + ',' + y0 + (i < 5 ? ' C' + (x + 52) + ',' + y0 + ' ' + (x + 48) + ',' + (y0 + 16) + ' ' + (x + 49) + ',' + (y0 + dep - 8) + ' C' + (x + 50) + ',' + (y0 + dep + 4) + ' ' + (x + 60) + ',' + (y0 + dep + 4) + ' ' + (x + 61) + ',' + (y0 + dep - 8) + ' C' + (x + 62) + ',' + (y0 + 16) + ' ' + (x + 58) + ',' + y0 + ' ' + (x + 66) + ',' + y0 : ''); }
-    d += ' C494,' + y0 + ' 492,' + (y0 + 14) + ' 502,' + (y0 + 14) + ' L584,' + (y0 + 14) + ' L584,394 L30,394 Z'; S('path', { d: d, class: 'fib' }, g); T(g, 44, 384, '肌细胞', { 'font-size': 13.5, class: 't-b' });
+    d += ' C494,' + y0 + ' 492,' + (y0 + 14) + ' 502,' + (y0 + 14) + ' L584,' + (y0 + 14) + ' L584,394 L30,394 Z'; plMuscle(g, d, y0 + 24, 392, 34, 584); T(g, 44, 384, '肌细胞', { 'font-size': 13.5, class: 't-b halo' });
     var sar = S('g', null, g), dz = ''; for (i = 0; i <= 26; i++) dz += 'M' + (-156 + i * 12) + ',-13 V13 '; S('rect', { x: -162, y: -15, width: 324, height: 30, rx: 8, class: 'myo' }, sar); S('path', { d: dz, class: 'zl' }, sar);
     // 神经末梢
-    S('path', { d: 'M286,54 C286,92 126,78 126,138 C126,186 146,196 190,196 L406,196 C450,196 470,186 470,138 C470,78 324,92 324,54 Z', class: 'pre' }, g); T(g, 140, 86, '运动神经末梢', { 'font-size': 13.5, class: 't-b', 'text-anchor': 'middle' });
+    plTerminal(g, 'M286,52 C286,92 126,78 126,138 C126,186 146,196 190,196 L406,196 C450,196 470,186 470,138 C470,78 324,92 324,52 Z', { mito: [[172, 128, -34], [426, 128, 32], [262, 112, 8]], tub: 'M298,54 C298,92 284,104 262,124 M305,54 V126 M312,54 C312,92 328,104 350,124' }); T(g, 140, 86, '运动神经末梢', { 'font-size': 13.5, class: 't-b', 'text-anchor': 'middle' });
     var VG = [186, 298, 410].map(function (vx) { S('rect', { x: vx - 10, y: 184, width: 7, height: 24, rx: 3, class: 'vgcc' }, g); S('rect', { x: vx + 3, y: 184, width: 7, height: 24, rx: 3, class: 'vgcc' }, g); return vx; });
-    var ves = [[214, 172], [244, 180], [270, 172], [326, 172], [352, 180], [380, 172], [230, 146], [366, 146], [298, 150], [268, 138], [328, 138]].map(function (p) { var G = S('g', { transform: 'translate(' + p[0] + ',' + p[1] + ')' }, g); S('circle', { r: 11.5, class: 'ves' }, G); [[-4, -3], [4, -3], [0, 4]].forEach(function (q) { S('circle', { cx: q[0], cy: q[1], r: 2.2, class: 'ach' }, G); }); return G; });
+    var ves = [[214, 172], [244, 180], [270, 172], [326, 172], [352, 180], [380, 172], [230, 146], [366, 146], [298, 150], [268, 138], [328, 138]].map(function (p) { var G = S('g', { transform: 'translate(' + p[0] + ',' + p[1] + ')' }, g); plVesicle(G, 0, 0, 11.5, '#4f9f77'); [[-4, -3], [4, -3], [0, 4]].forEach(function (q) { S('circle', { cx: q[0], cy: q[1], r: 2.2, class: 'ach' }, G); }); return G; });
     // 受体：每个嵴 3 个
     var rec = []; cr.forEach(function (cx, k) { [7, 22, 37].forEach(function (o, j) { var lost = ill && (k * 3 + j) % 3 !== 0, G = S('g', { transform: 'translate(' + (cx + o) + ',' + (y0 - 2) + ')' }, g), p = S('path', { d: 'M-5,-10 L-3.4,-2 L-3.4,9 M5,-10 L3.4,-2 L3.4,9', class: 'rec' + (lost ? ' lost' : '') }, G); if (lost && (k * 3 + j) % 3 === 1) S('path', { d: 'M0,-12 v-8 m0,0 l-6,-7 m6,7 l6,-7', class: 'ab' }, G); rec.push({ p: p, lost: lost, x: cx + o, y: y0 - 8 }); }); });
     if (lems) [186, 410].forEach(function (vx) { S('path', { d: 'M' + vx + ',212 v10 m0,0 l-7,8 m7,-8 l7,8', class: 'ab' }, g); });
     // 胆碱酯酶
-    var AC = S('g', { opacity: neo ? .35 : 1 }, g); [1, 3].forEach(function (k) { T(AC, cr[k] + 55, y0 + 4, '✂', { 'font-size': 17, 'text-anchor': 'middle', fill: 'var(--sym)' }); });
+    var AC = S('g', { opacity: neo ? .35 : 1 }, g); [1, 3].forEach(function (k) { window.Atlas.icon(AC, cr[k] + 55, y0 - 2, 'cut', 15); });
     if (neo) [1, 3].forEach(function (k) { S('path', { d: 'M' + (cr[k] + 46) + ',' + (y0 - 11) + ' l18,18 m0,-18 l-18,18', class: 'xx' }, g); });
     var LB = function (x1, y1, x2, y2, s, c) { S('line', { x1: x1, y1: y1, x2: x2, y2: y2, class: 'lead' }, g); T(g, x2 + 3, y2 + 4.5, s, { 'font-size': 13, class: 't-b', fill: c || null }); };
     LB(424, 200, 486, 178, lems ? '钙通道被堵' : 'Ca²⁺ 通道', lems ? 'var(--lesion)' : 'var(--stt)'); LB(cr[5] + 42, y0 - 6, 500, y0 - 24, ill ? 'AChR 少了' : 'ACh 受体', ill ? 'var(--lesion)' : null);
-    T(g, cr[3] + 55, y0 + dep + 26, neo ? '胆碱酯酶被抑制' : '胆碱酯酶', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: neo ? 'var(--lesion)' : 'var(--sym)' });
-    if (ill) T(g, 44, 232, '间隙加宽', { 'font-size': 13, class: 't-b', fill: 'var(--lesion)' }); if (ill) T(g, 160, y0 + dep + 26, '皱褶变浅、变少', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
+    T(g, cr[3] + 55, y0 + dep + 26, neo ? '胆碱酯酶被抑制' : '胆碱酯酶', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b halo', fill: neo ? 'var(--lesion)' : 'var(--sym)' });
+    if (ill) T(g, 44, 232, '间隙加宽', { 'font-size': 13, class: 't-b', fill: 'var(--lesion)' }); if (ill) T(g, 160, y0 + dep + 26, '皱褶变浅、变少', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b halo', fill: 'var(--lesion)' });
     var ap = S('circle', { r: 9, class: 'ap' }, g), aT = T(g, 334, 68, '动作电位', { 'font-size': 13, class: 't-b halo', fill: 'var(--sym)' }), ca = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function () { return S('circle', { r: 3, fill: '#5ea3ff', opacity: 0 }, g); });
-    var ach = []; for (i = 0; i < 27; i++) ach.push(S('circle', { r: 3.4, class: 'ach', opacity: 0 }, g)); var cont = T(g, 562, 384, '', { 'font-size': 14.5, 'text-anchor': 'end', class: 't-b' });
+    var ach = []; for (i = 0; i < 27; i++) ach.push(S('circle', { r: 3.4, class: 'ach', opacity: 0 }, g)); var cont = T(g, 562, 384, '', { 'font-size': 14.5, 'text-anchor': 'end', class: 't-b halo' });
     // 终板电位
     S('rect', { x: 20, y: 414, width: 574, height: 116, rx: 12, class: 'pc' }, g); T(g, 34, 440, '每次刺激的', { 'font-size': 13, class: 't-b' }); T(g, 34, 458, '终板电位', { 'font-size': 13, class: 't-b' }); var Y1 = 518, HH = 62, thy = Y1 - TH * HH;
     S('line', { x1: 120, y1: thy, x2: 582, y2: thy, class: 'thr' }, g); T(g, 34, thy + 9, '收缩阈值', { 'font-size': 12.5, fill: 'var(--lesion)', class: 't-b' }); S('line', { x1: 120, y1: Y1, x2: 582, y2: Y1, stroke: 'var(--mut)' }, g);
@@ -136,11 +147,16 @@
       S('path', { d: 'M640,' + (fy + 24) + ' L668,' + (y + 6), stroke: 'var(--line)', 'stroke-width': 1.5, fill: 'none' }, g);
       return T(g, 676, y + 11, o[0], { 'font-size': 14.5, fill: o[1], opacity: .4, class: 't-b' });
     });
-    seq.cards = cols.map(function (c, i) { var x = 40 + i * 300, G = S('g', { opacity: .35 }, g); S('rect', { x: x, y: 150, width: 280, height: 250, rx: 12, class: 'pc' }, G); T(G, x + 16, 192, c[0], { 'font-size': 16, class: 't-b', fill: c[4] }); var y = Sh.block(G, x + 16, 226, c[1], { size: 13.5, width: 250 }); y = Sh.block(G, x + 16, y + 14, c[2], { size: 14, width: 250, attrs: { class: 't-b' } }); Sh.block(G, x + 16, y + 14, '处理：' + c[3], { size: 13.5, width: 250, attrs: { class: 't-mut' } }); sFace(G, x + 232, 362, i); return G; });
+    seq.cards = cols.map(function (c, i) { var x = 40 + i * 300, G = S('g', { opacity: .35 }, g); S('rect', { x: x, y: 150, width: 280, height: 250, rx: 12, class: 'pc' }, G); T(G, x + 16, 192, c[0], { 'font-size': 16, class: 't-b', fill: c[4] }); var y = Sh.block(G, x + 16, 226, c[1], { size: 13.5, width: 250 }); y = Sh.block(G, x + 16, y + 14, c[2], { size: 14, width: 250, attrs: { class: 't-b' } }); Sh.block(G, x + 16, y + 14, '处理：' + c[3], { size: 13.5, width: 250, attrs: { class: 't-mut' } }); sFace(G, x + 236, 358, i); return G; });
     function sFace(G, fx, fy2, k) {   // 看瞳孔、汗、口水
-      S('circle', { cx: fx, cy: fy2, r: 27, class: 'skin' }, G); [-10, 10].forEach(function (q) { S('ellipse', { cx: fx + q, cy: fy2 - 4, rx: 7.5, ry: k === 0 ? 3 : 5.4, fill: '#fff', stroke: 'var(--skin-edge)' }, G); S('circle', { cx: fx + q, cy: fy2 - 4, r: k === 1 ? 1.1 : k === 0 ? 2.8 : 2.4, fill: '#111' }, G); }); S('path', { d: 'M' + (fx - 8) + ',' + (fy2 + 13) + ' q8,' + (k === 2 ? 0 : -5) + ' 16,0', fill: 'none', stroke: '#7d332b', 'stroke-width': 2 }, G);
-      if (k === 1) { S('path', { d: 'M' + (fx + 5) + ',' + (fy2 + 14) + ' q2,9 0,13 M' + (fx - 24) + ',' + (fy2 - 20) + ' q-4,6 0,8 q4,-2 0,-8 M' + (fx + 24) + ',' + (fy2 - 22) + ' q-4,6 0,8 q4,-2 0,-8', fill: 'none', stroke: '#4aa3df', 'stroke-width': 2, 'stroke-linecap': 'round' }, G); }
-      T(G, fx - 36, fy2 + 6, ['瞳孔正常', '瞳孔缩小、流涎、多汗', '瞳孔正常'][k], { 'font-size': 13, 'text-anchor': 'end', class: 't-b' });
+      Sh.headBase(G, fx, fy2 - 6, 26, 34);
+      [-1, 1].forEach(function (s) {
+        var ex = fx + s * 11.6, ey = fy2 - 10; window.Atlas.eyeball(G, ex, ey, 7.6, s, { pupil: k === 1 ? .07 : .27 }); window.Atlas.brow(G, ex, ey - 9, 8, s);
+        if (k === 0) S('path', { d: 'M' + (ex - 8.4) + ',' + (ey + .4) + ' C' + (ex - 5) + ',' + (ey - 6) + ' ' + (ex + 5) + ',' + (ey - 6) + ' ' + (ex + 8.4) + ',' + (ey + .4) + ' Q' + ex + ',' + (ey + 1.4) + ' ' + (ex - 8.4) + ',' + (ey + .4) + ' Z', fill: window.Atlas.mx('var(--skin)', 86, '#4a1c10'), stroke: '#22110c', 'stroke-width': 1, class: 'flat' }, G);
+      });
+      window.Atlas.lips(G, fx, fy2 + 13, 8);
+      if (k === 1) { S('path', { d: 'M' + (fx + 7) + ',' + (fy2 + 15) + ' q2,9 0,13 M' + (fx - 31) + ',' + (fy2 - 16) + ' q-4,6 0,8 q4,-2 0,-8 M' + (fx + 31) + ',' + (fy2 - 18) + ' q-4,6 0,8 q4,-2 0,-8', fill: 'none', stroke: '#4aa3df', 'stroke-width': 2, 'stroke-linecap': 'round' }, G); }
+      T(G, fx - 42, fy2 + 14, ['瞳孔正常', '瞳孔缩小、流涎、多汗', '瞳孔正常'][k], { 'font-size': 13, 'text-anchor': 'end', class: 't-b' });
     }
     seq.tick = function (t) { var i = Math.floor(t / 4500) % 3, pos = [150, 790, 260][i] + 20 * Math.sin(t / 300); seq.pin.setAttribute('d', 'M' + pos + ',82 l-10,-16 l20,0 Z'); seq.cards.forEach(function (c, j) { c.setAttribute('opacity', j === i ? 1 : .35); }); seq.outs.forEach(function (o, j) { o.setAttribute('opacity', j === i ? 1 : .4); }); };
   }

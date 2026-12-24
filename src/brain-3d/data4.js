@@ -104,3 +104,13 @@ window.S = window.S || {};
     { q: '颅前窝骨折后，患者闻不到气味，并有清水样鼻漏。', a: 'cn1', o: ['ofc', 'on', 'cn5'], why: '筛板骨折撕断嗅丝导致嗅觉丧失，同时硬脑膜破裂引起脑脊液鼻漏。' }
   ]);
 })();
+// 图谱配色：各结构沿用原来的色相，降低饱和度、统一明度；模型、图例、目录共用
+(function () {
+  function mute(hex) {
+    var r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn, h = 0, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+    if (d) h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    s = Math.min(.5, s * .56); l = .62 + (l - .68) * .35; var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(h % 2 - 1)), m = l - c / 2, t = [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][Math.floor(h) % 6];
+    return '#' + t.map(function (v) { return ('0' + Math.round((v + m) * 255).toString(16)).slice(-2); }).join('');
+  }
+  for (var k in window.S) if (/^#[0-9a-f]{6}$/i.test(window.S[k].c || '')) window.S[k].c = mute(window.S[k].c);
+})();

@@ -86,7 +86,7 @@
       var u = Math.min(6, (t % 14000) / 11500 * 6), best = -1, bv = .05;
       seq.c.forEach(function (o) { var d = ''; for (var q = 0; q <= u + .001; q += .05) d += (q ? 'L' : 'M') + X(q).toFixed(1) + ',' + (Y0 - 2 - o.i * 3 - sv(o.c, q) * H).toFixed(1); o.p.setAttribute('d', d || 'M0,0'); o.dot.setAttribute('cx', X(u).toFixed(1)); o.dot.setAttribute('cy', (Y0 - 2 - o.i * 3 - sv(o.c, u) * H).toFixed(1)); var s = (sv(o.c, u + .05) - sv(o.c, u - .05)) / .1; if (s > bv) { bv = s; best = o.i; } });
       seq.c.forEach(function (o) { o.r.setAttribute('class', 'ocard' + (o.i === best ? ' on' : '')); });
-      cur.setAttribute('x1', X(u)); cur.setAttribute('x2', X(u)); lab.setAttribute('x', Math.max(100, X(u))); for (var i = 0; i < NM.length; i++) if (u <= NM[i][0]) { lab.textContent = NM[i][1]; break; }
+      cur.setAttribute('x1', X(u)); cur.setAttribute('x2', X(u)); lab.setAttribute('x', Math.max(118, X(u))); for (var i = 0; i < NM.length; i++) if (u <= NM[i][0]) { lab.textContent = NM[i][1]; break; }
       var v = Math.min(6, (t % 7000) / 5600 * 6); seq.m.forEach(function (o) { var d = ''; for (var q = 0; q <= v + .001; q += .05) d += (q ? 'L' : 'M') + (o.x + q / 6 * o.w).toFixed(1) + ',' + (512 - Math.min(1, o.f(q)) * 78).toFixed(1); o.p.setAttribute('d', d || 'M0,0'); });
     };
   }
@@ -125,7 +125,7 @@
   }
   /* ================= 四大痴呆 ================= */
   var LAT = 'M-90,10 C-94,-50 -40,-78 10,-78 C60,-78 96,-46 92,0 C90,30 70,46 40,48 C20,64 -20,64 -40,50 C-70,46 -88,34 -90,10 Z', TMP = 'M-52,26 C-30,18 0,14 28,8 C36,26 26,44 6,52 C-14,58 -34,54 -44,46 C-52,42 -58,32 -52,26 Z';
-  function lateral(g, x, y, s) { var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g); S('path', { d: LAT, class: 'lat' }, G); return { g: G, top: function () { S('path', { d: 'M-54,24 C-30,14 0,10 40,-6 M12,-77 C2,-50 -4,-24 -16,6 M-2,-77 C-10,-52 -18,-28 -30,2 M28,-76 C20,-50 14,-26 2,4 M-50,-44 C-38,-34 -40,-18 -52,-6 M-70,-24 C-58,-18 -62,-4 -74,4 M48,-62 C40,-44 50,-26 68,-20 M-34,40 C-14,34 8,32 30,22 M66,-6 C74,2 72,14 64,24', class: 'sul' }, G); } }; }
+  function lateral(g, x, y, s) { var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g); S('path', { d: LAT, class: 'lat cortex' }, G); return { g: G, top: function () { window.Atlas.brainLat(G, { clip: LAT, k: .46, map: window.Atlas.latBox([-93, 95, -79, 62]) }); } }; }
   function rCmp() {
     var g = L.root; title('四大痴呆：先坏哪里、怎么变坏、家属怎么说');
     var DZ = [

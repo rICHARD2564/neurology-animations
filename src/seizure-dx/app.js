@@ -264,7 +264,7 @@
       els.push(gg);
     });
     var nt = G(g);
-    lbl(nt, 372, 34, '偏头痛也是癫痫常见的共患病，两者可以并存', MUT, 'start', 12.5, 600);
+    lbl(nt, 936, 34, '偏头痛也是癫痫常见的共患病，两者可以并存', MUT, 'end', 12.5, 600);
     seq.tick = function (t) { seqIn(els, t, 100, 700); if (t > 3000 && !nt.__on) { nt.__on = 1; Sh.fade(nt, 1, 400); } };
   }
 

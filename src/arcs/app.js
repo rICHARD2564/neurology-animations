@@ -36,26 +36,39 @@
   }
 
   /* ---------- 原理：膝反射 ---------- */
+  /* ---------- 膝反射：脊髓横断面与脊神经节、坐位的腿、股四头肌和肌梭、叩诊锤 ---------- */
+  function plCord(g, x, y, s) {   // 后方在上；右侧带前后根和脊神经节
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { class: 'flat', transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g), WM = 'var(--wm)', NV = 'var(--nerve)';
+    A.tube(G, 'M20,-24 C44,-40 62,-42 78,-38 C98,-30 112,-14 124,2', 6.4, mx(NV, 78, WM)); A.tube(G, 'M20,24 C46,34 74,30 96,20 C108,14 116,8 124,2', 6.4, mx(NV, 78, WM)); A.tube(G, 'M122,1 C130,8 136,18 140,30', 9.4, mx(NV, 78, WM)); A.solid(G, 'M60,-46 C74,-54 92,-46 96,-34 C98,-26 88,-22 78,-26 C66,-30 54,-38 60,-46 Z', mx(NV, 66, 'var(--cortex)'), { ao: 7, rim: 1.6, sw: 1 });
+    A.shade(G, A.ell(2, 3, 48, 36), .4, 4); var c = A.solid(G, 'M0,-33 C4,-30 10,-34 22,-33 C40,-30 48,-14 47,2 C46,20 32,34 12,35 C6,35 2,32 0,26 C-2,32 -6,35 -12,35 C-32,34 -46,20 -47,2 C-48,-14 -40,-30 -22,-33 C-10,-34 -4,-30 0,-33 Z', WM, { ao: 13, rim: 2.2, sw: 1.2 });
+    var H = 'M0,-6 C6,-7 11,-12 14,-20 C16,-28 23,-30 25,-26 C27,-20 21,-12 18,-5 C17,0 23,4 27,10 C30,18 24,25 16,23 C9,21 7,13 5,6 C3,3 1,2 0,2 Z', M = Med2(H); [H, M].forEach(function (d) { A.solid(c.inner, d, 'var(--gm)', { ao: 6, rim: 1.2, sw: .8, edge: mx('var(--gm)', 50, DK) }); }); S('ellipse', { cx: 0, cy: -2, rx: 1.9, ry: 1.6, fill: 'var(--csf)', stroke: 'var(--csf-edge)', 'stroke-width': .7 }, c.inner); A.line(c.inner, 'M0,-33 V-10', DK, .9, .4);
+    function Med2(d) { return d.replace(/(-?[\d.]+),(-?[\d.]+)/g, function (q, a, b) { return (-a) + ',' + b; }); }
+    return G;
+  }
+  function plKnee(d) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { class: 'flat' }, d), MU = 'var(--musc)';
+    A.solid(G, 'M40,440 H322 V452 H40 Z', '#8a7560', { ao: 5, rim: 1.6, sw: 1 }); var L = A.seatedLeg(G, { x: 92, y: 398 }, { x: 372, y: 398 }, 110, 62);
+    var q = A.solid(G, 'M158,353 C200,340 284,342 338,366 C348,374 342,383 330,382 C282,370 204,372 160,381 C146,374 146,361 158,353 Z', mx(MU, 92, DK), { ao: 10, rim: 2, sw: 1.2 }); A.line(q.inner, [0, 1, 2, 3, 4].map(function (i) { return 'M150,' + (357 + i * 5.4) + ' C200,' + (345 + i * 7) + ' 280,' + (347 + i * 6.6) + ' 344,' + (368 + i * 2.6); }).join(' '), '#4a1612', 1, .5);
+    A.line(G, 'M336,374 C350,374 360,376 368,382 C378,390 382,402 382,416', mx('var(--bone)', 60, DK), 7.4); A.line(G, 'M336,374 C350,374 360,376 368,382 C378,390 382,402 382,416', 'var(--bone)', 5); A.solid(G, A.ell(369, 383, 8, 10), 'var(--bone)', { ao: 5, rim: 1.4, sw: 1 });
+    A.solid(G, 'M270,361 C278,354 296,354 304,362 C297,368 278,368 270,361 Z', '#ffe08a', { ao: 4, rim: 1.2, sw: 1.1 }); A.line(G, 'M276,361 C284,358 292,364 299,361', '#9a6b10', 1, .8);
+    return L.shank;
+  }
+  function plHammer(d) { var A = window.Atlas, W = S('g', { class: 'flat' }, d); A.line(W, 'M408,390 L486,330', '#4a535c', 6); A.line(W, 'M409,389 L485,330', '#aeb8c2', 3.4); A.solid(W, 'M400,372 L418,396 L404,407 L386,383 Z', '#c4564b', { ao: 6, rim: 1.6, sw: 1.2 }); A.solid(W, 'M470,336 L484,325 C490,322 497,330 492,335 L478,346 Z', '#59646e', { ao: 4, rim: 1.2, sw: 1 }); return W; }
   function rConcept() {
     var g = L.root;
     title('反射弧：感受器 → 传入 → 中枢 → 传出 → 效应器（教材 p57）');
     panel(20, 48, 520, 484, '', MUT);
     var d = S('g', null, g);
     lbl(d, 524, 76, '以膝反射为例：L2–4，股神经', MUT, 'end', 13);
-    S('ellipse', { cx: 160, cy: 150, rx: 44, ry: 36, fill: 'var(--wm)', stroke: 'var(--edge)' }, d);
-    S('path', { d: 'M140,130 C150,146 156,150 160,152 C164,150 170,146 180,130 M160,152 L160,160 M138,178 C148,164 156,162 160,160 C164,162 172,164 182,178', fill: 'none', stroke: 'var(--gm)', 'stroke-width': 8, 'stroke-linecap': 'round' }, d);
-    lbl(d, 160, 104, '脊髓 L2–4', MUT, 'middle', 12, 600);
+    plCord(d, 160, 150, 1.06); lbl(d, 104, 156, '脊髓 L2–4', MUT, 'end', 12, 600);
     var umn = line(d, 'M160,64 L160,112', OK, 4); lbl(d, 172, 80, '锥体束：抑制', OK, 'start', 12);
-    S('path', { d: 'M330,360 C360,330 420,320 470,330 L470,350 C420,342 370,350 340,380 Z', fill: '#c0504d', opacity: .85 }, d); lbl(d, 420, 316, '股四头肌（效应器）', MUT, 'middle', 12, 600);
-    S('ellipse', { cx: 400, cy: 340, rx: 10, ry: 5, fill: '#ffe27a' }, d); lbl(d, 400, 376, '肌梭（感受器）', MUT, 'middle', 11.5, 600);
-    var aff = line(d, 'M400,340 C340,280 260,220 196,156 L176,148', AFF, 3.4); lbl(d, 300, 228, '传入：感觉神经元', AFF, 'start', 12.5);
-    var eff = line(d, 'M170,170 C220,240 290,320 340,356', EFF, 3.4, '7 4'); lbl(d, 214, 290, '传出：前角细胞 → 运动纤维', EFF, 'end', 12.5);
-    S('path', { d: 'M300,450 L360,450 L420,470', fill: 'none', stroke: '#c9b6a6', 'stroke-width': 16, 'stroke-linecap': 'round' }, d);
-    var leg = line(d, 'M420,470 L470,520', '#c9b6a6', 14);
-    var ham = S('g', null, d); S('path', { d: 'M360,404 L392,432', stroke: '#9aa4b2', 'stroke-width': 4, 'stroke-linecap': 'round' }, ham); S('rect', { x: 384, y: 424, width: 26, height: 12, rx: 3, fill: '#c9ced6', transform: 'rotate(40 397 430)' }, ham);
-    var cut = S('g', { opacity: 0 }, d); S('path', { d: 'M232,216 l22,22 M254,216 l-22,22', stroke: LES, 'stroke-width': 4 }, cut);
+    var leg = plKnee(d); lbl(d, 200, 332, '股四头肌（效应器）', MUT, 'middle', 12, 600); lbl(d, 287, 392, '肌梭（感受器）', null, 'middle', 11.5, 700).setAttribute('class', 'halo');
+    var aff = line(d, 'M292,356 C330,316 340,238 306,180 C294,160 276,146 262,130 C250,116 236,108 222,108 C206,110 194,118 184,126', AFF, 3.4); lbl(d, 338, 236, '传入：感觉神经元', AFF, 'start', 12.5);
+    var eff = line(d, 'M180,168 C208,186 244,182 272,170 C300,176 312,246 296,302 C290,324 270,340 246,354', EFF, 3.4, '7 4'); lbl(d, 282, 262, '传出：前角细胞 → 运动纤维', EFF, 'end', 12.5);
+    var ham = plHammer(d);
+    var cut = S('g', { opacity: 0 }, d); S('path', { d: 'M308,222 l24,24 m0,-24 l-24,24', stroke: LES, 'stroke-width': 4 }, cut);
     var ucut = S('g', { opacity: 0 }, d); S('path', { d: 'M148,80 l24,20 M172,80 l-24,20', stroke: LES, 'stroke-width': 4 }, ucut);
-    var st = lbl(g, 280, 506, '', INK, 'middle', 15);
+    var st = lbl(g, 180, 498, '', INK, 'middle', 15);
     panel(556, 48, 384, 484, '规律', MUT);
     var c1 = G(g); card(c1, 570, 82, 356, 128, { stroke: BLUE }); lbl(c1, 584, 106, '反射弧中断 → 减弱或消失', BLUE, 'start', 14); blk(c1, 584, 132, '周围神经、后根、后根节、前角、前根、后索病变；肌肉或接头病（重症肌无力、周期性瘫痪）也可影响；深反射减弱是下运动神经元瘫的重要体征', 12.5, 330);
     var c2 = G(g); card(c2, 570, 222, 356, 128, { stroke: LES }); lbl(c2, 584, 246, '锥体束损害 → 深反射亢进', LES, 'start', 14); blk(c2, 584, 272, '反射弧完整、失去下行抑制：腱反射增强或扩散，浅反射减弱，出现病理反射；深反射亢进是上运动神经元损害的重要体征', 12.5, 330);
@@ -65,9 +78,9 @@
       var k = Math.floor(t / 2600) % 3, ph = (t % 2600) / 2600, s = states[k];
       st.textContent = s[0]; st.style.fill = k === 1 ? BLUE : k === 2 ? LES : OK;
       cut.setAttribute('opacity', s[2]); ucut.setAttribute('opacity', s[3]); umn.setAttribute('stroke', s[3] ? 'var(--line)' : OK);
-      var hit = ph > .25 && ph < .35; ham.setAttribute('transform', hit ? 'rotate(-14 360 404)' : '');
+      var hit = ph > .25 && ph < .35; ham.setAttribute('transform', hit ? 'rotate(0 488 328)' : 'rotate(-18 488 328)');
       var kick = ph > .35 && ph < .8 ? Math.sin((ph - .35) / .45 * Math.PI) * (s[1] === 2 ? 40 : s[1] === 1 ? 18 : 0) : 0;
-      leg.setAttribute('transform', 'rotate(' + (-kick).toFixed(1) + ' 420 470)');
+      leg.setAttribute('transform', 'rotate(' + (-kick).toFixed(1) + ' 372 398)');
       aff.setAttribute('stroke-dashoffset', -(t / 20) % 22); aff.setAttribute('stroke-dasharray', '10 6');
       seqIn([c1, c2, c3], t, 600, 700);
     };
@@ -112,20 +125,28 @@
     };
   }
   // 两只眼（面对患者：患者右眼在画面左边）
+  /* ---------- 反射弧用的一对眼睛：真实眼裂、虹膜，眼睑按比例闭合；手电从两眼之间照过去 ---------- */
   function eyes(d, y) {
-    var E = {};
-    [['R', 170], ['L', 390]].forEach(function (e) {
-      var x = e[1], gg = S('g', null, d);
-      S('ellipse', { cx: x, cy: y, rx: 46, ry: 26, fill: '#fff', stroke: '#8a98aa', 'stroke-width': 1.6 }, gg);
-      S('circle', { cx: x, cy: y, r: 17, fill: 'var(--stt)' }, gg);
-      var pu = S('circle', { cx: x, cy: y, r: 9, fill: '#111' }, gg);
-      var lid = S('path', { d: '', fill: 'var(--skin)', stroke: 'var(--skin-edge)' }, gg);
-      lbl(d, x, y - 36, e[0] === 'R' ? '右眼' : '左眼', MUT, 'middle', 12.5);
-      E[e[0]] = { x: x, y: y, pu: pu, lid: lid };
+    var A = window.Atlas, E = {};
+    [['R', 170, -1], ['L', 390, 1]].forEach(function (e) {
+      var x = e[1], s = e[2], gg = S('g', { class: 'flat' }, d), p = function (a, b) { return (x + s * a) + ',' + (y + b); };
+      A.solid(gg, 'M' + p(-60, 4) + ' C' + p(-52, -30) + ' ' + p(-20, -36) + ' ' + p(8, -36) + ' C' + p(40, -36) + ' ' + p(62, -22) + ' ' + p(64, 2) + ' C' + p(60, 24) + ' ' + p(34, 34) + ' ' + p(2, 34) + ' C' + p(-30, 34) + ' ' + p(-54, 26) + ' ' + p(-60, 4) + ' Z', 'var(--skin)', { ao: 16, aoo: .34, rim: 2, sw: 1 });
+      var eb = A.eyeball(gg, x, y, 43, s), lid = S('g', null, gg), f = S('path', { fill: A.mx('var(--skin)', 95, '#7a3a28') }, lid), ln = A.line(lid, 'M0,0', '#22110c', 4.6, .95); lid.style.display = 'none';
+      lbl(d, x, y - 42, e[0] === 'R' ? '右眼' : '左眼', MUT, 'middle', 12.5);
+      E[e[0]] = { x: x, y: y, s: s, pu: eb.pupil, lid: lid, f: f, ln: ln };
     });
     return E;
   }
-  function setLid(E, k, v) { var e = E[k], h = 26 * 2 * v; e.lid.setAttribute('d', v > 0 ? 'M' + (e.x - 48) + ',' + (e.y - 28) + ' L' + (e.x + 48) + ',' + (e.y - 28) + ' L' + (e.x + 48) + ',' + (e.y - 28 + h) + ' Q' + e.x + ',' + (e.y - 28 + h + 8) + ' ' + (e.x - 48) + ',' + (e.y - 28 + h) + ' Z' : ''); }
+  function setLid(E, k, v) {
+    var e = E[k], s = e.s, r = 43, h = 21.5, x = e.x, y = e.y; e.lid.style.display = v > .01 ? '' : 'none'; if (!(v > .01)) return;
+    var p = function (a, b) { return (x + s * r * a).toFixed(1) + ',' + (y + h * b).toFixed(1); }, m = function (a, b) { return a + (b - a) * v; }, low = 'C' + p(.45, m(-1.16, .98)) + ' ' + p(-.55, m(-1.05, 1.02)) + ' ' + p(-1.01, .24);
+    e.f.setAttribute('d', 'M' + p(-1.01, .24) + ' C' + p(-.55, -1.3) + ' ' + p(.45, -1.42) + ' ' + p(1.02, -.08) + ' ' + low + ' Z'); e.ln.setAttribute('d', 'M' + p(1.06, -.06) + ' ' + low);
+  }
+  function torch(d) {
+    var A = window.Atlas, W = S('g', { class: 'flat' }, d), id = 'bmG', gr = S('linearGradient', { id: id, gradientUnits: 'userSpaceOnUse', x1: 246, y1: 86, x2: 172, y2: 100 }, W); [[0, .85], [1, .34]].forEach(function (s) { S('stop', { offset: s[0], 'stop-color': '#ffe27a', 'stop-opacity': s[1] }, gr); });
+    S('ellipse', { cx: 172, cy: 100, rx: 25, ry: 17, fill: '#ffe9a0', 'fill-opacity': .42, filter: A.blur(5) }, W); S('path', { d: 'M245,78 L170,86 L170,114 L248,94 Z', fill: 'url(#' + id + ')' }, W);
+    var G = S('g', { transform: 'translate(246,86) rotate(-17)' }, W); A.solid(G, 'M14,-5.4 H66 C69,-5.4 69,5.4 66,5.4 H14 Z', '#7d8993', { ao: 5, rim: 1.6, sw: 1 }); A.solid(G, 'M0,-8.4 L10,-8.4 L17,-5.6 L17,5.6 L10,8.4 L0,8.4 Z', '#9aa6b0', { ao: 5, rim: 1.4, sw: 1 }); S('ellipse', { cx: 0, cy: 0, rx: 2.4, ry: 8, fill: '#fff6d6', stroke: '#5d6870', 'stroke-width': .9 }, G); A.line(G, 'M24,-5 V5 M28,-5 V5 M32,-5 V5', '#3d464d', 1.1, .7); S('rect', { x: 42, y: -3, width: 9, height: 4, rx: 2, fill: '#c94f47' }, G); return W;
+  }
 
   function rPupil() {
     var E, P = {}, beam;
@@ -145,15 +166,15 @@
         line(d, 'M224,302 L224,350 M224,302 L330,350 M336,302 L336,350 M336,302 L230,350', 'var(--edge)', 1.6);
         S('rect', { x: 204, y: 350, width: 40, height: 20, rx: 5, fill: EFF }, d); S('rect', { x: 316, y: 350, width: 40, height: 20, rx: 5, fill: EFF }, d); lbl(d, 280, 386, 'E-W 核（动眼神经副核）', MUT, 'middle', 11.5, 600);
         P.n3R = line(d, 'M204,360 L96,360 L96,100 L124,100', EFF, 4, '8 5'); P.n3L = line(d, 'M356,360 L464,360 L464,100 L436,100', EFF, 4, '8 5');
-        lbl(d, 90, 230, 'Ⅲ', EFF, 'end', 13); lbl(d, 470, 230, 'Ⅲ', EFF, 'start', 13); lbl(d, 214, 160, 'Ⅱ', AFF, 'end', 13); lbl(d, 346, 160, 'Ⅱ', AFF, 'start', 13);
+        lbl(d, 90, 230, 'Ⅲ', EFF, 'end', 13); lbl(d, 470, 230, 'Ⅲ', EFF, 'start', 13); lbl(d, 200, 174, 'Ⅱ', AFF, 'end', 13); lbl(d, 360, 174, 'Ⅱ', AFF, 'start', 13);
         P.xII = S('g', { opacity: 0 }, d); S('path', { d: 'M332,150 l18,18 M350,150 l-18,18', stroke: LES, 'stroke-width': 4 }, P.xII);
         P.xIII = S('g', { opacity: 0 }, d); S('path', { d: 'M455,250 l18,18 M473,250 l-18,18', stroke: LES, 'stroke-width': 4 }, P.xIII);
-        beam = S('path', { d: '', fill: '#ffe27a', opacity: .55 }, d);
+        beam = torch(d);
       },
       show: function (lz, side, r) {
         P.xII.setAttribute('opacity', lz === 1 ? 1 : 0); P.xIII.setAttribute('opacity', lz === 2 ? 1 : 0);
         E.R.pu.setAttribute('r', r[0] ? 5 : 12); E.L.pu.setAttribute('r', r[1] ? 5 : 12);
-        var x = side === 'R' ? 170 : 390; beam.setAttribute('d', 'M' + (x - 70) + ',30 L' + (x - 10) + ',96 L' + (x + 10) + ',96 L' + (x - 40) + ',30 Z');
+        var x = side === 'R' ? 170 : 390; beam.setAttribute('transform', side === 'R' ? 'translate(0,0)' : 'translate(560,0) scale(-1,1)');
       }
     });
   }
@@ -174,7 +195,7 @@
         line(d, 'M250,278 L236,330 M310,278 L324,330 M250,278 L318,330 M310,278 L242,330', 'var(--edge)', 1.6);
         S('rect', { x: 206, y: 330, width: 56, height: 24, rx: 6, fill: EFF }, d); S('rect', { x: 298, y: 330, width: 56, height: 24, rx: 6, fill: EFF }, d); lbl(d, 280, 376, '双侧面神经核（脑桥）', MUT, 'middle', 11.5, 600);
         P.n7R = line(d, 'M206,342 L110,342 L110,80 L124,80', EFF, 4, '8 5'); P.n7L = line(d, 'M354,342 L450,342 L450,80 L436,80', EFF, 4, '8 5');
-        lbl(d, 104, 230, 'Ⅶ', EFF, 'end', 13); lbl(d, 456, 230, 'Ⅶ', EFF, 'start', 13); lbl(d, 186, 200, 'Ⅴ₁', AFF, 'end', 13); lbl(d, 374, 200, 'Ⅴ₁', AFF, 'start', 13);
+        lbl(d, 104, 230, 'Ⅶ', EFF, 'end', 13); lbl(d, 456, 230, 'Ⅶ', EFF, 'start', 13); lbl(d, 170, 200, 'Ⅴ₁', AFF, 'end', 13); lbl(d, 390, 200, 'Ⅴ₁', AFF, 'start', 13);
         P.xV = S('g', { opacity: 0 }, d); S('path', { d: 'M366,170 l18,18 M384,170 l-18,18', stroke: LES, 'stroke-width': 4 }, P.xV);
         P.xVII = S('g', { opacity: 0 }, d); S('path', { d: 'M441,230 l18,18 M459,230 l-18,18', stroke: LES, 'stroke-width': 4 }, P.xVII);
         wisp = S('path', { d: '', fill: 'none', stroke: '#f2f2f2', 'stroke-width': 3, 'stroke-linecap': 'round' }, d);
@@ -270,11 +291,9 @@
     title('病理反射：锥体束损害的指征（教材 p59、p111）');
     panel(20, 48, 470, 484, 'Babinski 征', LES);
     var fg = S('g', null, g);
-    S('path', { d: 'M150,120 L200,120 L206,236 C214,262 250,280 320,286 C338,288 340,304 326,310 L160,312 C140,310 132,290 136,268 Z', fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.6 }, fg);
-    var toe = S('rect', { x: 318, y: 290, width: 44, height: 18, rx: 9, fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.6 }, g);
-    var fan = S('g', { opacity: 0 }, g); [[300, 300, 318, 326], [284, 302, 294, 330], [268, 304, 270, 332]].forEach(function (p) { S('path', { d: 'M' + p[0] + ',' + p[1] + ' L' + p[2] + ',' + p[3], stroke: 'var(--skin-edge)', 'stroke-width': 7, 'stroke-linecap': 'round' }, fan); });
-    var strokeP = S('path', { d: 'M150,318 L300,318 C316,318 320,308 316,298', fill: 'none', stroke: ORG, 'stroke-width': 3, 'stroke-dasharray': '6 5', opacity: 0 }, g);
-    lbl(g, 230, 112, '小腿', MUT, 'middle', 11.5, 600); lbl(g, 150, 340, '足跟', MUT, 'middle', 11.5, 600); lbl(g, 376, 304, '踇趾', MUT, 'start', 11.5, 600);
+    var foot = window.Atlas.footMed(S('g', { transform: 'translate(116,300) scale(1.12)' }, fg)); foot(0, [0, 0, 0, 0]);
+    var strokeP = S('path', { d: 'M108,320 C146,328 200,318 250,316 C290,316 318,326 340,318', fill: 'none', stroke: ORG, 'stroke-width': 3, 'stroke-dasharray': '6 5', opacity: 0 }, g);
+    lbl(g, 176, 120, '小腿', MUT, 'middle', 11.5, 600); lbl(g, 124, 344, '足跟', MUT, 'middle', 11.5, 600); lbl(g, 402, 278, '踇趾', MUT, 'start', 11.5, 600);
     lbl(g, 255, 368, '沿足底外侧缘由后向前划，转向内侧', MUT, 'middle', 12, 600);
     var res = lbl(g, 255, 396, '', LES, 'middle', 14);
     var nb = G(g);
@@ -286,7 +305,7 @@
     rows.forEach(function (r, i) { var gg = G(g), y = 84 + i * 72; card(gg, 520, y, 406, 64); S('rect', { x: 520, y: y, width: 6, height: 64, rx: 3, fill: r[2] }, gg); lbl(gg, 538, y + 26, r[0], r[2] === MUT ? INK : r[2], 'start', 14.5); blk(gg, 538, y + 50, r[1], 12.5, 380); els.push(gg); });
     seq.tick = function (t) {
       var ph = (t % 3000) / 3000; strokeP.setAttribute('opacity', ph < .5 ? 1 : 0); strokeP.setAttribute('stroke-dashoffset', -t / 15 % 22);
-      var up = ph > .45 ? Math.min(1, (ph - .45) / .2) : 0; toe.setAttribute('transform', 'rotate(' + (-40 * up).toFixed(1) + ' 322 299)'); fan.setAttribute('opacity', up > .8 ? .9 : 0);
+      var up = ph > .45 ? Math.min(1, (ph - .45) / .2) : 0; foot(-46 * up, [-10, 4, 15, 26].map(function (v) { return v * up; }));
       res.textContent = up > .8 ? '阳性：踇趾背屈，其余各趾扇形展开' : ''; if (t > 800 && !nb.__on) { nb.__on = 1; Sh.fade(nb, 1, 400); }
       seqIn(els, t, 400, 400);
     };

@@ -89,7 +89,7 @@
           S('ellipse', { cx: 110 + k * 52, cy: 128, rx: 17, ry: 30, fill: 'var(--gm)', opacity: .8 }, cor);
           H.path(cor, 'M' + (110 + k * 22) + ',104 L' + (110 + k * 34) + ',160', { stroke: 'var(--wm)', sw: 6 });
         });
-        lbl(cor, 162, 128, '壳核', 11, MUT, 'middle', 600);
+        lbl(cor, 162, 128, '壳核', 11, 'var(--ink)', 'middle', 600);
         lbl(cor, 136, 186, '内囊', 11, MUT, 'start', 600);
         var art = G(g, 1);
         H.path(art, 'M110,222 L110,204 C96,200 80,198 30,196', { stroke: MOT, sw: 4 });

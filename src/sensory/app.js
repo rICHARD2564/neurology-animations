@@ -53,7 +53,7 @@
     var g = L.root;
     title('感觉两条路：交叉的楼层不同');
     var B = S('g', { transform: 'translate(300,120) scale(.7) translate(-330,-145)' }, g);
-    S('path', { d: 'M330,62 C268,54 202,68 188,126 C178,170 198,212 248,226 C278,234 300,228 314,238 L346,238 C360,228 382,234 412,226 C462,212 482,170 472,126 C458,68 392,54 330,62 Z', class: 'brain' }, B);
+    S('path', { d: 'M330,62 C268,54 202,68 188,126 C178,170 198,212 248,226 C278,234 300,228 314,238 L346,238 C360,228 382,234 412,226 C462,212 482,170 472,126 C458,68 392,54 330,62 Z', class: 'brain' }, B); window.Atlas.ribbon(B, B.lastChild.getAttribute('d'), { w: 8.5, step: 28, len: 24, seed: 7, skip: function (x, y) { return Math.abs(x - 330) < 16 || y > 222; } });
     S('path', { d: 'M330,64 L330,128', class: 'fis' }, B);
     S('ellipse', { cx: 312, cy: 192, rx: 15, ry: 22, class: 'nuc' }, B);
     S('ellipse', { cx: 348, cy: 192, rx: 15, ry: 22, class: 'nuc' }, B);
@@ -65,11 +65,11 @@
     sectCord(g, 300, 228, 62, 20, '延髓');
     sectCord(g, 300, 326, 56, 18, '胸髓');
     sectCord(g, 300, 424, 56, 18, '腰髓');
-    S('path', { d: 'M150,482 C140,478 120,476 104,484 C92,492 96,506 112,508 L170,508 C182,506 182,494 170,488 Z', class: 'skin' }, g);
+    window.Atlas.sideFoot(S('g', { transform: 'translate(152,490) scale(-.72,.72)' }, S('g', { 'clip-path': 'url(#snFt)' }, g))).set(0); S('rect', { x: 60, y: 440, width: 130, height: 76 }, S('clipPath', { id: 'snFt' }, g));
     T(g, 122, 528, '右足', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
     S('ellipse', { cx: 222, cy: 418, rx: 10, ry: 6, fill: 'var(--tis2)', stroke: 'var(--edge)' }, g);
     T(g, 214, 404, '后根神经节', { 'font-size': 11.5, 'text-anchor': 'end', class: 't-mut' });
-    T(g, 322, 157, '丘脑', { 'font-size': 11, class: 't-mut' });
+    T(g, 322, 157, '丘脑', { 'font-size': 11, class: 'onfig' });
     T(g, 386, 96, '中央后回', { 'font-size': 11.5, class: 't-mut halo' });
     var dP = 'M150,490 C188,484 206,450 224,422 L286,415 C292,424 298,429 304,429 C318,430 330,431 338,430 L338,332 L346,230 C350,200 322,176 313,153 C334,136 360,100 379,84';
     var dD = 'M150,482 C184,476 202,442 220,414 L294,410 L294,312 L292,216 C296,224 301,231 304,236 C306,200 310,176 313,153 C330,132 356,96 375,78';
@@ -119,14 +119,14 @@
     var g = L.root;
     title('感觉障碍的分布：越往上，范围越大');
     var N = S('g', null, g);
-    S('ellipse', { cx: 104, cy: 100, rx: 76, ry: 42, class: 'brainS' }, N);
-    S('ellipse', { cx: 150, cy: 156, rx: 24, ry: 13, class: 'cbS' }, N);
+    window.Atlas.coronal(N, 104, 100, 76, 42, { lite: 1 });
+    window.Atlas.cerebellum(N, 148, 157, 25, 15);
     S('path', { d: 'M106,136 L126,136 L124,196 L110,196 Z', class: 'stem' }, N);
     S('path', { d: 'M110,196 L124,196 C125,212 127,226 128,238 C129,252 128,264 125,274 L125,366 C127,378 128,390 127,400 C126,412 122,428 117,440 C112,428 108,412 107,400 C106,390 107,378 109,366 L109,274 C106,264 105,252 106,238 C107,226 109,212 110,196 Z', class: 'stem' }, N);
     S('path', { d: 'M113,432 L108,472 M117,440 L117,476 M121,432 L126,472', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.4 }, N);
     S('path', { d: 'M128,262 C150,270 168,290 186,336', fill: 'none', stroke: 'var(--stt)', 'stroke-width': 2.4 }, N);
     S('ellipse', { cx: 138, cy: 265, rx: 6, ry: 4, fill: 'var(--tis2)', stroke: 'var(--edge)' }, N);
-    [['皮质', 34, 66], ['丘脑', 34, 108], ['脑干', 96, 170], ['脊髓', 96, 330]].forEach(function (r) { T(N, r[1], r[2], r[0], { 'font-size': 12, 'text-anchor': r[1] < 50 ? 'start' : 'end', class: 't-mut' }); });
+    [['皮质', 22, 60], ['丘脑', 40, 112], ['脑干', 96, 170], ['脊髓', 96, 330]].forEach(function (r) { T(N, r[1], r[2], r[0], { 'font-size': 12, 'text-anchor': r[1] < 50 ? 'start' : 'end', class: r[1] === 40 ? 'onfig' : 't-mut' }); });
     T(N, 150, 362, '后根', { 'font-size': 11.5, class: 't-mut' }); T(N, 160, 382, '→ 神经干 → 末梢', { 'font-size': 11.5, class: 't-mut' });
     var MK = [[190, 346], [166, 300], [140, 250], [117, 314], [117, 350], [117, 166], [112, 104], [112, 62]];
     var mks = MK.map(function (p, i) { var G = S('g', null, N); var c = S('circle', { cx: p[0], cy: p[1], r: 10, class: 'mk' }, G); var tt = T(G, p[0], p[1] + 4.3, String(i + 1), { 'font-size': 12, 'text-anchor': 'middle', class: 't-b' }); return { c: c, t: tt }; });
@@ -267,7 +267,7 @@
     var g = L.root;
     title('丘脑：所有感觉的中转站，坏了就“偏身”');
     var B = S('g', { transform: 'translate(-158,24) scale(.95)' }, g);
-    S('path', { d: 'M330,62 C268,54 202,68 188,126 C178,170 198,212 248,226 C278,234 300,228 314,238 L346,238 C360,228 382,234 412,226 C462,212 482,170 472,126 C458,68 392,54 330,62 Z', class: 'brain' }, B);
+    S('path', { d: 'M330,62 C268,54 202,68 188,126 C178,170 198,212 248,226 C278,234 300,228 314,238 L346,238 C360,228 382,234 412,226 C462,212 482,170 472,126 C458,68 392,54 330,62 Z', class: 'brain' }, B); window.Atlas.ribbon(B, B.lastChild.getAttribute('d'), { w: 8.5, step: 28, len: 24, seed: 7, skip: function (x, y) { return Math.abs(x - 330) < 16 || y > 222; } });
     S('path', { d: 'M330,64 L330,128', class: 'fis' }, B);
     S('path', { d: 'M318,128 C304,132 298,148 304,158 C312,154 318,146 322,136 Z', class: 'vent' }, B);
     S('path', { d: 'M342,128 C356,132 362,148 356,158 C348,154 342,146 338,136 Z', class: 'vent' }, B);
@@ -282,7 +282,7 @@
     var zaps = [[350, 220], [344, 320], [360, 400], [372, 100]].map(function (p) { return zap(g, p[0], p[1], 1.3); });
     zaps.forEach(function (z) { z.setAttribute('opacity', 0); });
     T(g, 432, 452, '深感觉（绿点）> 痛温觉（蓝线）', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
-    T(g, 432, 474, '⚡ 丘脑痛', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: '#e0a000' });
+    T(g, 440, 474, '丘脑痛', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: '#e0a000' }); window.Atlas.icon(g, 411, 469, 'bolt', 14);
     // 感觉过度曲线
     var gx = 580, gy = 254, GW = 340, GH = 158;
     S('rect', { x: 560, y: 52, width: 380, height: 300, rx: 12, class: 'pc' }, g);
@@ -315,13 +315,7 @@
   }
 
   /* ---------- 皮质型 ---------- */
-  function hand(g, x, y, s) {
-    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g);
-    S('rect', { x: -34, y: -10, width: 68, height: 64, rx: 18, class: 'skin' }, G);
-    [[-30, 50], [-14, 60], [2, 58], [17, 48]].forEach(function (f) { S('rect', { x: f[0], y: -10 - f[1], width: 13, height: f[1] + 8, rx: 6.5, class: 'skin' }, G); });
-    S('rect', { x: 26, y: 14, width: 40, height: 15, rx: 7.5, class: 'skin', transform: 'rotate(-30 30 20)' }, G);
-    return G;
-  }
+  function hand(g, x, y, s) { var G = S('g', { transform: 'translate(' + x + ',' + (y + 8 * s) + ') scale(' + (-.63 * s) + ',' + .63 * s + ')' }, g); window.Atlas.hand(G); return G; }
   function rCort() {
     var g = L.root;
     title('皮质型：基本感觉还在，“综合分析”坏了');
@@ -352,27 +346,27 @@
     Sh.block(c1.G, c1.x + 16, 312, '指尖正常约 2–4 mm 能分开；患侧要拉得很开才觉得是两点', { size: 13, width: 270 });
     // 3 图形觉
     var c2 = cards[2]; hand(c2.G, c2.x + 120, 228, 1.1);
-    var three = S('path', { transform: 'translate(0,-20)', d: 'M' + (c2.x + 108) + ',232 C' + (c2.x + 120) + ',222 ' + (c2.x + 138) + ',226 ' + (c2.x + 134) + ',240 C' + (c2.x + 130) + ',250 ' + (c2.x + 120) + ',250 ' + (c2.x + 118) + ',250 C' + (c2.x + 136) + ',252 ' + (c2.x + 140) + ',266 ' + (c2.x + 128) + ',272 C' + (c2.x + 118) + ',278 ' + (c2.x + 108) + ',272 ' + (c2.x + 106) + ',268', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3, 'stroke-linecap': 'round' }, c2.G);
+    var three = S('path', { transform: 'translate(1,-54)', d: 'M' + (c2.x + 108) + ',232 C' + (c2.x + 120) + ',222 ' + (c2.x + 138) + ',226 ' + (c2.x + 134) + ',240 C' + (c2.x + 130) + ',250 ' + (c2.x + 120) + ',250 ' + (c2.x + 118) + ',250 C' + (c2.x + 136) + ',252 ' + (c2.x + 140) + ',266 ' + (c2.x + 128) + ',272 C' + (c2.x + 118) + ',278 ' + (c2.x + 108) + ',272 ' + (c2.x + 106) + ',268', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3, 'stroke-linecap': 'round' }, c2.G);
     var l3 = drawOn(three);
     var q2 = T(c2.G, c2.x + 244, 170, '', { 'font-size': 34, class: 't-b', 'text-anchor': 'middle' });
     Sh.block(c2.G, c2.x + 16, 312, '正常人能认出“3”；顶叶病变者说不出', { size: 13, width: 270 });
     // 下：脑侧面 + 要点
     var Bg = S('g', null, g);
-    S('path', { d: 'M60,452 C44,404 66,362 120,350 C176,336 250,338 294,366 C324,386 330,426 304,456 C290,470 268,478 246,474 C230,494 190,500 162,488 C124,486 90,480 74,470 Z', class: 'brainS' }, Bg);
+    S('path', { d: 'M60,452 C44,404 66,362 120,350 C176,336 250,338 294,366 C324,386 330,426 304,456 C290,470 268,478 246,474 C230,494 190,500 162,488 C124,486 90,480 74,470 Z', class: 'brainS cortex' }, Bg); window.Atlas.brainLat(Bg, { clip: Bg.lastChild.getAttribute('d'), k: .6, op: .7, map: window.Atlas.latBox([50, 324, 338, 494]) });
     S('path', { d: 'M188,342 C184,368 176,396 168,428', class: 'sulc' }, Bg);
     S('path', { d: 'M190,342 C210,342 214,344 212,350 C206,378 198,404 188,432 C182,436 176,434 170,430 C178,400 186,372 190,342 Z', class: 'gyr' }, Bg);
     S('path', { d: 'M86,446 C130,436 180,430 226,436', class: 'sulc', opacity: .6 }, Bg);
-    T(Bg, 222, 400, '中央后回', { 'font-size': 13, class: 't-b', fill: 'var(--dcml)' });
-    T(Bg, 130, 380, '中央沟', { 'font-size': 12, class: 't-mut' });
+    T(Bg, 222, 400, '中央后回', { 'font-size': 13, class: 't-b halo', fill: 'var(--dcml)' });
+    T(Bg, 130, 380, '中央沟', { 'font-size': 12, class: 'onfig' });
     var pts = ['病灶：对侧中央后回及顶叶', '对侧单肢为主（也是倒人状排列）', '复合感觉（实体觉、图形觉、两点辨别觉、定位觉）障碍突出；痛温觉等浅感觉相对较轻', '刺激性病灶 → 感觉性 Jackson 发作（对侧局部麻刺感并扩散）'];
     var yy = 370, prow = pts.map(function (s, i) { var G = S('g', { opacity: 0 }, g); yy = Sh.block(G, 350, yy, '• ' + s, { size: 14, width: 580 }) + 8; return G; });
     seq.tick = function (t) {
       var u = t % 7700, k = Math.min(1, u / 1500);
       key.setAttribute('transform', 'translate(' + (c0.x + 130 - 20 * k).toFixed(1) + ',' + (150 + 50 * k).toFixed(1) + ') rotate(' + (-20 * k).toFixed(1) + ')');
       q0.setAttribute('opacity', u > 1800 ? 1 : 0);
-      var d = Math.min(12, 1 + Math.floor(u / 400)), sep = d * 2.6, fx = c1.x + 96, fy = 162;
-      legA.setAttribute('x1', fx - 30); legA.setAttribute('y1', 112); legA.setAttribute('x2', fx - sep / 2); legA.setAttribute('y2', fy);
-      legB.setAttribute('x1', fx + 30); legB.setAttribute('y1', 112); legB.setAttribute('x2', fx + sep / 2); legB.setAttribute('y2', fy);
+      var d = Math.min(12, 1 + Math.floor(u / 400)), sep = d * 2.6, fx = c1.x + 105, fy = 134;
+      legA.setAttribute('x1', fx - 30); legA.setAttribute('y1', 108); legA.setAttribute('x2', fx - sep / 2); legA.setAttribute('y2', fy);
+      legB.setAttribute('x1', fx + 30); legB.setAttribute('y1', 108); legB.setAttribute('x2', fx + sep / 2); legB.setAttribute('y2', fy);
       mmT.textContent = '间距 ' + d + ' mm';
       ansN.textContent = '正常：' + (d >= 3 ? '两点' : '一点'); ansL.textContent = '患侧：' + (d >= 11 ? '两点' : '一点');
       var w = Math.min(1, u / 2400); three.setAttribute('stroke-dashoffset', (l3 * (1 - w)).toFixed(1));

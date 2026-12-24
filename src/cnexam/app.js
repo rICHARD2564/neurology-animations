@@ -62,16 +62,14 @@
     panel(20, 48, 470, 484, '眼前 30 cm，向 8 个方向移动手指', MUT);
     var ex = [175, 335], ey = 170, irises = [];
     // 脸部底子：只取眼周一块，眼珠在睑裂里转
-    S('rect', { x: 56, y: 84, width: 398, height: 178, rx: 30, class: 'skin' }, g);
-    S('path', { d: 'M243,140 C238,172 229,204 231,222 C234,240 246,236 255,241 C264,236 276,240 279,222 C281,204 272,172 267,140', fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': 1.8, 'stroke-linecap': 'round', opacity: .5 }, g);
+    window.Atlas.eyePatch(S('g', { transform: 'translate(255,173)' }, g), 80, 55, [-199, -89, 199, 89]);
     ex.forEach(function (x, i) {
       var y = ey + 3, al = 'M' + (x - 55) + ',' + y + ' Q' + x + ',' + (y - 58) + ' ' + (x + 55) + ',' + y + ' Q' + x + ',' + (y + 48) + ' ' + (x - 55) + ',' + y + ' Z';
       S('path', { d: al }, S('clipPath', { id: 'eomc' + i }, g));
       S('path', { d: al, fill: '#fff', stroke: '#5a3430', 'stroke-width': 1 }, g);
       var gg = S('g', null, S('g', { 'clip-path': 'url(#eomc' + i + ')' }, g));
-      S('circle', { cx: x, cy: ey, r: 22, fill: '#7a4d31' }, gg); S('circle', { cx: x, cy: ey, r: 9, fill: '#0d0d12' }, gg); S('circle', { cx: x + 7, cy: ey - 8, r: 3.6, fill: '#fff' }, gg);
+      S('circle', { cx: x, cy: ey, r: 26, fill: 'url(#g-iris)' }, gg); S('circle', { cx: x, cy: ey, r: 9, fill: '#0d0d12' }, gg); S('circle', { cx: x + 7, cy: ey - 8, r: 3.6, fill: '#fff' }, gg);
       S('path', { d: 'M' + (x - 57) + ',' + (y + 2) + ' Q' + x + ',' + (y - 61) + ' ' + (x + 57) + ',' + (y + 2), fill: 'none', stroke: '#33211f', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
-      S('path', { d: 'M' + (x - 58) + ',' + (y - 46) + ' Q' + x + ',' + (y - 80) + ' ' + (x + 58) + ',' + (y - 46), fill: 'none', stroke: '#3a2830', 'stroke-width': 9, 'stroke-linecap': 'round' }, g);
       irises.push(gg);
     });
     var dirs = [[1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1]];
@@ -181,8 +179,7 @@
     blk(c3, 36, 402, '传导性聋“骨导占上风”：Rinne 骨 > 气，Weber 也往骨导更好的患侧偏。感音性聋两种传导都差，声音偏向健侧。', 13, 418, INK, 600);
     panel(486, 48, 454, 484, '前庭功能', MUT);
     var cal = G(g);
-    S('circle', { cx: 712, cy: 170, r: 46, fill: SKIN, stroke: SKIN2 }, cal);
-    S('path', { d: 'M666,170 l-16,0 M758,170 l16,0', stroke: SKIN2, 'stroke-width': 8, 'stroke-linecap': 'round' }, cal);
+    Sh.headBase(cal, 712, 172, 40, 50); [-1, 1].forEach(function (s) { Sh.eye(cal, 712 + s * 17.5, 167, 9, { side: s }); S('path', { d: 'M' + (712 + s * 82) + ',176 L' + (712 + s * 48) + ',176', stroke: s < 0 ? LES : BLUE, 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none' }, cal); }); window.Atlas.lips(cal, 712, 201, 12);
     lbl(cal, 712, 110, '仰卧，头抬起 30°', MUT, 'middle', 12, 600);
     lbl(cal, 600, 236, '热水灌一侧', LES, 'middle', 13); lbl(cal, 600, 254, '快相向同侧', LES, 'middle', 13);
     lbl(cal, 826, 236, '冷水灌一侧', BLUE, 'middle', 13); lbl(cal, 826, 254, '快相向对侧', BLUE, 'middle', 13);

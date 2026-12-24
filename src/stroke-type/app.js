@@ -41,11 +41,11 @@
     var at = function (px, py) { return [x + px * s, y + py * s]; };
     var d = Sh.smooth(pts.map(function (p) { return at(p[0], p[1]); }), true);
     var id = 'bl' + Math.random().toString(36).slice(2, 7), cp = S('clipPath', { id: id }, g); S('path', { d: d }, cp);
-    S('path', { d: d, fill: 'var(--tis)', stroke: 'var(--edge)', 'stroke-width': 1.6 }, g);
+    S('path', { d: d, fill: 'var(--cortex)', stroke: 'var(--edge)', 'stroke-width': 1.2, class: 'flat' }, g);
+    var PX = [[26, 20], [112, 76], [214, 134], [262, 165], [292, 187], [334, 219], [400, 259], [448, 290]], PY = [[10, 10], [60, 52], [108, 94], [132, 111], [158, 124], [178, 145], [200, 163], [222, 176]], AT = window.Atlas;
+    AT.brainLat(g, { clip: d, k: s * .66, op: .85, map: function (a, b) { return at(AT.pieces(PX, a), AT.pieces(PY, b)); } });
     var c1 = at(166, 12), c2 = at(134, 114), s1 = at(78, 122), s2 = at(214, 96);
-    S('path', { d: 'M' + c1[0] + ',' + c1[1] + ' C' + at(156, 44).join(',') + ' ' + at(146, 80).join(',') + ' ' + c2[0] + ',' + c2[1], fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.4 }, g);
-    S('path', { d: 'M' + s1[0] + ',' + s1[1] + ' C' + at(130, 108).join(',') + ' ' + at(180, 106).join(',') + ' ' + s2[0] + ',' + s2[1], fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.4 }, g);
-    S('ellipse', { cx: at(244, 178)[0], cy: at(244, 178)[1], rx: 40 * s, ry: 22 * s, fill: 'var(--gm)', opacity: .7, stroke: 'var(--edge)' }, g);
+    AT.cerebellum(g, at(244, 178)[0], at(244, 178)[1], 40 * s, 22 * s);
     return { at: at, clip: 'url(#' + id + ')', d: d };
   }
   function poly(g, B, pts, attrs) { var a = attrs || {}; a.d = 'M' + pts.map(function (p) { return B.at(p[0], p[1]).map(function (v) { return v.toFixed(1); }).join(','); }).join(' L') + 'Z'; return S('path', a, g); }
@@ -162,12 +162,12 @@
     var terr = S('ellipse', { cx: B.at(150, 66)[0], cy: B.at(150, 66)[1], rx: 78, ry: 44, fill: LES, opacity: 0, 'clip-path': B.clip }, g);
     lbl(g, B.at(150, 4)[0], B.at(150, 4)[1], '大脑中动脉上干供血区', LES, 'middle', 12.5);
     var ht = S('g', null, g);
-    S('path', { d: 'M110,470 C60,430 70,370 116,376 C130,352 168,352 176,380 C210,372 228,420 186,462 C160,488 132,492 110,470 Z', fill: '#e58a8a', stroke: ART2, 'stroke-width': 1.6 }, ht);
-    var fib = S('path', { d: 'M126,404 l6,-6 l6,6 l6,-6 l6,6 l6,-6 l6,6', fill: 'none', stroke: '#5b1d1a', 'stroke-width': 1.6 }, ht);
-    S('ellipse', { cx: 168, cy: 396, rx: 8, ry: 6, fill: '#5b1d1a' }, ht);
+    window.Atlas.heartExt(S('g', { transform: 'translate(134,424) scale(.86)' }, ht), { vessels: false });
+    var fib = S('path', { d: 'M84,392 l6,-6 l6,6 l6,-6 l6,6 l6,-6 l6,6', fill: 'none', stroke: '#fff3ea', 'stroke-width': 1.8, class: 'flat' }, ht);
+    S('ellipse', { cx: 172, cy: 388, rx: 8, ry: 6, fill: '#3f1210', stroke: '#e9b0a2', 'stroke-width': 1 }, ht);
     lbl(ht, 60, 520, '左心房（左心耳）血栓', ART2, 'start', 12.5);
     lbl(ht, 236, 420, '房颤：最常见原因', PUR, 'start', 13.5);
-    var route = 'M168,396 C190,360 220,330 244,300 C262,276 276,250 280,226 C284,200 288,176 286,150';
+    var route = 'M172,388 C192,360 220,330 244,300 C262,276 276,250 280,226 C284,200 288,176 286,150';
     vessel(g, route, 6, 'color-mix(in srgb,' + ART + ' 55%,var(--pan))');
     var emb = S('circle', { cx: 168, cy: 396, r: 6, fill: '#5b1d1a', stroke: '#fff', 'stroke-width': 1.4 }, g);
     var rp = S('path', { d: route, fill: 'none', stroke: 'none' }, g);
@@ -199,7 +199,7 @@
     title('小动脉闭塞性脑梗死：腔隙综合征');
     panel(20, 48, 430, 484, '穿支动脉与常见病灶位置', BLUE);
     var cr = S('g', null, g);
-    S('path', { d: 'M235,70 C120,70 48,130 48,210 C48,270 90,310 150,322 L320,322 C380,310 422,270 422,210 C422,130 350,70 235,70 Z', fill: 'var(--tis)', stroke: 'var(--edge)', 'stroke-width': 1.6 }, cr);
+    S('path', { d: 'M235,70 C120,70 48,130 48,210 C48,270 90,310 150,322 L320,322 C380,310 422,270 422,210 C422,130 350,70 235,70 Z', fill: 'var(--wm)', stroke: 'var(--edge)', 'stroke-width': 1.6, class: 'flat' }, cr); window.Atlas.ribbon(cr, cr.lastChild.getAttribute('d'), { w: 11, step: 34, len: 28, ao: 22, seed: 7, skip: function (x, y) { return Math.abs(x - 235) < 18 || (y > 300 && x > 150 && x < 320); } });
     S('path', { d: 'M235,70 L235,150', stroke: 'var(--edge)', 'stroke-width': 1.4, fill: 'none' }, cr);
     [-1, 1].forEach(function (k) {
       S('path', { d: 'M' + (235 + k * 6) + ',150 C' + (235 + k * 30) + ',148 ' + (235 + k * 34) + ',170 ' + (235 + k * 14) + ',182 Z', fill: 'var(--csf)', stroke: 'var(--csf-edge)' }, cr);
@@ -207,7 +207,7 @@
       S('path', { d: 'M' + (235 + k * 40) + ',178 L' + (235 + k * 62) + ',262', stroke: 'var(--wm)', 'stroke-width': 9, fill: 'none' }, cr);
       S('ellipse', { cx: 235 + k * 30, cy: 246, rx: 22, ry: 24, fill: 'var(--gm)', opacity: .9 }, cr);
     });
-    lbl(cr, 333, 232, '壳核', 'var(--ink)', 'middle', 11, 600); lbl(cr, 265, 286, '丘脑', 'var(--ink)', 'middle', 11, 600); lbl(cr, 312, 196, '内囊', 'var(--ink)', 'start', 11, 600); lbl(cr, 330, 128, '放射冠', MUT, 'start', 11, 600);
+    lbl(cr, 333, 232, '壳核', 'var(--ink)', 'middle', 11, 600); lbl(cr, 265, 286, '丘脑', 'var(--ink)', 'middle', 11, 600); lbl(cr, 312, 196, '内囊', 'var(--ink)', 'start', 11, 600); lbl(cr, 330, 128, '放射冠', MUT, 'start', 11, 600).setAttribute('class', 'halo');
     S('path', { d: 'M195,330 C190,360 192,410 200,450 L270,450 C278,410 280,360 275,330 Z', fill: 'var(--tis2)', stroke: 'var(--edge)', 'stroke-width': 1.4 }, cr);
     S('path', { d: 'M200,410 C215,420 255,420 270,410 L268,446 L202,446 Z', fill: 'color-mix(in srgb,var(--mot) 18%,var(--tis2))' }, cr);
     lbl(cr, 286, 404, '脑桥', MUT, 'start', 11, 600); lbl(cr, 286, 438, '基底部', MUT, 'start', 11, 600);
@@ -250,12 +250,12 @@
     var cg = S('g', { 'clip-path': B.clip }, bg);
     poly(cg, B, [[0, 0], [300, 0], [300, 30], [250, 44], [200, 36], [150, 32], [100, 40], [50, 60], [0, 80]], { fill: GRN, opacity: .24 });
     poly(cg, B, [[300, 30], [320, 0], [330, 220], [150, 220], [160, 172], [200, 150], [236, 118], [252, 86], [250, 44]], { fill: PUR, opacity: .22 });
-    var wa = S('path', { d: 'M' + [[18, 86], [50, 64], [100, 46], [150, 38], [200, 42], [248, 52]].map(function (p) { return B.at(p[0], p[1]).map(function (v) { return v.toFixed(1); }).join(','); }).join(' L'), fill: 'none', stroke: LES, 'stroke-width': 13, 'stroke-linecap': 'round', opacity: .2 }, cg);
-    var wp = S('path', { d: 'M' + [[252, 52], [256, 88], [238, 120], [202, 152], [166, 172]].map(function (p) { return B.at(p[0], p[1]).map(function (v) { return v.toFixed(1); }).join(','); }).join(' L'), fill: 'none', stroke: LES, 'stroke-width': 13, 'stroke-linecap': 'round', opacity: .2 }, cg);
+    var wa = S('path', { d: 'M' + [[18, 86], [50, 64], [100, 46], [150, 38], [200, 42], [248, 52]].map(function (p) { return B.at(p[0], p[1]).map(function (v) { return v.toFixed(1); }).join(','); }).join(' L'), fill: 'none', stroke: LES, 'stroke-width': 13, 'stroke-linecap': 'round', opacity: .2, class: 'flat' }, cg);
+    var wp = S('path', { d: 'M' + [[252, 52], [256, 88], [238, 120], [202, 152], [166, 172]].map(function (p) { return B.at(p[0], p[1]).map(function (v) { return v.toFixed(1); }).join(','); }).join(' L'), fill: 'none', stroke: LES, 'stroke-width': 13, 'stroke-linecap': 'round', opacity: .2, class: 'flat' }, cg);
     var lb = S('g', null, g);
-    lbl(lb, B.at(150, 18)[0], B.at(150, 18)[1] + 4, '大脑前动脉', GRN, 'middle', 13);
-    lbl(lb, B.at(120, 100)[0], B.at(120, 100)[1], '大脑中动脉', 'var(--ink)', 'middle', 14);
-    lbl(lb, B.at(282, 130)[0] - 14, B.at(282, 130)[1], '大脑后动脉', PUR, 'middle', 13);
+    lbl(lb, B.at(150, 18)[0], B.at(150, 18)[1] + 4, '大脑前动脉', GRN, 'middle', 13).setAttribute('class', 'halo');
+    lbl(lb, B.at(120, 100)[0], B.at(120, 100)[1], '大脑中动脉', 'var(--ink)', 'middle', 14).setAttribute('class', 'halo');
+    lbl(lb, B.at(282, 130)[0] - 14, B.at(282, 130)[1], '大脑后动脉', PUR, 'middle', 13).setAttribute('class', 'halo');
     var bp = S('g', null, g);
     lbl(bp, 80, 470, '血压', 'var(--ink)', 'start', 13);
     S('rect', { x: 124, y: 458, width: 160, height: 14, rx: 7, fill: 'var(--pan)', stroke: 'var(--line)' }, bp);

@@ -12,26 +12,21 @@
     halfR: ['faceUpR', 'faceLoR', 'armR', 'trunkR', 'legR'], halfL: ['faceUpL', 'faceLoL', 'armL', 'trunkL', 'legL'],
     legs: ['legR', 'legL'], arms: ['armR', 'armL'], all: REG.slice()
   };
-  // 轮廓以中线 x=120 对称，下面只写画面右侧（患者左侧）的半边，坐标是到中线的距离；左半由镜像得到
-  var FULL = [[11, 98], [11, 110, 11.5, 114, 15, 117], [24, 122, 35, 122.5, 43, 125.5], [55, 129, 62, 140, 64.5, 153], [69, 175, 73, 200, 75.5, 222], [78.5, 246, 80.5, 270, 82, 291],
-    [86, 297, 87.5, 308, 84, 317], [82, 323, 77, 326, 73.5, 324], [69, 322, 66.5, 316, 65.5, 310], [63, 312, 60, 311, 59.5, 307], [59.5, 301, 62.5, 296, 65.5, 291],
-    [63.5, 270, 60.5, 248, 57, 224], [53.5, 200, 49.5, 181, 45.5, 163], [46, 185, 44, 203, 41, 217], [39, 230, 39.5, 243, 41.2, 254], [43, 268, 42, 290, 39, 318],
-    [37.5, 335, 36.5, 343, 37, 352], [38, 373, 36.5, 396, 33.5, 420], [32.8, 430, 33.5, 436, 35, 441], [40, 446, 47, 450, 46.5, 456], [46, 461, 37, 461.5, 28, 461],
-    [19, 460.5, 13.5, 459, 13.8, 452], [14, 447, 15.5, 443, 15.5, 438], [15.8, 434, 15.7, 432, 15.5, 430], [13.5, 410, 11, 390, 11.5, 362], [10.5, 340, 6, 312, 1.5, 284]];
-  var TRK = [[11, 98], [11, 110, 11.5, 114, 15, 117], [24, 122, 35, 122.5, 43, 125.5], [42, 138, 44, 150, 45.5, 163], [46, 185, 44, 203, 41, 217], [39, 230, 39.5, 243, 41.2, 254], [30, 266, 14, 276, 1.5, 283]];
-  var ARMP = [[43, 125.5], [55, 129, 62, 140, 64.5, 153], [69, 175, 73, 200, 75.5, 222], [78.5, 246, 80.5, 270, 82, 291], [86, 297, 87.5, 308, 84, 317], [82, 323, 77, 326, 73.5, 324], [69, 322, 66.5, 316, 65.5, 310], [63, 312, 60, 311, 59.5, 307], [59.5, 301, 62.5, 296, 65.5, 291], [63.5, 270, 60.5, 248, 57, 224], [53.5, 200, 49.5, 181, 45.5, 163], [44, 150, 42, 138, 43, 125.5]];
-  var HANDP = [[65.5, 290], [70, 291, 77, 291, 82, 290], [86, 297, 87.5, 308, 84, 317], [82, 323, 77, 326, 73.5, 324], [69, 322, 66.5, 316, 65.5, 310], [63, 312, 60, 311, 59.5, 307], [59.5, 301, 62.5, 296, 65.5, 290]];
-  var LEGP = [[1.5, 283], [14, 276, 30, 266, 41.2, 254], [43, 268, 42, 290, 39, 318], [37.5, 335, 36.5, 343, 37, 352], [38, 373, 36.5, 396, 33.5, 420], [32.8, 430, 33.5, 436, 35, 441], [40, 446, 47, 450, 46.5, 456], [46, 461, 37, 461.5, 28, 461], [19, 460.5, 13.5, 459, 13.8, 452], [14, 447, 15.5, 443, 15.5, 438], [15.8, 434, 15.7, 432, 15.5, 430], [13.5, 410, 11, 390, 11.5, 362], [10.5, 340, 6, 312, 1.5, 283]];
-  function part(P, k) { return 'M' + (120 + k * P[0][0]) + ',' + P[0][1] + P.slice(1).map(function (c) { return ' C' + (120 + k * c[0]) + ',' + c[1] + ' ' + (120 + k * c[2]) + ',' + c[3] + ' ' + (120 + k * c[4]) + ',' + c[5]; }).join('') + ' Z'; }
-  function both(P) {   // 右半 + 镜像回来的左半，拼成一条闭合轮廓
-    var d = 'M' + (120 + P[0][0]) + ',' + P[0][1], p = P[0], seg = [], i;
-    for (i = 1; i < P.length; i++) { var c = P[i]; d += ' C' + (120 + c[0]) + ',' + c[1] + ' ' + (120 + c[2]) + ',' + c[3] + ' ' + (120 + c[4]) + ',' + c[5]; seg.push([p, c]); p = [c[4], c[5]]; }
-    d += ' L' + (120 - p[0]) + ',' + p[1];
-    for (i = seg.length - 1; i >= 0; i--) { var a = seg[i][0], q = seg[i][1]; d += ' C' + (120 - q[2]) + ',' + q[3] + ' ' + (120 - q[0]) + ',' + q[1] + ' ' + (120 - a[0]) + ',' + a[1]; }
-    return d + ' Z';
+  // 造型来自 Atlas.fig（shell.js 末尾），这里把它变形成头大身小的教学人形：头放大才看得清面瘫、眼征。锚点坐标不变
+  function lin(P, v) { for (var i = 1; i < P.length - 1 && v > P[i][0]; i++); var a = P[i - 1], b = P[i]; return a[1] + (b[1] - a[1]) * (v - a[0]) / (b[0] - a[0]); }
+  var YT = [[50, 97], [62, 111], [70, 118.5], [77, 126], [97, 153], [108.5, 163], [153, 217], [186, 241], [205, 257], [224, 283], [280, 350], [323, 421], [335, 444], [342, 461]], YA = [[97, 153], [108.5, 166], [148, 222], [198, 291], [221, 318], [235, 334]];
+  var XS = [[0, 0], [9, 11.6], [13, 15.6], [39, 44], [54.5, 65], [60, 71.5]], ST = [[108.5, 1.13], [153, 1.15], [186, 1.08], [205, 1.02], [224, 1.01], [280, 1.05], [323, 1.07], [342, 1.17]], SA = [[108.5, 1.15], [148, 1.115], [198, 1.14], [235, 1.17]];
+  function BW(d) {
+    return d.replace(/(-?[\d.]+),(-?[\d.]+)/g, function (m, a, b) {
+      var x = +a, y = +b, k = x < 0 ? -1 : 1, u = Math.abs(x), arm = y > 104 && u > (y < 155 ? 41.5 + Math.max(0, y - 110) * .1 : 46);
+      var yy = lin(arm ? YA : YT, y), xx = y < 108.5 ? lin(XS, u) : u * lin(arm ? SA : ST, y);
+      return (120 + k * xx).toFixed(1) + ',' + yy.toFixed(1);
+    });
   }
-  var SIL = both(FULL), TRUNK = both(TRK);
-  var FACE = 'M120,14 C144,14 158,30 158,54 C158,72 153,87 142,98 C135,105 128,109.5 120,109.5 C112,109.5 105,105 98,98 C87,87 82,72 82,54 C82,30 96,14 120,14 Z';
+  var AF = window.Atlas.fig, ARMP = AF.arm, HANDP = AF.hand, LEGP = AF.leg;
+  function part(P, k) { return BW(k < 0 ? window.Atlas.mir(P) : P); }
+  var SIL = BW(AF.sil), TRUNK = BW(AF.trunk), PB = { cx: 120, top: 14, chin: 109.5, hw: 37, eyeY: 51, eyeX: 16, noseY: 71.5, mouthY: 88, mouthW: 13 }, FACE = window.Atlas.facePath(PB);
+  function almond(x, y, r, s) { var h = r * .56; return 'M' + (x - s * r) + ',' + (y + h * .24) + ' C' + (x - s * r * .55) + ',' + (y - h * 1.05) + ' ' + (x + s * r * .45) + ',' + (y - h * 1.16) + ' ' + (x + s * r) + ',' + (y - h * .08) + ' C' + (x + s * r * .5) + ',' + (y + h * .98) + ' ' + (x - s * r * .5) + ',' + (y + h * 1.02) + ' ' + (x - s * r) + ',' + (y + h * .24) + ' Z'; }
   var ANCH = {
     top: [120, 4], foreheadR: [104, 31], foreheadL: [136, 31], eyeR: [104, 51], eyeL: [136, 51],
     faceR: [97, 72], faceL: [143, 72], earR: [80, 64], earL: [160, 64], mouth: [120, 88], throat: [120, 116],
@@ -56,31 +51,15 @@
     var ch = S('clipPath', { id: id + 'head' }, defs); S('path', { d: FACE }, ch);
     var ct = S('clipPath', { id: id + 'trunk' }, defs); S('path', { d: TRUNK }, ct);
     var cf = S('clipPath', { id: id + 'full' }, defs); S('path', { d: SIL }, cf);
-    // 整个人共用一套受光，部位之间不会有接缝
-    [['sk', 82, 96, 390], ['fc', 104, 38, 92]].forEach(function (q) {
-      var gr = S('radialGradient', { id: id + q[0], gradientUnits: 'userSpaceOnUse', cx: q[1], cy: q[2], r: q[3] }, defs);
-      [[0, 'color-mix(in srgb,var(--hi) var(--hi-p),var(--skin))'], [.5, 'var(--skin)'], [1, 'color-mix(in srgb,var(--lo) var(--lo-p),var(--skin))']].forEach(function (s) { S('stop', { offset: s[0], style: 'stop-color:' + s[1] }, gr); });
-    });
-    var eyeClip = {};
-    ['R', 'L'].forEach(function (s) { var c = S('clipPath', { id: id + 'eye' + s }, defs); S('ellipse', { cx: s === 'R' ? 104 : 136, cy: 51, rx: 8.6, ry: 5.3 }, c); eyeClip[s] = 'url(#' + id + 'eye' + s + ')'; });
+    var eyeClip = {}, AT = window.Atlas, big = (o.s || 1) > 1.2, SKN = big ? 'var(--skin)' : 'var(--skinm)';
+    ['R', 'L'].forEach(function (s) { var c = S('clipPath', { id: id + 'eye' + s }, defs); S('path', { d: almond(s === 'R' ? 104 : 136, 51, 9.2, s === 'R' ? -1 : 1) }, c); eyeClip[s] = 'url(#' + id + 'eye' + s + ')'; });
 
-    // 底层：皮肤
-    var base = S('g', null, g), SK = 'url(#' + id + 'sk)', FC = 'url(#' + id + 'fc)';
-    function soft(d, w, op) { S('path', { d: d, class: 'b-line', 'stroke-width': w || 1.2, opacity: op }, base); }
-    S('path', { d: SIL, fill: SK, class: 'b-skin' }, base);
-    S('path', { d: 'M108.5,100 C113,113 127,113 131.5,100 L132,112 C126,121 114,121 108,112 Z', class: 'b-shade' }, base);
-    soft('M114,127 C104,123.5 92,125 82,129.5', 1.3, .34); soft('M126,127 C136,123.5 148,125 158,129.5', 1.3, .34);
-    soft('M83,176 C90,184 106,184 115,177', 1.2, .24); soft('M157,176 C150,184 134,184 125,177', 1.2, .24);
-    soft('M120,190 L120,226', 1.1, .16); S('ellipse', { cx: 120, cy: 238, rx: 1.8, ry: 2.7, class: 'b-shade' }, base);
-    soft('M89,352 C93,356 99,356 103,352', 1.2, .28); soft('M151,352 C147,356 141,356 137,352', 1.2, .28);
+    // 底层：皮肤、五官底子、头发。缩得很小的人形省掉细节
+    var base = S('g', { class: 'flat' }, g);
+    AT.skinBody(base, { map: BW, k: 1.3, skin: SKN, lod: (o.s || 1) < .45 ? 1 : 0 });
     var hands = {};
-    hands.R = S('path', { d: part(HANDP, -1), class: 'b-hand' }, base);
-    hands.L = S('path', { d: part(HANDP, 1), class: 'b-hand' }, base);
-    S('path', { d: 'M84,50 C74,45 70,60 74,71 C76.5,78 83,79 85,74 Z', fill: FC, class: 'b-skin' }, base);
-    S('path', { d: 'M156,50 C166,45 170,60 166,71 C163.5,78 157,79 155,74 Z', fill: FC, class: 'b-skin' }, base);
-    S('path', { d: FACE, fill: FC, class: 'b-skin' }, base);
-    [97, 143].forEach(function (x) { S('ellipse', { cx: x, cy: 72, rx: 8, ry: 5, class: 'b-blush' }, base); });
-    S('path', { d: 'M81.5,56 C75,22 97,4 121,4.5 C147,5 165,24 158.5,56 C156,42 151,32 143.5,25 C130,29 111,28.5 98,23.5 C89.5,31 84,42 81.5,56 Z', class: 'b-hair' }, base);
+    ['R', 'L'].forEach(function (s) { hands[s] = AT.solid(base, part(HANDP, s === 'R' ? -1 : 1), SKN, { ao: 7, aoo: .4, rim: 1.6, sw: .8 }); hands[s].style.display = 'none'; });   // 只在震颤时显示
+    AT.faceBase(base, PB, { skin: SKN, fold: 0 }); AT.faceHair(base, PB);
 
     // 叠加层
     var ov = { motor: {}, lmn: {}, pt: {}, deep: {} };
@@ -97,6 +76,7 @@
         var tr = S('rect', { x: s === 'R' ? 60 : 120, y: 118, width: 60, height: 162, 'clip-path': 'url(#' + id + 'trunk)' }, L);
         var ap = S('path', { d: part(ARMP, s === 'R' ? -1 : 1) }, L);
         var lp = S('path', { d: part(LEGP, s === 'R' ? -1 : 1) }, L);
+        ap.style.filter = lp.style.filter = AT.inner(9);
         [fu, fl, tr, ap, lp].forEach(function (e) { if (paint) e.setAttribute('fill', paint); });
         shp('faceUp' + s, fu); shp('faceLo' + s, fl); shp('trunk' + s, tr); shp('arm' + s, ap); shp('leg' + s, lp);
         // 躯干横带（感觉平面）与鞍区
@@ -134,21 +114,23 @@
     ['R', 'L'].forEach(function (s) {
       var cx = s === 'R' ? 104 : 136, cy = 51;
       var eg = S('g', null, F);
-      S('ellipse', { cx: cx, cy: cy, rx: 8.6, ry: 5.3, class: 'b-sclera' }, eg);
+      var al = almond(cx, cy, 9.2, s === 'R' ? -1 : 1); S('path', { d: al, class: 'b-sclera' }, eg);
       var inner = S('g', { 'clip-path': eyeClip[s] }, eg);
       var iris = S('circle', { cx: cx, cy: cy, r: 4.1, class: 'b-iris' }, inner);
       var pupil = S('circle', { cx: cx, cy: cy, r: 1.7, class: 'b-pupil' }, inner);
+      var hi = S('circle', { cx: cx - 1.4, cy: cy - 1.5, r: .9, fill: '#fff', 'fill-opacity': .92 }, inner); AT.soft(inner, 'M' + (cx - 9) + ',' + (cy - 3) + ' C' + (cx - 4) + ',' + (cy - 6.4) + ' ' + (cx + 4) + ',' + (cy - 6.4) + ' ' + (cx + 9) + ',' + (cy - 3), '#1a0c08', 2.8, .32, .9);
       var lid = S('rect', { x: cx - 10, y: cy - 7, width: 20, height: 1, class: 'b-lid' }, inner);
-      S('path', { d: 'M' + (cx - 9.2) + ',' + (cy + .8) + ' C' + (cx - 5.6) + ',' + (cy - 7) + ' ' + (cx + 5.6) + ',' + (cy - 7) + ' ' + (cx + 9.2) + ',' + (cy + .8), class: 'b-crease' }, eg);
+      var sg = s === 'R' ? -1 : 1, cr = function (a, b, c, d, e2) { return 'M' + (cx - sg * 9.2 * a) + ',' + (cy + b) + ' C' + (cx - sg * 4) + ',' + (cy + c) + ' ' + (cx + sg * 5) + ',' + (cy + c - .3) + ' ' + (cx + sg * 9.2 * d) + ',' + (cy + e2); };
+      S('path', { d: cr(.84, -3.4, -8.7, 1.1, -2.5), class: 'b-crease' }, eg); var up = S('path', { d: cr(1.02, 1.2, -5.7, 1.08, -.5), class: 'b-lash' }, eg);
       var lash = S('path', { class: 'b-lash' }, eg);
       var blind = S('g', { opacity: 0 }, eg);
       S('ellipse', { cx: cx, cy: cy, rx: 10, ry: 7, class: 'b-blind' }, blind);
       S('path', { d: 'M' + (cx - 6) + ',' + (cy - 5) + ' L' + (cx + 6) + ',' + (cy + 5) + ' M' + (cx + 6) + ',' + (cy - 5) + ' L' + (cx - 6) + ',' + (cy + 5), class: 'b-blindx' }, blind);
-      eyes[s] = { cx: cx, cy: cy, iris: iris, pupil: pupil, lid: lid, lash: lash, blind: blind, st: { dx: 0, dy: 0, pupil: 1.7, ptosis: 0, close: 0 } };
+      eyes[s] = { cx: cx, cy: cy, iris: iris, pupil: pupil, hi: hi, up: up, lid: lid, lash: lash, blind: blind, st: { dx: 0, dy: 0, pupil: 1.7, ptosis: 0, close: 0 } };
     });
-    S('path', { d: 'M121.5,57 C122,62 125.6,66.5 125.4,69.6 C125.2,72.8 120.5,73.6 116.8,71.8', class: 'b-line' }, F);
     var nlf = { R: S('path', { d: 'M113,70 Q107,77 106,85', class: 'b-line' }, F), L: S('path', { d: 'M127,70 Q133,77 134,85', class: 'b-line' }, F) };
     var mouth = S('path', { class: 'b-mouth' }, F);
+    var lipLo = S('path', { class: 'b-liplo' }, F), lipHi = S('path', { class: 'b-liphi' }, F), lipLn = S('path', { class: 'b-lipln' }, F);
     var tongue = S('path', { class: 'b-tongue', opacity: 0 }, F);
     var tongueAt = S('path', { class: 'b-line', opacity: 0 }, F);
 
@@ -180,7 +162,7 @@
         var raise = peri ? 0 : st.browUp;
         fh[s].forEach(function (p, i) { p.setAttribute('opacity', peri ? 0.06 : (0.55 + 0.45 * raise)); });
         var y = 40 - 3 * raise + (peri ? 2.5 : 0);
-        brow[s].setAttribute('d', s === 'R' ? 'M95,' + (y + 1) + ' Q104,' + (y - 3) + ' 113,' + y : 'M127,' + y + ' Q136,' + (y - 3) + ' 145,' + (y + 1));
+        var bx = function (v) { return (s === 'R' ? 120 - v : 120 + v); }; brow[s].setAttribute('d', 'M' + bx(7) + ',' + (y + .6) + ' C' + bx(11) + ',' + (y - 2.7) + ' ' + bx(18.5) + ',' + (y - 4) + ' ' + bx(26) + ',' + (y + 1.5) + ' C' + bx(18.5) + ',' + (y - 1.6) + ' ' + bx(11) + ',' + (y - .1) + ' ' + bx(7.2) + ',' + (y + 2.9) + ' Z');
         nlf[s].setAttribute('opacity', (peri || cent) ? 0.12 : 1);
       });
       // 口角：瘫痪侧下垂，口被拉向健侧
@@ -190,6 +172,10 @@
       var xR = 107 + shift - (1 - dR) * 2 * st.smile, xL = 133 + shift + (1 - dL) * 2 * st.smile;
       var cx = 120 + shift;
       mouth.setAttribute('d', 'M' + xR.toFixed(1) + ',' + yR.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + (84 + 0.5 * (yR + yL - 174)).toFixed(1) + ' ' + xL.toFixed(1) + ',' + yL.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + (93 + st.smile * 2).toFixed(1) + ' ' + xR.toFixed(1) + ',' + yR.toFixed(1) + 'Z');
+      (function () { var f1 = function (v) { return v.toFixed(1); }, w = xL - xR, ym = (yR + yL) / 2 - 1.2 - st.smile * .4, ln = ' Q' + f1(cx) + ',' + f1(ym + 2.2 + st.smile * 1.6) + ' ';
+        lipLo.setAttribute('d', 'M' + f1(xR) + ',' + f1(yR) + ' C' + f1(xR + w * .28) + ',' + f1(ym + 7.4) + ' ' + f1(xL - w * .28) + ',' + f1(ym + 7.4) + ' ' + f1(xL) + ',' + f1(yL) + ln + f1(xR) + ',' + f1(yR) + ' Z');
+        mouth.setAttribute('d', 'M' + f1(xR) + ',' + f1(yR) + ' C' + f1(xR + w * .25) + ',' + f1(ym - 2.4) + ' ' + f1(cx - 4.6) + ',' + f1(ym - 4.8) + ' ' + f1(cx - 2.2) + ',' + f1(ym - 4.4) + ' Q' + f1(cx) + ',' + f1(ym - 3) + ' ' + f1(cx + 2.2) + ',' + f1(ym - 4.4) + ' C' + f1(cx + 4.6) + ',' + f1(ym - 4.8) + ' ' + f1(xL - w * .25) + ',' + f1(ym - 2.4) + ' ' + f1(xL) + ',' + f1(yL) + ln + f1(xR) + ',' + f1(yR) + ' Z');
+        lipHi.setAttribute('d', 'M' + f1(cx - 5.4) + ',' + f1(ym + 4.4) + ' Q' + f1(cx) + ',' + f1(ym + 6) + ' ' + f1(cx + 4) + ',' + f1(ym + 4.4)); lipLn.setAttribute('d', 'M' + f1(xR) + ',' + f1(yR) + ln + f1(xL) + ',' + f1(yL)); })();
       // 伸舌
       var tg = st.tongue;
       if (tg) {
@@ -212,13 +198,13 @@
       var ix = e.cx + q.dx + nx, iy = e.cy + q.dy - bellUp;
       e.iris.setAttribute('cx', ix.toFixed(2)); e.iris.setAttribute('cy', iy.toFixed(2));
       e.pupil.setAttribute('cx', ix.toFixed(2)); e.pupil.setAttribute('cy', iy.toFixed(2));
-      e.pupil.setAttribute('r', q.pupil);
+      e.pupil.setAttribute('r', q.pupil); e.hi.setAttribute('cx', (ix - 1.4).toFixed(2)); e.hi.setAttribute('cy', (iy - 1.5).toFixed(2));
       var cover = Math.max(q.ptosis, close);
       var h = 1 + 11 * cover;
       e.lid.setAttribute('height', h.toFixed(2));
       var ly = e.cy - 7 + h;
-      e.lash.setAttribute('d', 'M' + (e.cx - 8.6) + ',' + (e.cy) + ' Q' + e.cx + ',' + (Math.min(ly, e.cy + 5) - (cover > 0.9 ? -1 : 0)).toFixed(2) + ' ' + (e.cx + 8.6) + ',' + e.cy);
-      e.lash.setAttribute('opacity', cover > 0.05 ? 1 : 0);
+      e.lash.setAttribute('d', 'M' + (e.cx - 9.2) + ',' + (e.cy) + ' Q' + e.cx + ',' + (Math.min(ly, e.cy + 5) - (cover > 0.9 ? -1 : 0)).toFixed(2) + ' ' + (e.cx + 9.2) + ',' + e.cy);
+      e.lash.setAttribute('opacity', cover > 0.05 ? 1 : 0); e.up.setAttribute('opacity', Math.max(0, 1 - cover * 2.4).toFixed(2));
     }
     function drawIcons(t) {
       ['R', 'L'].forEach(function (s) {
@@ -230,8 +216,8 @@
         }
         if (st.tremor[s]) {
           var hx = s === 'R' ? 46 : 194, j = Math.sin((t || 0) / 38) * 2.2;
-          hands[s].setAttribute('transform', 'translate(' + j.toFixed(2) + ',0)');
-        } else hands[s].removeAttribute('transform');
+          hands[s].style.display = ''; hands[s].setAttribute('transform', 'translate(' + j.toFixed(2) + ',0)');
+        } else hands[s].style.display = 'none';
       });
     }
 

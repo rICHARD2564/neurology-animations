@@ -88,9 +88,9 @@
     L.bub.innerHTML = '';
     var lines = BUB[kind]; if (!lines) return;
     var g = S('g', { class: 'bubble', opacity: 0 }, L.bub);
-    var w = 108, h = 46, x = 530, y = 30;
+    var w = 104, h = 46, x = 474, y = 30;
     S('rect', { x: x, y: y, width: w, height: h, rx: 10 }, g);
-    S('path', { d: 'M' + (x + w - 26) + ',' + (y + h - 1) + ' L' + (x + w - 8) + ',' + (y + h + 22) + ' L' + (x + w - 40) + ',' + (y + h - 1) + ' Z' }, g);
+    S('path', { d: 'M' + (x + w - 14) + ',' + (y + h - 1) + ' L' + (x + w + 13) + ',' + (y + h + 13) + ' L' + (x + w - 30) + ',' + (y + h - 1) + ' Z' }, g);
     lines.forEach(function (ln, i) { T(g, x + w / 2, y + 19 + i * 18, ln, { 'font-size': i ? 12 : 14, 'text-anchor': 'middle', class: i ? 't-mut' : 't-b' }); });
     Sh.fade(g, 1, 400);
   }

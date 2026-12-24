@@ -179,6 +179,17 @@
     ['剂峰异动症', '服药后 1～2 小时舞蹈样动作', '减少左旋多巴单次量，加金刚烷胺'],
     ['开-关现象', '突然缓解与突然加重交替，难预测', 'DR 激动剂、持续给药泵、脑深部电刺激']
   ];
+  /* ---------- 突触：末梢、肌膜皱褶、囊泡用有体积的画法 ---------- */
+  function plTerminal(g, d, o) {   // 神经末梢：半透明胞质，内有线粒体和微管
+    o = o || {}; var A = window.Atlas, mx = A.mx, DK = A.DK, c = o.c || mx('var(--cortex)', 72, 'var(--pan)'), q = A.solid(g, d, c, { ao: o.ao || 26, aoo: .5, rim: 4, sw: 1.8 });
+    (o.mito || []).forEach(function (m) { var G = S('g', { transform: 'translate(' + m[0] + ',' + m[1] + ') rotate(' + m[2] + ')', opacity: .9 }, q.inner), p = A.solid(G, 'M-15,-8 H15 C24,-8 24,8 15,8 H-15 C-24,8 -24,-8 -15,-8 Z', mx('#c47f5e', 60, 'var(--pan)'), { ao: 6, rim: 1.4, sw: 1 }); A.line(p.inner, 'M-17,-7 V3 M-10,7 V-3 M-3,-7 V3 M4,7 V-3 M11,-7 V3 M17,7 V-3', mx('#c47f5e', 36, DK), 3, .8); A.line(p.inner, 'M-17,-7 V3 M-10,7 V-3 M-3,-7 V3 M4,7 V-3 M11,-7 V3 M17,7 V-3', mx('#e0a883', 60, 'var(--pan)'), 1.3, .9); });
+    if (o.tub) A.line(q.inner, o.tub, mx(c, 58, DK), 1.3, .5); return q;
+  }
+  function plMuscle(g, d, y0, y1, x0, x1) {   // 肌纤维：皱褶边缘 + 纵行肌原纤维的横纹
+    var A = window.Atlas, mx = A.mx, DK = A.DK, c = mx('var(--musc)', 76, 'var(--pan)'), q = A.solid(g, d, c, { ao: 18, aoo: .55, rim: 3.4, sw: 2 }), s = '', t = '', y, x; for (y = y0; y < y1; y += 9) s += 'M' + x0 + ',' + y + ' H' + x1 + ' '; for (x = x0 + 5; x < x1; x += 11) t += 'M' + x + ',' + (y0 - 4) + ' V' + y1 + ' ';
+    A.line(q.inner, s, mx(c, 60, DK), 1.1, .42); A.line(q.inner, t, mx(c, 66, DK), 3.4, .16); return q;
+  }
+  function plVesicle(G, x, y, r, c) { var A = window.Atlas; S('circle', { cx: x, cy: y, r: r, fill: A.grad(c), stroke: A.mx(c, 50, A.DK), 'stroke-width': 1.2, class: 'flat' }, G); S('ellipse', { cx: x - r * .3, cy: y - r * .4, rx: r * .32, ry: r * .2, fill: '#fff', 'fill-opacity': .4, class: 'flat' }, G); }
   function rDrugs() {
     var g = L.root; title('抗帕金森药：每一种卡在多巴胺的哪一步');
     panel(g, 20, 50, 470, 480);
@@ -188,17 +199,17 @@
     arrow(g, 'M140,106 L288,94'); arrow(g, 'M140,124 L288,134'); T(g, 300, 98, '外周多巴胺：恶心、低血压', { 'font-size': 12.5 }); T(g, 300, 139, '被 COMT 代谢掉', { 'font-size': 12.5 });
     cross(g, 214, 100); cross(g, 214, 129); T(g, 176, 84, '苄丝肼、卡比多巴', { 'font-size': 12, fill: 'var(--lesion)', class: 't-b' }); T(g, 208, 149, '恩他卡朋', { 'font-size': 12, fill: 'var(--lesion)', class: 't-b' }); num(g, 194, 145, 4, DR[3][2]); num(g, 56, 138, 1, DR[0][2]);
     S('line', { x1: 34, y1: 168, x2: 476, y2: 168, class: 'bbb' }, g); T(g, 470, 184, '血脑屏障', { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' });
-    // 末梢
-    S('path', { d: 'M52,190 L330,190 C356,190 364,214 362,250 C360,300 340,322 300,322 L82,322 C46,322 36,300 36,262 C36,224 36,190 52,190 Z', class: 'pre' }, g);
+    // 末梢（有体积的胞质）
+    plTerminal(g, 'M52,190 L330,190 C356,190 364,214 362,250 C360,300 340,322 300,322 L82,322 C46,322 36,300 36,262 C36,224 36,190 52,190 Z', { ao: 30, mito: [[330, 212, 30]] });
     T(g, 214, 210, '黑质多巴胺能末梢', { 'font-size': 13, class: 't-b' });
     arrow(g, 'M92,134 L92,206', 'var(--ok)'); S('rect', { x: 56, y: 216, width: 74, height: 28, rx: 14, class: 'ldopa' }, g); T(g, 93, 235, '左旋多巴', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-b t-w' });
     arrow(g, 'M132,230 L168,240'); S('circle', { cx: 196, cy: 248, r: 21, class: 'da' }, g); T(g, 196, 253, 'DA', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b', fill: '#3a2600' });
     arrow(g, 'M218,246 L286,238'); T(g, 296, 243, '降解', { 'font-size': 12.5 }); cross(g, 250, 242); num(g, 250, 266, 3, DR[2][2]);
-    var ves = [[92, 290], [130, 300], [168, 296], [206, 302], [244, 296]].map(function (p) { var G = S('g', null, g); S('circle', { cx: p[0], cy: p[1], r: 12, fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.3 }, G); [[-4, -3], [4, -3], [0, 4]].forEach(function (q) { S('circle', { cx: p[0] + q[0], cy: p[1] + q[1], r: 3, class: 'da' }, G); }); return G; });
+    var ves = [[92, 290], [130, 300], [168, 296], [206, 302], [244, 296]].map(function (p) { var G = S('g', null, g); plVesicle(G, p[0], p[1], 12, 'color-mix(in srgb,var(--cortex) 60%,var(--pan))'); [[-4, -3], [4, -3], [0, 4]].forEach(function (q) { S('circle', { cx: p[0] + q[0], cy: p[1] + q[1], r: 3, class: 'da' }, G); }); return G; });
     num(g, 300, 302, 6, DR[5][2]); T(g, 314, 292, '促释放', { 'font-size': 12, class: 't-b' });
     seq.da = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(function () { return S('circle', { r: 4.2, class: 'da' }, g); });
     // 突触后
-    S('path', { d: 'M40,404 C40,392 60,388 90,388 L330,388 C356,388 366,398 366,414 L366,498 C366,510 356,518 340,518 L66,518 C48,518 40,510 40,498 Z', class: 'post' }, g); T(g, 52, 508, '纹状体神经元', { 'font-size': 13, class: 't-b' });
+    plTerminal(g, 'M40,404 C40,392 60,388 90,388 L330,388 C356,388 366,398 366,414 L366,498 C366,510 356,518 340,518 L66,518 C48,518 40,510 40,498 Z', { c: 'color-mix(in srgb,var(--gm) 66%,var(--pan))', ao: 28, mito: [[324, 494, -18]] }); T(g, 52, 508, '纹状体神经元', { 'font-size': 13, class: 't-b' });
     [100, 170, 240].forEach(function (x) { S('path', { d: 'M' + (x - 13) + ',378 L' + (x - 13) + ',396 Q' + x + ',406 ' + (x + 13) + ',396 L' + (x + 13) + ',378', fill: 'none', stroke: 'var(--stt)', 'stroke-width': 5, 'stroke-linejoin': 'round' }, g); });
     T(g, 170, 428, '多巴胺受体（DR）', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-b' }); num(g, 100, 428, 2, DR[1][2]); T(g, 52, 456, 'DR 激动剂直接激动受体，不靠残存的神经元', { 'font-size': 12.5 });
     // 胆碱能
@@ -244,7 +255,7 @@
   ];
   function rTremor() {
     var g = L.root; title('同一套动作让三个人做：看他在哪一步抖');
-    var PH = ['① 手放腿上休息', '② 双手平举', '③ 指鼻'], ph = PH.map(function (s, i) { var x = 384 + i * 128, G = S('g', null, g), r = S('rect', { x: x, y: 16, width: 122, height: 26, rx: 13, class: 'phase' }, G); return { r: r, t: T(G, x + 61, 34, s, { 'font-size': 13, 'text-anchor': 'middle', class: 't-b' }) }; });
+    var PH = ['① 手放腿上休息', '② 双手平举', '③ 指鼻'], ph = PH.map(function (s, i) { var x = 446 + i * 128, G = S('g', null, g), r = S('rect', { x: x, y: 16, width: 122, height: 26, rx: 13, class: 'phase' }, G); return { r: r, t: T(G, x + 61, 34, s, { 'font-size': 13, 'text-anchor': 'middle', class: 't-b' }) }; });
     var CYC = 12000, LU = 54, LA = 50;
     function phase(t) {
       var c = t % CYC; if (c < 3600) return { k: 0, near: 0, f: 0 };

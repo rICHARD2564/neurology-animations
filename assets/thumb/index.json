@@ -1,191 +1,215 @@
 {
  "a2": {
-  "scene": "tn",
+  "scene": "mca",
   "n": 16,
+  "area": "t14,20,494,290",
   "num": true
  },
  "a2b": {
-  "scene": "abs",
+  "scene": "tia",
   "n": 16,
+  "area": "t14,20,494,290",
   "num": true
  },
  "a2c": {
-  "scene": "et",
+  "scene": "thal",
   "n": 16,
+  "area": "t14,20,494,290",
   "num": true
  },
  "a3": {
-  "scene": "c4q1",
+  "scene": "c1q1",
   "n": 15,
+  "area": "t14,20,494,290",
   "num": true
  },
  "a3b": {
-  "scene": "c3q3",
+  "scene": "c1q1",
   "n": 15,
+  "area": "t14,20,494,290",
   "num": true
  },
  "aphasia": {
-  "scene": "gerstmann",
+  "scene": "broca",
   "n": 10
  },
  "arcs": {
-  "scene": "cornea",
+  "scene": "path",
   "n": 7
  },
  "brain-3d": {},
  "brainstem": {
-  "scene": "weber",
+  "scene": "wallenberg",
   "n": 11
  },
  "case-analysis": {
-  "scene": "basilar",
-  "n": 6
+  "scene": "mca",
+  "n": 6,
+  "area": "all"
  },
  "cases": {
-  "scene": "gaze",
-  "n": 17
+  "scene": "mca",
+  "n": 17,
+  "area": "400,30,680,520"
  },
  "cnexam": {
-  "scene": "trig",
+  "scene": "facial",
   "n": 7
  },
  "coma-types": {
-  "scene": "map",
-  "n": 7
+  "scene": "ras",
+  "n": 7,
+  "area": "20,40,560,500"
  },
  "csf": {
-  "scene": "tubes",
-  "n": 8
+  "scene": "lp",
+  "n": 8,
+  "area": "t20,46,500,316"
  },
  "cvt-spinal": {
-  "scene": "asa",
+  "scene": "sss",
   "n": 10
  },
  "dementia": {
-  "scene": "als",
+  "scene": "ad",
   "n": 5
  },
  "demyelination": {
-  "scene": "conduction",
+  "scene": "mri",
   "n": 6
  },
  "epilepsy": {
-  "scene": "syncope",
-  "n": 10
+  "scene": "focal",
+  "n": 10,
+  "area": "20,40,940,420"
  },
  "eye": {
-  "scene": "parinaud",
+  "scene": "muscles",
   "n": 10
  },
  "facial": {
-  "scene": "tongue",
-  "n": 6
+  "scene": "facial",
+  "n": 6,
+  "area": "30,40,440,320"
  },
  "gait": {
-  "scene": "romberg",
+  "scene": "hemiplegic",
   "n": 10
  },
  "gbs-types": {
-  "scene": "aidp",
-  "n": 7
+  "scene": "types",
+  "n": 7,
+  "area": "t24,44,480,300"
  },
  "headache": {
   "scene": "compare",
-  "n": 7
+  "n": 7,
+  "area": "20,40,940,300"
  },
  "icp": {
-  "scene": "posture",
+  "scene": "hernia",
   "n": 7
  },
  "lobes": {
-  "scene": "temporal",
+  "scene": "frontal",
   "n": 7
  },
  "minor": {
-  "scene": "tsc",
+  "scene": "chiari",
   "n": 8
  },
  "mnd": {
-  "scene": "types",
+  "scene": "als",
   "n": 7
  },
  "mock": {},
  "motor": {
-  "scene": "levels",
-  "n": 9
+  "scene": "path",
+  "n": 9,
+  "area": "180,40,490,540"
  },
  "movement": {
-  "scene": "tremor",
+  "scene": "pd",
   "n": 8
  },
  "muscle": {
-  "scene": "types",
+  "scene": "dmd",
   "n": 6
  },
  "nerve": {
-  "scene": "poly",
+  "scene": "radial",
   "n": 8
  },
  "nmj": {
-  "scene": "flaccid",
-  "n": 10
+  "scene": "normal",
+  "n": 10,
+  "area": "20,40,640,520"
  },
  "seizure-dx": {
-  "scene": "migraine",
+  "scene": "pnes",
   "n": 7
  },
  "sensory": {
-  "scene": "types",
-  "n": 7
+  "scene": "thalamic",
+  "n": 7,
+  "area": "20,40,470,300"
  },
  "short-answer": {
-  "scene": "risk",
-  "n": 12
+  "scene": "se",
+  "n": 12,
+  "area": "all"
  },
  "spinal": {
-  "scene": "compress",
-  "n": 10
+  "scene": "tracts",
+  "n": 10,
+  "area": "20,60,480,470"
  },
  "stroke-care": {
   "scene": "timeline",
-  "n": 6
+  "n": 6,
+  "area": "all"
  },
  "stroke-imaging": {
-  "scene": "lobar",
+  "scene": "putamen",
   "n": 9
  },
  "stroke-territory": {
-  "scene": "mca-main",
+  "scene": "willis",
   "n": 9
  },
  "stroke-type": {
-  "scene": "ws",
+  "scene": "laa",
   "n": 7
  },
  "terms": {
-  "scene": "cog",
-  "n": 35
+  "scene": "tia",
+  "n": 35,
+  "area": "all"
  },
  "terms2": {
-  "scene": "oah",
-  "n": 44
+  "scene": "warn",
+  "n": 44,
+  "area": "all"
  },
  "trap-dx": {
-  "scene": "mg",
+  "scene": "sah",
   "n": 21,
+  "area": "t14,20,494,290",
   "num": true
  },
  "trap-loc": {
-  "scene": "derm",
+  "scene": "coma",
   "n": 21,
+  "area": "t14,20,494,290",
   "num": true
  },
  "vertigo": {
   "scene": "bppv",
-  "n": 5
+  "n": 5,
+  "area": "20,60,940,470"
  },
  "visual": {
-  "scene": "parietal",
+  "scene": "normal",
   "n": 10
  }
 }

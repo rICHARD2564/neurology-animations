@@ -50,7 +50,7 @@
   function draw(lesKey) {
     var g = S('g', { transform: 'translate(10,6)' }, L.root);
     // 头部轮廓与脑
-    S('path', { d: Sh.smooth([[280, 60], [400, 80], [470, 170], [480, 330], [440, 470], [360, 520], [200, 520], [120, 470], [80, 330], [90, 170], [160, 80]], true, .9), class: 'head' }, g);
+    S('path', { d: Sh.smooth([[280, 60], [400, 80], [470, 170], [480, 330], [440, 470], [360, 520], [200, 520], [120, 470], [80, 330], [90, 170], [160, 80]], true, .9), class: 'head flat' }, g); window.Atlas.ribbon(g, g.lastChild.getAttribute('d'), { w: 12, step: 42, len: 34, ao: 30, seed: 21, skip: function (x, y) { return y < 130 || (y > 470 && x > 130 && x < 430); } }).setAttribute('opacity', .8);
     // 视野（眼睛上方，患者所见）
     var fields = {};
     [['L', 190], ['R', 370]].forEach(function (e) {
@@ -183,17 +183,25 @@
     { name: '左视神经（传入）受损', light: 'R', note: '照右眼：两眼都缩小（传出完好）', cut: 'aff' },
     { name: '左动眼神经（传出）受损', light: 'R', note: '照右眼：右眼缩小，左眼不缩（且散大、上睑下垂）', cut: 'eff' }
   ];
+  /* ---------- 单只眼（真实眼裂、虹膜、眼睑）；返回瞳孔、闭眼函数 ---------- */
+  function plEye(g, x, y, r, s, o) {
+    o = o || {}; var A = window.Atlas, k = r / 43, G = S('g', { class: 'flat' }, g), p = function (a, b) { return (x + s * a * k).toFixed(1) + ',' + (y + b * k).toFixed(1); };
+    if (o.skin !== false) A.solid(G, 'M' + p(-60, 4) + ' C' + p(-52, -30) + ' ' + p(-20, -36) + ' ' + p(8, -36) + ' C' + p(40, -36) + ' ' + p(62, -22) + ' ' + p(64, 2) + ' C' + p(60, 24) + ' ' + p(34, 34) + ' ' + p(2, 34) + ' C' + p(-30, 34) + ' ' + p(-54, 26) + ' ' + p(-60, 4) + ' Z', 'var(--skin)', { ao: 16 * k, aoo: .34, rim: 2, sw: 1 });
+    var eb = A.eyeball(G, x, y, r, s), lid = S('g', null, G), f = S('path', { fill: A.mx('var(--skin)', 95, '#7a3a28') }, lid), ln = A.line(lid, 'M0,0', '#22110c', 4.6 * k, .95); lid.style.display = 'none';
+    function shut(v) {
+      lid.style.display = v > .01 ? '' : 'none'; if (!(v > .01)) return; var h = r / 2, q = function (a, b) { return (x + s * r * a).toFixed(1) + ',' + (y + h * b).toFixed(1); }, m = function (a, b) { return a + (b - a) * v; }, low = 'C' + q(.45, m(-1.16, .98)) + ' ' + q(-.55, m(-1.05, 1.02)) + ' ' + q(-1.01, .24);
+      f.setAttribute('d', 'M' + q(-1.01, .24) + ' C' + q(-.55, -1.3) + ' ' + q(.45, -1.42) + ' ' + q(1.02, -.08) + ' ' + low + ' Z'); ln.setAttribute('d', 'M' + q(1.06, -.06) + ' ' + low);
+    }
+    return { g: G, pupil: eb.pupil, iris: eb.iris, shut: shut };
+  }
   function rPupil() {
     var g = S('g', null, L.root);
     T(g, 30, 40, '瞳孔对光反射通路', { 'font-size': 17, class: 't-b' });
     seq = { kind: 'pupil', g: g, idx: -1, eyes: {} };
     [['L', 160], ['R', 400]].forEach(function (e) {
       var x = e[1];
-      var cid = 'pe' + e[0], cp = S('clipPath', { id: cid }, g); S('ellipse', { cx: x, cy: 120, rx: 70, ry: 40 }, cp);
-      S('ellipse', { cx: x, cy: 120, rx: 70, ry: 40, class: 'eyew' }, g);
-      S('circle', { cx: x, cy: 120, r: 30, class: 'iris2' }, g);
-      seq.eyes[e[0]] = { pup: S('circle', { cx: x, cy: 120, r: 14, class: 'pup2' }, g), lid: S('rect', { x: x - 72, y: 78, width: 144, height: 0, class: 'lid2', 'clip-path': 'url(#' + cid + ')' }, g), x: x };
-      T(g, x, 70, e[0] === 'L' ? '左眼' : '右眼', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' });
+      var EY = plEye(g, x, 120, 60, e[0] === 'L' ? -1 : 1); seq.eyes[e[0]] = { pup: EY.pupil, x: x, lid: (function (E) { return { setAttribute: function (k, v) { if (k === 'height') E.shut(Math.min(1, v / 84)); } }; })(EY) };
+      T(g, x, 62, e[0] === 'L' ? '左眼' : '右眼', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' });
     });
     S('path', { d: 'M160,160 C170,220 230,250 280,300', class: 'aff', id: 'affL' }, g);
     S('path', { d: 'M400,160 C390,220 330,250 280,300', class: 'aff' }, g);

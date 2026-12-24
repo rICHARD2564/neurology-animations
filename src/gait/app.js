@@ -47,15 +47,13 @@
   /* ---------- 小定位图 ---------- */
   function axis(g, x, y, mark) {
     var G = S('g', { transform: 'translate(' + x + ',' + y + ')' }, g);
-    S('ellipse', { cx: 40, cy: 30, rx: 44, ry: 28, class: 'brainS' }, G);
-    S('ellipse', { cx: 46, cy: 36, rx: 9, ry: 7, fill: 'var(--gm)', opacity: .8 }, G);
-    S('ellipse', { cx: 66, cy: 66, rx: 18, ry: 10, class: 'cbS' }, G);
+    window.Atlas.coronal(G, 42, 30, 46, 29, { lite: 1 }); window.Atlas.cerebellum(G, 65, 67, 19, 11);
     S('path', { d: 'M38,54 L50,54 L48,88 L40,88 Z', class: 'stem' }, G);
     S('path', { d: 'M40,88 L48,88 L47,186 L41,186 Z', class: 'stem' }, G);
     S('path', { d: 'M47,156 C70,166 84,182 92,200', fill: 'none', stroke: 'var(--org)', 'stroke-width': 2 }, G);
-    S('ellipse', { cx: 100, cy: 210, rx: 13, ry: 7, class: 'mus' }, G);
+    window.Atlas.belly(G, 102, 209, 19, 7);
     var MK = { cortex: [22, 10, '大脑'], basal: [46, 36, '基底节'], cb: [66, 66, '小脑'], cord: [44, 120, '脊髓侧索'], post: [44, 156, '脊髓后索'], nerve: [84, 186, '周围神经'], muscle: [100, 210, '肌肉'] };
-    for (var k in MK) { var on = k === mark; S('circle', { cx: MK[k][0], cy: MK[k][1], r: on ? 8 : 4, class: 'mk' + (on ? ' on' : '') }, G); if (on) T(G, MK[k][0] - 14, MK[k][1] + 4, MK[k][2], { 'font-size': 12.5, 'text-anchor': 'end', class: 't-b', fill: 'var(--lesion)' }); }
+    for (var k in MK) { var on = k === mark; S('circle', { cx: MK[k][0], cy: MK[k][1], r: on ? 8 : 4, class: 'mk' + (on ? ' on' : '') }, G); if (on) T(G, MK[k][0] - 14, MK[k][1] + 4, MK[k][2], { 'font-size': 12.5, 'text-anchor': 'end', class: 't-b halo', fill: 'var(--lesion)' }); }
     return G;
   }
 
@@ -64,14 +62,11 @@
     var g = L.root;
     title('小脑：三个部分，各管一摊；体征出现在病变同侧');
     var C = S('g', null, g);
-    var hemR = S('path', { d: 'M248,128 C176,118 92,150 80,232 C72,300 128,352 204,352 C226,352 240,342 246,330 Z', class: 'hemi' }, C);
-    var hemL = S('path', { d: 'M272,128 C344,118 428,150 440,232 C448,300 392,352 316,352 C294,352 280,342 274,330 Z', class: 'hemi' }, C);
-    var verm = S('path', { d: 'M244,128 C234,180 234,290 246,336 L274,336 C286,290 286,180 276,128 Z', class: 'verm' }, C);
-    var floc = S('g', null, C); S('ellipse', { cx: 260, cy: 356, rx: 18, ry: 11, class: 'floc' }, floc); S('ellipse', { cx: 150, cy: 360, rx: 22, ry: 10, class: 'floc' }, floc); S('ellipse', { cx: 370, cy: 360, rx: 22, ry: 10, class: 'floc' }, floc);
-    for (var i = 0; i < 6; i++) { var yy = 160 + i * 30; S('path', { d: 'M' + (96 + i * 4) + ',' + (yy + 20) + ' C160,' + (yy - 6) + ' 220,' + (yy - 8) + ' 244,' + yy, class: 'fold' }, C); S('path', { d: 'M' + (424 - i * 4) + ',' + (yy + 20) + ' C360,' + (yy - 6) + ' 300,' + (yy - 8) + ' 276,' + yy, class: 'fold' }, C); }
-    T(C, 140, 160, '小脑半球（右）', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b halo', fill: 'var(--stt)' });
-    T(C, 380, 160, '小脑半球（左）', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b halo', fill: 'var(--stt)' });
-    T(C, 260, 116, '蚓部', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--org)' });
+    var CP = plCerebellum(C), hemR = S('path', { d: CP.hemR, class: 'hemi flat' }, C), hemL = S('path', { d: CP.hemL, class: 'hemi flat' }, C), verm = S('path', { d: CP.verm, class: 'verm flat' }, C);
+    var floc = S('g', null, C); CP.floc.forEach(function (d) { S('path', { d: d, class: 'floc flat' }, floc); });
+    T(C, 126, 116, '小脑半球（右）', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--stt)' });
+    T(C, 394, 116, '小脑半球（左）', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--stt)' });
+    T(C, 260, 134, '蚓部', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--org)' });
     T(C, 260, 392, '绒球小结叶', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', fill: 'var(--cn)' });
     T(C, 260, 80, '背面观（面对患者：右侧在画面左边）', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
     var RW = [['小脑半球', '同侧肢体共济失调：指鼻、跟膝胫不准，意向性震颤，轮替笨拙；肌张力低、眼震、吟诗样语言', 'var(--stt)'], ['蚓部', '躯干共济失调：站立、坐位摇晃，醉汉步态；四肢可大致正常', 'var(--org)'], ['绒球小结叶', '平衡障碍、眼球震颤（与前庭联系密切）', 'var(--cn)']];
@@ -85,7 +80,7 @@
       [hemR, hemL, verm, floc].forEach(function (e) { Sh.fade(e, .25, 300); });
       regs[k].forEach(function (e) { Sh.fade(e, 1, 300); });
       rows.forEach(function (r, i) { r.setAttribute('opacity', i === k ? 1 : .45); });
-      hl.setAttribute('y', 426 + k * 36 - 20); hl.setAttribute('opacity', 1);
+      hl.setAttribute('y', 426 + k * 36 - 19); hl.setAttribute('height', k ? 24 : 38); hl.setAttribute('opacity', 1);
       b.reset(); b.ataxia('R', false); b.nyst(false);
       if (k === 0) { b.ataxia('R', true); b.nyst(true, 1); st1.textContent = '右侧小脑半球病变'; st1.setAttribute('fill', 'var(--stt)'); st2.textContent = '右侧肢体共济失调（同侧）'; st3.textContent = '小脑传出纤维两次交叉 → 体征在同侧'; }
       if (k === 1) { st1.textContent = '小脑蚓部病变'; st1.setAttribute('fill', 'var(--org)'); st2.textContent = '躯干摇晃、宽基醉汉步态'; st3.textContent = '如儿童髓母细胞瘤、酒精中毒'; }
@@ -99,6 +94,66 @@
   }
 
   /* ---------- 共济运动检查 ---------- */
+  /* ---------- 共济运动检查：指鼻的手臂、跟膝胫的腿、翻掌的手；小脑背面观 ---------- */
+  function plRow(g, id, x, y, w, h) { S('rect', { x: x, y: y, width: w, height: h }, S('clipPath', { id: id }, g)); return S('g', { class: 'flat', 'clip-path': 'url(#' + id + ')' }, g); }
+  function plReach(S0, T0, a, b, up) {   // 两节肢体：由肩（髋）和手（跟）的位置求肘（膝）；up 取上方的解
+    var dx = T0[0] - S0[0], dy = T0[1] - S0[1], d = Math.min(a + b - .5, Math.max(Math.abs(a - b) + 1, Math.hypot(dx, dy))), L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, m = (a * a - b * b + d * d) / (2 * d), h = Math.sqrt(Math.max(0, a * a - m * m)), p = [[S0[0] + ux * m - uy * h, S0[1] + uy * m + ux * h], [S0[0] + ux * m + uy * h, S0[1] + uy * m - ux * h]]; p.sort(function (q, r) { return q[1] - r[1]; }); return up ? p[0] : p[1];
+  }
+  // 指鼻：侧面半身像，指尖跟着 set(x, y) 走
+  function plFinger(g, id, y0, top, h) {
+    var A = window.Atlas, SK = 'var(--skin)', dk = A.mx(SK, 42, '#4a1c10'), LT = '#fff4e6', C = plRow(g, id, 21, top, 298, h), hx = 274, hy = y0 - 80, s = 1.7, SH = '#8398b0', Sd = [284, y0 + 2], L1 = 96, L2 = 138, OFF = Math.atan2(5.4, 138);
+    function q(x, y) { return (hx + x) + ',' + (hy + y); }
+    var N = A.flesh(C, 4); S('path', { d: 'M' + q(-10, 22) + ' C' + q(-6, 36) + ' ' + q(-8, 46) + ' ' + q(-16, 54) + ' L' + q(34, 56) + ' C' + q(28, 42) + ' ' + q(29, 26) + ' ' + q(30, 10) + ' Z' }, N);
+    A.cloth(C, 'M' + q(-14, 45) + ' C' + q(-32, 56) + ' ' + q(-42, 82) + ' ' + q(-42, 112) + ' C' + q(-42, 140) + ' ' + q(-38, 170) + ' ' + q(-38, 200) + ' L' + q(64, 200) + ' L' + q(64, 82) + ' C' + q(56, 58) + ' ' + q(44, 47) + ' ' + q(30, 41) + ' C' + q(18, 52) + ' ' + q(0, 54) + ' ' + q(-14, 45) + ' Z', SH, ['M' + q(-30, 96) + ' C' + q(-16, 108) + ' ' + q(-6, 130) + ' ' + q(-8, 160), 'M' + q(40, 100) + ' C' + q(34, 124) + ' ' + q(36, 140) + ' ' + q(30, 160)]);
+    A.headSide(S('g', { transform: 'translate(' + hx + ',' + hy + ') scale(-' + s + ',' + s + ')' }, C), {});
+    var ARM = S('g', { style: 'will-change:transform' }, C), M = A.flesh(ARM, 3.6), D = S('g', null, ARM), up = S('path', null, M), F = S('g', null, M), FD = S('g', null, D);
+    S('path', { d: 'M-9,-12 C6,-16 42,-13 90,-8 L92,8.4 C52,13 22,15 -5,12.4 C-13,7 -14,-7 -9,-12 Z' }, F); S('path', { d: 'M86,-8 C93,-12.6 103,-13.4 110,-10.6 C117,-7 118.6,4 114,9.6 C107,14 95,13 86,8.4 Z' }, F); S('path', { d: A.limbPath([[104, -6.4], [121, -6.6], [134.6, -5.6]], [10, 8.6, 7]) }, F);
+    A.soft(FD, 'M6,-9 C36,-10 64,-8 88,-5', LT, 5, .26, 2.4); A.soft(FD, 'M8,9.4 C40,10 66,8 90,5', dk, 4, .24, 2.2); [['M111,-1.6 C105,-3.6 101,-1.6 101,1.4', 1.2], ['M113.4,3 C107,1.6 103,3.4 103,6.4', 1.2], ['M112,8.6 C107,7 104.4,8.4 104,10.8', 1.1]].forEach(function (e) { A.soft(FD, e[0], dk, e[1], .6, .3); }); A.soft(FD, 'M112,-2 C116,-2.4 122,-2.8 130,-2.6', dk, 1, .4, .3); A.soft(FD, 'M88,4 C94,-1 101,-1.6 108,2', dk, 1.2, .5, .4); S('path', { d: 'M131,-8.6 C135,-8.8 137.6,-7.4 137.6,-5.6 C135.4,-5.8 133,-6.4 131,-7 Z', fill: A.mx('#f3cdbf', 78, SK), stroke: dk, 'stroke-width': .5, 'stroke-opacity': .5 }, FD);
+    var SL = S('g', null, ARM); SL.style.filter = Sh.fx('vol', 4); var sl = S('path', { fill: SH, stroke: A.mx(SH, 55, A.DK), 'stroke-width': 1 }, SL);
+    return function (x, y) {
+      var E = plReach(Sd, [x, y], L1, L2), an = (Math.atan2(y - E[1], x - E[0]) - OFF) * 180 / Math.PI, t = 'translate(' + E[0].toFixed(1) + ',' + E[1].toFixed(1) + ') rotate(' + an.toFixed(2) + ') scale(1,-1)';
+      up.setAttribute('d', A.limbPath([Sd, E], [32, 25], [[2, 3]])); F.setAttribute('transform', t); FD.setAttribute('transform', t); sl.setAttribute('d', A.limbPath([[Sd[0] + 3, Sd[1] - 3], [Sd[0] + (E[0] - Sd[0]) * .56, Sd[1] + (E[1] - Sd[1]) * .56]], [44, 35]));
+    };
+  }
+  // 跟膝胫：仰卧，一条腿平放，另一条腿的足跟由 set(x, y) 决定；返回足跟路线的起止点
+  function plHeel(g, id, yb, top, h) {
+    var A = window.Atlas, C = plRow(g, id, 331, top, 298, h), k = .45, H0 = [357, yb - 8], L1 = 104, L2 = 240 * k, OFF = Math.atan2(239, -20), CL = '#6f8298';
+    A.solid(C, 'M331,' + (yb + 15) + ' H629 V' + (yb + 30) + ' H331 Z', A.mx('#cfc8ba', 74, 'var(--pan)'), { ao: 5, rim: 1.2, sw: .8 }); A.supineLeg(C, 352, yb, 236);
+    A.cloth(C, 'M326,' + (yb - 20) + ' C344,' + (yb - 25) + ' 372,' + (yb - 25) + ' 396,' + (yb - 20) + ' C400,' + (yb - 8) + ' 400,' + (yb + 8) + ' 396,' + (yb + 18) + ' C372,' + (yb + 21) + ' 346,' + (yb + 20) + ' 326,' + (yb + 17) + ' Z', CL, ['M392,' + (yb - 16) + ' C380,' + (yb - 6) + ' 366,' + (yb + 2) + ' 350,' + (yb + 4)]);
+    var LG = S('g', { style: 'will-change:transform' }, C), M = A.flesh(LG, 4), D = S('g', null, LG), th = S('path', null, M), F = S('g', null, M), FD = S('g', null, D); S('path', { d: A.FOOT.leg }, F); S('path', { d: A.FOOT.foot }, F); A.FOOT.detail(FD, FD);
+    var SL = S('g', null, LG); SL.style.filter = Sh.fx('vol', 4); var sl = S('path', { fill: CL, stroke: A.mx(CL, 55, A.DK), 'stroke-width': 1 }, SL);
+    return { a: [452, yb - 21], b: [557, yb - 13], set: function (x, y) {
+      var K = plReach(H0, [x, y], L1, L2, 1), r = Math.atan2(y - K[1], x - K[0]) - OFF, c = Math.cos(r), n = Math.sin(r), ax = K[0] - (214 * k) * n, ay = K[1] + (214 * k) * c, t = 'translate(' + ax.toFixed(1) + ',' + ay.toFixed(1) + ') rotate(' + (r * 180 / Math.PI).toFixed(2) + ') scale(' + k + ')';
+      th.setAttribute('d', A.limbPath([H0, K], [38, 26], [[3, 2]])); F.setAttribute('transform', t); FD.setAttribute('transform', t); sl.setAttribute('d', A.limbPath([[H0[0] - 2, H0[1] + 1], [H0[0] + (K[0] - H0[0]) * .5, H0[1] + (K[1] - H0[1]) * .5]], [46, 37]));
+    } };
+  }
+  // 轮替：手掌面、手背面交替朝前。set(−1…1)
+  function plFlip(g, id, x, y, s, top, h) {
+    var A = window.Atlas, C = plRow(g, id, x - 62, top, 124, h), G = S('g', null, C), P = S('g', { transform: 'scale(' + s + ')' }, G), B = S('g', { transform: 'scale(-' + s + ',' + s + ')' }, G); A.hand(P, {}).thumb(-34); A.hand(B, { dorsal: 1 }).thumb(-34);
+    return function (v) { var w = Math.max(.14, Math.abs(v)); P.style.display = v >= 0 ? '' : 'none'; B.style.display = v < 0 ? '' : 'none'; G.setAttribute('transform', 'translate(' + x + ',' + y + ') scale(' + w.toFixed(3) + ',1)'); };
+  }
+  // 小脑背面观：叶片大致平行，向外侧缘散开；水平裂、原裂等几条深沟把它分成小叶
+  function plCerebellum(C) {
+    var A = window.Atlas, G = S('g', { class: 'flat' }, C), CX = 'var(--cortex)', DK = A.DK, LT = '#fff3ea';
+    var U = [[251, 166], [214, 118], [86, 122], [70, 224]], H = [[246, 246], [200, 236], [124, 226], [70, 224]], Lw = [[247, 322], [216, 360], [88, 326], [70, 224]], V = 'M251,166 C256,160 264,160 269,166 C281,210 281,274 273,322 C270,336 265,342 260,342 C255,342 250,336 247,322 C239,274 239,210 251,166 Z';
+    function mp(p, m) { return (m ? 520 - p[0] : p[0]).toFixed(1) + ',' + p[1].toFixed(1); } function cv(P, m) { return 'M' + mp(P[0], m) + ' C' + P.slice(1).map(function (p) { return mp(p, m); }).join(' '); }
+    function at(P, t) { var u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t; return [a * P[0][0] + b * P[1][0] + c * P[2][0] + d * P[3][0], a * P[0][1] + b * P[1][1] + c * P[2][1] + d * P[3][1]]; }
+    // 第 t 条叶片沟：内端沿蚓部排开，外端沿外侧缘散开，中段在两条边界之间过渡
+    function leaf(E, t) { var e = at(E, 1 - .46 * t), k = Math.pow(t, .9), w = Math.sin(t * 21) * 1.6; return [[H[0][0] + (E[0][0] - H[0][0]) * t, H[0][1] + (E[0][1] - H[0][1]) * t], [H[1][0] + (E[1][0] - H[1][0]) * k, H[1][1] + (E[1][1] - H[1][1]) * k * .94 + w], [e[0] + 46 - 18 * t, e[1] + (E === U ? -1 : 1) * (2 + 13 * t) + w], [e[0] - 2, e[1]]]; }
+    var hemi = [0, 1].map(function (m) { return cv(U, m) + ' C' + mp(Lw[2], m) + ' ' + mp(Lw[1], m) + ' ' + mp(Lw[0], m) + ' C' + mp([239, 274], m) + ' ' + mp([239, 210], m) + ' ' + mp(U[0], m) + ' Z'; });
+    // 绒球：在半球外下方露出，和小结相连
+    var FL = [['M172,334 C156,328 134,332 126,344 C122,356 134,366 150,365 C166,364 178,354 180,344 C180,338 177,335 172,334 Z', 0], ['M348,334 C364,328 386,332 394,344 C398,356 386,366 370,365 C354,364 342,354 340,344 C340,338 343,335 348,334 Z', 0], ['M244,340 C250,334 270,334 276,340 C280,351 274,364 260,365 C246,364 240,351 244,340 Z', 1]];
+    A.line(G, 'M176,346 C202,358 226,359 246,353 M344,346 C318,358 294,359 274,353', A.mx('var(--wm)', 70, DK), 6, 1); A.line(G, 'M176,345 C202,357 226,358 246,352 M344,345 C318,357 294,358 274,352', 'var(--wm)', 3.4, 1);
+    FL.forEach(function (f) { var q = A.solid(G, f[0], CX, { ao: 8, rim: 1.6, sw: 1 }); A.line(q.inner, f[1] ? 'M240,346 Q260,352 280,346 M242,354 Q260,360 278,354' : 'M122,344 Q152,334 184,342 M124,352 Q152,342 182,350 M130,360 Q154,352 180,357 M336,342 Q368,334 398,344 M338,350 Q368,342 396,352 M340,357 Q366,352 390,360', DK, 1.2, .5); });
+    hemi.forEach(function (d, m) {
+      var q = A.solid(G, d, CX, { ao: 26, aoo: .5, rim: 3, sw: 1.2 }), i, a = '', f = '', g2 = '';
+      for (i = 1; i < 12; i++) a += cv(leaf(U, i / 12), m) + ' '; for (i = 1; i < 10; i++) a += cv(leaf(Lw, i / 10), m) + ' ';
+      f = cv(H, m) + ' ' + cv(leaf(U, 7 / 12), m) + ' ' + cv(leaf(Lw, 5 / 10), m); g2 = cv(leaf(U, 3 / 12), m) + ' ' + cv(leaf(U, 10 / 12), m) + ' ' + cv(leaf(Lw, 8 / 10), m);
+      A.soft(q.inner, a, DK, 3.4, .24, 1.2); A.line(q.inner, a, DK, 1.1, .5); A.line(q.inner, a, LT, .9, .26).setAttribute('transform', 'translate(0,1.5)'); A.soft(q.inner, g2, DK, 5, .3, 1.6); A.line(q.inner, g2, DK, 1.6, .7); A.soft(q.inner, f, DK, 8, .44, 2.4); A.line(q.inner, f, DK, 2.5, .85);
+    });
+    A.shade(G, V, .42, 5); var v = A.solid(G, V, A.mx(CX, 92, DK), { ao: 14, aoo: .5, rim: 2, sw: 1.2 }), s = '', y; for (y = 171; y < 338; y += 7.6) s += 'M238,' + (y - 2).toFixed(1) + ' Q260,' + (y + 5).toFixed(1) + ' 282,' + (y - 2).toFixed(1) + ' '; A.soft(v.inner, s, DK, 3, .26, 1); A.line(v.inner, s, DK, 1.1, .6); A.line(v.inner, s, LT, .8, .26).setAttribute('transform', 'translate(0,1.4)');
+    return { hemR: hemi[0], hemL: hemi[1], verm: V, floc: FL.map(function (f) { return f[0]; }) };
+  }
   function rTests() {
     var g = L.root;
     title('共济运动检查：越接近目标越抖、指过头、轮替笨拙');
@@ -108,25 +163,23 @@
     function mk(cls, col) { return S('path', { class: 'trail', stroke: col }, g); }
     // 指鼻
     var fn = [0, 1].map(function (k) {
-      var y0 = k ? 400 : 212, nose = [270, y0 - 70], start = [60, y0 + 40];
-      S('circle', { cx: nose[0], cy: nose[1], r: 9, class: 'tgtc' }, g); T(g, nose[0], nose[1] - 16, '鼻尖', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
-      var tr = mk('', k ? 'var(--lesion)' : 'var(--ok)'), dot = S('circle', { r: 6, fill: k ? 'var(--lesion)' : 'var(--ok)' }, g);
-      return { nose: nose, start: start, tr: tr, dot: dot, k: k };
+      var y0 = k ? 404 : 212, nose = [236, y0 - 70], start = [58, y0 + 40], arm = plFinger(g, 'fn' + k, y0, k ? 283 : 51, k ? 196 : 230);
+      S('circle', { cx: nose[0], cy: nose[1], r: 7, class: 'tgtc' }, g); T(g, nose[0] - 12, nose[1] - 24, '鼻尖', { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' });
+      var tr = mk('', k ? 'var(--lesion)' : 'var(--ok)'), dot = S('circle', { r: 4, fill: k ? 'var(--lesion)' : 'var(--ok)' }, g);
+      return { arm: arm, nose: nose, start: start, tr: tr, dot: dot, k: k };
     });
     // 跟膝胫
     var hk = [0, 1].map(function (k) {
-      var y0 = k ? 390 : 202, x = 330;
-      S('line', { x1: x + 50, y1: y0 - 40, x2: x + 270, y2: y0 + 6, stroke: 'var(--skin)', 'stroke-width': 22, 'stroke-linecap': 'round' }, g);
-      T(g, x + 40, y0 - 52, '膝', { 'font-size': 12, class: 't-mut' }); T(g, x + 266, y0 + 34, '踝', { 'font-size': 12, class: 't-mut' });
-      var tr = mk('', k ? 'var(--lesion)' : 'var(--ok)'), dot = S('circle', { r: 7, fill: k ? 'var(--lesion)' : 'var(--ok)' }, g);
-      return { a: [x + 50, y0 - 54], b: [x + 270, y0 - 8], tr: tr, dot: dot, k: k };
+      var yb = k ? 448 : 250, lg = plHeel(g, 'hk' + k, yb, k ? 283 : 51, k ? 196 : 230);
+      T(g, 452, yb + 12, '膝', { 'font-size': 12, 'text-anchor': 'middle', class: 'halo' }); T(g, 562, yb + 12, '踝', { 'font-size': 12, 'text-anchor': 'middle', class: 'halo' });
+      var tr = mk('', k ? 'var(--lesion)' : 'var(--ok)'), dot = S('circle', { r: 4, fill: k ? 'var(--lesion)' : 'var(--ok)' }, g);
+      return { lg: lg, a: lg.a, b: lg.b, tr: tr, dot: dot, k: k };
     });
     // 轮替
     var rr = [0, 1].map(function (k) {
       var y0 = k ? 400 : 212, x = 640;
-      S('line', { x1: x + 40, y1: y0, x2: x + 280, y2: y0, class: 'ax' }, g);
-      var tr = mk('', k ? 'var(--lesion)' : 'var(--ok)'), hand = S('g', null, g);
-      S('rect', { x: -16, y: -22, width: 32, height: 44, rx: 12, class: 'headc' }, hand); S('rect', { x: -12, y: -22, width: 24, height: 10, rx: 4, fill: 'var(--skin2)' }, hand);
+      S('line', { x1: x + 136, y1: y0, x2: x + 284, y2: y0, class: 'ax' }, g);
+      var tr = mk('', k ? 'var(--lesion)' : 'var(--ok)'), hand = plFlip(g, 'rr' + k, x + 66, y0 + 40, .53, k ? 283 : 51, k ? 196 : 230);
       return { y0: y0, x: x, tr: tr, hand: hand, k: k };
     });
     
@@ -141,20 +194,20 @@
           var s = i / 60 * f, e = ease(s), x = lerp(o.start[0], o.nose[0], e), y = lerp(o.start[1], o.nose[1], e) - 40 * Math.sin(Math.PI * e);
           if (o.k) { var amp = 14 * Math.pow(s, 2.2); x += amp * Math.sin(s * 40); y += amp * .6 * Math.cos(s * 37); if (s > .85) x += 26 * Math.sin((s - .85) / .15 * Math.PI); }
           d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
-          if (i === 60) { o.dot.setAttribute('cx', x.toFixed(1)); o.dot.setAttribute('cy', y.toFixed(1)); }
+          if (i === 60) { o.dot.setAttribute('cx', x.toFixed(1)); o.dot.setAttribute('cy', y.toFixed(1)); o.arm(x, y); }
         }
         o.tr.setAttribute('d', d);
       });
       hk.forEach(function (o) {
         var d = '';
-        for (var i = 0; i <= 60; i++) { var s = i / 60 * f, x = lerp(o.a[0], o.b[0], s), y = lerp(o.a[1], o.b[1], s); if (o.k) { y += 16 * Math.sin(s * 23) * (0.5 + s); x += 6 * Math.sin(s * 17); } d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); if (i === 60) { o.dot.setAttribute('cx', x.toFixed(1)); o.dot.setAttribute('cy', y.toFixed(1)); } }
+        for (var i = 0; i <= 60; i++) { var s = i / 60 * f, x = lerp(o.a[0], o.b[0], s), y = lerp(o.a[1], o.b[1], s); if (o.k) { y -= 13 * (1 - Math.cos(s * 23)) * (0.45 + s * .55); x += 7 * Math.sin(s * 17); } d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1); if (i === 60) { o.dot.setAttribute('cx', x.toFixed(1)); o.dot.setAttribute('cy', y.toFixed(1)); o.lg.set(x, y); } }
         o.tr.setAttribute('d', d);
       });
       rr.forEach(function (o) {
         var d = '', last = 0;
-        for (var i = 0; i <= 120; i++) { var s = i / 120 * f, tt = s * 4.5, ang = o.k ? Math.sin(2 * Math.PI * (tt * .7 + .25 * Math.sin(tt * 3.1))) * (0.55 + .45 * Math.abs(Math.sin(tt * 1.7))) : Math.sin(2 * Math.PI * tt); d += (i ? 'L' : 'M') + (o.x + 40 + 240 * s).toFixed(1) + ',' + (o.y0 - 36 * ang).toFixed(1); last = ang; }
+        for (var i = 0; i <= 120; i++) { var s = i / 120 * f, tt = s * 4.5, ang = o.k ? Math.sin(2 * Math.PI * (tt * .7 + .25 * Math.sin(tt * 3.1))) * (0.55 + .45 * Math.abs(Math.sin(tt * 1.7))) : Math.sin(2 * Math.PI * tt); d += (i ? 'L' : 'M') + (o.x + 136 + 148 * s).toFixed(1) + ',' + (o.y0 - 36 * ang).toFixed(1); last = ang; }
         o.tr.setAttribute('d', d);
-        o.hand.setAttribute('transform', 'translate(' + (o.x + 160) + ',' + (o.y0 - 86) + ') scale(' + Math.max(.12, Math.abs(last)).toFixed(2) + ',1)');
+        o.hand(last);
       });
     };
   }
@@ -180,13 +233,13 @@
 
   /* ---------- 七种步态 ---------- */
   var GA = {
-    hemiplegic: { view: 'front', c: 'var(--dor)', site: '单侧锥体束（上运动神经元）', mark: 'cortex', feat: ['患侧上肢屈曲、内收、旋前，不摆动', '患侧下肢伸直、足下垂内翻', '迈步时骨盆上提，下肢向外划半圈（划圈）'], see: '脑卒中后遗症、脑外伤', dif: '只有一侧：上肢屈曲不摆、下肢伸直划圈。双下肢都僵硬、两膝相碰的是剪刀步态。', why: '下肢伸肌张力高、屈膝屈踝困难，只能提骨盆、向外甩腿避免足尖拖地。' },
+    hemiplegic: { view: 'front', c: 'var(--mot)', site: '单侧锥体束（上运动神经元）', mark: 'cortex', feat: ['患侧上肢屈曲、内收、旋前，不摆动', '患侧下肢伸直、足下垂内翻', '迈步时骨盆上提，下肢向外划半圈（划圈）'], see: '脑卒中后遗症、脑外伤', dif: '只有一侧：上肢屈曲不摆、下肢伸直划圈。双下肢都僵硬、两膝相碰的是剪刀步态。', why: '下肢伸肌张力高、屈膝屈踝困难，只能提骨盆、向外甩腿避免足尖拖地。' },
     scissor: { view: 'front', c: 'var(--mot)', site: '双侧锥体束', mark: 'cord', feat: ['双下肢强直内收', '两膝相互摩擦，交叉前行如剪刀', '足尖着地，步子小'], see: '脑性瘫痪、遗传性痉挛性截瘫、脊髓压迫或损伤恢复期', dif: '双侧对称，两大腿强烈内收、足尖着地。只有一侧划圈的是偏瘫步态。', why: '双下肢内收肌痉挛，迈步时两腿向中线交叉。' },
     festinating: { view: 'side', c: 'var(--cn)', site: '基底节（黑质-纹状体）', mark: 'basal', feat: ['躯干前倾、屈膝屈髋', '起步困难，小碎步，越走越快，难以止步', '上肢协同摆动消失'], see: '帕金森病、帕金森综合征', dif: '步子小、停不下来，但两脚不分宽。两脚分宽、左右摇晃的是小脑性。', why: '重心前移 + 姿势反射障碍，只能用越来越快的小步追赶重心。' },
     cerebellar: { view: 'front', c: 'var(--stt)', site: '小脑（尤其蚓部）', mark: 'cb', feat: ['两脚分开很宽（宽基）', '左右摇晃、步幅不等、方向偏斜', '睁眼也不稳，不能走直线'], see: '小脑肿瘤、卒中、变性；酒精中毒', dif: '睁眼也不稳，步基增宽，走路向病灶侧偏斜倾倒。上蚓部病变向前倒，下蚓部病变向后倒（p78、p80）。', why: '躯干平衡协调中枢失灵，只能加宽支撑面来防跌倒。' },
     sensory: { view: 'side', c: 'var(--dcml)', site: '脊髓后索 / 深感觉通路', mark: 'post', feat: ['抬腿过高，落地沉重（跺脚、踵步）', '眼睛紧盯地面，有踩棉花感', '闭眼或在暗处明显加重，Romberg 征阳性'], see: '亚急性联合变性、脊髓痨、感觉性周围神经病', dif: '睁眼靠视觉代偿，闭眼、夜间显著加重，闭目难立征阳性。小脑性则睁眼闭眼都不稳。', why: '脚底感受不到落地，只能靠眼睛看、用力跺脚来获得反馈。' },
     steppage: { view: 'side', c: 'var(--org)', site: '腓总神经（周围神经）', mark: 'nerve', feat: ['足下垂（足背屈不能）', '迈步时高抬膝，足尖先着地', '形似跨门槛（鸡步）'], see: '腓总神经麻痹（腓骨小头受压）、L5 神经根病、腓骨肌萎缩症', dif: '单侧多为腓总神经损伤；双侧对称的想腓骨肌萎缩症、多发性神经病。足尖先着地是关键。', why: '胫前肌群瘫痪，足尖下垂，只能把膝抬高防止足尖拖地。' },
-    waddling: { view: 'front', c: 'var(--mot)', site: '骨盆带肌（肌肉）', mark: 'muscle', feat: ['行走时骨盆向摆动腿一侧下沉', '躯干左右摇摆如鸭行', '腰椎前凸；蹲起困难，Gowers 征阳性'], see: '进行性肌营养不良（DMD）、多发性肌炎、髋关节脱位', dif: '没有感觉障碍，也没有病理征。骨盆摇摆 + Gowers 征 + CK 升高 → 肌肉病。', why: '臀中肌等髋外展肌无力，单腿支撑时稳不住骨盆。' }
+    waddling: { view: 'front', c: 'var(--dor)', site: '骨盆带肌（肌肉）', mark: 'muscle', feat: ['行走时骨盆向摆动腿一侧下沉', '躯干左右摇摆如鸭行', '腰椎前凸；蹲起困难，Gowers 征阳性'], see: '进行性肌营养不良（DMD）、多发性肌炎、髋关节脱位', dif: '没有感觉障碍，也没有病理征。骨盆摇摆 + Gowers 征 + CK 升高 → 肌肉病。', why: '臀中肌等髋外展肌无力，单腿支撑时稳不住骨盆。' }
   };
   var POSE = {
     hemiplegic: function (t) {

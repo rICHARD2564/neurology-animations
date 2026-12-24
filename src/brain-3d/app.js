@@ -15,33 +15,33 @@ window.APP = (function () {
   renderer.setClearColor(0x000000, 0);
   renderer.localClippingEnabled = true;
   renderer.outputEncoding = THREE.sRGBEncoding;            // 颜色按 sRGB 输出，和图例一致
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.98;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.84;
   const lin = c => new THREE.Color(c).convertSRGBToLinear();
-  const vivid = c => { const k = new THREE.Color(c), h = {}; k.getHSL(h); return k.setHSL(h.h, Math.min(1, h.s * 1.18), h.l * 0.94).convertSRGBToLinear(); };   // 抵消色调映射的褪色
+  const vivid = c => { const k = new THREE.Color(c), h = {}; k.getHSL(h); return k.setHSL(h.h, Math.min(1, h.s * 0.98), h.l * 0.97).convertSRGBToLinear(); };   // 抵消色调映射的褪色
   const scene = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(34, 1, 0.5, 300);
   cam.position.set(27, 6, 8); scene.add(cam);
   const ctl = new THREE.OrbitControls(cam, canvas);
   ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 6; ctl.maxDistance = 80; ctl.autoRotateSpeed = 1.2;
   ctl.target.set(0, -0.6, -0.3);
-  scene.add(new THREE.HemisphereLight(lin('#dfe6ff'), lin('#1a1c3c'), 0.34));
-  const key = new THREE.DirectionalLight(lin('#fff3ea'), 1.06); key.position.set(6, 10, 7); cam.add(key);
-  const fill = new THREE.DirectionalLight(lin('#a9b4ff'), 0.24); fill.position.set(-9, -2, 4); cam.add(fill);
-  const rim = new THREE.DirectionalLight(lin('#c79bff'), 0.5); rim.position.set(-7, 5, -12); cam.add(rim);
+  scene.add(new THREE.HemisphereLight(lin('#fff8ee'), lin('#2b2723'), 0.42));
+  const key = new THREE.DirectionalLight(lin('#fff5e8'), 1.0); key.position.set(6, 10, 7); cam.add(key);
+  const fill = new THREE.DirectionalLight(lin('#dfe6ec'), 0.26); fill.position.set(-9, -2, 4); cam.add(fill);
+  const rim = new THREE.DirectionalLight(lin('#f4efe6'), 0.3); rim.position.set(-7, 5, -12); cam.add(rim);
   // 环境光：自己搭一个小摄影棚（渐变天幕 + 两块柔光板），不用外部贴图
   (function () {
     const sc = new THREE.Scene(), geo = new THREE.SphereGeometry(40, 24, 16), pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
-    const up = lin('#8ea0ea'), mid = lin('#39457c'), low = lin('#12172f'), c = new THREE.Color();
+    const up = lin('#d9d5cc'), mid = lin('#77736d'), low = lin('#24211f'), c = new THREE.Color();
     for (let i = 0; i < pos.count; i++) { const t = pos.getY(i) / 40; c.copy(mid).lerp(t > 0 ? up : low, Math.abs(t)); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     sc.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
-    [[14, 20, 16, 14, 7, 5.5, 5.4, 5.2], [-22, 6, -10, 8, 16, 2.2, 1.7, 3]].forEach(b => {
+    [[14, 20, 16, 14, 7, 4.2, 4.1, 3.9], [-22, 6, -10, 8, 16, 1.7, 1.7, 1.75]].forEach(b => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(b[3], b[4]), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })); m.material.color.setRGB(b[5], b[6], b[7]); m.position.set(b[0], b[1], b[2]); m.lookAt(0, 0, 0); sc.add(m);
     });
     const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(sc, 0.05).texture; pm.dispose();
   })();
   // 边缘光；uGlass=1 时中间透明、边缘发亮，像玻璃标本
-  const RIM = { value: lin('#97a6ff') };
+  const RIM = { value: lin('#d9d4c8') };
   function finish(mt) {
     mt.envMapIntensity = 0.42; mt.userData.glass = { value: 0 };
     mt.onBeforeCompile = sh => {
@@ -49,7 +49,7 @@ window.APP = (function () {
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uGlass; uniform vec3 uRim;')
         .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );', `
         float fr = pow( 1.0 - saturate( abs( dot( normalize( normal ), normalize( vViewPosition ) ) ) ), 2.4 );
-        gl_FragColor = vec4( outgoingLight * mix( 1.0, 0.55, uGlass ) + uRim * fr * mix( 0.2, 0.62, uGlass ), mix( diffuseColor.a, clamp( diffuseColor.a * 0.3 + fr * 0.5, 0.0, 1.0 ), uGlass ) );`);
+        gl_FragColor = vec4( outgoingLight * mix( 1.0, 0.5, uGlass ) + uRim * fr * mix( 0.05, 0.5, uGlass ), mix( diffuseColor.a, clamp( diffuseColor.a * 0.3 + fr * 0.5, 0.0, 1.0 ), uGlass ) );`);
     };
     return mt;
   }
@@ -61,7 +61,7 @@ window.APP = (function () {
   const modeOf = id => CORTEX_MODE[id] || null;
   const XRAY_IDS = new Set(['midbrain', 'pons', 'medulla', 'basilar', 'vert', 'sca', 'aica', 'pica', 'sn', 'rn', 'lsa', 'ica', 'pcom', 'acom', 'v4', 'insula']);
   const cache = {}, colorOf = id => cache[id] || (cache[id] = vivid(S[id].c));
-  const tissue = lin('#c9b2b4'), quiet = lin('#5d6690'), glass = lin('#7d90dd'), tmp = new THREE.Color();
+  const tissue = lin('#cdb9ab'), quiet = lin('#77716b'), glass = lin('#a9b0b4'), tmp = new THREE.Color();
   const cortex = [], pick = [], byId = {}, anchors = {}, allMats = new Set();
   setTimeout(() => allMats.add(haloMat), 0);
   let cbMesh = null, CB = null, anim = null, labelList = [];
@@ -78,14 +78,14 @@ window.APP = (function () {
     const H = BR.buildHemis();
     for (const [side, h] of [['L', H.L], ['R', H.R]]) {
       const g = h.geo; g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
-      const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.42, side: THREE.DoubleSide }));
+      const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.7, metalness: 0, clearcoat: 0.06, clearcoatRoughness: 0.6, side: THREE.DoubleSide }));
       m.userData = { cortex: true, side, d: h, layer: side === 'L' ? 'hemiL' : 'hemiR' };
       scene.add(m); cortex.push(m); reg(m);
     }
     step('正在生成小脑、脑干与深部结构…'); await tick();
     CB = BR.buildCerebellum();
     CB.geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(CB.geo.attributes.position.count * 3), 3));
-    cbMesh = new THREE.Mesh(CB.geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.52, clearcoat: 0.25, clearcoatRoughness: 0.45, side: THREE.DoubleSide }));
+    cbMesh = new THREE.Mesh(CB.geo, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.72, clearcoat: 0.05, clearcoatRoughness: 0.6, side: THREE.DoubleSide }));
     cbMesh.userData = { cb: true, layer: 'cb' }; scene.add(cbMesh); reg(cbMesh);
     const parts = PARTS.build(S, BR.toSurf);
     scene.add(parts.stem);
@@ -136,7 +136,7 @@ window.APP = (function () {
         const r = regionAt(m, i, true), on = region && (r === sel || (!r && regionAt(m, i, false) === sel));
         if (r) tmp.copy(colorOf(r)); else tmp.copy(tissue);
         if (x) tmp.lerp(glass, 0.7);                                   // 透视：退成冷色玻璃
-        else if (sel && !on) tmp.lerp(quiet, 0.82).multiplyScalar(0.7); // 有选中项时，其余区域退到背景
+        else if (sel && !on) tmp.lerp(quiet, 0.8).multiplyScalar(0.78); // 有选中项时，其余区域退到背景
         M[i] = on ? 1 : 0; C[i * 3] = tmp.r; C[i * 3 + 1] = tmp.g; C[i * 3 + 2] = tmp.b;
       }
       C = soften(C, 3, 4); if (region) M = soften(M, 1, 2);
@@ -159,7 +159,7 @@ window.APP = (function () {
   }
   // 选中的部件：自身微微发亮，外面描一圈等宽亮边（把背面沿屏幕法线推出去几个像素）
   const haloW = { value: new THREE.Vector2(1, 1) };
-  const haloMat = new THREE.MeshBasicMaterial({ color: lin('#e9e4ff'), side: THREE.BackSide, toneMapped: false });
+  const haloMat = new THREE.MeshBasicMaterial({ color: lin('#fff1d6'), side: THREE.BackSide, toneMapped: false });
   haloMat.onBeforeCompile = sh => {
     sh.uniforms.uPx = haloW;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform vec2 uPx;')

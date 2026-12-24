@@ -38,19 +38,9 @@
   };
   function axisDraw(g) {
     var G = S('g', null, g);
-    S('ellipse', { cx: 520, cy: 112, rx: 118, ry: 66, class: 'brainS' }, G); S('line', { x1: 520, y1: 46, x2: 520, y2: 150, stroke: 'var(--edge)', 'stroke-width': 1.4 }, G);
-    S('ellipse', { cx: 494, cy: 122, rx: 9, ry: 16, fill: 'var(--gm)', opacity: .6 }, G); S('ellipse', { cx: 546, cy: 122, rx: 9, ry: 16, fill: 'var(--gm)', opacity: .6 }, G);
-    S('ellipse', { cx: 520, cy: 252, rx: 56, ry: 22, class: 'cbS' }, G);
-    S('path', { d: 'M498,176 L542,176 L544,206 L496,206 Z', class: 'stem' }, G);
-    S('path', { d: 'M496,206 L544,206 C556,214 556,234 544,242 L496,242 C484,234 484,214 496,206 Z', class: 'stem' }, G);
-    S('path', { d: 'M500,242 L540,242 L534,272 L506,272 Z', class: 'stem' }, G);
-    S('path', { d: 'M508,272 L532,272 L530,444 L510,444 Z', class: 'stem' }, G);
-    S('path', { d: 'M512,310 C490,316 466,320 440,326 M528,310 C550,316 574,320 600,326', class: 'nrv' }, G);
-    S('path', { d: 'M514,430 C500,446 478,458 456,470 M526,430 C540,446 562,458 600,488', class: 'nrv' }, G);
-    S('rect', { x: 600, y: 484, width: 8, height: 14, rx: 2, fill: 'var(--cn)' }, G);
-    S('ellipse', { cx: 640, cy: 500, rx: 22, ry: 10, class: 'mus' }, G);
-    [['大脑', 404, 112, 'end'], ['中脑', 490, 196, 'end'], ['脑桥', 480, 228, 'end'], ['延髓', 494, 262, 'end'], ['小脑', 584, 262, 'start'], ['颈髓', 502, 300, 'end'], ['胸髓', 502, 380, 'end'], ['腰骶髓', 502, 430, 'end'], ['周围神经', 440, 486, 'end'], ['接头', 604, 476, 'middle'], ['肌肉', 640, 528, 'middle']].forEach(function (l) { T(G, l[1], l[2], l[0], { 'font-size': 11.5, 'text-anchor': l[3], class: 't-mut' }); });
-    T(G, 418, 40, '右', { 'font-size': 12, class: 't-mut' }); T(G, 614, 40, '左', { 'font-size': 12, class: 't-mut' });
+    window.Atlas.neuraxis(G);
+    [['大脑', 398, 116, 'end'], ['中脑', 490, 196, 'end'], ['脑桥', 477, 218, 'end'], ['延髓', 478, 287, 'end'], ['小脑', 590, 256, 'start'], ['颈髓', 502, 300, 'end'], ['胸髓', 502, 380, 'end'], ['腰骶髓', 502, 430, 'end'], ['周围神经', 440, 486, 'end'], ['接头', 604, 476, 'middle'], ['肌肉', 640, 528, 'middle']].forEach(function (l) { T(G, l[1], l[2], l[0], { 'font-size': 11.5, 'text-anchor': l[3], class: 't-mut' }); });
+    window.Atlas.line(G, 'M481,282 L508,262', 'var(--ink)', 1, .6); T(G, 418, 40, '右', { 'font-size': 12, class: 't-mut' }); T(G, 614, 40, '左', { 'font-size': 12, class: 't-mut' });
     return G;
   }
   function draw(c) {

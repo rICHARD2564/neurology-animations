@@ -67,13 +67,13 @@
   var eid = 0;
   function eyePair(g, cx, cy, s) {
     var G = S('g', { transform: 'translate(' + cx + ',' + cy + ') scale(' + s + ')' }, g), id = 'vy' + (++eid), E = [];
-    S('path', { d: 'M-124,-46 C-124,-64 -108,-70 -90,-70 L90,-70 C108,-70 124,-64 124,-46 L124,34 C124,50 108,56 90,56 L-90,56 C-108,56 -124,50 -124,34 Z', class: 'face' }, G);
+    window.Atlas.eyePatch(G, 56, 40, [-124, -70, 124, 56]);
     [-56, 56].forEach(function (x, k) {
       var d = 'M' + (x - 40) + ',0 C' + (x - 22) + ',-24 ' + (x + 22) + ',-24 ' + (x + 40) + ',0 C' + (x + 22) + ',22 ' + (x - 22) + ',22 ' + (x - 40) + ',0 Z';
       var cp = S('clipPath', { id: id + k }, G); S('path', { d: d }, cp);
       S('path', { d: d, class: 'scl' }, G);
       var ig = S('g', { 'clip-path': 'url(#' + id + k + ')' }, G);
-      var ir = S('circle', { cx: x, cy: 0, r: 15, class: 'iri' }, ig), pu = S('circle', { cx: x, cy: 0, r: 5.5, class: 'pup' }, ig);
+      var ir = S('circle', { cx: x, cy: 0, r: 17.5, class: 'iri' }, ig), pu = S('circle', { cx: x, cy: 0, r: 6.5, class: 'pup' }, ig); window.Atlas.eyeShade(ig, x, 40, k ? 1 : -1); window.Atlas.line(G, 'M' + (x - 41) + ',1 C' + (x - 22) + ',-25 ' + (x + 22) + ',-25 ' + (x + 41) + ',1', '#22110c', 3.4, .92);
       var tl = S('line', { stroke: '#fff', 'stroke-width': 2.4, opacity: .8 }, ig);
       E.push({ x: x, ir: ir, pu: pu, tl: tl });
     });
@@ -92,7 +92,7 @@
     var s1 = T(g, 245, 238, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' }), s2 = T(g, 715, 238, '', { 'font-size': 14, 'text-anchor': 'middle', class: 't-b' });
     function scope(x) { S('rect', { x: x, y: 254, width: 418, height: 96, rx: 8, fill: 'var(--pan)', stroke: 'var(--line)' }, g); S('line', { x1: x + 8, y1: 302, x2: x + 410, y2: 302, class: 'gridl' }, g); return S('path', { class: 'trace' }, g); }
     var tr1 = scope(36), tr2 = scope(506);
-    T(g, 44, 270, '眼位记录（横轴时间）', { 'font-size': 11.5, class: 't-mut' }); T(g, 514, 270, '眼位记录', { 'font-size': 11.5, class: 't-mut' });
+    T(g, 44, 262, '眼位记录（横轴时间）', { 'font-size': 11.5, class: 't-mut' }); T(g, 514, 262, '眼位记录', { 'font-size': 11.5, class: 't-mut' });
     bullets(g, 36, 378, ['慢相漂向病灶侧（右），快相跳向健侧（左），水平带旋转成分', '方向固定，向快相侧注视时加重（Alexander 定律）', '固视可抑制；去除固视（Frenzel 镜）后明显', '伴剧烈眩晕、恶心呕吐，眩晕与眼震方向一致'], 410, 13.5);
     bullets(g, 506, 378, ['垂直（尤其下跳性）、纯旋转性眼震 → 中枢', '方向随注视改变（向左看左跳、向右看右跳）→ 中枢', '固视不能抑制；眩晕可很轻而眼震明显', '常伴复视、构音障碍、共济失调等体征'], 410, 13.5);
     seq.tick = function (t) {
@@ -118,11 +118,8 @@
     panel(g, 20, 48, 440, 482);
     panel(g, 480, 48, 460, 482, '右侧后半规管（随头位转动）', 'var(--stt)');
     var H = S('g', null, g), hx = 240, hy = 190;
-    S('circle', { cx: 0, cy: 0, r: 58, class: 'face' }, H);
-    S('path', { d: 'M52,-8 L72,4 L52,12', fill: 'var(--skin)', stroke: 'var(--skin-edge)', 'stroke-width': 1.3 }, H);
-    S('circle', { cx: 24, cy: -16, r: 4, fill: '#222' }, H);
-    S('path', { d: 'M-58,-6 C-58,-50 -20,-64 10,-60 C-10,-48 -30,-30 -44,6 Z', fill: 'url(#g-hair)' }, H);
-    S('ellipse', { cx: -6, cy: 6, rx: 10, ry: 14, fill: 'var(--skin2)', stroke: 'var(--lesion)', 'stroke-width': 2.5 }, H);
+    window.Atlas.headSide(S('g', { transform: 'scale(2.75)' }, H));
+    S('ellipse', { cx: -7, cy: 4, rx: 15, ry: 21, fill: 'none', stroke: '#ff5a4d', 'stroke-width': 3.6, class: 'flat' }, H);
     T(g, 240, 290, '（侧面观，红圈 = 右耳）', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
     var STEPS = ['坐位，头向右转 45°', '快速仰卧、头悬垂 20°：诱发眩晕 + 眼震（Dix-Hallpike）', '头向左转 90°', '身体左侧卧，头再向左转 90°（面朝下）', '缓慢坐起：耳石回到椭圆囊'];
     var hl = S('rect', { x: 28, y: 0, width: 424, height: 40, rx: 8, class: 'rowhl', opacity: 0 }, g);
@@ -201,9 +198,8 @@
       T(G, x + 150, 46, c.t, { 'font-size': 16, 'text-anchor': 'middle', class: 't-b', fill: c.c });
       T(G, x + 16, 76, 'Weber 试验：', { 'font-size': 12.5, class: 't-mut' }); T(G, x + 16, 94, '音叉放在额部正中', { 'font-size': 12.5, class: 't-mut' });
       var hx = x + 150, hy = 176;
-      S('circle', { cx: hx, cy: hy, r: 58, class: 'face' }, G);
-      S('ellipse', { cx: hx - 60, cy: hy + 6, rx: 9, ry: 16, class: 'face' }, G); S('ellipse', { cx: hx + 60, cy: hy + 6, rx: 9, ry: 16, class: 'face' }, G);
-      if (i) S('ellipse', { cx: hx - 60, cy: hy + 6, rx: 13, ry: 20, fill: 'none', stroke: c.c, 'stroke-width': 2.5 }, G);
+      Sh.headBase(G, hx, hy, 46, 58); [-1, 1].forEach(function (s) { Sh.eye(G, hx + s * 20, hy - 6, 10, { side: s }); }); window.Atlas.lips(G, hx, hy + 33, 14);
+      if (i) S('ellipse', { cx: hx - 49, cy: hy + 4, rx: 12, ry: 21, fill: 'none', stroke: c.c, 'stroke-width': 2.5 }, G);
       S('path', { d: 'M' + (hx - 6) + ',' + (hy - 104) + ' L' + (hx - 6) + ',' + (hy - 74) + ' M' + (hx + 6) + ',' + (hy - 104) + ' L' + (hx + 6) + ',' + (hy - 74) + ' M' + (hx - 6) + ',' + (hy - 74) + ' Q' + hx + ',' + (hy - 66) + ' ' + (hx + 6) + ',' + (hy - 74) + ' M' + hx + ',' + (hy - 70) + ' L' + hx + ',' + (hy - 56), class: 'fork' }, G);
       T(G, hx - 60, hy + 44, '右', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' }); T(G, hx + 60, hy + 44, '左', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
       var waves = [0, 1, 2].map(function () { return S('path', { class: 'wave' }, G); });

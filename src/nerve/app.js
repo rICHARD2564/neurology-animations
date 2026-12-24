@@ -40,51 +40,10 @@
   function zap(g, x, y, s) { return S('path', { d: 'M' + x + ',' + y + ' l' + 6 * s + ',' + 7 * s + ' l' + -5 * s + ',' + 2 * s + ' l' + 7 * s + ',' + 9 * s, class: 'zap' }, g); }
 
   /* ---------- 手掌（右手掌面，拇指在画面左） ---------- */
-  function Palm(g, x, y, s, mirror) {
-    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (mirror ? -s : s) + ',' + s + ')' }, g);
-    S('path', { d: 'M-32,74 L-36,0 L36,0 L32,74 Z', class: 'skinF' }, G);
-    S('path', { d: 'M-46,-2 C-50,-40 -50,-78 -44,-106 L44,-106 C50,-78 50,-40 44,-2 Z', class: 'skinF' }, G);
-    var thenar = S('ellipse', { cx: -24, cy: -38, rx: 22, ry: 32, class: 'pad' }, G);
-    var hypo = S('ellipse', { cx: 29, cy: -40, rx: 15, ry: 30, class: 'pad' }, G);
-    var pR = S('path', { d: 'M-46,-2 C-50,-40 -50,-78 -44,-106 L13,-106 L13,-2 Z', class: 'shade', opacity: 0 }, G);
-    var pU = S('path', { d: 'M13,-106 L44,-106 C50,-78 50,-40 44,-2 L13,-2 Z', class: 'shade', opacity: 0 }, G);
-    var F = [[-33, 70, 19], [-11, 78, 20], [11, 72, 19], [31, 58, 16]];
-    var fingers = F.map(function (f) {
-      var fg = S('g', null, G), w = f[2];
-      var r = S('rect', { x: f[0] - w / 2, width: w, rx: w / 2, class: 'skinF' }, fg);
-      var sh = S('rect', { x: f[0] - w / 2, width: w, rx: w / 2, class: 'shade', opacity: 0 }, fg);
-      var shL = S('rect', { x: f[0] - w / 2, width: w / 2, class: 'shade', opacity: 0 }, fg), shU = S('rect', { x: f[0], width: w / 2, class: 'shade', opacity: 0 }, fg);
-      var tip = S('ellipse', { cx: f[0], rx: w / 2 - 1.5, ry: 6, class: 'pad', opacity: 0 }, fg);
-      var f1 = S('line', { x1: f[0] - w / 2 + 3, x2: f[0] + w / 2 - 3, class: 'fold' }, fg), f2 = S('line', { x1: f[0] - w / 2 + 3, x2: f[0] + w / 2 - 3, class: 'fold' }, fg);
-      var o = { r: r, sh: sh, shL: shL, shU: shU, tip: tip, f1: f1, f2: f2, f: f };
-      o.set = function (fl) { var Lv = f[1] * (1 - .55 * fl), y0 = -104 - Lv; [r, sh, shL, shU].forEach(function (e) { e.setAttribute('y', y0.toFixed(1)); e.setAttribute('height', (Lv + 8).toFixed(1)); }); shL.setAttribute('height', (Lv - 2).toFixed(1)); shU.setAttribute('height', (Lv - 2).toFixed(1)); shL.setAttribute('y', (y0 + 6).toFixed(1)); shU.setAttribute('y', (y0 + 6).toFixed(1)); tip.setAttribute('cy', (y0 + 7).toFixed(1)); tip.setAttribute('opacity', (fl * .95).toFixed(2)); f1.setAttribute('y1', (-104 - Lv * .38).toFixed(1)); f1.setAttribute('y2', (-104 - Lv * .38).toFixed(1)); f2.setAttribute('y1', (-104 - Lv * .7).toFixed(1)); f2.setAttribute('y2', (-104 - Lv * .7).toFixed(1)); };
-      o.set(0);
-      return o;
-    });
-    var th = S('g', null, G);
-    S('rect', { x: -11, y: -64, width: 22, height: 70, rx: 11, class: 'skinF' }, th);
-    var thS = S('rect', { x: -11, y: -64, width: 22, height: 70, rx: 11, class: 'shade', opacity: 0 }, th);
-    S('line', { x1: -8, x2: 8, y1: -34, y2: -34, class: 'fold' }, th);
-    var api = {
-      g: G, fingers: fingers,
-      thumb: function (a, bx, by, sc) { th.setAttribute('transform', 'translate(' + (bx == null ? -40 : bx) + ',' + (by == null ? -26 : by) + ') rotate(' + a.toFixed(1) + ') scale(1,' + (sc || 1).toFixed(2) + ')'); },
-      atrophy: function (which, v) { var e = which === 'thenar' ? thenar : hypo; e.setAttribute('ry', (which === 'thenar' ? 32 : 30) * (1 - .45 * v)); e.setAttribute('rx', (which === 'thenar' ? 22 : 15) * (1 - .3 * v)); e.setAttribute('opacity', (.9 - .5 * v).toFixed(2)); },
-      shade: function (list, v) { var m = { pR: pR, pU: pU, thumb: thS }; list.forEach(function (k) { var e = m[k]; if (!e) { var p = k.split(':'), fo = fingers[+p[0]]; e = p[1] === 'L' ? fo.shL : p[1] === 'U' ? fo.shU : fo.sh; } Sh.fade(e, v == null ? 1 : v, 400); }); }
-    };
-    api.thumb(-42);
-    return api;
-  }
+  function Palm(g, x, y, s, mirror) { return window.Atlas.hand(S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (mirror ? -s : s) + ',' + s + ')' }, g), { dorsal: !!mirror }); }
 
   /* ---------- 桡神经 ---------- */
-  function sideArm(g, x, y, s) {
-    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g);
-    S('path', { d: 'M-220,-18 L0,-15 L0,15 L-220,20 Z', class: 'skinF' }, G);
-    var H = S('g', null, G);
-    S('path', { d: 'M-2,-16 C20,-19 48,-17 64,-13 L64,13 C48,15 20,17 -2,16 Z', class: 'skinF' }, H);
-    var Fg = S('g', null, H); S('path', { d: 'M62,-13 C82,-13 102,-11 114,-7 C119,-5 119,5 114,7 C102,9 82,11 62,13 Z', class: 'skinF' }, Fg);
-    S('path', { d: 'M20,14 C30,24 44,30 56,30 C60,30 60,24 56,22 C46,20 36,16 30,12 Z', class: 'skinF' }, H);
-    return { set: function (a, fl) { H.setAttribute('transform', 'rotate(' + a.toFixed(1) + ')'); Fg.setAttribute('transform', 'rotate(' + (fl || 0).toFixed(1) + ' 62 0)'); } };
-  }
+  function sideArm(g, x, y, s) { return window.Atlas.sideArm(S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g)); }
   function rRadial() {
     var g = L.root;
     title('桡神经：伸肌全军覆没 → 抬不起手腕');
@@ -112,10 +71,8 @@
     var FR = [{ y: 190, t: '正常：拇指伸直，用指腹夹紧', c: 'var(--ok)', bend: 0 }, { y: 316, t: '尺神经麻痹：拇指末节屈曲', c: 'var(--lesion)', bend: 1 }].map(function (o) {
       var x0 = 350, y = o.y;
       S('rect', { x: x0 + 120, y: y - 8, width: 140, height: 8, class: 'paper' }, g);
-      S('line', { x1: x0 + 20, y1: y - 22, x2: x0 + 170, y2: y - 22, class: 'limbE', 'stroke-width': 19 }, g);
-      S('line', { x1: x0 + 20, y1: y - 22, x2: x0 + 170, y2: y - 22, class: 'limb', 'stroke-width': 16 }, g);
-      var th = S('path', { class: 'limb', 'stroke-width': 17, 'stroke-linejoin': 'round' }, g);
-      T(g, 346, y - 42, o.t, { 'font-size': 13.5, class: 't-b', fill: o.c });
+      var th = window.Atlas.pinch(g, x0, y);
+      T(g, 346, y - 50, o.t, { 'font-size': 13.5, class: 't-b', fill: o.c });
       return { th: th, o: o, x0: x0 };
     });
     panel(g, 640, 50, 300, 330, '感觉障碍', 'var(--stt)');
@@ -128,8 +85,7 @@
       p.fingers[2].set(.62 * f); p.fingers[3].set(.8 * f); p.fingers[1].set(.15 * f); p.atrophy('hypo', f);
       FR.forEach(function (o) {
         var y = o.o.y, x0 = o.x0, b = o.o.bend * f;
-        var ip = [x0 + 104, y + 18 + 8 * b], tip = [lerp(x0 + 156, x0 + 128, b), lerp(y + 8, y, b)];
-        o.th.setAttribute('d', 'M' + (x0 + 30) + ',' + (y + 34) + ' L' + ip[0] + ',' + ip[1].toFixed(1) + ' L' + tip[0].toFixed(1) + ',' + tip[1].toFixed(1));
+        o.th(b);
       });
     };
   }
@@ -151,7 +107,8 @@
     T(g, 410, 362, '叩击腕部 → 手指麻痛', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
     // Phalen
     var ph = S('g', null, g);
-    [-1, 1].forEach(function (sd) { var x = 556 + sd * 9; S('path', { d: 'M' + (x + sd * 52) + ',318 L' + x + ',196', class: 'limbE', 'stroke-width': 24 }, ph); S('path', { d: 'M' + (x + sd * 52) + ',318 L' + x + ',196', class: 'limb', 'stroke-width': 21 }, ph); S('path', { d: 'M' + x + ',192 L' + x + ',268', class: 'limbE', 'stroke-width': 20 }, ph); S('path', { d: 'M' + x + ',192 L' + x + ',268', class: 'limb', 'stroke-width': 17 }, ph); });
+    S('rect', { x: 486, y: 150, width: 140, height: 170 }, S('clipPath', { id: 'nPh' }, g)); ph.setAttribute('clip-path', 'url(#nPh)');
+    [-1, 1].forEach(function (sd) { window.Atlas.sideArm(S('g', { transform: 'translate(' + (558 + sd * 6.5) + ',218) scale(' + (-sd * .56) + ',.56)' }, ph)).set(88, 2); });
     T(g, 562, 344, 'Phalen 试验', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-b' });
     T(g, 562, 362, '手背相贴屈腕 1 分钟', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
     panel(g, 640, 50, 300, 330, '感觉障碍', 'var(--stt)');
@@ -170,16 +127,7 @@
   }
 
   /* ---------- 腓总 vs 胫 ---------- */
-  function SideFoot(g, x, y, s) {
-    var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g);
-    S('path', { d: 'M-20,-210 C-34,-170 -30,-110 -16,-40 L-14,0 L14,0 L16,-60 C18,-120 20,-180 20,-210 Z', class: 'skinF' }, G);
-    var shL = S('path', { d: 'M2,-150 C10,-120 14,-60 14,0 L2,0 Z', class: 'shade', opacity: 0 }, G);
-    var F = S('g', null, G);
-    S('path', { d: 'M-16,-6 C-26,0 -30,14 -24,22 L60,24 C76,24 84,18 82,10 C72,4 40,-4 14,-10 Z', class: 'skinF' }, F);
-    var shD = S('path', { d: 'M14,-10 C40,-4 72,4 82,10 L70,12 C50,8 30,4 10,0 Z', class: 'shade', opacity: 0 }, F);
-    var shS = S('path', { d: 'M-24,22 L60,24 C70,24 78,22 80,18 L-26,16 Z', class: 'shade', opacity: 0 }, F);
-    return { set: function (a) { F.setAttribute('transform', 'rotate(' + a.toFixed(1) + ')'); }, shade: function (k, v) { Sh.fade({ lat: shL, dor: shD, sole: shS }[k], v, 400); } };
-  }
+  function SideFoot(g, x, y, s) { return window.Atlas.sideFoot(S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g)); }
   function rFoot() {
     var g = L.root;
     title('腓总神经管“勾脚”，胫神经管“踮脚”');
@@ -202,35 +150,57 @@
   }
 
   /* ---------- 神经根 ---------- */
+  /* ---------- 神经根定位：右上肢外展（掌心向前、拇指朝上）和右下肢正面，皮节色带裁在肢体轮廓里 ---------- */
+  function plateRoots(g, AG) {
+    var A = window.Atlas, SK = 'var(--skin)', dk = A.mx(SK, 42, '#4a1c10'), LT = '#fff4e6';
+    var DF = S('defs', null, g); [['rtA', 0, 1, 0, 0], ['rtL', 0, 0, 0, 1]].forEach(function (m) { var gr = S('linearGradient', { id: m[0] + 'g', x1: 0, y1: 0, x2: m[1] ? 1 : 0, y2: m[1] ? 0 : 1 }, DF); (m[1] ? [[0, 1], [.92, 1], [1, 0]] : [[0, 0], [.06, 1], [1, 1]]).forEach(function (s) { S('stop', { offset: s[0], 'stop-color': '#fff', 'stop-opacity': s[1] }, gr); }); });
+    S('rect', { x: -10, y: 40, width: 388, height: 200, fill: 'url(#rtAg)' }, S('mask', { id: 'rtA', maskUnits: 'userSpaceOnUse', x: -10, y: 40, width: 388, height: 200 }, DF)); S('rect', { x: 600, y: 82, width: 190, height: 450, fill: 'url(#rtLg)' }, S('mask', { id: 'rtL', maskUnits: 'userSpaceOnUse', x: 600, y: 82, width: 190, height: 450 }, DF));
+    function limb(P, mask, id, r) {   // 一条肢体：皮肤层、细节层、裁切轮廓
+      var W = S('g', { class: 'flat', mask: 'url(#' + mask + ')' }, P), M = A.flesh(W, r), cp = S('clipPath', { id: id }, W);
+      return { W: W, M: M, add: function (d, t) { S('path', t ? { d: d, transform: t } : { d: d }, M); S('path', t ? { d: d, transform: t } : { d: d }, cp); }, clip: function (d, t) { S('path', { d: d, transform: t }, cp); } };
+    }
+    // 上肢
+    var a = limb(AG, 'rtA', 'armC', 3), HT = 'translate(112,153.5) rotate(-90) scale(-.43,.43)';
+    a.add('M378,70 C369,73 364,82 361,93 C353,105 338,108 322,112 C304,114 288,118 270,124 C252,130 236,131 220,133 C204,127 180,128 160,134.5 C142,140 128,141 108,141.6 L108,165.4 C130,166 158,172 184,174 C200,173 208,170 216,170 C236,170 252,178 276,180 C294,181 306,181 316,183 C323,192 327,206 329,226 L378,226 Z');
+    var tmp = S('g', null, a.W), H = A.hand(tmp, {}), W = H.g, HM = W.childNodes[0]; H.thumb(-64);
+    [].slice.call(HM.childNodes).forEach(function (p) { a.add(p.getAttribute('d'), HT + ' ' + (p.getAttribute('transform') || '')); }); W.removeChild(HM); var tp = W.querySelectorAll('g'), th = null; [].forEach.call(W.childNodes, function (n) { if (n.tagName === 'g' && n.style.filter && n.getAttribute('transform')) th = n; });
+    if (th) a.clip(th.querySelector('path').getAttribute('d'), HT + ' ' + th.getAttribute('transform'));
+    var D = S('g', null, a.W); a.W.insertBefore(D, tmp); tmp.setAttribute('transform', HT);
+    A.soft(D, 'M326,120 C304,122 284,128 262,134 C240,139 226,140 212,140', LT, 7, .3, 3.2); A.soft(D, 'M196,137 C176,137 156,142 126,147', LT, 6, .28, 2.8); A.soft(D, 'M312,176 C286,174 258,172 222,165 C196,168 160,166 122,161', dk, 6, .26, 3); A.soft(D, 'M222,140 C216,148 215,156 219,165', dk, 2, .3, 1.2); A.soft(D, 'M226,142 C221,149 221,157 224,163', dk, 1.2, .3, .6);
+    A.soft(D, 'M300,122 C290,134 286,146 288,158', dk, 3, .16, 2); A.soft(D, 'M316,183 C322,176 330,170 338,166', dk, 2.4, .5, 1.2); A.soft(D, 'M362,96 C356,106 346,112 332,116', LT, 4, .24, 2.4); A.soft(D, 'M340,128 C352,122 364,118 378,116', dk, 2.4, .22, 1.4);
+    // 下肢
+    var l = limb(g, 'rtL', 'legC', 4.4), FT = 'translate(690.5,457) rotate(180) scale(.68,.57)';
+    l.add('M647,78 C642,130 649,190 660,234 C663,250 660,262 661,276 C653,298 652,326 659,356 C665,386 672,410 673,430 C670,442 670,452 675,462 L708,460 C713,447 712,438 707.5,427 C708,406 714,382 720,352 C727,322 725,294 718,272 C722,256 726,244 724,230 C732,190 739,130 738,78 Z');
+    var ft = A.footTop(S('g', null, l.W)), FW = ft.g, FM = FW.childNodes[0], FD = FW.childNodes[1];
+    [].slice.call(FM.childNodes).forEach(function (p) { if (p.tagName === 'path') l.add(p.getAttribute('d'), FT); else l.add(p.firstChild.getAttribute('d'), FT + ' ' + p.getAttribute('transform')); });
+    FW.removeChild(FM); FW.setAttribute('transform', FT); var LD = S('g', null, l.W);
+    A.soft(LD, 'M668,96 C664,140 670,190 680,226', LT, 13, .22, 6); A.soft(LD, 'M728,110 C726,160 720,200 714,228', dk, 9, .22, 5); A.soft(LD, 'M690,120 C690,160 692,200 694,228', dk, 5, .12, 3.4);
+    S('ellipse', { cx: 689, cy: 252, rx: 14, ry: 16, fill: LT, 'fill-opacity': .28, filter: A.blur(5) }, LD); A.soft(LD, 'M672,240 C668,252 670,264 678,272 M708,238 C712,250 710,264 702,272', dk, 2.4, .32, 1.4); A.soft(LD, 'M676,276 C684,282 696,282 704,276', dk, 2.2, .3, 1.4);
+    A.soft(LD, 'M688,284 C689,330 690,380 691,424', LT, 7, .3, 3.2); A.soft(LD, 'M700,286 C706,330 702,376 698,418', dk, 6, .2, 3.4); A.soft(LD, 'M664,300 C661,330 666,370 676,410', dk, 5, .18, 3); [[677, 447, .3], [705, 441, .34]].forEach(function (p) { S('ellipse', { cx: p[0], cy: p[1], rx: 4, ry: 5, fill: LT, 'fill-opacity': p[2], filter: A.blur(1.6) }, LD); });
+    return function (k, d, col, arm) { var o = S('g', null, arm ? AG : g), c = S('g', { mask: 'url(#' + (arm ? 'rtA' : 'rtL') + ')' }, o), q = S('g', { 'clip-path': 'url(#' + (arm ? 'armC' : 'legC') + ')' }, c), e = S('path', { d: d, class: 'band flat', fill: col, 'fill-opacity': .5 }, q); e.glow = o; return e; };
+  }
   function rRoots() {
     var g = L.root;
     title('神经根定位：一根神经根 = 一条皮节 + 一组肌肉 + 一个反射');
     var B = {};
     var AG = S('g', { transform: 'translate(-6,-50) scale(1.5)' }, g);
-    function band(k, d, col, P) { B[k] = B[k] || []; var e = S('path', { d: d, class: 'band', fill: col, 'fill-opacity': .55 }, P || g); B[k].push(e); return e; }
+    var mk = plateRoots(g, AG); function band(k, d, col, P) { B[k] = B[k] || []; var e = mk(k, d, col, !!P); B[k].push(e); return e; }
     var C = { C5: 'var(--mot)', C6: 'var(--sym)', C7: 'var(--ok)', C8: 'var(--stt)', T1: 'var(--cn)', L4: 'var(--mot)', L5: 'var(--ok)', S1: 'var(--stt)', L23: 'var(--bg2)' };
     // 上肢（外展、掌心向前，拇指朝上）
-    S('rect', { x: 330, y: 96, width: 40, height: 120, rx: 14, class: 'skinF' }, AG);
-    band('C5', 'M330,126 L214,132 L214,150 L330,150 Z', C.C5, AG); band('T1', 'M330,150 L214,150 L214,170 L330,176 Z', C.T1, AG);
-    band('C6', 'M214,132 L112,136 L112,150 L214,150 Z', C.C6, AG); band('C8', 'M214,150 L112,150 L112,166 L214,170 Z', C.C8, AG);
-    band('C6', 'M112,136 C104,128 96,118 84,100 C80,94 72,96 74,104 C80,116 90,130 104,140 Z', C.C6, AG);
-    band('C6', 'M112,136 L68,136 L68,146 L112,146 Z', C.C6, AG);
-    band('C7', 'M112,146 L68,146 L64,140 L22,140 L20,152 L64,154 L112,154 Z', C.C7, AG);
-    band('C7', 'M68,136 L24,128 L22,138 L68,140 Z', C.C7, AG);
-    band('C8', 'M112,154 L64,154 L26,164 L28,174 L64,166 L112,168 Z', C.C8, AG);
-    band('C8', 'M64,166 L34,182 L38,190 L66,172 Z', C.C8, AG);
+    band('C5', 'M334,90 C322,112 320,134 325,151 L214,151 L214,90 Z', C.C5, AG); band('T1', 'M325,151 L214,151 L214,200 L300,200 L316,185 C319,174 321,162 325,151 Z', C.T1, AG);
+    band('C6', 'M214,100 L60,90 L69,143.5 L112,148 L214,151 Z', C.C6, AG); band('C8', 'M214,151 L112,157 L66,153.5 L10,153.5 L10,210 L214,210 Z', C.C8, AG);
+    band('C7', 'M112,148 L69,143.5 L62,118 L10,118 L10,153.5 L66,153.5 L112,157 Z', C.C7, AG);
     T(g, 280, 66, '上肢（外展，掌心向前，拇指朝上）', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
-    T(AG, 84, 94, '拇指', { 'font-size': 9, class: 't-mut' }); T(AG, 8, 136, '中指', { 'font-size': 9, class: 't-mut' }); T(AG, 18, 198, '小指', { 'font-size': 9, class: 't-mut' });
+    T(AG, 82, 101, '拇指', { 'font-size': 9, class: 't-mut' }); T(AG, 10, 151.5, '中指', { 'font-size': 9, class: 't-mut' }); T(AG, 24, 184, '小指', { 'font-size': 9, class: 't-mut' });
     // 下肢（右下肢前面观：外侧在画面左）
-    band('L23', 'M650,84 L730,84 L728,268 L654,268 Z', C.L23);
-    band('L4', 'M690,268 L716,268 L712,440 L690,440 Z', C.L4); band('L5', 'M664,268 L690,268 L690,440 L668,440 Z', C.L5);
-    band('L4', 'M690,440 L712,440 L720,462 L700,466 Z', C.L4);
-    band('L5', 'M668,440 L690,440 L700,466 L720,462 L734,488 L700,500 L676,486 L670,460 Z', C.L5);
-    band('S1', 'M668,440 L670,460 L676,486 L660,492 L648,470 Z', C.S1);
+    band('L23', 'M630,70 L760,70 L760,264 L630,270 Z', C.L23);
+    band('L4', 'M692,268 L760,264 L760,468 L710,468 C700,452 693,438 692,420 Z', C.L4);
+    band('L5', 'M630,270 L692,268 L692,420 C693,438 700,452 710,468 L760,468 L760,530 L676,530 C680,502 676,482 664,464 L630,438 Z', C.L5);
+    band('S1', 'M630,438 L664,464 C676,482 680,502 676,530 L630,530 Z', C.S1);
     T(g, 690, 74, '右下肢前面观（外侧在画面左）', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
-    T(g, 742, 500, '拇趾', { 'font-size': 11.5, class: 't-mut' }); T(g, 620, 500, '小趾侧', { 'font-size': 11.5, class: 't-mut' });
-    T(g, 692, 180, 'L2–3', { 'font-size': 12, 'text-anchor': 'middle', class: 't-b' });
-    var LB = { C5: [272, 144], T1: [272, 168], C6: [160, 146], C8: [160, 164], C7: [88, 152], L4: [702, 360], L5: [676, 360], S1: [654, 476] };
+    T(g, 722, 506, '拇趾', { 'font-size': 11.5, class: 't-mut' }); T(g, 616, 498, '小趾侧', { 'font-size': 11.5, class: 't-mut' });
+    T(g, 692, 180, 'L2–3', { 'font-size': 12, 'text-anchor': 'middle', class: 't-b halo' });
+    var LB = { C5: [272, 144], T1: [272, 168], C6: [160, 146], C8: [160, 164], C7: [88, 152], L4: [705, 360], L5: [676, 360], S1: [650, 474] };
     for (var k in LB) T(/^C|^T/.test(k) ? AG : g, LB[k][0], LB[k][1], k, { 'font-size': /^C|^T/.test(k) ? 9.5 : 12, 'text-anchor': 'middle', class: 't-b halo', style: 'stroke-width:' + (/^C|^T/.test(k) ? 2 : 3) });
     var INFO = [
       ['C5', '上臂外侧', '三角肌（肩外展）、肱二头肌', '肱二头肌反射', 'C4/5 椎间盘'],
@@ -253,7 +223,7 @@
     var cur = -1;
     function setK(i) {
       cur = i; var r = INFO[i];
-      for (var b in B) B[b].forEach(function (e) { e.setAttribute('class', 'band' + (b === r[0] ? ' on' : '')); e.setAttribute('fill-opacity', b === r[0] ? .95 : .3); });
+      for (var b in B) B[b].forEach(function (e) { e.setAttribute('class', 'band' + (b === r[0] ? ' on' : '')); e.setAttribute('fill-opacity', b === r[0] ? .76 : .36); e.glow.style.filter = b === r[0] ? 'drop-shadow(0 0 .9px var(--ink)) drop-shadow(0 0 .9px var(--ink))' : ''; });
       cR.textContent = r[0] + ' 神经根'; cR.setAttribute('fill', C[r[0]]);
       lines.forEach(function (l, j) { l.textContent = r[j + 1]; });
       mrows.forEach(function (m) { m.g.setAttribute('opacity', m.k === r[0] ? 1 : .45); });
@@ -267,15 +237,11 @@
     title('直腿抬高试验（Lasègue 征）：牵拉坐骨神经根');
     panel(g, 20, 50, 600, 330);
     S('rect', { x: 40, y: 300, width: 560, height: 14, rx: 4, class: 'bed' }, g);
-    S('path', { d: 'M48,268 L190,268 C206,268 214,282 214,298 L48,298 Z', class: 'skinF' }, g);
-    S('circle', { cx: 60, cy: 262, r: 22, class: 'skinF' }, g);
     var H = { x: 200, y: 288 };
-    var leg = S('g', null, g);
-    S('line', { x1: H.x, y1: H.y, x2: H.x + 250, y2: H.y, class: 'limbE', 'stroke-width': 30 }, leg);
-    S('line', { x1: H.x, y1: H.y, x2: H.x + 250, y2: H.y, class: 'limb', 'stroke-width': 27 }, leg);
-    S('path', { d: 'M' + (H.x + 248) + ',' + (H.y + 12) + ' L' + (H.x + 256) + ',' + (H.y - 20), class: 'limb', 'stroke-width': 14 }, leg);
+    window.Atlas.supineLeg(S('g', { opacity: .7 }, g), H.x, H.y, 250, { t: .8 });
+    var leg = S('g', null, g); window.Atlas.supineLeg(leg, H.x, H.y, 250, { t: .8 }); window.Atlas.supineBody(g, H.x, H.y, 107);
     var nv = S('path', { d: 'M' + (H.x - 20) + ',' + (H.y + 8) + ' L' + (H.x + 240) + ',' + (H.y + 9), class: 'sci', opacity: 0 }, leg);
-    var hand = S('rect', { x: H.x + 236, y: H.y + 12, width: 30, height: 14, rx: 6, fill: 'var(--skin2)', stroke: 'var(--skin-edge)' }, leg);
+    window.Atlas.cup(leg, H.x + 240, H.y + 11, .9);
     var arc = S('path', { fill: 'none', stroke: 'var(--mut)', 'stroke-width': 1.5 }, g);
     var deg = T(g, H.x + 130, H.y - 30, '', { 'font-size': 18, class: 't-b' });
     S('path', { d: 'M' + H.x + ',' + H.y + ' L' + (H.x + 214 * Math.cos(70 * Math.PI / 180)) + ',' + (H.y - 214 * Math.sin(70 * Math.PI / 180)), stroke: 'var(--ok)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, g);

@@ -68,7 +68,7 @@
     H.rr(d, 40, 92, 86, 40, { fill: 'var(--tis)', stroke: 'var(--edge)', rx: 10 }); lbl(d, 83, 117, '脑干', MUT, 'middle', 12, 600);
     var cn = S('path', { d: 'M126,112 L360,112', fill: 'none', stroke: AX, 'stroke-width': 3 }, d);
     lbl(d, 240, 104, '脑神经（Ⅲ、Ⅳ、Ⅵ 等）', MUT, 'middle', 12, 600);
-    S('ellipse', { cx: 392, cy: 112, rx: 26, ry: 15, fill: '#fff', stroke: '#8a98aa' }, d); S('circle', { cx: 392, cy: 112, r: 8, fill: 'var(--stt)' }, d); S('circle', { cx: 392, cy: 112, r: 3.5, fill: '#111' }, d);
+    window.Atlas.eyeball(d, 394, 112, 25, 1);
     lbl(d, 392, 146, '眼外肌', MUT, 'middle', 11, 600);
     // 图例
     var lg = S('g', null, g);
@@ -119,7 +119,7 @@
     var g = L.root;
     title('AIDP（经典型 GBS）：病程与表现');
     panel(20, 48, 360, 484, '表现在哪里', MUT);
-    var b = Body.create(g, { x: 80, y: 66, s: .98 });
+    var b = Body.create(g, { x: 80, y: 64, s: .98 });
     b.reset(true);
     var fl = G(g);
     H.path(fl, 'M262,116 L300,96', { stroke: PUR, sw: 1.3, dash: '3 3' }); lbl(fl, 304, 92, '双侧面瘫', PUR, 'start', 12.5);
@@ -316,17 +316,28 @@
   }
 
   /* ---------- 重症肌无力 ---------- */
+  /* ---------- 突触：末梢、肌膜皱褶、囊泡用有体积的画法 ---------- */
+  function plTerminal(g, d, o) {   // 神经末梢：半透明胞质，内有线粒体和微管
+    o = o || {}; var A = window.Atlas, mx = A.mx, DK = A.DK, c = o.c || mx('var(--cortex)', 72, 'var(--pan)'), q = A.solid(g, d, c, { ao: o.ao || 26, aoo: .5, rim: 4, sw: 1.8 });
+    (o.mito || []).forEach(function (m) { var G = S('g', { transform: 'translate(' + m[0] + ',' + m[1] + ') rotate(' + m[2] + ')', opacity: .9 }, q.inner), p = A.solid(G, 'M-15,-8 H15 C24,-8 24,8 15,8 H-15 C-24,8 -24,-8 -15,-8 Z', mx('#c47f5e', 60, 'var(--pan)'), { ao: 6, rim: 1.4, sw: 1 }); A.line(p.inner, 'M-17,-7 V3 M-10,7 V-3 M-3,-7 V3 M4,7 V-3 M11,-7 V3 M17,7 V-3', mx('#c47f5e', 36, DK), 3, .8); A.line(p.inner, 'M-17,-7 V3 M-10,7 V-3 M-3,-7 V3 M4,7 V-3 M11,-7 V3 M17,7 V-3', mx('#e0a883', 60, 'var(--pan)'), 1.3, .9); });
+    if (o.tub) A.line(q.inner, o.tub, mx(c, 58, DK), 1.3, .5); return q;
+  }
+  function plMuscle(g, d, y0, y1, x0, x1) {   // 肌纤维：皱褶边缘 + 纵行肌原纤维的横纹
+    var A = window.Atlas, mx = A.mx, DK = A.DK, c = mx('var(--musc)', 76, 'var(--pan)'), q = A.solid(g, d, c, { ao: 18, aoo: .55, rim: 3.4, sw: 2 }), s = '', t = '', y, x; for (y = y0; y < y1; y += 9) s += 'M' + x0 + ',' + y + ' H' + x1 + ' '; for (x = x0 + 5; x < x1; x += 11) t += 'M' + x + ',' + (y0 - 4) + ' V' + y1 + ' ';
+    A.line(q.inner, s, mx(c, 60, DK), 1.1, .42); A.line(q.inner, t, mx(c, 66, DK), 3.4, .16); return q;
+  }
+  function plVesicle(G, x, y, r, c) { var A = window.Atlas; S('circle', { cx: x, cy: y, r: r, fill: A.grad(c), stroke: A.mx(c, 50, A.DK), 'stroke-width': 1.2, class: 'flat' }, G); S('ellipse', { cx: x - r * .3, cy: y - r * .4, rx: r * .32, ry: r * .2, fill: '#fff', 'fill-opacity': .4, class: 'flat' }, G); }
   function rMg() {
     var g = L.root;
     title('重症肌无力：慎用药、血浆置换、IVIg 与胸腺');
     panel(20, 48, 450, 484, '这些药会让肌无力加重（p361）', LES);
     var nj = S('g', null, g);
-    S('path', { d: 'M150,92 C150,120 140,140 120,152 L330,152 C310,140 300,120 300,92 Z', fill: 'var(--tis2)', stroke: 'var(--edge)' }, nj);
-    lbl(nj, 225, 118, '神经末梢', MUT, 'middle', 12, 600);
-    [[180, 140], [205, 132], [230, 140], [255, 134], [280, 142]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 6, fill: '#8fd0ff', opacity: .8 }, nj); });
-    S('path', { d: 'M80,176 C140,170 160,184 225,184 C290,184 310,170 370,176 L370,226 L80,226 Z', fill: '#c0504d', opacity: .85 }, nj);
+    plTerminal(nj, 'M178,84 C178,112 128,110 120,136 C118,150 128,154 142,154 L308,154 C322,154 332,150 330,136 C322,110 272,112 272,84 Z', { ao: 16 });
+    lbl(nj, 225, 118, '神经末梢', 'var(--ink)', 'middle', 12, 600);
+    [[180, 140], [205, 132], [230, 140], [255, 134], [280, 142]].forEach(function (p) { plVesicle(nj, p[0], p[1], 6.4, '#6fa9cf'); });
+    plMuscle(nj, 'M80,176 C140,170 160,184 225,184 C290,184 310,170 370,176 L370,226 L80,226 Z', 194, 226, 80, 370);
     for (var x = 130; x <= 320; x += 24) S('rect', { x: x - 5, y: 170, width: 10, height: 12, rx: 3, fill: '#ffd38a' }, nj);
-    lbl(nj, 225, 214, '肌膜上的 AChR', '#fff', 'middle', 12);
+    lbl(nj, 225, 214, '肌膜上的 AChR', 'var(--ink)', 'middle', 12).setAttribute('class', 'halo');
     var drugs = [['氨基糖苷类', '抗生素'], ['喹诺酮类', '抗生素'], ['大环内酯类', '抗生素'], ['硫酸镁', '']];
     var pills = [];
     drugs.forEach(function (d, i) {

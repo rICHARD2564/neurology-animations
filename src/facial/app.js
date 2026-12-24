@@ -224,7 +224,7 @@
     var pts = ['40 岁以后起病多，女性多见；第 2、3 支多见，大多单侧', '骤然发生的闪电样、刀割样剧痛，每次数秒或数分钟', '扳机点：口角、鼻翼、颊部、舌——洗脸、刷牙、说话即诱发（24.01 名解）', '原发性：查体无阳性体征（面部感觉、角膜反射正常）', '首选卡马西平或奥卡西平；血管压迫所致者可行显微血管减压术'];
     var y = 60;
     pts.forEach(function (s, i) { y = Sh.block(g, 560, y + 26, '• ' + s, { size: 15, width: 370 }); });
-    seq.bolt = T(g, 380, 200, '⚡', { 'font-size': 40, opacity: 0 });
+    seq.bolt = window.Atlas.icon(g, 400, 186, 'bolt', 38); seq.bolt.setAttribute('opacity', 0);
     seq.tick = function (t) {
       var on = (t % 2400) < 500;
       seq.trig.forEach(function (c, i) { c.setAttribute('r', (2.2 + (on ? 1.5 : 0) * Math.abs(Math.sin(t / 60 + i))).toFixed(2)); });

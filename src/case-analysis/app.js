@@ -284,7 +284,7 @@
     S('path', { d: 'M226,28 C222,60 214,92 206,134 L186,140 C194,96 202,62 208,30 Z', fill: 'var(--tis2)', stroke: 'var(--edge)', 'stroke-width': .8 }, B);
     S('path', { d: 'M110,152 C160,142 214,132 268,116', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 2 }, B);
     S('path', { d: 'M226,28 C222,60 214,92 206,134', fill: 'none', stroke: 'var(--edge)', 'stroke-width': 2 }, B);
-    [['额叶', 120, 96], ['顶叶', 296, 74], ['颞叶', 180, 196], ['枕叶', 360, 150], ['中央前回', 150, 36], ['外侧裂', 270, 104]].forEach(function (l) { T(B, l[1], l[2], l[0], { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' }); });
+    [['额叶', 120, 96], ['顶叶', 296, 74], ['颞叶', 180, 196], ['枕叶', 360, 150], ['中央前回', 150, 36], ['外侧裂', 270, 104]].forEach(function (l) { T(B, l[1], l[2], l[0], { 'font-size': 13, 'text-anchor': 'middle', class: 'halo' }); });
     function gp(x, y) { return [36 + .9 * x, 14 + .9 * y]; }
     var b1 = gp(150, 134), b2 = gp(168, 112), f = gp(196, 118), a = gp(210, 72), cs = gp(226, 166);
     add(M, 'l0', badge(G, b1[0], b1[1], 0, R)); add(M, 'l1', badge(G, b2[0], b2[1], 1, R));

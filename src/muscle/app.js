@@ -62,9 +62,9 @@
     var x0 = 250, gy = 452, s = 1.3;
     S('line', { x1: 40, y1: gy, x2: 520, y2: gy, class: 'gnd' }, g);
     var F = S('g', { transform: 'translate(' + x0 + ',' + gy + ') scale(' + s + ')' }, g);
-    var leg = S('path', { class: 'wl pant', 'stroke-width': 19 }, F), calf = S('ellipse', { rx: 22, ry: 11, class: 'calf' }, F), shoe = S('ellipse', { rx: 13, ry: 6, fill: '#2d2d2d' }, F);
-    var tr = S('path', { class: 'wl shirt', 'stroke-width': 32 }, F), arm = S('path', { class: 'wl armS', 'stroke-width': 12 }, F), hand = S('circle', { r: 7, class: 'headc' }, F);
-    var hd = S('g', null, F); S('circle', { cx: 0, cy: 0, r: 23, class: 'headc' }, hd); S('path', { d: 'M-22,4 C-26,-18 -4,-28 14,-20 C4,-14 -8,-8 -22,4 Z', class: 'hair' }, hd); S('circle', { cx: 10, cy: -2, r: 2.6, fill: '#222' }, hd);
+    var leg = window.Atlas.limbOf(F, [14, 19, 27], { belly: [[1, 5], [3, 4]] }), calf = S('ellipse', { rx: 22, ry: 11, class: 'calf' }, F), shoe = S('ellipse', { rx: 14, ry: 5.6, fill: '#59636e', stroke: '#2b323a', 'stroke-width': 1 }, F), sho = window.Atlas.limbOf(F, [27, 31], { fill: '#5f7089', r: 3 });
+    var tr = window.Atlas.limbOf(F, [29, 31], { fill: '#8fa2ba', r: 5, belly: [[1, 2]] }), arm = window.Atlas.limbOf(F, [14, 11.5, 9, 10.5], { r: 2.4 }), hand = S('circle', { r: 6.4, fill: 'none' }, F), slv = window.Atlas.limbOf(F, [16, 15], { fill: '#8fa2ba', r: 2.4 });
+    var hd = S('g', null, F); window.Atlas.headSide(S('g', { transform: 'scale(1.06)' }, hd));
     var lab = T(g, 40, 84, '', { 'font-size': 16, 'text-anchor': 'start', class: 't-b' });
     T(g, 140, 500, '腓肠肌假性肥大（脂肪、结缔组织增生）', { 'font-size': 12.5, class: 't-mut' });
     S('line', { x1: 210, y1: 492, x2: 214, y2: 470, class: 'lead' }, g);
@@ -88,12 +88,12 @@
     var fr = facts.map(function (s, i) { var G = S('g', { opacity: 0 }, g); Sh.block(G, 572, 334 + i * 38, '• ' + s, { size: 13.5, width: 352 }); return G; });
     seq.tick = function (t) {
       var u = t % 7600, r = gPose(Math.min(u, 6800)), p = r.p;
-      leg.setAttribute('d', pl([p.A, p.K, p.H])); tr.setAttribute('d', pl([p.H, p.Sh])); arm.setAttribute('d', pl([p.Sh, p.E, p.W]));
+      leg.setAttribute('d', pl([p.A, p.K, p.H])); tr.setAttribute('d', pl([p.H, p.Sh])); arm.setAttribute('d', pl([p.Sh, p.E, p.W, [p.W[0] + (p.W[0] - p.E[0]) * .2, p.W[1] + (p.W[1] - p.E[1]) * .2]])); sho.setAttribute('d', pl([[lerp(p.H[0], p.K[0], .42), lerp(p.H[1], p.K[1], .42)], p.H])); slv.setAttribute('d', pl([p.Sh, [lerp(p.Sh[0], p.E[0], .5), lerp(p.Sh[1], p.E[1], .5)]]));
       hand.setAttribute('cx', p.W[0].toFixed(1)); hand.setAttribute('cy', p.W[1].toFixed(1));
       shoe.setAttribute('cx', (p.A[0] + 6).toFixed(1)); shoe.setAttribute('cy', (p.A[1] + 1).toFixed(1));
       var mx = (p.A[0] + p.K[0]) / 2, my = (p.A[1] + p.K[1]) / 2, ang = Math.atan2(p.K[1] - p.A[1], p.K[0] - p.A[0]) * 180 / Math.PI;
       calf.setAttribute('transform', 'translate(' + (mx - 4).toFixed(1) + ',' + my.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')');
-      hd.setAttribute('transform', 'translate(' + p.Hd[0].toFixed(1) + ',' + p.Hd[1].toFixed(1) + ')');
+      hd.setAttribute('transform', 'translate(' + p.Hd[0].toFixed(1) + ',' + p.Hd[1].toFixed(1) + ') rotate(' + (Math.atan2(p.Sh[0] - p.H[0], p.H[1] - p.Sh[1]) * 180 / Math.PI * .55).toFixed(1) + ')');
       lab.textContent = GL[r.k]; lab.setAttribute('fill', r.k === 5 ? 'var(--ok)' : 'var(--acc)');
       fadeIn(kids, t, 600, 500); fadeIn(fr, t, 1800, 700);
     };
@@ -131,21 +131,16 @@
     T(g, 165, 364, '蹲起、上楼、梳头困难', { 'font-size': 13, 'text-anchor': 'middle' });
     panel(g, 320, 50, 300, 330, '向阳疹（皮肌炎）', 'var(--cn)');
     var F = S('g', null, g), fx = 470, fy = 200;
-    S('ellipse', { cx: fx, cy: fy, rx: 78, ry: 96, class: 'skinF' }, F);
-    S('path', { d: 'M' + (fx - 78) + ',' + (fy - 20) + ' C' + (fx - 80) + ',' + (fy - 110) + ' ' + (fx + 80) + ',' + (fy - 110) + ' ' + (fx + 78) + ',' + (fy - 20) + ' C' + (fx + 60) + ',' + (fy - 70) + ' ' + (fx - 60) + ',' + (fy - 70) + ' ' + (fx - 78) + ',' + (fy - 20) + ' Z', class: 'hair' }, F);
-    var rash = [-30, 30].map(function (dx) { return S('ellipse', { cx: fx + dx, cy: fy - 8, rx: 26, ry: 16, class: 'rash', opacity: 0 }, F); });
-    [-30, 30].forEach(function (dx) { S('ellipse', { cx: fx + dx, cy: fy, rx: 15, ry: 7, fill: '#fbfaf7', stroke: 'var(--skin-edge)' }, F); S('circle', { cx: fx + dx, cy: fy, r: 5, fill: '#5a3d24' }, F); });
-    S('path', { d: 'M' + fx + ',' + (fy + 10) + ' l-8,26 l14,0', fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': 1.6 }, F);
-    S('path', { d: 'M' + (fx - 22) + ',' + (fy + 56) + ' Q' + fx + ',' + (fy + 66) + ' ' + (fx + 22) + ',' + (fy + 56), fill: 'none', stroke: '#9c4b42', 'stroke-width': 3, 'stroke-linecap': 'round' }, F);
+    window.Atlas.faceBase(F, { cx: fx, top: 106, chin: 298, hw: 74, eyeY: 192, eyeX: 31, noseY: 232, mouthY: 257, mouthW: 24 }, { blush: 0 }); window.Atlas.faceHair(F, { cx: fx, top: 106, chin: 298, hw: 74 });
+    var rash = [-30, 30].map(function (dx) { return S('ellipse', { cx: fx + dx, cy: fy - 15, rx: 24, ry: 14, class: 'rash flat', opacity: 0, filter: window.Atlas.blur(3) }, F); });
+    [-1, 1].forEach(function (s) { window.Atlas.eyeball(F, fx + s * 31, 192, 15.5, s); window.Atlas.brow(F, fx + s * 32, 170, 18, s); }); window.Atlas.lips(F, fx, 257, 22);
     T(g, 470, 330, '上眼睑紫红色水肿性斑', { 'font-size': 13, 'text-anchor': 'middle' });
     T(g, 470, 350, '另有 V 字征、披肩征（颈胸部红斑）', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
     panel(g, 630, 50, 310, 330, 'Gottron 征（皮肌炎）', 'var(--lesion)');
     var Hd = S('g', null, g), hx = 785, hy = 300;
-    S('rect', { x: hx - 54, y: hy - 110, width: 108, height: 110, rx: 22, class: 'skinF' }, Hd);
-    [[-42, 76], [-16, 86], [10, 82], [34, 66]].forEach(function (f) { S('rect', { x: hx + f[0], y: hy - 110 - f[1], width: 22, height: f[1] + 14, rx: 11, class: 'skinF' }, Hd); });
-    S('rect', { x: hx + 40, y: hy - 70, width: 62, height: 22, rx: 11, class: 'skinF', transform: 'rotate(-30 ' + (hx + 46) + ' ' + (hy - 60) + ')' }, Hd);
+    var DH = window.Atlas.hand(S('g', { transform: 'translate(' + hx + ',' + (hy - 32) + ') scale(-.84,.84)' }, Hd), { dorsal: true });
     var paps = [];
-    [[-31, 0], [-5, 0], [21, 0], [45, 0]].forEach(function (f, i) { [[0, -104], [0, -136], [0, -160]].forEach(function (d, j) { if (i === 3 && j === 2) return; var c = S('circle', { cx: hx + f[0], cy: hy + d[1] + (i === 1 ? -8 : 0), r: j ? 4.5 : 6, class: 'pap', opacity: 0 }, Hd); paps.push(c); }); });
+    DH.fingers.forEach(function (f, i) { [-.1, .4, .7].forEach(function (u, j) { if (i === 3 && j === 2) return; var p = f.joint(u); paps.push(S('ellipse', { cx: hx - .84 * p[0], cy: hy - 32 + .84 * p[1], rx: j ? 5 : 7, ry: j ? 4.2 : 5.6, class: 'pap', opacity: 0 }, Hd)); }); });
     T(g, 785, 350, '掌指、指间关节伸侧紫红色丘疹', { 'font-size': 13, 'text-anchor': 'middle' });
     bullets(g, 36, 412, ['血清 CK 明显升高；肌电图肌源性损害；肌活检见炎性细胞浸润（皮肌炎：束周萎缩）；抗 Jo-1 抗体阳性常伴间质性肺病', '治疗：糖皮质激素首选；无效时加甲氨蝶呤、硫唑嘌呤等；重症可用 IVIG', '中老年皮肌炎要筛查恶性肿瘤；与重症肌无力（波动、无痛、CK 正常）、周期性瘫痪（发作性、低钾）鉴别'], 900, 13.5);
     seq.tick = function (t) {
@@ -157,16 +152,7 @@
   }
 
   /* ---------- 强直性肌营养不良 ---------- */
-  function fist(g, x, y) {
-    var G = S('g', null, g);
-    S('rect', { x: x - 70, y: y - 22, width: 80, height: 44, rx: 18, class: 'skinF' }, G);
-    var fg = S('path', { class: 'wl', stroke: 'var(--skin)', 'stroke-width': 18 }, G), fe = S('path', { fill: 'none', stroke: 'var(--skin-edge)', 'stroke-width': 1, opacity: .6 }, G);
-    S('path', { d: 'M' + (x - 34) + ',' + (y - 20) + ' C' + (x - 22) + ',' + (y - 40) + ' ' + (x - 6) + ',' + (y - 40) + ' ' + (x + 4) + ',' + (y - 32), class: 'wl', stroke: 'var(--skin)', 'stroke-width': 15 }, G);
-    return function (c) {
-      var a1 = 95 * c, a2 = a1 + 100 * c, a3 = a2 + 70 * c, D = Math.PI / 180, p0 = [x + 8, y], p1 = [p0[0] + 34 * Math.cos(-0 + a1 * D), p0[1] + 34 * Math.sin(a1 * D)], p2 = [p1[0] + 24 * Math.cos(a2 * D), p1[1] + 24 * Math.sin(a2 * D)], p3 = [p2[0] + 18 * Math.cos(a3 * D), p2[1] + 18 * Math.sin(a3 * D)];
-      fg.setAttribute('d', pl([p0, p1, p2, p3]));
-    };
-  }
+  function fist(g, x, y) { var f = window.Atlas.gripHand(S('g', { transform: 'translate(' + (x - 12) + ',' + (y - 14) + ') scale(.8)' }, g), 0, 0); return f; }
   function rMyo() {
     var g = L.root;
     title('强直性肌营养不良：肌肉收缩后放松不下来');
@@ -177,17 +163,20 @@
     var cmd = T(g, 245, 274, '', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
     panel(g, 490, 50, 450, 240, '叩击性肌强直：叩大鱼际', 'var(--dor)');
     var th = S('g', null, g);
-    S('rect', { x: 600, y: 120, width: 140, height: 120, rx: 30, class: 'skinF' }, th);
-    S('ellipse', { cx: 640, cy: 190, rx: 30, ry: 38, fill: 'var(--skin2)', stroke: 'var(--skin-edge)' }, th);
-    var dent = S('ellipse', { cx: 640, cy: 188, rx: 14, ry: 10, class: 'dent', opacity: 0 }, th);
+    window.Atlas.hand(S('g', { transform: 'translate(661,219) scale(.72)' }, th));
+    var dent = S('ellipse', { cx: 641, cy: 190, rx: 10, ry: 8, class: 'dent', opacity: 0 }, th);
     var ham = S('g', null, g); S('line', { x1: 760, y1: 110, x2: 664, y2: 178, stroke: '#7d8a90', 'stroke-width': 5, 'stroke-linecap': 'round' }, ham); S('rect', { x: 650, y: 166, width: 26, height: 16, rx: 4, class: 'ham', transform: 'rotate(-35 663 174)' }, ham);
     T(g, 830, 170, '叩击后局部', { 'font-size': 13, class: 't-b' }); T(g, 830, 190, '肌球、凹陷', { 'font-size': 13, class: 't-b' }); T(g, 830, 210, '持续数秒', { 'font-size': 13, class: 't-mut' });
     panel(g, 20, 300, 300, 230, '面容：斧头脸', 'var(--cn)');
     var Fc = S('g', null, g), cx = 170, cy = 420;
-    S('path', { d: 'M' + (cx - 52) + ',' + (cy - 60) + ' C' + (cx - 54) + ',' + (cy + 10) + ' ' + (cx - 40) + ',' + (cy + 80) + ' ' + cx + ',' + (cy + 92) + ' C' + (cx + 40) + ',' + (cy + 80) + ' ' + (cx + 54) + ',' + (cy + 10) + ' ' + (cx + 52) + ',' + (cy - 60) + ' C' + (cx + 40) + ',' + (cy - 98) + ' ' + (cx - 40) + ',' + (cy - 98) + ' ' + (cx - 52) + ',' + (cy - 60) + ' Z', class: 'skinF' }, Fc);
-    S('path', { d: 'M' + (cx - 52) + ',' + (cy - 62) + ' C' + (cx - 46) + ',' + (cy - 96) + ' ' + (cx + 46) + ',' + (cy - 96) + ' ' + (cx + 52) + ',' + (cy - 62) + ' C' + (cx + 40) + ',' + (cy - 80) + ' ' + (cx + 20) + ',' + (cy - 84) + ' ' + (cx + 4) + ',' + (cy - 86) + ' C' + (cx - 20) + ',' + (cy - 84) + ' ' + (cx - 40) + ',' + (cy - 80) + ' ' + (cx - 52) + ',' + (cy - 62) + ' Z', class: 'hair' }, Fc);
-    [-1, 1].forEach(function (sd) { S('ellipse', { cx: cx + sd * 46, cy: cy - 18, rx: 8, ry: 20, fill: '#8a5a3c', opacity: .35 }, Fc); S('ellipse', { cx: cx + sd * 40, cy: cy + 34, rx: 9, ry: 22, fill: '#8a5a3c', opacity: .3 }, Fc); S('ellipse', { cx: cx + sd * 20, cy: cy - 14, rx: 11, ry: 5, fill: '#fbfaf7', stroke: 'var(--skin-edge)' }, Fc); S('circle', { cx: cx + sd * 20, cy: cy - 13, r: 3.6, fill: '#9aa7ad' }, Fc); S('path', { d: 'M' + (cx + sd * 20 - 12) + ',' + (cy - 18) + ' Q' + (cx + sd * 20) + ',' + (cy - 14) + ' ' + (cx + sd * 20 + 12) + ',' + (cy - 18), fill: 'none', stroke: '#3b2c22', 'stroke-width': 2 }, Fc); });
-    S('path', { d: 'M' + (cx - 14) + ',' + (cy + 52) + ' Q' + cx + ',' + (cy + 56) + ' ' + (cx + 14) + ',' + (cy + 52), fill: 'none', stroke: '#9c4b42', 'stroke-width': 3 }, Fc);
+    var HF = window.Atlas.faceBase(Fc, { cx: cx, top: cy - 88, chin: cy + 92, hw: 52, eyeY: cy - 12, eyeX: 21, noseY: cy + 30, mouthY: cy + 54, mouthW: 17 }, { blush: 0 }), HI = HF.inner, HD = window.Atlas.mx('var(--skin)', 40, '#4a1c10');
+    [-1, 1].forEach(function (sd) {   // 颞肌、咬肌萎缩处凹陷；上睑下垂；白内障使瞳孔发灰
+      window.Atlas.soft(HI, 'M' + (cx + sd * 54) + ',' + (cy - 46) + ' C' + (cx + sd * 32) + ',' + (cy - 38) + ' ' + (cx + sd * 34) + ',' + (cy - 14) + ' ' + (cx + sd * 54) + ',' + (cy - 6) + ' Z', HD, 0, .8, 4, 1); window.Atlas.soft(HI, 'M' + (cx + sd * 56) + ',' + (cy + 10) + ' C' + (cx + sd * 22) + ',' + (cy + 22) + ' ' + (cx + sd * 22) + ',' + (cy + 58) + ' ' + (cx + sd * 46) + ',' + (cy + 72) + ' Z', HD, 0, .72, 5, 1);
+      S('ellipse', { cx: cx + sd * 21, cy: cy - 12, rx: 11, ry: 5, fill: '#f3ece4', class: 'flat' }, Fc); S('circle', { cx: cx + sd * 21, cy: cy - 11, r: 4.6, fill: '#5a3a26', class: 'flat' }, Fc); S('circle', { cx: cx + sd * 21, cy: cy - 11, r: 2.6, fill: '#b9c4c9', class: 'flat' }, Fc);
+      S('path', { d: 'M' + (cx + sd * 21 - 13) + ',' + (cy - 11) + ' C' + (cx + sd * 21 - 8) + ',' + (cy - 21) + ' ' + (cx + sd * 21 + 8) + ',' + (cy - 21) + ' ' + (cx + sd * 21 + 13) + ',' + (cy - 11) + ' Q' + (cx + sd * 21) + ',' + (cy - 13) + ' ' + (cx + sd * 21 - 13) + ',' + (cy - 11) + ' Z', fill: window.Atlas.mx('var(--skin)', 86, '#4a1c10'), stroke: '#3b2218', 'stroke-width': 1.1, class: 'flat' }, Fc); window.Atlas.brow(Fc, cx + sd * 22, cy - 28, 13, sd);
+    });
+    window.Atlas.lips(Fc, cx, cy + 54, 15);
+    S('path', { d: 'M' + (cx - 53) + ',' + (cy - 14) + ' C' + (cx - 62) + ',' + (cy - 58) + ' ' + (cx - 48) + ',' + (cy - 101) + ' ' + cx + ',' + (cy - 103) + ' C' + (cx + 48) + ',' + (cy - 101) + ' ' + (cx + 62) + ',' + (cy - 58) + ' ' + (cx + 53) + ',' + (cy - 14) + ' C' + (cx + 50) + ',' + (cy - 40) + ' ' + (cx + 46) + ',' + (cy - 58) + ' ' + (cx + 38) + ',' + (cy - 72) + ' C' + (cx + 26) + ',' + (cy - 93) + ' ' + (cx - 26) + ',' + (cy - 93) + ' ' + (cx - 38) + ',' + (cy - 72) + ' C' + (cx - 46) + ',' + (cy - 58) + ' ' + (cx - 50) + ',' + (cy - 40) + ' ' + (cx - 53) + ',' + (cy - 14) + ' Z', fill: 'url(#g-hair)', class: 'flat' }, Fc); Fc.setAttribute('transform', 'translate(20.4,47) scale(.88)');
     T(g, 250, 340, '前额秃', { 'font-size': 12, class: 't-mut' }); T(g, 236, 404, '颞肌萎缩', { 'font-size': 12, class: 't-mut' }); T(g, 230, 460, '咬肌萎缩', { 'font-size': 12, class: 't-mut' }); T(g, 36, 402, '白内障', { 'font-size': 12, class: 't-mut' });
     panel(g, 330, 300, 610, 230, '肌电图：肌强直放电', 'var(--stt)');
     S('rect', { x: 346, y: 340, width: 578, height: 110, rx: 8, class: 'scope' }, g);

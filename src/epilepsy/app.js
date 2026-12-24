@@ -172,7 +172,7 @@
       T(g, 60, 356, '右', { 'font-size': 12, class: 't-mut', 'text-anchor': 'middle' }); T(g, 220, 356, '左', { 'font-size': 12, class: 't-mut', 'text-anchor': 'middle' });
       var NM = ['手指', '腕', '前臂', '肘', '肩', '口角', '面'], nm = NM.map(function (s, i) { return T(g, [270, 312, 346, 386, 416, 448, 0][i], 104, s, { 'font-size': 13, 'text-anchor': 'middle', class: 't-b', opacity: 0 }); }); nm[6].setAttribute('x', 474);
       var br = S('g', { transform: 'translate(366,204) scale(1.12)' }, g); S('path', { d: 'M-90,10 C-94,-50 -40,-78 10,-78 C60,-78 96,-46 92,0 C90,30 70,46 40,48 C20,64 -20,64 -40,50 C-70,46 -88,34 -90,10 Z', class: 'brain' }, br);
-      S('path', { d: 'M-62,22 C-30,14 0,10 40,-6 M12,-77 C2,-50 -4,-24 -16,6 M-50,-40 C-38,-30 -40,-14 -52,-2 M44,-62 C38,-44 48,-26 66,-18 M30,14 C44,10 60,12 74,6', class: 'sul' }, br);
+      window.Atlas.brainLat(br, { clip: br.lastChild.getAttribute('d'), k: .45, map: window.Atlas.latBox([-92, 94, -78, 62]) });
       var flash = S('path', { d: 'M-90,10 C-94,-50 -40,-78 10,-78 C60,-78 96,-46 92,0 C90,30 70,46 40,48 C20,64 -20,64 -40,50 C-70,46 -88,34 -90,10 Z', class: 'fire', opacity: 0 }, br), strip = S('path', { d: 'M2,-76 C-8,-50 -14,-26 -26,3', class: 'strip' }, br), burn = S('path', { d: 'M2,-76 C-8,-50 -14,-26 -26,3', class: 'burn' }, br), sl = burn.getTotalLength(), temp = S('path', { d: 'M-52,26 C-30,18 0,14 28,8 C36,26 26,44 6,52 C-14,58 -34,54 -44,46 C-52,42 -58,32 -52,26 Z', class: 'fire', opacity: 0 }, br);
       T(g, 366, 296, '左半球外侧面（前方在左）', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' }); var bl = T(g, 366, 318, '', { 'font-size': 13.5, 'text-anchor': 'middle', class: 't-b', fill: 'var(--lesion)' });
       var say = bubble(g, 176, 86, 82, '“……”');
@@ -206,9 +206,9 @@
     },
     west: function (g) {
       S('rect', { x: 46, y: 104, width: 232, height: 240, rx: 26, class: 'mat' }, g); var B = S('g', { transform: 'translate(162,226) scale(1.16)' }, g);
-      function limb(w) { return [S('path', { class: 'wl limbE', 'stroke-width': w + 2 }, B), S('path', { class: 'wl limbS', 'stroke-width': w }, B)]; }
-      var lg = [limb(15), limb(15)], body = S('path', { class: 'suit' }, B), am = [limb(12), limb(12)], hd = S('g', null, B);
-      S('ellipse', { cx: -31, cy: 2, rx: 5, ry: 7, class: 'headc' }, hd); S('ellipse', { cx: 31, cy: 2, rx: 5, ry: 7, class: 'headc' }, hd); S('ellipse', { cx: 0, cy: 0, rx: 31, ry: 29, class: 'headc' }, hd); S('path', { d: 'M-10,-28 q8,-9 14,-1 q-4,6 -14,1 M-24,-17 C-12,-27 12,-27 24,-17', fill: 'none', stroke: '#4a3238', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, hd);
+      function limb(w) { return [window.Atlas.limbOf(B, w > 13 ? [21, 19, 13, 15] : [15, 14, 10.5, 12], { r: 3 }), { setAttribute: function () { } }]; }
+      var lg = [limb(15), limb(15)], body = S('path', { class: 'suit', style: 'filter:' + Sh.fx('vol', 4) }, B), am = [limb(12), limb(12)], hd = S('g', null, B);
+      window.Atlas.babyHead(hd);
       var ey = [S('circle', { cx: -11, cy: 3, r: 3, class: 'eyeo' }, hd), S('circle', { cx: 11, cy: 3, r: 3, class: 'eyeo' }, hd)], ec = [S('path', { d: 'M-15,1 L-7,4', class: 'eyec' }, hd), S('path', { d: 'M15,1 L7,4', class: 'eyec' }, hd)], mo = S('ellipse', { cx: 0, cy: 15, rx: 5, ry: 2, fill: '#8a3a32' }, hd);
       function dir(a) { return [Math.sin(a * D), Math.cos(a * D)]; }
       function put(l, d) { l[0].setAttribute('d', d); l[1].setAttribute('d', d); }
@@ -239,7 +239,7 @@
   /* ================= 分类总览 ================= */
   function topBrain(g, x, y, s) {   // 俯视大脑（前方在上）
     var G = S('g', { transform: 'translate(' + x + ',' + y + ') scale(' + s + ')' }, g), d = 'M0,-58 C-34,-64 -50,-30 -50,4 C-50,38 -30,60 0,56 C30,60 50,38 50,4 C50,-30 34,-64 0,-58 Z';
-    S('path', { d: d, class: 'brain' }, G); S('path', { d: 'M0,-56 V54 M-44,-16 C-32,-22 -24,-10 -12,-16 M-46,14 C-34,8 -26,20 -10,14 M-36,40 C-28,30 -20,38 -10,34 M44,-16 C32,-22 24,-10 12,-16 M46,14 C34,8 26,20 10,14 M36,40 C28,30 20,38 10,34', class: 'sul' }, G);
+    S('path', { d: d, class: 'brain' }, G); window.Atlas.brainTop(G, { clip: d });
     return { g: G, all: S('path', { d: d, class: 'fire', opacity: 0 }, G), spot: S('circle', { cx: -24, cy: -4, r: 0, class: 'fire' }, G) };
   }
   function rTypes() {

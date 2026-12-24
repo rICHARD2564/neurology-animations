@@ -58,8 +58,7 @@
   var OUT = [[40, 150], [26, 118], [34, 82], [60, 52], [100, 30], [150, 16], [210, 10], [270, 12], [326, 24], [374, 46], [412, 78], [438, 114], [448, 150], [440, 178], [418, 196], [392, 206], [360, 212], [318, 218], [270, 222], [222, 220], [182, 212], [150, 198], [128, 182], [118, 168], [110, 158], [90, 162], [62, 160]];
   function brain(type) {
     var g = S('g', { transform: 'translate(22,92) scale(1.0)' }, L.brain);
-    S('path', { d: Sh.smooth(OUT, true, .8), class: 'tis' }, g);
-    [[[112, 158], [160, 145], [220, 133], [270, 125], [296, 108]], [[262, 12], [250, 42], [236, 78], [222, 112], [214, 130]], [[156, 178], [220, 167], [288, 157], [334, 134]]].forEach(function (p) { S('path', { d: Sh.smooth(p, false), class: 'sulc' }, g); });
+    S('path', { d: Sh.smooth(OUT, true, .8), class: 'tis cortex' }, g); window.Atlas.brainLat(g, { clip: Sh.smooth(OUT, true, .8), op: .8 });
     // 分水岭带
     S('path', { d: Sh.smooth([[120, 40], [200, 26], [260, 30], [250, 70], [190, 78], [130, 84]], true, .8), class: 'ws' }, g);
     S('path', { d: Sh.smooth([[350, 160], [400, 110], [432, 130], [420, 190], [370, 196]], true, .8), class: 'ws' }, g);
@@ -68,13 +67,13 @@
     area('wernicke', [300, 160, 24, 12], 'Wernicke', 302, 190);
     area('angular', [350, 116, 15, 12], '角回', 378, 100);
     area('aud', [262, 150, 12, 8], '听皮质', 246, 132);
-    T(g, 168, 46, '前分水岭', { 'font-size': 11, class: 't-mut', 'text-anchor': 'middle' });
-    T(g, 404, 210, '后分水岭', { 'font-size': 11, class: 't-mut', 'text-anchor': 'middle' });
+    T(g, 168, 46, '前分水岭', { 'font-size': 11, class: 'onfig', 'text-anchor': 'middle' });
+    T(g, 404, 210, '后分水岭', { 'font-size': 11, class: 'onfig', 'text-anchor': 'middle' });
     S('path', { d: 'M300,160 C340,110 240,66 176,108 L152,140', class: 'arcf' }, g);
-    T(g, 262, 76, '弓状束', { 'font-size': 11.5, class: 't-mut', 'text-anchor': 'middle' });
+    T(g, 262, 76, '弓状束', { 'font-size': 11.5, class: 'onfig', 'text-anchor': 'middle' });
     // 概念区、耳、口、眼
     S('ellipse', { cx: 370, cy: 64, rx: 28, ry: 16, class: 'cloud' }, g); T(g, 370, 69, '语义', { 'font-size': 12, 'text-anchor': 'middle', class: 't-b' });
-    T(g, 300, 290, '👂 听到', { 'font-size': 13, 'text-anchor': 'middle' }); T(g, 86, 274, '🗣 说出', { 'font-size': 13, 'text-anchor': 'middle' }); T(g, 470, 238, '👁 看到', { 'font-size': 13, 'text-anchor': 'end' });
+    T(g, 306, 290, '听到', { 'font-size': 13, 'text-anchor': 'middle' }); window.Atlas.icon(g, 280, 285, 'ear', 20); T(g, 96, 274, '说出', { 'font-size': 13, 'text-anchor': 'middle' }); window.Atlas.icon(g, 68, 267, 'speak', 22); T(g, 470, 238, '看到', { 'font-size': 13, 'text-anchor': 'end' }); window.Atlas.icon(g, 429, 234, 'eye', 18);
     var les = S('g', null, g);
     if (type) TYPES[type].les.forEach(function (l) { S('ellipse', { cx: l[0], cy: l[1], rx: l[2], ry: l[3], class: 'les' }, les); });
     var pg = S('g', null, g), paths = {}, used = [];

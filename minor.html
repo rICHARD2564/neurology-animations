@@ -473,6 +473,35 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
 
 </style>
 <style>
+/* 关节小人样式（walker.js） */
+:root{--shirt:#8fa3bb;--pant:#5d6b82;--shoe:#39414f;--sole:#e9e5da}
+@media (prefers-color-scheme:dark){:root{--shirt:#8397b0;--pant:#55627a;--shoe:#9aa3b2;--sole:#e4e0d6}}
+.wk-skin{fill:url(#g-skin);stroke:color-mix(in srgb,var(--skin) 55%,#4a1c10);stroke-width:.8;stroke-linejoin:round}
+.wk-shirt{fill:var(--shirt);stroke:color-mix(in srgb,var(--shirt) 55%,#10141c);stroke-width:.8;stroke-linejoin:round}
+.wk-pant{fill:var(--pant);stroke:color-mix(in srgb,var(--pant) 60%,#0c0f16);stroke-width:.8;stroke-linejoin:round}
+.wk-sock{fill:#d9d4c8}
+.wk-shoe{fill:var(--shoe);stroke:color-mix(in srgb,var(--shoe) 60%,#0c0f16);stroke-width:.7}
+.wk-sole{fill:var(--sole);stroke:color-mix(in srgb,var(--sole) 60%,#3a3a3a);stroke-width:.5}
+.wk-crease{fill:none;stroke:#141a24;stroke-width:2;stroke-opacity:.2;stroke-linecap:round}
+.wk-hem{fill:none;stroke:color-mix(in srgb,var(--shirt) 55%,#10141c);stroke-width:1.3;stroke-opacity:.7;stroke-linecap:round}
+.wk-back{opacity:1}
+.wk-back .wk-shirt{fill:color-mix(in srgb,var(--shirt) 74%,#0c0f16)}
+.wk-back .wk-pant{fill:color-mix(in srgb,var(--pant) 74%,#0c0f16)}
+.wk-back .wk-skin{fill:color-mix(in srgb,var(--skin) 82%,#3a1a10)}
+.wk-back .wk-shoe{fill:color-mix(in srgb,var(--shoe) 76%,#0c0f16)}
+.wl{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pantF{stroke:var(--pant)}.pantB{stroke:color-mix(in srgb,var(--pant) 74%,#0c0f16)}
+.shirt{stroke:var(--shirt)}.shirtB{stroke:color-mix(in srgb,var(--shirt) 74%,#0c0f16)}
+.torso{fill:url(#g-shirt)}
+.neck{stroke:color-mix(in srgb,var(--skin) 84%,#5a2a22)}
+.headc{fill:url(#g-skin);stroke:color-mix(in srgb,var(--skin) 55%,#4a1c10);stroke-width:.9}
+.hair{fill:url(#g-hair)}
+.shoe{fill:var(--shoe);stroke:none}
+.eyeo{fill:#2a1a12}
+.eyec{fill:none;stroke:#2a1712;stroke-width:1.6;stroke-linecap:round}
+
+</style>
+<style>
 .skin2F{fill:var(--skin2);stroke:var(--skin-edge);stroke-width:1}
 .tisF{fill:var(--tis);stroke:var(--edge);stroke-width:1.3}
 .gmF{fill:var(--gm);opacity:.65}
@@ -2139,6 +2168,146 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
 
 </script>
 <script>
+/* 共用“会动的人”：侧面 / 正面关节小人（步态页、运动障碍页共用）。样式在 walker.css */
+(function () {
+  'use strict';
+  var S = window.Shell.S;
+  var D = Math.PI / 180;
+  function sn(a) { return Math.sin(a * D); } function cs(a) { return Math.cos(a * D); }
+  function pl(p) { return 'M' + p.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' L'); }
+  function frac(x) { return x - Math.floor(x); }
+
+  /* ---------- 公用：锥形肢体、鞋、手 ---------- */
+  function T2(o, u, v) { return function (a, b) { return (o[0] + u[0] * a + v[0] * b).toFixed(1) + ',' + (o[1] + u[1] * a + v[1] * b).toFixed(1); }; }
+  function limb(p, q, r0, r1) {   // 从 p 到 q 的锥形圆头肢体
+    var a = Math.atan2(q[1] - p[1], q[0] - p[0]), c = Math.cos(a), s = Math.sin(a), P = T2(p, [c, s], [-s, c]), L = Math.hypot(q[0] - p[0], q[1] - p[1]), m = (r0 + r1) / 2 * 1.04;
+    return 'M' + P(0, -r0) + ' C' + P(L * .35, -m * 1.03) + ' ' + P(L * .7, -r1 * 1.06) + ' ' + P(L, -r1) + ' C' + P(L + r1 * 1.3, -r1) + ' ' + P(L + r1 * 1.3, r1) + ' ' + P(L, r1) + ' C' + P(L * .7, r1 * 1.12) + ' ' + P(L * .35, m * 1.05) + ' ' + P(0, r0) + ' C' + P(-r0 * 1.3, r0) + ' ' + P(-r0 * 1.3, -r0) + ' ' + P(0, -r0) + ' Z';
+  }
+  function handAt(e, h, k, up) {   // 沿前臂方向的手：掌、并拢的指、拇指
+    var a = Math.atan2(h[1] - e[1], h[0] - e[0]), c = Math.cos(a), s = Math.sin(a), P = T2(h, [c * k, s * k], [-s * k * up, c * k * up]);
+    return 'M' + P(-4, -3.6) + ' C' + P(2, -4.8) + ' ' + P(8, -4.6) + ' ' + P(13, -3) + ' C' + P(16.5, -2) + ' ' + P(17, 1.6) + ' ' + P(13.5, 2.6) + ' C' + P(9, 4.4) + ' ' + P(2, 4.4) + ' ' + P(-4, 3.6) + ' Z M' + P(0, -3) + ' C' + P(2.5, -7.6) + ' ' + P(8, -8.4) + ' ' + P(9.6, -6.6) + ' C' + P(9.6, -4.6) + ' ' + P(6, -4) + ' ' + P(3.5, -1.6) + ' Z';
+  }
+  var FILL = { skin: 'url(#g-skin)' };
+  function fig(G, cls, r) { var g = S('g', { class: 'flat ' + cls }, G); g.style.filter = window.Shell.fx('vol', r || 3); return g; }
+
+  /* ---------- 侧面行走小人（面向右，地面 y=0） ---------- */
+  function SideWalker(g, x0, ground, s, o) {
+    var G = S('g', { transform: 'translate(' + x0 + ',' + ground + ') scale(' + s + ')' }, g), AT = window.Atlas;
+    var Lt = 84, Ls = 82, Lf = 30, Ltr = 108, Lu = 54, La = 50, Hr = 19;
+    function armSet(cls) { var a = fig(G, cls); return { sk: S('path', { class: 'wk-skin' }, a), sl: S('path', { class: 'wk-shirt' }, a), hem: S('path', { class: 'wk-hem' }, a) }; }
+    function legSet(cls) { var a = fig(G, cls); return { sock: S('path', { class: 'wk-sock' }, a), pant: S('path', { class: 'wk-pant' }, a), up: S('path', { class: 'wk-shoe' }, a), sole: S('path', { class: 'wk-sole' }, a) }; }
+    var aB = armSet('wk-back'), lB = legSet('wk-back'), nk = S('path', { class: 'wk-skin flat' }, G), lF, hd;
+    nk.style.filter = window.Shell.fx('vol', 3); lF = legSet('wk-front');
+    var tg = fig(G, 'wk-front', 5), tr = S('path', { class: 'wk-shirt' }, tg), crease = S('path', { class: 'wk-crease' }, tg), col = S('path', { class: 'wk-hem' }, tg);
+    hd = S('g', { class: 'flat' }, G);
+    // 头（侧脸）。circle[1] 是睁开的眼，页面会用它做闭眼动画
+    AT.headSide(hd);
+    function leg(p) {
+      var kn = [Lt * sn(p.h), Lt * cs(p.h)], ph = p.h - p.k, an = [kn[0] + Ls * sn(ph), kn[1] + Ls * cs(ph)], b = -ph + (p.a || 0);
+      var dn = [7 * sn(ph), 7 * cs(ph)], fd = [cs(b), sn(b)];
+      var heel = [an[0] + dn[0] - 9 * fd[0], an[1] + dn[1] - 9 * fd[1]], toe = [heel[0] + (Lf + 9) * fd[0], heel[1] + (Lf + 9) * fd[1]];
+      return { kn: kn, an: an, heel: heel, toe: toe, fd: fd };
+    }
+    function drawLeg(q, L, hy, hip) {
+      function m(p) { return [p[0], p[1] + hy]; }
+      var kn = m(L.kn), an = m(L.an), cuff = [kn[0] + (an[0] - kn[0]) * .93, kn[1] + (an[1] - kn[1]) * .93], P = T2(m(L.heel), L.fd, [L.fd[1], -L.fd[0]]);
+      q.pant.setAttribute('d', limb([hip[0], hip[1] - 3], kn, 14, 9.6) + limb(kn, cuff, 9.4, 7.2)); q.sock.setAttribute('d', limb(cuff, an, 4.8, 4.6));
+      q.up.setAttribute('d', 'M' + P(-1.5, 2) + ' C' + P(-3, 7) + ' ' + P(-1.5, 13) + ' ' + P(2.5, 15.5) + ' L' + P(13.5, 15.5) + ' C' + P(19, 13.5) + ' ' + P(23, 10) + ' ' + P(30, 8.6) + ' C' + P(36.5, 7.6) + ' ' + P(40.5, 5.5) + ' ' + P(39.8, 2) + ' Z');
+      q.sole.setAttribute('d', 'M' + P(-2, 2.8) + ' L' + P(40.2, 2.8) + ' C' + P(40.4, .6) + ' ' + P(38.5, 0) + ' ' + P(36, 0) + ' L' + P(1, 0) + ' C' + P(-1.6, 0) + ' ' + P(-2.4, 1) + ' ' + P(-2, 2.8) + ' Z');
+    }
+    var api = function (P) {
+      var F = leg(P.F), B = leg(P.B), low = Math.max(F.heel[1], F.toe[1], B.heel[1], B.toe[1]), hy = -low;
+      function m(q) { return [q[0], q[1] + hy]; }
+      var hip = [0, hy]; drawLeg(lB, B, hy, hip); drawLeg(lF, F, hy, hip);
+      var lean = P.lean || 0, sh = [hip[0] + Ltr * sn(lean), hip[1] - Ltr * cs(lean)], Q = T2(hip, [cs(lean), sn(lean)], [sn(lean), -cs(lean)]);
+      tr.setAttribute('d', 'M' + Q(-15.5, -5) + ' C' + Q(-18, 10) + ' ' + Q(-13, 28) + ' ' + Q(-14.5, 46) + ' C' + Q(-16, 64) + ' ' + Q(-20, 82) + ' ' + Q(-16, 98) + ' C' + Q(-13, 109) + ' ' + Q(-7, 114) + ' ' + Q(1, 113.5) + ' C' + Q(10, 112) + ' ' + Q(16, 103) + ' ' + Q(18, 88) + ' C' + Q(20, 72) + ' ' + Q(16, 56) + ' ' + Q(15, 42) + ' C' + Q(14, 26) + ' ' + Q(18, 10) + ' ' + Q(15.5, -5) + ' C' + Q(6, -9) + ' ' + Q(-6, -9) + ' ' + Q(-15.5, -5) + ' Z');
+      crease.setAttribute('d', 'M' + Q(-10, 8) + ' C' + Q(-4, 16) + ' ' + Q(4, 18) + ' ' + Q(12, 14) + ' M' + Q(-11, 30) + ' C' + Q(-5, 26) + ' ' + Q(0, 27) + ' ' + Q(5, 31) + ' M' + Q(14, 80) + ' C' + Q(10, 74) + ' ' + Q(6, 72) + ' ' + Q(2, 73)); col.setAttribute('d', 'M' + Q(-10, 111) + ' C' + Q(-5, 106) + ' ' + Q(5, 106) + ' ' + Q(10, 109.5));
+      var na = lean + (P.head || 0) * .5; nk.setAttribute('d', limb([sh[0] - 2 * sn(lean), sh[1] + 3], [sh[0] + 21 * sn(na) - 3 * cs(na), sh[1] - 21 * cs(na) - 3 * sn(na)], 8.6, 7.4));
+      var ht = lean + (P.head || 0), hc = [sh[0] + (Hr + 10) * sn(ht), sh[1] - (Hr + 10) * cs(ht)];
+      hd.setAttribute('transform', 'translate(' + hc[0].toFixed(1) + ',' + hc[1].toFixed(1) + ') rotate(' + ht.toFixed(1) + ')');
+      function arm(q, a) {
+        var S0 = [sh[0], sh[1] + 5], el = [sh[0] + Lu * sn(a.s), sh[1] + Lu * cs(a.s)], ha = [el[0] + La * sn(a.s + a.e), el[1] + La * cs(a.s + a.e)], wr = [el[0] + (ha[0] - el[0]) * .86, el[1] + (ha[1] - el[1]) * .86], sl = [S0[0] + (el[0] - S0[0]) * .72, S0[1] + (el[1] - S0[1]) * .72], an = Math.atan2(el[1] - S0[1], el[0] - S0[0]), H = T2(sl, [Math.cos(an), Math.sin(an)], [-Math.sin(an), Math.cos(an)]);
+        q.sk.setAttribute('d', limb(sl, el, 5.9, 5.4) + limb(el, wr, 5.4, 3.7) + handAt(el, wr, .92, a.e < 0 ? 1 : -1));
+        q.sl.setAttribute('d', limb(S0, [S0[0] + (sl[0] - S0[0]) * .96, S0[1] + (sl[1] - S0[1]) * .96], 9.4, 8)); q.hem.setAttribute('d', 'M' + H(5, -6.6) + ' Q' + H(8, 0) + ' ' + H(5, 6.6));
+      }
+      arm(aB, P.aB); arm(aF, P.aF);
+      api.foot = { F: m(F.toe), Fh: m(F.heel), B: m(B.toe) };
+      api.loc = { hip: hip, sh: sh, head: hc, kF: m(F.kn), aF: m(F.an), kB: m(B.kn), aB: m(B.an) };   // 关节位置（人体自身坐标，未缩放）
+    };
+    var aF = armSet('wk-front');
+    api.g = G; api.head = hd;
+    return api;
+  }
+  function legCycle(u, amp, kSw, kSt, aSw, aPush) {
+    u = frac(u);
+    var h = amp * Math.cos(2 * Math.PI * u);
+    var k = u < .6 ? kSt * Math.sin(Math.PI * u / .6) : kSw * Math.sin(Math.PI * (u - .6) / .4);
+    var a = u < .5 ? 0 : u < .64 ? aPush * Math.sin(Math.PI * (u - .5) / .14) : aSw;
+    return { h: h, k: k, a: a };
+  }
+
+  /* ---------- 正面行走小人（地面 y=0；患者右侧在画面左边） ---------- */
+  function FrontWalker(g, x0, ground, s) {
+    var G = S('g', null, g), AT = window.Atlas;
+    var Lg = 162, hw = 17, Ltr = 106, sw = 30, Lu = 56, La = 50, Hr = 20, H = 36;
+    function legSet() { var a = fig(G, 'wk-front'); return { sock: S('path', { class: 'wk-sock' }, a), pant: S('path', { class: 'wk-pant' }, a), up: S('path', { class: 'wk-shoe' }, a), sole: S('path', { class: 'wk-sole' }, a) }; }
+    function armSet() { var a = fig(G, 'wk-front'); return { sk: S('path', { class: 'wk-skin' }, a), sl: S('path', { class: 'wk-shirt' }, a), hem: S('path', { class: 'wk-hem' }, a) }; }
+    var lR = legSet(), lL = legSet(), nk = S('path', { class: 'wk-skin flat' }, G), aR = armSet(), aL = armSet(), tg = fig(G, 'wk-front', 5), pel = S('path', { class: 'wk-pant' }, tg), tr = S('path', { class: 'wk-shirt' }, tg), crease = S('path', { class: 'wk-crease' }, tg), col = S('path', { class: 'wk-hem' }, tg), hd = S('g', { class: 'flat' }, G);
+    nk.style.filter = window.Shell.fx('vol', 3);
+    var PF = { cx: 0, top: -20.5, chin: 21, hw: 17, eyeY: -1, eyeX: 7.3, noseY: 7.2, mouthY: 12.4, mouthW: 5.4 };
+    AT.faceBase(hd, PF, {}); AT.lips(hd, 0, 12.4, 5.2); AT.line(hd, 'M-5,12.6 Q0,13.6 5,12.600'.replace('12.600', '12.6'), '#6d2a26', .8, .9);
+    var eo = [-1, 1].map(function (k) { return AT.eyeball(hd, k * 7.3, -1, 3.6, k); }), ec = [-1, 1].map(function (k) { return S('path', { d: 'M' + k * 3.8 + ',-.4 Q' + k * 7.3 + ',1.6 ' + k * 11 + ',-.6', class: 'eyec', opacity: 0 }, hd); });
+    [-1, 1].forEach(function (k) { AT.brow(hd, k * 7.5, -5.8, 4.1, k); }); AT.faceHair(hd, PF);
+    var api = function (P) {
+      var ta = P.tilt || 0, px = P.dx || 0;
+      var offR = [-hw * cs(ta), hw * sn(ta)], offL = [hw * cs(ta), -hw * sn(ta)];
+      var py = -Lg * .98, legs = { R: [P.R, offR], L: [P.L, offL] };
+      ['R', 'L'].forEach(function (k) { var q = legs[k][0], o = legs[k][1]; if ((q.lift || 0) < .03) { var dx = q.fx - (px + o[0]), need = -Math.sqrt(Math.max(0, Lg * Lg - dx * dx)) - o[1]; py = Math.max(py, need); } });
+      var hip = { R: [px + offR[0], py + offR[1]], L: [px + offL[0], py + offL[1]] };
+      function drawLeg(k, e) {
+        var q = legs[k][0], hp = hip[k], ft = [q.fx, -(q.lift || 0) * H], mx = (hp[0] + ft[0]) / 2, my = (hp[1] + ft[1]) / 2, sd = k === 'R' ? -1 : 1;
+        var d = Math.hypot(ft[0] - hp[0], ft[1] - hp[1]), bend = Math.sqrt(Math.max(0, Lg * Lg / 4 - d * d / 4)) * .45, out = sd * (q.kin ? -1 : 1), kn = [mx + out * bend, my], an = [ft[0], ft[1] - 9], cuff = [kn[0] + (an[0] - kn[0]) * .92, kn[1] + (an[1] - kn[1]) * .92], Z = T2(ft, [sd, 0], [0, -1]);
+        e.pant.setAttribute('d', limb([hp[0], hp[1] - 2], kn, 14.5, 10.4) + limb(kn, cuff, 10.2, 8.2)); e.sock.setAttribute('d', limb(cuff, an, 5.4, 5.2));
+        e.up.setAttribute('d', 'M' + Z(-7, 2) + ' C' + Z(-8, 8) + ' ' + Z(-6, 14) + ' ' + Z(-1.5, 15) + ' C' + Z(4, 15.5) + ' ' + Z(8, 12) + ' ' + Z(11, 8) + ' C' + Z(13.5, 5) + ' ' + Z(14, 3) + ' ' + Z(13.5, 2) + ' Z');
+        e.sole.setAttribute('d', 'M' + Z(-7.6, 2.8) + ' L' + Z(14.2, 2.8) + ' C' + Z(14.6, .4) + ' ' + Z(13, 0) + ' ' + Z(11, 0) + ' L' + Z(-5.4, 0) + ' C' + Z(-7.6, 0) + ' ' + Z(-8, 1) + ' ' + Z(-7.6, 2.8) + ' Z');
+      }
+      drawLeg('R', lR); drawLeg('L', lL);
+      pel.setAttribute('d', limb(hip.R, hip.L, 14, 14));
+      var lean = P.lean || 0, sc = [px + Ltr * sn(lean), py - Ltr * cs(lean)];
+      var ux = sn(lean), uy = -cs(lean), rx = cs(lean), ry = sn(lean), Q = T2([px, py], [rx, ry], [ux, uy]);
+      tr.setAttribute('d', 'M' + Q(-9.5, Ltr + 11) + ' C' + Q(-20, Ltr + 9) + ' ' + Q(-34, Ltr + 7) + ' ' + Q(-36, Ltr - 8) + ' C' + Q(-34, 74) + ' ' + Q(-27, 48) + ' ' + Q(-27, 30) + ' C' + Q(-27.5, 16) + ' ' + Q(-31, 4) + ' ' + Q(-31, -8) + ' C' + Q(-12, -12) + ' ' + Q(12, -12) + ' ' + Q(31, -8) + ' C' + Q(31, 4) + ' ' + Q(27.5, 16) + ' ' + Q(27, 30) + ' C' + Q(27, 48) + ' ' + Q(34, 74) + ' ' + Q(36, Ltr - 8) + ' C' + Q(34, Ltr + 7) + ' ' + Q(20, Ltr + 9) + ' ' + Q(9.5, Ltr + 11) + ' C' + Q(4, Ltr + 5) + ' ' + Q(-4, Ltr + 5) + ' ' + Q(-9.5, Ltr + 11) + ' Z');
+      crease.setAttribute('d', 'M' + Q(-24, 14) + ' C' + Q(-14, 20) + ' ' + Q(-6, 20) + ' ' + Q(0, 14) + ' M' + Q(25, 28) + ' C' + Q(16, 24) + ' ' + Q(10, 26) + ' ' + Q(5, 32) + ' M' + Q(-28, 84) + ' C' + Q(-22, 76) + ' ' + Q(-18, 74) + ' ' + Q(-12, 74) + ' M' + Q(28, 84) + ' C' + Q(22, 76) + ' ' + Q(18, 74) + ' ' + Q(12, 74)); col.setAttribute('d', 'M' + Q(-9.5, Ltr + 11) + ' C' + Q(-4, Ltr + 4) + ' ' + Q(4, Ltr + 4) + ' ' + Q(9.5, Ltr + 11));
+      nk.setAttribute('d', limb([px + ux * (Ltr + 2), py + uy * (Ltr + 2)], [px + ux * (Ltr + 21), py + uy * (Ltr + 21)], 9.2, 7.6));
+      var sR = [sc[0] - sw * cs(lean), sc[1] - sw * sn(lean)], sL = [sc[0] + sw * cs(lean), sc[1] + sw * sn(lean)];
+      function arm(q, sh, a, side) {
+        var e = [sh[0] + side * Lu * sn(a.abd), sh[1] + Lu * cs(a.abd)], an = a.abd - a.elb, h = [e[0] + side * La * sn(an), e[1] + La * cs(an)], S0 = [sh[0], sh[1] + 4], wr = [e[0] + (h[0] - e[0]) * .86, e[1] + (h[1] - e[1]) * .86], sl = [S0[0] + (e[0] - S0[0]) * .7, S0[1] + (e[1] - S0[1]) * .7], t = Math.atan2(e[1] - S0[1], e[0] - S0[0]), Z = T2(sl, [Math.cos(t), Math.sin(t)], [-Math.sin(t), Math.cos(t)]);
+        q.sk.setAttribute('d', limb(sl, e, 6, 5.5) + limb(e, wr, 5.5, 3.8) + handAt(e, wr, .92, side)); q.sl.setAttribute('d', limb(S0, [S0[0] + (sl[0] - S0[0]) * .96, S0[1] + (sl[1] - S0[1]) * .96], 9.6, 8.2)); q.hem.setAttribute('d', 'M' + Z(5, -6.8) + ' Q' + Z(8, 0) + ' ' + Z(5, 6.8));
+        return [e, h];
+      }
+      var pR = arm(aR, sR, P.aR || { abd: 8, elb: 10 }, -1), pL = arm(aL, sL, P.aL || { abd: 8, elb: 10 }, 1);
+      var hc = [sc[0] + (Hr + 12) * sn(lean), sc[1] - (Hr + 12) * cs(lean)];
+      hd.setAttribute('transform', 'translate(' + hc[0].toFixed(1) + ',' + hc[1].toFixed(1) + ') rotate(' + lean.toFixed(1) + ')');
+      var closed = P.eyes === 'c'; eo.forEach(function (e) { e.setAttribute('opacity', closed ? 0 : 1); }); ec.forEach(function (e) { e.setAttribute('opacity', closed ? 1 : 0); });
+      G.setAttribute('transform', 'translate(' + x0 + ',' + ground + ') scale(' + s + ') rotate(' + (P.rot || 0).toFixed(2) + ')');
+      function w(q) { return [x0 + q[0] * s, ground + q[1] * s]; }
+      api.pts = { sR: w(sR), eR: w(pR[0]), hR: w(pR[1]), sL: w(sL), eL: w(pL[0]), hL: w(pL[1]), head: w(hc) };
+    };
+    api.g = G; api.head = hd;
+    return api;
+  }
+
+  // 仰卧的人（头在左、脸朝上）：hipX 固定髋的位置，floor 是床面；pose(P, lift) 摆姿势，at(关节名) 取页面坐标
+  function Lying(g, hipX, floor, s, o) {
+    var w = S('g', null, g), man = SideWalker(w, 0, 0, s, o || { nose: 1 }), tx = 0, ty = 0;
+    return { man: man, g: w,
+      pose: function (P, lift) { man(P); tx = hipX - man.loc.hip[1] * s; ty = floor - (17 + (lift || 0)) * s; w.setAttribute('transform', 'translate(' + tx.toFixed(1) + ',' + ty.toFixed(1) + ') rotate(-90)'); },
+      at: function (k) { var q = man.loc[k]; return [tx + q[1] * s, ty - q[0] * s]; } };
+  }
+  window.Walker = { lying: Lying, side: SideWalker, front: FrontWalker, legCycle: legCycle };
+})();
+
+</script>
+<script>
 (function () {
   'use strict';
   var Sh = window.Shell, S = Sh.S, T = Sh.T;
@@ -2314,7 +2483,7 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
     window.Atlas.footCavus(sp);
     S('path', { d: 'M486,228 C500,206 530,204 556,224', fill: 'none', stroke: 'var(--stt)', 'stroke-width': 2, 'stroke-dasharray': '3 2' }, sp);
     label(sp, 520, 248, '弓形足', 'var(--stt)', 'middle', 12);
-    S('path', { d: 'M574,104 C566,92 548,94 548,110 C548,126 574,140 574,140 C574,140 600,126 600,110 C600,94 582,92 574,104 Z', fill: '#d9534a' }, sp);
+    window.Atlas.icon(sp, 574, 116, 'heart', 46);
     label(sp, 574, 160, '心肌病', 'var(--lesion)', 'middle', 12);
     els.push(sp);
     bullets(g, 346, 290, ['常染色体隐性，FXN 基因 GAA 重复', '儿童或青少年起病，进行性共济失调', '腱反射消失 + Babinski 征阳性，深感觉障碍', '弓形足、脊柱侧弯、肥厚型心肌病、糖尿病'], 270, 13);
@@ -2550,8 +2719,17 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
   }
 
   /* ---------- 睡眠障碍 ---------- */
-  function bed(g, x, y) { S('rect', { x: x, y: y, width: 130, height: 12, rx: 4, fill: 'var(--tis2)', stroke: 'var(--edge)' }, g); S('rect', { x: x, y: y - 22, width: 8, height: 46, fill: 'var(--edge)' }, g); S('rect', { x: x + 4, y: y - 10, width: 30, height: 10, rx: 4, fill: 'var(--pan)', stroke: 'var(--line)' }, g); }
-  function lyer(g, x, y) { S('circle', { cx: x + 22, cy: y - 18, r: 11, class: 'skinF' }, g); S('rect', { x: x + 34, y: y - 26, width: 86, height: 18, rx: 9, fill: '#6b8fb8' }, g); }
+  /* ---------- 床和睡着的人（侧面，头在左）。y 是床面；返回可以摆姿势的人 ---------- */
+  function plBed(g, x, y) {
+    var A = window.Atlas, G = S('g', { class: 'flat' }, g), W = '#80603f'; [[x + 3, 0], [x + 119, 0]].forEach(function (l) { A.solid(G, 'M' + l[0] + ',' + (y + 14) + ' h7 v17 h-7 Z', W, { ao: 3, rim: .8, sw: .7 }); });
+    A.solid(G, 'M' + (x - 6) + ',' + (y + 22) + ' V' + (y - 26) + ' q0,-5 5,-5 q5,0 5,5 V' + (y + 22) + ' Z', W, { ao: 4, rim: 1, sw: .8 }); A.solid(G, 'M' + (x - 2) + ',' + (y + 12) + ' h134 v8 h-134 Z', W, { ao: 4, rim: 1, sw: .8 });
+    A.solid(G, 'M' + (x + 2) + ',' + (y + 3) + ' q0,-5 5,-5 H' + (x + 126) + ' q5,0 5,5 V' + (y + 13) + ' H' + (x + 2) + ' Z', '#c6ced6', { ao: 5, aoo: .4, rim: 1.2, sw: .8 }); A.solid(G, 'M' + (x + 5) + ',' + y + ' C' + (x + 2) + ',' + (y - 10) + ' ' + (x + 9) + ',' + (y - 13) + ' ' + (x + 21) + ',' + (y - 11) + ' C' + (x + 34) + ',' + (y - 13) + ' ' + (x + 40) + ',' + (y - 8) + ' ' + (x + 36) + ',' + y + ' Z', '#e9edf1', { ao: 4, aoo: .35, rim: 1, sw: .7 }); return G;
+  }
+  function plShut(head) { var c = head.querySelectorAll('circle')[1]; if (c) c.setAttribute('opacity', 0); S('path', { d: 'M5,-1 q4,2.6 8,.4', fill: 'none', stroke: '#2a1a12', 'stroke-width': 1.7, 'stroke-linecap': 'round' }, head); }
+  function plLie(g, x, y, shut) { var L = window.Walker.lying(S('g', null, g), x + 70, y - 1, .35, { nose: 1 }); if (shut) plShut(L.man.head); L.pose({ lean: 3, head: 7, F: { h: 3, k: 5, a: 0 }, B: { h: -1, k: 3, a: 0 }, aF: { s: 6, e: 12 }, aB: { s: -6, e: 6 } }); return L; }
+  function plCover(g, x, y) { var A = window.Atlas, q = A.solid(S('g', { class: 'flat' }, g), 'M' + (x + 52) + ',' + (y + 4) + ' C' + (x + 50) + ',' + (y - 12) + ' ' + (x + 60) + ',' + (y - 17) + ' ' + (x + 74) + ',' + (y - 16) + ' C' + (x + 94) + ',' + (y - 14) + ' ' + (x + 108) + ',' + (y - 11) + ' ' + (x + 120) + ',' + (y - 15) + ' C' + (x + 130) + ',' + (y - 16) + ' ' + (x + 133) + ',' + (y - 6) + ' ' + (x + 131) + ',' + (y + 6) + ' Z', '#7f9cba', { ao: 6, aoo: .45, rim: 1.4, sw: .9 }); A.line(q.inner, 'M' + (x + 64) + ',' + (y - 15) + ' q-3,10 1,19 M' + (x + 84) + ',' + (y - 14) + ' q-4,9 0,18 M' + (x + 104) + ',' + (y - 12) + ' q-3,8 1,16', A.mx('#7f9cba', 58, A.DK), 1, .6); return q; }
+  function bed(g, x, y) { plBed(g, x, y); }
+  function lyer(g, x, y, open) { var L = plLie(g, x, y, !open); plCover(g, x, y); return L; }
   function rSleep() {
     var g = L.root, els = [];
     title('睡眠障碍：发作性睡病四联征、RBD、不宁腿综合征');
@@ -2563,14 +2741,14 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
       S('rect', { x: tl[0], y: tl[1], width: 204, height: 150, rx: 10, fill: 'var(--pan)', stroke: 'var(--line)' }, G);
       label(G, tl[0] + 12, tl[1] + 22, tl[2], 'var(--cn)', 'start', 13);
       var cx = tl[0] + 102, cy = tl[1] + 92;
-      if (i === 0) { S('path', { d: 'M' + (cx - 70) + ',' + (cy + 30) + ' L' + (cx + 70) + ',' + (cy + 30), stroke: 'var(--edge)', 'stroke-width': 4 }, G); S('ellipse', { cx: cx - 10, cy: cy + 18, rx: 36, ry: 10, fill: '#6b8fb8' }, G); S('circle', { cx: cx - 18, cy: cy + 2, r: 13, class: 'skinF' }, G); anim.z = T(G, cx + 30, cy - 16, 'Z z z', { 'font-size': 18, 'font-weight': 700, fill: 'var(--cn)' }); }
-      if (i === 1) { anim.fig = S('g', null, G); var F = anim.fig; S('circle', { cx: 0, cy: -46, r: 11, class: 'skinF' }, F); S('path', { d: 'M-5,-42 Q0,-36 5,-42', fill: 'none', stroke: '#a0504a', 'stroke-width': 2 }, F); S('path', { d: 'M0,-35 L0,0 M0,-26 L-16,-10 M0,-26 L16,-10', class: 'ico', stroke: '#6b8fb8' }, F); anim.legs = S('path', { class: 'ico', stroke: '#6b8fb8' }, F); anim.fx = cx; anim.fy = cy + 30; T(G, cx + 40, cy - 30, '哈哈', { 'font-size': 14, 'font-weight': 700, fill: 'var(--sym)' }); }
-      if (i === 2) { bed(G, cx - 66, cy + 22); lyer(G, cx - 66, cy + 22); S('circle', { cx: cx - 41, cy: cy + 1, r: 2.2, fill: '#222' }, G); S('rect', { x: cx + 40, y: cy - 34, width: 22, height: 18, rx: 3, fill: 'var(--sym)' }, G); S('path', { d: 'M' + (cx + 44) + ',' + (cy - 34) + ' C' + (cx + 44) + ',' + (cy - 48) + ' ' + (cx + 58) + ',' + (cy - 48) + ' ' + (cx + 58) + ',' + (cy - 34), fill: 'none', stroke: 'var(--sym)', 'stroke-width': 3 }, G); T(G, cx - 66, cy - 40, '醒了却动不了', { 'font-size': 12, class: 't-mut' }); }
+      if (i === 0) { var by = tl[1] + 143, bx = cx - 16, sc = .41, ch = S('g', { class: 'flat' }, G), A0 = window.Atlas, m0 = window.Walker.side(S('g', null, G), bx, by, sc, { nose: 1 }); m0({ lean: 13, head: 44, F: { h: 88, k: 92, a: 0 }, B: { h: 80, k: 80, a: 0 }, aF: { s: 28, e: 46 }, aB: { s: 20, e: 58 } }); plShut(m0.head); var hx = bx + m0.loc.hip[0] * sc, sy = by + m0.loc.hip[1] * sc + 7; A0.tube(ch, 'M' + (hx - 13) + ',' + (sy + 2) + ' L' + (hx - 21) + ',' + (sy - 50), 5, '#80603f', { cap: 'round' }); A0.tube(ch, 'M' + (hx - 11) + ',' + sy + ' L' + (hx - 14) + ',' + by, 4.4, '#80603f', { cap: 'round' }); A0.tube(ch, 'M' + (hx + 22) + ',' + sy + ' L' + (hx + 24) + ',' + by, 4.4, '#80603f', { cap: 'round' }); A0.tube(ch, 'M' + (hx - 14) + ',' + sy + ' H' + (hx + 26), 6, '#8d6b47', { cap: 'round' }); anim.z = T(G, cx + 30, cy - 16, 'Z z z', { 'font-size': 18, 'font-weight': 700, fill: 'var(--cn)' }); }
+      if (i === 1) { anim.m1 = window.Walker.side(S('g', null, G), cx - 12, tl[1] + 144, .32, { nose: 1 }); T(G, cx + 40, cy - 30, '哈哈', { 'font-size': 14, 'font-weight': 700, fill: 'var(--sym)' }); }
+      if (i === 2) { bed(G, cx - 66, cy + 22); lyer(G, cx - 66, cy + 22, 1); window.Atlas.solid(G, 'M' + (cx + 40) + ',' + (cy - 31) + ' q0,-3 3,-3 h16 q3,0 3,3 v13 q0,3 -3,3 h-16 q-3,0 -3,-3 Z', '#d9a93c', { ao: 5, aoo: .45, rim: 1.4, sw: .9 }); S('path', { d: 'M' + (cx + 51) + ',' + (cy - 28) + ' v5', stroke: '#4a3410', 'stroke-width': 3, 'stroke-linecap': 'round' }, G); S('path', { d: 'M' + (cx + 44) + ',' + (cy - 34) + ' C' + (cx + 44) + ',' + (cy - 48) + ' ' + (cx + 58) + ',' + (cy - 48) + ' ' + (cx + 58) + ',' + (cy - 34), fill: 'none', stroke: 'var(--sym)', 'stroke-width': 3 }, G); T(G, cx - 66, cy - 40, '醒了却动不了', { 'font-size': 12, class: 't-mut' }); }
       if (i === 3) { bed(G, cx - 66, cy + 22); lyer(G, cx - 66, cy + 22); anim.gh = S('path', { d: 'M' + (cx + 20) + ',' + (cy - 8) + ' C' + (cx + 20) + ',' + (cy - 44) + ' ' + (cx + 60) + ',' + (cy - 44) + ' ' + (cx + 60) + ',' + (cy - 8) + ' L' + (cx + 54) + ',' + (cy - 14) + ' L' + (cx + 47) + ',' + (cy - 6) + ' L' + (cx + 40) + ',' + (cy - 14) + ' L' + (cx + 33) + ',' + (cy - 6) + ' L' + (cx + 26) + ',' + (cy - 14) + ' Z', fill: '#d6dcea', stroke: '#8a94b0' }, G); T(G, cx - 66, cy - 40, '似梦非梦的鲜明幻觉', { 'font-size': 12, class: 't-mut' }); }
     });
     bullets(g, 36, 420, ['下丘脑食欲素（orexin）神经元缺失', '猝倒：大笑、激动时突然肌张力丧失，意识清楚', '治疗：首选替洛利生；莫达非尼改善嗜睡；抗抑郁药、羟丁酸钠治猝倒'], 418, 13);
     panel(490, 48, 450, 238, '快速眼动期睡眠行为障碍（RBD）', 'var(--sym)');
-    var RB = S('g', null, g); bed(RB, 510, 196); S('circle', { cx: 532, cy: 178, r: 11, class: 'skinF' }, RB); S('rect', { x: 544, y: 170, width: 60, height: 18, rx: 9, fill: '#6b8fb8' }, RB);
+    var RB = S('g', null, g); bed(RB, 510, 196); var RM = plLie(RB, 510, 196, 1);
     var kick = S('path', { class: 'ico', stroke: '#6b8fb8', 'stroke-width': 9 }, RB), punch = S('path', { class: 'ico', stroke: '#6b8fb8', 'stroke-width': 7 }, RB);
     S('path', { d: 'M560,118 C548,118 544,104 556,100 C556,88 576,86 580,96 C592,90 604,100 598,110 C606,118 596,128 586,124 C580,132 564,130 560,118 Z', fill: 'var(--pan)', stroke: 'var(--line)' }, RB);
     T(RB, 576, 116, '梦境', { 'font-size': 12, 'text-anchor': 'middle', class: 't-b' });
@@ -2578,7 +2756,7 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
     panel(490, 296, 450, 236, '不宁腿综合征（RLS）', 'var(--stt)');
     var RL = S('g', null, g);
     S('path', { d: 'M520,356 C524,350 532,348 536,354 C534,346 540,340 546,344 C540,352 538,360 528,362 C524,362 520,360 520,356 Z', fill: '#e8c66a' }, RL);
-    bed(RL, 510, 446); S('circle', { cx: 532, cy: 428, r: 11, class: 'skinF' }, RL); S('path', { d: 'M527,427 h4 M534,427 h4', stroke: '#2a1c12', 'stroke-width': 1.8 }, RL); S('rect', { x: 544, y: 420, width: 46, height: 18, rx: 9, fill: '#6b8fb8' }, RL);
+    bed(RL, 510, 446); var LM = plLie(RL, 510, 446, 0);
     var rlA = S('path', { class: 'ico', stroke: 'var(--skin-edge)', 'stroke-width': 9 }, RL), rlB = S('path', { class: 'ico', stroke: 'var(--skin2)' }, RL); rlA.style.strokeWidth = rlB.style.strokeWidth = '9px'; kick.style.strokeWidth = '9px'; punch.style.strokeWidth = '7px';
     var crawl = [0, 1, 2, 3].map(function (i) { return S('path', { d: 'M' + (592 + i * 16) + ',398 q3,-5 6,0 q3,5 6,0', fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 2 }, RL); });
     T(RL, 596, 494, '夜间、静息时出现', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
@@ -2586,12 +2764,11 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
     seq.tick = function (t) {
       seqIn(els, t, 200, 450);
       if (anim.z) anim.z.setAttribute('opacity', (0.4 + 0.6 * Math.abs(Math.sin(t / 700))).toFixed(2));
-      if (anim.fig) { var c = ease(((t % 3200) - 1000) / 500) * (1 - ease(((t % 3200) - 2400) / 600)), dy = c * 22; anim.fig.setAttribute('transform', 'translate(' + anim.fx + ',' + (anim.fy - 20 + dy).toFixed(1) + ')'); anim.legs.setAttribute('d', 'M0,0 L' + (-10 - c * 8).toFixed(1) + ',' + (18 - c * 10).toFixed(1) + ' L' + (-8 + c * 6).toFixed(1) + ',' + (34 - c * 22).toFixed(1) + ' M0,0 L' + (10 + c * 8).toFixed(1) + ',' + (18 - c * 10).toFixed(1) + ' L' + (8 - c * 6).toFixed(1) + ',' + (34 - c * 22).toFixed(1)); }
+      if (anim.m1) { var c = ease(((t % 3200) - 1000) / 500) * (1 - ease(((t % 3200) - 2400) / 600)), d1 = 1 - c; anim.m1({ lean: 27 * c - 4 * d1, head: 42 * c - 9 * d1, F: { h: 70 * c + 3 * d1, k: 126 * c + 4 * d1, a: 0 }, B: { h: 36 * c - 3 * d1, k: 106 * c + 2 * d1, a: 0 }, aF: { s: 12 * c + 34 * d1, e: 6 * c + 78 * d1 }, aB: { s: 4 * c + 16 * d1, e: 4 * c + 66 * d1 } }); }
       if (anim.gh) anim.gh.setAttribute('opacity', (0.25 + 0.75 * Math.abs(Math.sin(t / 900))).toFixed(2));
       var k = Math.abs(Math.sin(t / 260));
-      kick.setAttribute('d', 'M600,182 L' + (622 + k * 10).toFixed(1) + ',' + (178 - k * 26).toFixed(1));
-      punch.setAttribute('d', 'M560,176 L' + (566 + k * 6).toFixed(1) + ',' + (152 - k * 12).toFixed(1));
-      var w1 = Math.sin(t / 420), w2 = Math.sin(t / 420 + 2.2); rlA.setAttribute('d', 'M586,430 L' + (608 + w1 * 3).toFixed(1) + ',' + (416 - w1 * 7).toFixed(1) + ' L' + (632 + w1 * 6).toFixed(1) + ',436'); rlB.setAttribute('d', 'M586,432 L' + (610 + w2 * 3).toFixed(1) + ',' + (418 - w2 * 7).toFixed(1) + ' L' + (634 + w2 * 6).toFixed(1) + ',437');
+      RM.pose({ lean: 5, head: 8 + 4 * k, F: { h: 16 + 46 * k, k: 18 + 34 * k, a: 0 }, B: { h: 8 + 22 * (1 - k), k: 14 + 30 * (1 - k), a: 0 }, aF: { s: 58 + 44 * k, e: 26 - 14 * k }, aB: { s: 40 + 40 * (1 - k), e: 60 - 30 * (1 - k) } });
+      var w1 = Math.sin(t / 420), w2 = Math.sin(t / 420 + 2.2); LM.pose({ lean: 3, head: 9, F: { h: 40 + 9 * w1, k: 74 + 14 * w1, a: 0 }, B: { h: 47 + 9 * w2, k: 84 + 14 * w2, a: 0 }, aF: { s: 8, e: 14 }, aB: { s: -6, e: 8 } });
       crawl.forEach(function (p, i) { p.setAttribute('transform', 'translate(0,' + (Math.sin(t / 200 + i) * 3).toFixed(1) + ')'); });
     };
   }

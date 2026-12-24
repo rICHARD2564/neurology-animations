@@ -112,6 +112,16 @@
   }
 
   /* ---------- BPPV ---------- */
+  /* ---------- 后半规管：骨壁、外淋巴、膜半规管、壶腹嵴和壶腹帽、椭圆囊斑和耳石。随头位一起转 ---------- */
+  function plCanal(G0, d) { var A = window.Atlas, G = S('g', { class: 'flat' }, G0); A.tube(G, d, 48, A.mx('var(--bone)', 70, 'var(--pan)'), { flat: 1 }); S('path', { d: d, fill: 'none', stroke: A.mx('var(--bone)', 46, A.DK), 'stroke-width': 35 }, G); S('path', { d: d, fill: 'none', stroke: '#2d4553', 'stroke-width': 32 }, G); A.tube(G, d, 22, '#6fb0cf'); S('path', { d: d, fill: 'none', stroke: '#cfeaf5', 'stroke-width': 1.4, 'stroke-opacity': .6, transform: 'translate(-3,-3)' }, G); return G; }
+  function plAmp(G0, x, y) {
+    var A = window.Atlas, G = S('g', { class: 'flat', transform: 'rotate(45 ' + x + ' ' + y + ')' }, G0), W = S('g', { transform: 'translate(' + x + ',' + y + ')' }, G); A.solid(W, A.ell(0, 0, 34, 28), A.mx('var(--bone)', 70, 'var(--pan)'), { ao: 6, rim: 1.6, sw: 1 }); var B = A.solid(W, A.ell(0, 0, 26, 20), '#6fb0cf', { ao: 9, aoo: .5, rim: 2.4, sw: 1.2, edge: '#a9d6ea' });
+    A.solid(B.inner, 'M-12,22 C-10,8 -6,3 0,3 C6,3 10,8 12,22 Z', '#cf8b93', { ao: 5, rim: 1.2, sw: .8 }); A.solid(B.inner, 'M-7,5 C-8,-6 -5,-16 0,-20 C5,-16 8,-6 7,5 Q0,1 -7,5 Z', '#ead9a2', { ao: 4, aoo: .3, rim: 1.2, sw: .7 }).setAttribute('opacity', .8); A.line(B.inner, 'M-5,4 L-3.500,-9 M-2.500,3 L-1.500,-12 M0,2.6 V-14 M2.500,3 L1.500,-12 M5,4 L3.500,-9', '#5a3a2a', .8, .8); return G;
+  }
+  function plUtr(G0, x, y) {
+    var A = window.Atlas, W = S('g', { class: 'flat', transform: 'translate(' + x + ',' + y + ') rotate(-58)' }, G0), i, e = 9; A.solid(W, A.ell(0, 0, 56, 40), A.mx('var(--bone)', 70, 'var(--pan)'), { ao: 8, rim: 2, sw: 1 }); var B = A.solid(W, A.ell(0, 0, 47, 31), '#5f9fc0', { ao: 14, aoo: .5, rim: 2.8, sw: 1.4, edge: '#a9d6ea' });
+    A.solid(B.inner, 'M40,-34 C24,-16 24,16 40,34 L60,30 V-30 Z', '#cf8b93', { ao: 5, rim: 1.2, sw: .8 }); A.solid(B.inner, 'M31,-24 C20,-10 20,10 31,24 L27,26 C14,10 14,-10 27,-26 Z', '#e6dcb8', { ao: 3, aoo: .3, rim: .8, sw: .6 }); for (i = 0; i < 26; i++) { e = e * 16807 % 2147483647; var yy = -22 + i * 1.75; S('rect', { x: (14 + Math.pow(yy / 22, 2) * 8 + e % 4).toFixed(1), y: yy.toFixed(1), width: 3.4, height: 2.6, rx: .8, fill: '#f0cf6a', stroke: '#8a6a1c', 'stroke-width': .4, transform: 'rotate(' + e % 90 + ' ' + (16 + Math.pow(yy / 22, 2) * 8).toFixed(1) + ' ' + yy.toFixed(1) + ')' }, B.inner); } return W;
+  }
   function rBppv() {
     var g = L.root;
     title('BPPV：耳石掉进后半规管；复位就是让它“滚”回去');
@@ -125,14 +135,13 @@
     var hl = S('rect', { x: 28, y: 0, width: 424, height: 40, rx: 8, class: 'rowhl', opacity: 0 }, g);
     var rows = STEPS.map(function (s, i) { var G = S('g', { opacity: .45 }, g), y = 330 + i * 40; S('circle', { cx: 46, cy: y - 5, r: 11, fill: 'var(--acc)' }, G); T(G, 46, y - .5, String(i + 1), { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-w t-b' }); Sh.block(G, 66, y, s, { size: 13.5, width: 380 }); return G; });
     var C = S('g', null, g), cx = 710, cy = 300, r = 110;
-    var ring = S('g', null, C);
-    S('path', { d: 'M' + (cx + r * Math.cos(-40 * Math.PI / 180)) + ',' + (cy + r * Math.sin(-40 * Math.PI / 180)) + ' A' + r + ',' + r + ' 0 1,1 ' + (cx + r * Math.cos(-75 * Math.PI / 180)) + ',' + (cy + r * Math.sin(-75 * Math.PI / 180)), class: 'canal' }, ring);
-    S('path', { d: 'M' + (cx + r * Math.cos(-40 * Math.PI / 180)) + ',' + (cy + r * Math.sin(-40 * Math.PI / 180)) + ' A' + r + ',' + r + ' 0 1,1 ' + (cx + r * Math.cos(-75 * Math.PI / 180)) + ',' + (cy + r * Math.sin(-75 * Math.PI / 180)), class: 'canalI' }, ring);
-    S('ellipse', { cx: cx + r * Math.cos(135 * Math.PI / 180), cy: cy + r * Math.sin(135 * Math.PI / 180), rx: 22, ry: 16, class: 'amp', transform: 'rotate(45 ' + (cx + r * Math.cos(135 * Math.PI / 180)) + ' ' + (cy + r * Math.sin(135 * Math.PI / 180)) + ')' }, ring);
+    var ring = S('g', { style: 'will-change:transform' }, C);
+    function pt(a) { return (cx + r * Math.cos(a * Math.PI / 180)).toFixed(1) + ',' + (cy + r * Math.sin(a * Math.PI / 180)).toFixed(1); } plCanal(ring, 'M' + pt(-40) + ' A' + r + ',' + r + ' 0 1,1 ' + pt(-75));
+    plAmp(ring, cx + r * Math.cos(135 * Math.PI / 180), cy + r * Math.sin(135 * Math.PI / 180));
     var ux = cx + (r + 26) * Math.cos(-58 * Math.PI / 180), uy = cy + (r + 26) * Math.sin(-58 * Math.PI / 180);
-    S('ellipse', { cx: ux, cy: uy, rx: 46, ry: 30, class: 'utr', transform: 'rotate(-58 ' + ux + ' ' + uy + ')' }, ring);
+    plUtr(ring, ux, uy);
     var labA = T(ring, cx + (r + 40) * Math.cos(135 * Math.PI / 180), cy + (r + 40) * Math.sin(135 * Math.PI / 180), '壶腹', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
-    var labU = T(ring, ux, uy + 4, '椭圆囊', { 'font-size': 12, 'text-anchor': 'middle', class: 't-b' });
+    var labU = T(ring, ux + 38, uy - 57, '椭圆囊', { 'font-size': 12, 'text-anchor': 'middle', class: 't-b halo' });
     var oto = S('g', null, C);
     [[-5, -3], [4, -4], [0, 4], [7, 3], [-6, 5]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 4, class: 'oto' }, oto); });
     var gv = S('g', null, g); S('path', { d: 'M902,96 L902,150', stroke: 'var(--mut)', 'stroke-width': 2, 'marker-end': 'url(#vA)' }, gv); T(gv, 892, 90, '重力', { 'font-size': 12, 'text-anchor': 'end', class: 't-mut' });
@@ -148,7 +157,7 @@
       H.setAttribute('transform', 'translate(' + hx + ',' + hy + ') rotate(' + (Rp - (90 - TH[0])).toFixed(1) + ')');
       var wa = (th + Rp) * Math.PI / 180, rr = inU ? r + 22 : r, ox = cx + rr * Math.cos(wa), oy = cy + rr * Math.sin(wa);
       oto.setAttribute('transform', 'translate(' + ox.toFixed(1) + ',' + oy.toFixed(1) + ')');
-      labA.setAttribute('transform', 'rotate(' + (-Rp).toFixed(1) + ' ' + labA.getAttribute('x') + ' ' + labA.getAttribute('y') + ')'); labU.setAttribute('transform', 'rotate(' + (-Rp).toFixed(1) + ' ' + ux + ' ' + (uy + 4) + ')');
+      labA.setAttribute('transform', 'rotate(' + (-Rp).toFixed(1) + ' ' + labA.getAttribute('x') + ' ' + labA.getAttribute('y') + ')'); labU.setAttribute('transform', 'rotate(' + (-Rp).toFixed(1) + ' ' + labU.getAttribute('x') + ' ' + labU.getAttribute('y') + ')');
       if (k !== last) { last = k; rows.forEach(function (rw, i) { rw.setAttribute('opacity', i === k ? 1 : i < k ? .8 : .45); }); hl.setAttribute('y', 330 + k * 40 - 24); hl.setAttribute('opacity', 1); }
       nys.textContent = k === 1 ? '眩晕 + 旋转向上眼震：潜伏数秒，持续 <1 分钟' : k === 4 && inU ? '耳石回到椭圆囊，不再刺激半规管' : ''; nys.setAttribute('fill', k === 1 ? 'var(--lesion)' : 'var(--ok)');
     };

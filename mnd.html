@@ -2312,23 +2312,33 @@ svg.main rect.oq[fill="var(--nobg)"][stroke][width]{fill:color-mix(in srgb,var(-
   function card(g, x, y, w, h, o) { o = o || {}; return H.rr(g, x, y, w, h, { fill: o.fill || 'var(--pan)', stroke: o.stroke || 'var(--line)', sw: o.sw || (o.stroke ? 1.8 : 1.2), rx: 10 }); }
 
   /* ---------- 四种类型 ---------- */
+  /* ---------- 脊髓横断面（小图）：白质、蝴蝶形灰质、前正中裂、后索。后方在上 ---------- */
+  function plCordAx(g, cx, cy, rx, ry) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { class: 'flat', transform: 'translate(' + cx + ',' + cy + ') scale(' + (rx / 48).toFixed(3) + ',' + (ry / 35).toFixed(3) + ')' }, g), H = 'M0,-6 C6,-7 11,-12 14,-20 C16,-28 23,-30 25,-26 C27,-20 21,-12 18,-5 C17,0 23,4 27,10 C30,18 24,25 16,23 C9,21 7,13 5,6 C3,3 1,2 0,2 Z';
+    var c = A.solid(G, 'M0,-33 C4,-30 10,-34 22,-33 C40,-30 48,-14 47,2 C46,20 32,34 12,35 C6,35 2,32 0,26 C-2,32 -6,35 -12,35 C-32,34 -46,20 -47,2 C-48,-14 -40,-30 -22,-33 C-10,-34 -4,-30 0,-33 Z', 'var(--wm)', { ao: 12, rim: 2.2, sw: 1.3 }); [H, H.replace(/(-?[\d.]+),(-?[\d.]+)/g, function (q, a, b) { return (-a) + ',' + b; })].forEach(function (d) { A.solid(c.inner, d, 'var(--gm)', { ao: 6, rim: 1.2, sw: .8, edge: mx('var(--gm)', 50, DK) }); }); S('ellipse', { cx: 0, cy: -2, rx: 2, ry: 1.7, fill: 'var(--csf)', stroke: 'var(--csf-edge)', 'stroke-width': .7 }, c.inner); A.line(c.inner, 'M0,-33 V-10', DK, .9, .4); return G;
+  }
+  /* ---------- 运动通路：神经轴（冠状切面的脑、脑干、脊髓）、颈膨大横断面、舌和手。返回要高亮的各段 ---------- */
+  function plMnd(g) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, N = S('g', { transform: 'translate(-292,40) scale(.92)' }, g), P = {}, TG, NC = S('g', { 'clip-path': 'url(#mndc)' }, N); S('path', { d: 'M380,30 H700 V466 H590 V500 H380 Z' }, S('clipPath', { id: 'mndc' }, N)); A.neuraxis(NC);
+    // 舌
+    TG = A.solid(S('g', { class: 'flat' }, N), 'M372,300 C368,282 384,268 408,266 C430,264 446,272 448,284 C450,296 436,300 424,302 C410,306 398,318 386,318 C378,318 374,310 372,300 Z', '#cc6f73', { ao: 9, aoo: .5, rim: 2, sw: 1.2 }); A.line(TG.inner, 'M380,304 C392,292 418,284 442,284', DK, 1.4, .35); var i, s = ''; for (i = 0; i < 18; i++) s += 'M' + (384 + i * 3.2).toFixed(1) + ',' + (290 - Math.sin(i / 5) * 10 + i % 3 * 3).toFixed(1) + 'h1 '; A.line(TG.inner, s, '#f3b7b2', 1.5, .7);
+    // 颈膨大横断面
+    var CX = 760, CY = 250; S('path', { d: 'M536,304 L700,216 M536,318 L700,292', stroke: 'var(--mut)', 'stroke-width': 1, 'stroke-dasharray': '4 4', fill: 'none' }, N); plCordAx(N, CX, CY, 62, 47); A.line(N, 'M742,288 C732,306 726,318 722,332 M778,288 C788,306 794,318 798,332', mx('var(--org)', 60, DK), 5, .9); A.line(N, 'M742,288 C732,306 726,318 722,332 M778,288 C788,306 794,318 798,332', 'var(--org)', 3, .9);
+    var L = { fill: 'none', stroke: 'var(--line)', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+    P.cs = S('path', Object.assign({}, L, { d: 'M478,66 C490,90 505,100 508,130 C511,170 511,205 513,240 C514,258 516,266 521,274 C526,282 528,292 528,304', 'stroke-width': 5.4 }), N); P.cb = S('path', Object.assign({}, L, { d: 'M448,92 C470,104 497,112 502,138 C506,170 505,205 506,246', 'stroke-width': 5.4 }), N);
+    P.bn = S('ellipse', { cx: 507, cy: 254, rx: 6.5, ry: 8.5, fill: 'color-mix(in srgb,var(--org) 45%,var(--gm))', stroke: 'var(--line)', 'stroke-width': 1.2, class: 'flat' }, N); P.bnn = S('path', Object.assign({}, L, { d: 'M500,256 C484,262 466,270 448,280', 'stroke-width': 4 }), N);
+    P.ah = S('g', { fill: 'color-mix(in srgb,var(--org) 32%,transparent)', stroke: 'var(--line)', 'stroke-width': 1.2, class: 'flat' }, N); S('circle', { cx: 529, cy: 311, r: 7 }, P.ah); [-1, 1].forEach(function (k) { S('ellipse', { cx: CX + k * 28, cy: CY + 18, rx: 13, ry: 16 }, P.ah); });
+    P.ahn = S('path', Object.assign({}, L, { d: 'M536,311 C560,317 582,322 606,334 C626,344 640,356 650,370', 'stroke-width': 4 }), N); A.hand(S('g', { transform: 'translate(650,424) scale(.32)' }, N)); return P;
+  }
   function rTypes() {
     var g = L.root;
     title('运动神经元病的四种类型：上、下运动神经元各坏在哪（教材 p236–239）');
     panel(20, 48, 470, 484, '运动通路', MUT);
     var P = {};
-    P.ctx = card(g, 60, 80, 390, 46, {});
-    lbl(g, 255, 109, '大脑皮质运动区（上运动神经元）', INK, 'middle', 13.5);
-    P.cb = S('path', { d: 'M150,126 L150,226', stroke: 'var(--line)', 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
-    P.cs = S('path', { d: 'M330,126 L330,356', stroke: 'var(--line)', 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
-    lbl(g, 140, 180, '皮质脑干束', MUT, 'end', 12, 600); lbl(g, 340, 180, '皮质脊髓束（锥体束）', MUT, 'start', 12, 600);
-    P.bn = card(g, 60, 226, 180, 48, {}); lbl(g, 150, 255, '延髓运动神经核', INK, 'middle', 13);
-    P.ah = card(g, 240, 356, 180, 48, {}); lbl(g, 330, 385, '脊髓前角细胞', INK, 'middle', 13);
-    P.bnn = S('path', { d: 'M150,274 L150,330 L110,370', stroke: 'var(--line)', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, g);
-    P.ahn = S('path', { d: 'M330,404 L330,450 L290,480', stroke: 'var(--line)', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, g);
-    S('path', { d: 'M76,372 C80,350 118,350 120,372 C118,392 80,396 76,372 Z', fill: '#d98a8a', stroke: '#9b3b3b' }, g); lbl(g, 98, 416, '舌、咽喉肌', MUT, 'middle', 11.5, 600);
-    window.Atlas.hand(S('g', { transform: 'translate(272,478) scale(.29)' }, g)); lbl(g, 274, 516, '手部小肌肉', MUT, 'middle', 11.5, 600);
-    lbl(g, 440, 470, '红：上运动神经元', UMN, 'end', 12); lbl(g, 440, 490, '橙：下运动神经元', LMN, 'end', 12);
+    P = plMnd(g); S('path', { d: 'M206,84 L152,100 M98,228 L168,226 M296,208 L184,224 M128,258 L167,270', stroke: 'var(--mut)', 'stroke-width': 1, fill: 'none' }, g);
+    lbl(g, 210, 80, '大脑皮质运动区（上运动神经元）', INK, 'start', 13.5); lbl(g, 34, 232, '皮质脑干束', MUT, 'start', 12, 600); lbl(g, 300, 212, '皮质脊髓束（锥体束）', MUT, 'start', 12, 600);
+    lbl(g, 34, 262, '延髓运动神经核', INK, 'start', 13); lbl(g, 407, 366, '脊髓前角细胞', INK, 'middle', 13); lbl(g, 66, 352, '舌、咽喉肌', MUT, 'middle', 11.5, 600); lbl(g, 308, 470, '手部小肌肉', MUT, 'middle', 11.5, 600);
+    lbl(g, 474, 494, '红：上运动神经元', UMN, 'end', 12); lbl(g, 474, 514, '橙：下运动神经元', LMN, 'end', 12);
     panel(506, 48, 434, 484, '', MUT);
     var cards = [
       ['ALS 肌萎缩侧索硬化', '最常见；上、下运动神经元同时受损，晚期延髓麻痹', LES, ['cb', 'cs', 'bn', 'ah', 'bnn', 'ahn']],

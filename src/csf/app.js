@@ -371,18 +371,27 @@
     };
   }
   /* ---------- HSE ---------- */
+  /* ---------- FLAIR 轴位（颞叶、中脑层面）：头皮、颅骨、脑脊液黑、灰质比白质亮。中心 (230,290) ---------- */
+  function plFlair(g) {
+    var A = window.Atlas, G = S('g', { class: 'flat' }, g), WM = '#747474', GM = '#a6a6a6', DKK = '#050505', i, s = '';
+    [[176, 220, '#c4c4c4'], [169, 212, '#1a1a1a'], [166, 209, '#4c4c4c'], [161, 204, DKK]].forEach(function (e) { S('ellipse', { cx: 230, cy: 290, rx: e[0], ry: e[1], fill: e[2] }, G); }); S('ellipse', { cx: 230, cy: 290, rx: 172, ry: 216, fill: 'none', stroke: '#000', 'stroke-width': 7, 'stroke-opacity': .35, filter: A.blur(3) }, G);
+    function lobe(d, o) { S('path', { d: d, fill: WM }, G); A.ribbon(G, d, Object.assign({ c: GM, w: 7.500, step: 25, len: 21, ao: 12, line: '#111' }, o)); S('path', { d: d, fill: 'none', stroke: '#2b2b2b', 'stroke-width': 1.4 }, G); }
+    [0, 1].forEach(function (k) {
+      function X(d) { return k ? d.replace(/(-?[\d.]+),(-?[\d.]+)/g, function (q, a, b) { return (460 - a) + ',' + b; }) : d; }
+      lobe(X('M226,100 C172,96 114,142 104,232 C112,248 142,240 170,250 C190,262 210,266 224,252 C228,200 228,150 226,100 Z'), { seed: 5 + k * 6, skip: function (x, y) { return Math.abs(x - 230) < 12 && y > 150 && y % 60 < 30; } });
+      lobe(X('M88,266 C108,258 142,262 166,276 C190,292 200,330 194,362 C188,398 158,420 126,404 C94,384 78,318 88,266 Z'), { seed: 9 + k * 4 }); S('path', { d: X('M162,330 C168,336 170,350 166,362 C160,356 158,342 162,330 Z'), fill: DKK }, G);
+      S('path', { d: X('M128,250 C150,252 176,260 200,276 C206,282 200,290 192,286 C172,274 150,266 126,262 Z'), fill: GM }, G); S('path', { d: X('M100,252 C120,254 150,258 178,272'), fill: 'none', stroke: DKK, 'stroke-width': 4 }, G);
+    });
+    var MB = 'M230,300 C250,294 268,304 271,326 C273,346 258,364 242,366 C236,366 233,362 230,362 C227,362 224,366 218,366 C202,364 187,346 189,326 C192,304 210,294 230,300 Z'; S('path', { d: MB, fill: '#8a8a8a', stroke: '#2b2b2b', 'stroke-width': 1.4 }, G); A.soft(G, 'M204,318 C212,326 214,336 210,346 M256,318 C248,326 246,336 250,346', '#5e5e5e', 5, .7, 2); S('ellipse', { cx: 230, cy: 352, rx: 3, ry: 4.500, fill: DKK }, G); S('path', { d: 'M214,280 L226,284 L230,281 L234,284 L246,280 L238,289 L246,297 L230,292 L214,297 L222,289 Z', fill: '#7e7e7e' }, G); [[206, 286], [254, 286], [230, 298]].forEach(function (p) { S('circle', { cx: p[0], cy: p[1], r: 3.4, fill: '#000' }, G); });
+    var CB = 'M132,424 C152,392 200,384 230,390 C260,384 308,392 328,424 C318,462 272,484 230,484 C188,484 142,462 132,424 Z'; S('path', { d: CB, fill: '#878787' }, G); for (i = 0; i < 9; i++) s += 'M' + (146 + i * 2) + ',' + (416 + i * 7.4).toFixed(1) + ' C' + 180 + ',' + (398 + i * 9.4).toFixed(1) + ' 214,' + (396 + i * 10).toFixed(1) + ' 230,' + (398 + i * 9.8).toFixed(1) + ' C246,' + (396 + i * 10).toFixed(1) + ' 280,' + (398 + i * 9.4).toFixed(1) + ' ' + (314 - i * 2) + ',' + (416 + i * 7.4).toFixed(1); A.line(G, s, '#3a3a3a', 1.3, .75); A.line(G, 'M230,390 V484', '#2b2b2b', 1.6, .7); S('path', { d: CB, fill: 'none', stroke: '#2b2b2b', 'stroke-width': 1.4 }, G);
+    S('ellipse', { cx: 230, cy: 290, rx: 161, ry: 204, fill: 'none', stroke: '#000', 'stroke-width': 26, 'stroke-opacity': .35, filter: A.blur(9) }, G); return G;
+  }
   function rHse() {
     var g = L.root, df = S('defs', null, g), rg = S('radialGradient', { id: 'lesg' }, df);
     S('stop', { offset: '0', 'stop-color': '#ffffff', 'stop-opacity': 1 }, rg); S('stop', { offset: '.6', 'stop-color': '#f0f0f0', 'stop-opacity': .85 }, rg); S('stop', { offset: '1', 'stop-color': '#e0e0e0', 'stop-opacity': 0 }, rg);
     T(g, 24, 36, 'HSV-1 出血坏死性脑炎', { 'font-size': 18, class: 't-b' });
     var c = [230, 290];
-    S('ellipse', { cx: c[0], cy: c[1], rx: 176, ry: 220, fill: '#d9d9d9' }, g);
-    S('ellipse', { cx: c[0], cy: c[1], rx: 164, ry: 207, fill: '#0c0c0c' }, g);
-    S('path', { d: 'M110,240 C100,150 160,96 230,96 C300,96 360,150 350,240 C330,250 300,236 262,250 L198,250 C160,236 130,250 110,240 Z', class: 'mrgm' }, g);
-    S('ellipse', { cx: 140, cy: 322, rx: 60, ry: 88, class: 'mrgm' }, g); S('ellipse', { cx: 320, cy: 322, rx: 60, ry: 88, class: 'mrgm' }, g);
-    S('path', { d: 'M196,300 C196,276 264,276 264,300 C270,330 252,356 230,356 C208,356 190,330 196,300 Z', class: 'mrgm' }, g);
-    S('ellipse', { cx: 230, cy: 444, rx: 96, ry: 44, class: 'mrgm' }, g);
-    S('path', { d: 'M110,250 C140,256 160,262 176,276 M350,250 C320,256 300,262 284,276', fill: 'none', stroke: '#0c0c0c', 'stroke-width': 4 }, g);
+    plFlair(g);
     seq.les = [
       S('ellipse', { cx: 172, cy: 330, rx: 30, ry: 56, class: 'hsel' }, g),
       S('ellipse', { cx: 178, cy: 268, rx: 26, ry: 18, class: 'hsel' }, g),

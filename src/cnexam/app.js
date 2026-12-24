@@ -192,20 +192,36 @@
   }
 
   /* ---------- 后组脑神经 ---------- */
+  /* ---------- 伸出的舌面。white：白苔里透出红乳头（草莓舌）；否则苔脱、通红（杨梅舌） ---------- */
+  function plTongue(g, cx, y, white) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { transform: 'translate(' + cx + ',' + y + ')', class: 'flat' }, g), RED = white ? '#d4707a' : '#cf3346', sd = 7, i, j, a = '', D = 'M-31,2 C-34,24 -29,54 0,66 C29,54 34,24 31,2 C21,-6 -21,-6 -31,2 Z';
+    function R() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; } A.soft(G, D, DK, 5, .3, 3); var T0 = A.solid(G, D, RED, { ao: 11, aoo: .5, rim: 1.6, sw: 1.1 }), I = T0.inner;
+    if (white) { S('path', { d: 'M-22,-4 C-25,20 -21,44 0,53 C21,44 25,20 22,-4 Z', fill: '#efe7db', 'fill-opacity': .92, filter: A.blur(2.4) }, I); for (i = 0; i < 90; i++) { var x = (R() - .5) * 48, yy = R() * 52; a += 'M' + x.toFixed(1) + ',' + yy.toFixed(1) + 'l.5,1.8 '; } A.line(I, a, '#c9b9a6', .8, .7); }
+    A.soft(I, 'M0,2 C-1.5,20 -1,40 0,54', DK, 2.4, .34, 1); A.line(I, 'M1.4,4 C0,22 .5,40 1.2,52', '#fff', .7, .3);
+    for (j = 0; j < 7; j++) for (i = 0; i < 7; i++) { var px = -24 + i * 8 + (j % 2) * 4 + (R() - .5) * 3, py = 5 + j * 8 + (R() - .5) * 3; if (Math.abs(px) < 2.6 || Math.pow(px / 27, 2) + Math.pow((py - 22) / 38, 2) > 1) continue; S('circle', { cx: px.toFixed(1), cy: py.toFixed(1), r: 2.3, fill: A.grad(white ? '#c4263c' : '#a5122a', { hi: 52, lo: 40 }), stroke: mx('#8c1023', 80, DK), 'stroke-width': .5 }, I); S('circle', { cx: (px - .7).toFixed(1), cy: (py - .8).toFixed(1), r: .7, fill: '#fff', 'fill-opacity': .7 }, I); }
+    return G;
+  }
+  /* ---------- 张口看咽部：唇、上牙、软腭、悬雍垂、扁桃体、咽后壁、舌。半宽 128、半高 96。返回 { inner } ---------- */
+  function plThroat(g, cx, cy, k, pal) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { transform: 'translate(' + cx + ',' + cy + ') scale(' + (k || 1) + ')', class: 'flat' }, g), id = 'th' + (plThroat.n = (plThroat.n || 0) + 1), i, O = 'M-108,0 C-92,-46 -50,-71 0,-71 C50,-71 92,-46 108,0 C92,50 48,75 0,75 C-48,75 -92,50 -108,0 Z';
+    A.solid(G, 'M-128,0 C-112,-62 -58,-97 -22,-92 C-10,-90 -5,-85 0,-85 C5,-85 10,-90 22,-92 C58,-97 112,-62 128,0 C108,64 54,98 0,98 C-54,98 -108,64 -128,0 Z', '#b8605f', { ao: 20, aoo: .5, rim: 3, sw: 1.4 });
+    for (i = 0; i < 15; i++) { var x = -98 + i * 14; A.line(G, 'M' + x + ',' + (70 * Math.sqrt(Math.max(0, 1 - Math.pow(x / 112, 2))) + 8).toFixed(1) + ' l' + (x * .03).toFixed(1) + ',12', '#8a3d40', 1, .45); }
+    S('path', { d: O }, S('clipPath', { id: id }, G)); S('path', { d: O, fill: '#2b080d' }, G); var I = S('g', { 'clip-path': 'url(#' + id + ')' }, G);
+    S('ellipse', { cx: 0, cy: 12, rx: 58, ry: 58, fill: A.grad('#a8484d', { cx: .5, cy: .4, hi: 22, lo: 74 }) }, I); A.line(I, 'M-22,-4 C-16,10 -24,20 -18,36 M10,-8 C18,8 8,18 16,38 M-4,20 C-8,28 2,34 -2,46', '#7a1c28', 1, .55);
+    [-1, 1].forEach(function (s) { var Q = S('g', { transform: 'scale(' + s + ',1)' }, I); A.solid(Q, 'M34,80 C40,44 40,8 14,-20 C40,-20 58,8 58,80 Z', '#b9565a', { ao: 8, rim: 1, sw: .8 }); var t = A.solid(Q, 'M52,-4 C66,-10 78,2 79,20 C80,40 70,52 60,50 C48,46 44,12 52,-4 Z', '#c4646a', { ao: 10, aoo: .5, rim: 1.8, sw: 1 }); A.line(t.inner, 'M58,6 l2,3 M66,14 l-2,4 M58,22 l3,3 M68,30 l-3,3 M60,38 l2,3', '#6e1a26', 2, .7); });
+    if (pal) pal(S('g', { transform: 'scale(' + (1 / k).toFixed(4) + ') translate(' + -cx + ',' + -cy + ')' }, I)); else { var P = A.solid(I, 'M-120,-90 H120 V0 C100,-2 86,4 78,40 C76,8 62,-20 36,-28 C22,-32 13,-29 9,-20 C8,-4 6,14 0,16 C-6,14 -8,-4 -9,-20 C-13,-29 -22,-32 -36,-28 C-62,-20 -76,8 -78,40 C-86,4 -100,-2 -120,0 Z', '#d07c78', { ao: 13, aoo: .5, rim: 2.4, sw: 1.1 }); A.line(P.inner, 'M-60,-40 C-46,-52 -30,-46 -20,-56 M58,-40 C46,-50 34,-46 22,-58 M-78,-22 C-70,-30 -64,-30 -58,-38 M76,-22 C70,-30 62,-30 56,-40', '#b03a48', 1, .5); A.line(P.inner, 'M0,-70 V-26', DK, 1.4, .25); }
+    var TG = A.solid(I, 'M-100,84 C-96,50 -56,40 0,42 C56,40 96,50 100,84 Z', '#cc6f73', { ao: 14, aoo: .5, rim: 2.6, sw: 1.1 }); A.soft(TG.inner, 'M0,42 V80', DK, 3, .35, 1.4); var d = ''; for (i = 0; i < 60; i++) d += 'M' + (-84 + (i * 37) % 168) + ',' + (50 + (i * 13) % 26) + 'h1.6 '; A.line(TG.inner, d, '#f3b7b2', 1.6, .6);
+    for (i = -4; i < 4; i++) { var w = [23, 21, 18, 16][Math.min(3, i < 0 ? -i - 1 : i)], X = i < 0 ? -[23, 44, 62, 78][-i - 1] : [0, 23, 44, 62][i], yy = -72 + Math.pow((X + w / 2) / 104, 2) * 44; A.solid(I, 'M' + (X + .6) + ',' + yy.toFixed(1) + ' h' + (w - 1.2) + ' v14 q-1,6 -' + (w / 2 - .6) + ',6 q-' + (w / 2 - 1.6) + ',0 -' + (w / 2 - .6) + ',-6 Z', '#efe8d8', { ao: 5, aoo: .35, rim: 1, sw: .7, edge: '#a8987f' }); }
+    S('path', { d: O, fill: 'none', stroke: DK, 'stroke-width': 16, 'stroke-opacity': .45, filter: A.blur(6) }, I); S('path', { d: O, fill: 'none', stroke: '#7a3236', 'stroke-width': 1.6 }, G); G.inner = I; return G;
+  }
+  // 让 Atlas 画出来的块也能像普通路径那样用 setAttribute('d', …) 改形状
+  function plDyn(G) { var raw = G.setAttribute.bind(G); G.setAttribute = function (a, v) { if (a === 'd') G.set(v); else raw(a, v); }; return G; }
   function rLower() {
     var g = L.root;
     title('舌咽、迷走、副神经与舌下神经（教材 p101–102）');
     panel(20, 48, 450, 484, '发“啊”时看软腭和腭垂（右侧舌咽、迷走神经麻痹）', MUT);
     var mx = 245, my = 214, RX = 150, RY = 108;
-    var cp = S('clipPath', { id: 'cnMouth' }, g); S('ellipse', { cx: mx, cy: my, rx: RX, ry: RY }, cp);
-    var m = S('g', { 'clip-path': 'url(#cnMouth)' }, g);
-    S('rect', { x: mx - RX, y: my - RY, width: RX * 2, height: RY * 2, fill: '#3a0f0e' }, m);
-    S('rect', { x: mx - 70, y: my - 30, width: 140, height: 120, rx: 30, fill: '#8e3530' }, m);
-    var pal = S('path', { d: '', fill: '#e58a8a', stroke: '#9b3b3b', 'stroke-width': 1.5 }, m);
-    S('path', { d: 'M' + (mx - RX) + ',' + (my + 74) + ' C' + (mx - 80) + ',' + (my + 44) + ' ' + (mx + 80) + ',' + (my + 44) + ' ' + (mx + RX) + ',' + (my + 74) + ' L' + (mx + RX) + ',' + (my + RY) + ' L' + (mx - RX) + ',' + (my + RY) + ' Z', fill: '#d46a6a', stroke: '#a84a4a', 'stroke-width': 1.2 }, m);
-    S('path', { d: 'M' + mx + ',' + (my + 58) + ' L' + mx + ',' + (my + 104), stroke: '#a84a4a', 'stroke-width': 1.5 }, m);
-    S('rect', { x: mx - RX, y: my - RY, width: RX * 2, height: 16, fill: '#f4f1ea' }, m);
-    S('ellipse', { cx: mx, cy: my, rx: RX, ry: RY, fill: 'none', stroke: '#b5524c', 'stroke-width': 9 }, g);
+    var pal; plThroat(g, mx, my, 1.24, function (I) { pal = plDyn(window.Atlas.solid(I, 'M0,0h1v1Z', '#d07c78', { ao: 16, aoo: .5, rim: 2.8, sw: 1.3 })); });
     lbl(g, mx - 110, my - RY - 14, '右（患侧）', LES, 'middle', 12.5); lbl(g, mx + 110, my - RY - 14, '左（健侧）', OK, 'middle', 12.5);
     var say = G(g); lbl(say, mx, my + RY + 28, '发“啊”：健侧软腭上提，腭垂被拉向健侧', LES, 'middle', 12.5);
     var nt = G(g);
@@ -214,8 +230,8 @@
     var tx = 588, ty = 166;
     S('path', { d: 'M' + (tx - 78) + ',' + (ty - 78) + ' L' + (tx + 78) + ',' + (ty - 78) + ' C' + (tx + 80) + ',' + (ty + 10) + ' ' + (tx + 50) + ',' + (ty + 80) + ' ' + tx + ',' + (ty + 84) + ' C' + (tx - 50) + ',' + (ty + 80) + ' ' + (tx - 80) + ',' + (ty + 10) + ' ' + (tx - 78) + ',' + (ty - 78) + ' Z', fill: SKIN, stroke: SKIN2, 'stroke-width': 1.5 }, g);
     S('path', { d: 'M' + (tx - 12) + ',' + (ty - 62) + ' Q' + tx + ',' + (ty - 54) + ' ' + (tx + 12) + ',' + (ty - 62), fill: 'none', stroke: SKIN2, 'stroke-width': 2 }, g);
-    S('ellipse', { cx: tx, cy: ty - 26, rx: 32, ry: 15, fill: '#5b1d1a', stroke: '#b5524c', 'stroke-width': 4 }, g);
-    var tongue = S('path', { d: '', fill: '#e58a8a', stroke: '#9b3b3b', 'stroke-width': 1.5 }, g);
+    window.Atlas.solid(g, 'M' + (tx - 42) + ',' + (ty - 27) + ' c10,-11 28,-19 36,-16 c3,1 9,1 12,0 c8,-3 26,5 36,16 c-12,15 -26,21 -42,21 c-16,0 -30,-6 -42,-21 Z', '#b8605f', { ao: 7, aoo: .45, rim: 1.8, sw: 1 }); S('path', { d: 'M' + (tx - 31) + ',' + (ty - 27) + ' c10,-8 52,-8 62,0 c-10,14 -52,14 -62,0 Z', fill: '#33090c', class: 'flat' }, g);
+    var tongue = plDyn(window.Atlas.solid(g, 'M0,0h1v1Z', '#cc6f73', { ao: 9, aoo: .45, rim: 2.2, sw: 1.1 }));
     var groove = S('path', { d: '', fill: 'none', stroke: '#b65a5a', 'stroke-width': 1.4 }, g);
     lbl(g, tx - 94, ty + 4, '右', MUT, 'middle', 12); lbl(g, tx + 94, ty + 4, '左', MUT, 'middle', 12);
     lbl(g, tx, ty + 106, '右侧舌下神经核下病变：伸舌偏右', LES, 'middle', 12);
@@ -226,9 +242,7 @@
     bul(ac, 502, 346, ['让患者对抗阻力向两侧转颈、耸肩，比较胸锁乳突肌和斜方肌上部的肌力', '受损时：向对侧转颈和同侧耸肩无力或不能', '同侧胸锁乳突肌、斜方肌萎缩，垂肩、斜颈'], 12.5, 250, 6);
     var fig = G(g), hx = 850, hy = 360;
     S('path', { d: 'M' + (hx - 90) + ',414 L' + (hx + 90) + ',414', stroke: MUT, 'stroke-dasharray': '4 4' }, fig);
-    S('path', { d: 'M' + (hx - 80) + ',500 L' + (hx - 78) + ',452 Q' + (hx - 74) + ',436 ' + (hx - 58) + ',432 L' + (hx - 12) + ',400 L' + (hx + 12) + ',400 L' + (hx + 56) + ',414 Q' + (hx + 74) + ',418 ' + (hx + 78) + ',432 L' + (hx + 80) + ',500 Z', fill: '#5a7aa0', stroke: '#3d5a7a', 'stroke-width': 1.5 }, fig);
-    S('rect', { x: hx - 10, y: hy + 20, width: 20, height: 24, fill: SKIN, stroke: SKIN2 }, fig);
-    S('circle', { cx: hx, cy: hy, r: 26, fill: SKIN, stroke: SKIN2, 'stroke-width': 1.5 }, fig);
+    S('path', { d: 'M' + (hx - 80) + ',500 L' + (hx - 78) + ',452 Q' + (hx - 74) + ',436 ' + (hx - 58) + ',432 L' + (hx - 12) + ',400 L' + (hx + 12) + ',400 L' + (hx + 56) + ',414 Q' + (hx + 74) + ',418 ' + (hx + 78) + ',432 L' + (hx + 80) + ',500 Z', fill: 'none' }, fig); window.Atlas.headBack(fig, hx, hy - 6, 27); (function () { var A = window.Atlas, M = A.solid(S('g', { class: 'flat' }, fig), fig.querySelectorAll('path')[1].getAttribute('d'), '#7d9abc', { ao: 13, aoo: .45, rim: 2.4, sw: 1.2 }); A.line(M.inner, 'M' + hx + ',412 V500 M' + (hx - 66) + ',446 C' + (hx - 40) + ',452 ' + (hx - 20) + ',470 ' + (hx - 6) + ',500 M' + (hx + 66) + ',430 C' + (hx + 40) + ',440 ' + (hx + 20) + ',464 ' + (hx + 6) + ',500', A.mx('#7d9abc', 58, A.DK), 1.6, .5); A.line(M.inner, 'M' + (hx - 14) + ',404 Q' + hx + ',412 ' + (hx + 14) + ',404', '#dfe8f2', 3, .7); })();
     lbl(fig, hx, 522, '右侧副神经损害：右肩下垂', LES, 'middle', 12);
     seq.tick = function (t) {
       var ph = (t % 3200) / 3200, up = ph < .6 ? Math.sin(ph / .6 * Math.PI) : 0;

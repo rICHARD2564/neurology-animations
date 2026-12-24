@@ -181,6 +181,12 @@
       var lab = opts.label(p[0], p[1], u); stl.textContent = lab[0]; stl.setAttribute('fill', lab[1] || 'var(--ink)');
     };
   }
+  /* ---------- 动眼神经横断面：神经外膜、束膜分隔、有髓轴索 ---------- */
+  function plNerveX(g, cx, cy) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, NV = '#e2d0b2', G = S('g', { class: 'flat' }, g), i, s = '', d = '', e = 11, B = A.solid(G, A.ell(cx, cy, 55, 55), mx(NV, 78, '#a86a5a'), { ao: 10, aoo: .5, rim: 2.2, sw: 1.4 }), I = A.solid(B.inner, A.ell(cx, cy, 43, 43), NV, { ao: 8, aoo: .35, rim: 0, sw: 1, edge: mx(NV, 50, '#8a5a3a') });
+    for (i = 0; i < 230; i++) { e = e * 16807 % 2147483647; var a = e % 6283 / 1000; e = e * 16807 % 2147483647; var r = Math.sqrt(e % 1000 / 1000) * 41, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; s += 'M' + (x - 2.3).toFixed(1) + ',' + y.toFixed(1) + 'a2.3,2.3 0 1 0 4.6,0a2.3,2.3 0 1 0 -4.6,0'; d += 'M' + x.toFixed(1) + ',' + y.toFixed(1) + 'h.1 '; } S('path', { d: s, fill: '#f4ead4', stroke: '#9c7f56', 'stroke-width': .8 }, I.inner); A.line(I.inner, d, '#6b5030', 1.5, .8);
+    A.line(I.inner, 'M' + (cx - 44) + ',' + (cy - 8) + ' Q' + (cx - 10) + ',' + (cy + 4) + ' ' + (cx + 6) + ',' + (cy - 44) + ' M' + (cx - 6) + ',' + (cy - 6) + ' Q' + (cx + 14) + ',' + (cy + 12) + ' ' + (cx + 44) + ',' + (cy + 6) + ' M' + (cx - 10) + ',' + (cy - 4) + ' Q' + (cx - 14) + ',' + (cy + 24) + ' ' + (cx - 4) + ',' + (cy + 44), mx(NV, 60, '#8a5a3a'), 2.4, .8); [[-4, -3], [16, -18]].forEach(function (p) { S('circle', { cx: cx + p[0], cy: cy + p[1], r: 3.4, fill: 'var(--blood)', stroke: '#7a1f1c', 'stroke-width': .8 }, I.inner); }); return G;
+  }
   function rCn3() {
     var g = L.root;
     var K = [[0, 0, 0], [2600, 0, 0], [3300, -1, 0], [4300, -1, 0], [5000, 1, 0], [6000, 1, 0], [6700, 0, -1], [7600, 0, -1], [8300, 0, 1], [9200, 0, 1], [9900, 0, 0]];
@@ -196,10 +202,10 @@
       S('rect', { x: c.x, y: 290, width: 230, height: 240, rx: 12, class: 'pc' }, G);
       T(G, c.x + 14, 314, c.t, { 'font-size': 14.5, class: 't-b', fill: c.comp ? 'var(--lesion)' : 'var(--ok)' });
       T(G, c.x + 14, 334, c.s, { 'font-size': 12.5, class: 't-mut' });
-      S('circle', { cx: ncx, cy: ncy, r: 52, class: 'nerveX' }, G);
+      plNerveX(G, ncx, ncy);
       var ring = S('circle', { cx: ncx, cy: ncy, r: 48, class: 'pupf' }, G);
       var core = S('circle', { cx: ncx, cy: ncy, r: 0, class: 'lesw' }, G);
-      var an = c.comp ? S('circle', { cx: ncx + 62, cy: ncy - 30, r: 0, fill: '#e05a4f', 'fill-opacity': .7, stroke: '#b8372d', 'stroke-width': 2 }, G) : null;
+      var an = c.comp ? S('circle', { cx: ncx + 62, cy: ncy - 30, r: 0, fill: window.Atlas.grad('#c93f35', { hi: 48, lo: 50 }), stroke: '#7d1f1a', 'stroke-width': 1.4, class: 'flat' }, G) : null;
       T(G, c.x + 14, 512, c.comp ? '表层瞳孔纤维先被压 → 瞳孔散大' : '中央缺血，表层保留 → 瞳孔正常', { 'font-size': 12.5 });
       return { ring: ring, core: core, an: an, comp: c.comp };
     });

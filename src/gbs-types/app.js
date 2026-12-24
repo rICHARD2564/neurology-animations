@@ -43,30 +43,34 @@
   }
 
   /* ---------- 六个亚型 ---------- */
+  /* ---------- 脊髓横断面（小图）：白质、蝴蝶形灰质、前正中裂、后索。后方在上 ---------- */
+  function plCordAx(g, cx, cy, rx, ry) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { class: 'flat', transform: 'translate(' + cx + ',' + cy + ') scale(' + (rx / 48).toFixed(3) + ',' + (ry / 35).toFixed(3) + ')' }, g), H = 'M0,-6 C6,-7 11,-12 14,-20 C16,-28 23,-30 25,-26 C27,-20 21,-12 18,-5 C17,0 23,4 27,10 C30,18 24,25 16,23 C9,21 7,13 5,6 C3,3 1,2 0,2 Z';
+    var c = A.solid(G, 'M0,-33 C4,-30 10,-34 22,-33 C40,-30 48,-14 47,2 C46,20 32,34 12,35 C6,35 2,32 0,26 C-2,32 -6,35 -12,35 C-32,34 -46,20 -47,2 C-48,-14 -40,-30 -22,-33 C-10,-34 -4,-30 0,-33 Z', 'var(--wm)', { ao: 12, rim: 2.2, sw: 1.3 }); [H, H.replace(/(-?[\d.]+),(-?[\d.]+)/g, function (q, a, b) { return (-a) + ',' + b; })].forEach(function (d) { A.solid(c.inner, d, 'var(--gm)', { ao: 6, rim: 1.2, sw: .8, edge: mx('var(--gm)', 50, DK) }); }); S('ellipse', { cx: 0, cy: -2, rx: 2, ry: 1.7, fill: 'var(--csf)', stroke: 'var(--csf-edge)', 'stroke-width': .7 }, c.inner); A.line(c.inner, 'M0,-33 V-10', DK, .9, .4); return G;
+  }
   function rTypes() {
     var g = L.root;
     title('吉兰-巴雷综合征：六个亚型，攻击的部位不同');
     panel(20, 48, 450, 484, '周围神经的三种纤维与脑神经', MUT);
     var d = S('g', null, g);
-    S('ellipse', { cx: 84, cy: 262, rx: 46, ry: 40, fill: 'var(--wm)', stroke: 'var(--edge)', 'stroke-width': 1.4 }, d);
-    S('path', { d: 'M62,236 C72,252 78,256 84,258 C90,256 96,252 106,236 M84,258 L84,268 M60,292 C70,276 78,272 84,268 C90,272 98,276 108,292', fill: 'none', stroke: 'var(--gm)', 'stroke-width': 9, 'stroke-linecap': 'round' }, d);
+    plCordAx(d, 84, 262, 48, 40);
     lbl(d, 84, 322, '脊髓', MUT, 'middle', 12, 600);
     // 感觉纤维
     S('path', { d: 'M100,240 C120,214 140,196 160,192', fill: 'none', stroke: AX, 'stroke-width': 3 }, d);
     S('ellipse', { cx: 168, cy: 192, rx: 14, ry: 10, fill: '#c9a5e8', stroke: '#8d6bb3' }, d); lbl(d, 168, 176, '后根神经节', MUT, 'middle', 11, 600);
     var fs = fiber(d, 182, 408, 192);
-    S('rect', { x: 410, y: 176, width: 34, height: 32, rx: 6, fill: '#e8c3a4', stroke: '#a87d5a' }, d); lbl(d, 427, 226, '皮肤', MUT, 'middle', 11, 600);
+    (function () { var A = window.Atlas, G = S('g', { class: 'flat' }, d); A.solid(G, 'M408,192 H446 V212 H408 Z', 'var(--fat)', { ao: 4, rim: 0, sw: .8 }); A.line(G, 'M411,197 a3.4,3 0 1 0 6.8,0 a3.4,3 0 1 0 -6.8,0 M420,199 a3.4,3 0 1 0 6.8,0 a3.4,3 0 1 0 -6.8,0 M430,197 a3.4,3 0 1 0 6.8,0 a3.4,3 0 1 0 -6.8,0 M415,205 a3.4,3 0 1 0 6.8,0 a3.4,3 0 1 0 -6.8,0 M425,206 a3.4,3 0 1 0 6.8,0 a3.4,3 0 1 0 -6.8,0 M435,205 a3.4,3 0 1 0 6.8,0 a3.4,3 0 1 0 -6.8,0', A.mx('var(--fat)', 56, A.DK), .8, .8); A.solid(G, 'M408,178 H446 V192 Q441,196 436,192 T427,192 T418,192 T408,192 Z', A.mx('var(--skin2)', 78, 'var(--blood)'), { ao: 4, rim: 0, sw: .8 }); A.solid(G, 'M408,172 Q418,169 427,172 T446,172 V178 Q441,181 436,178 T427,178 T418,178 T408,178 Z', 'var(--skin)', { ao: 2, rim: .8, sw: .8 }); })(); lbl(d, 427, 226, '皮肤', MUT, 'middle', 11, 600);
     // 自主神经
     var aut = S('path', { d: 'M104,258 C140,258 160,262 190,262 L404,262', fill: 'none', stroke: AX, 'stroke-width': 2, 'stroke-dasharray': '5 4' }, d);
-    S('path', { d: 'M427,276 C405,262 410,246 422,250 C426,242 438,244 438,254 C446,250 452,262 427,276 Z', fill: '#e58a8a', stroke: '#9b3b3b' }, d); lbl(d, 427, 292, '内脏', MUT, 'middle', 11, 600);
+    window.Atlas.icon(d, 427, 260, 'heart', 40); lbl(d, 427, 292, '内脏', MUT, 'middle', 11, 600);
     // 运动纤维
     S('path', { d: 'M98,284 C120,306 140,328 168,332', fill: 'none', stroke: AX, 'stroke-width': 3 }, d);
     var fm = fiber(d, 168, 404, 332);
-    S('ellipse', { cx: 428, cy: 332, rx: 22, ry: 13, fill: '#c0504d', stroke: '#7d2a28' }, d); lbl(d, 428, 360, '肌肉', MUT, 'middle', 11, 600);
+    (function () { var A = window.Atlas, M = A.solid(S('g', { class: 'flat' }, d), 'M400,331 C408,330 412,320 428,318 C444,320 448,330 456,331 L456,334 C448,335 444,345 428,347 C412,345 408,335 400,334 Z', 'var(--musc)', { ao: 7, aoo: .5, rim: 1.8, sw: 1 }); A.line(M.inner, 'M400,332 C414,326 442,326 456,332 M400,333 C414,340 442,340 456,333 M404,332.500 H452 M406,331 C416,322 440,322 450,331 M406,334 C416,344 440,344 450,334', A.mx('var(--musc)', 56, A.DK), .9, .6); A.line(M.inner, 'M398,332.500 H407 M449,332.500 H458', '#e8ddca', 4, .9); })(); lbl(d, 428, 360, '肌肉', MUT, 'middle', 11, 600);
     lbl(d, 290, 178, '感觉纤维', MUT, 'middle', 12, 600); lbl(d, 290, 250, '自主神经纤维', MUT, 'middle', 12, 600); lbl(d, 290, 318, '运动纤维', MUT, 'middle', 12, 600);
     // 脑神经与眼
-    H.rr(d, 40, 92, 86, 40, { fill: 'var(--tis)', stroke: 'var(--edge)', rx: 10 }); lbl(d, 83, 117, '脑干', MUT, 'middle', 12, 600);
-    var cn = S('path', { d: 'M126,112 L360,112', fill: 'none', stroke: AX, 'stroke-width': 3 }, d);
+    (function () { var A = window.Atlas, G = S('g', { class: 'flat' }, d), B = A.solid(G, 'M66,80 C78,76 92,78 97,88 C99,92 100,94 104,96 C116,102 118,120 108,129 C104,133 99,134 97,138 C94,146 94,154 92,164 L74,164 C73,150 70,138 65,128 C59,114 58,92 66,80 Z', 'var(--wm)', { ao: 9, aoo: .5, rim: 2, sw: 1.2 }); A.line(B.inner, 'M97,95 C90,98 84,98 78,96 M96,134 C90,131 84,131 79,133 M104,100 C98,108 98,120 104,128 M110,104 C104,112 104,118 109,125 M92,140 C90,148 89,156 88,164', A.mx('var(--wm)', 56, A.DK), 1.2, .6); })(); lbl(d, 60, 118, '脑干', MUT, 'end', 12, 600);
+    var cn = S('path', { d: 'M112,112 L360,112', fill: 'none', stroke: AX, 'stroke-width': 3 }, d);
     lbl(d, 240, 104, '脑神经（Ⅲ、Ⅳ、Ⅵ 等）', MUT, 'middle', 12, 600);
     window.Atlas.eyeball(d, 394, 112, 25, 1);
     lbl(d, 392, 146, '眼外肌', MUT, 'middle', 11, 600);

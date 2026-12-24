@@ -2550,7 +2550,7 @@ var CORD = (function () {
     T(g, 504, 46, '交叉性：延髓背外侧（Wallenberg）', { 'font-size': 17, class: 't-b', fill: 'var(--cn)' });
     T(g, 504, 68, '左右分家：同侧面部 + 对侧躯体', { 'font-size': 13 });
     var M = S('g', null, g);
-    S('path', { d: 'M520,236 C520,186 560,164 600,162 L612,182 L628,182 L640,162 C680,164 720,186 720,236 C720,288 680,316 620,316 C560,316 520,288 520,236 Z', class: 'sect' }, M);
+    var MS = window.Atlas.solid(S('g', { class: 'flat' }, M), 'M520,236 C520,186 560,164 600,162 L612,182 L628,182 L640,162 C680,164 720,186 720,236 C720,288 680,316 624,316 L620,306 L616,316 C560,316 520,288 520,236 Z', 'var(--wm)', { ao: 22, aoo: .5, rim: 3, sw: 1.5 }); window.Atlas.line(MS.inner, 'M566,272 q5,-6 10,0 q5,6 10,0 M654,272 q5,-6 10,0 q5,6 10,0 M620,186 V304', window.Atlas.mx('var(--wm)', 52, '#170b08'), 1.4, .6);
     S('ellipse', { cx: 690, cy: 210, rx: 14, ry: 20, class: 'medv' }, M); S('ellipse', { cx: 550, cy: 210, rx: 14, ry: 20, class: 'medv' }, M);
     S('ellipse', { cx: 700, cy: 258, rx: 12, ry: 16, class: 'medst' }, M); S('ellipse', { cx: 540, cy: 258, rx: 12, ry: 16, class: 'medst' }, M);
     S('circle', { cx: 672, cy: 246, r: 6, class: 'medo' }, M); S('circle', { cx: 568, cy: 246, r: 6, class: 'medo' }, M);

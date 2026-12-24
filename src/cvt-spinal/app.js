@@ -386,26 +386,65 @@
   }
 
   /* ---------- 血管畸形与间歇性跛行 ---------- */
+  /* ---------- 脊髓横断面（小图）：白质、蝴蝶形灰质、前正中裂、后索。后方在上 ---------- */
+  function plCordAx(g, cx, cy, rx, ry) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { class: 'flat', transform: 'translate(' + cx + ',' + cy + ') scale(' + (rx / 48).toFixed(3) + ',' + (ry / 35).toFixed(3) + ')' }, g), H = 'M0,-6 C6,-7 11,-12 14,-20 C16,-28 23,-30 25,-26 C27,-20 21,-12 18,-5 C17,0 23,4 27,10 C30,18 24,25 16,23 C9,21 7,13 5,6 C3,3 1,2 0,2 Z';
+    var c = A.solid(G, 'M0,-33 C4,-30 10,-34 22,-33 C40,-30 48,-14 47,2 C46,20 32,34 12,35 C6,35 2,32 0,26 C-2,32 -6,35 -12,35 C-32,34 -46,20 -47,2 C-48,-14 -40,-30 -22,-33 C-10,-34 -4,-30 0,-33 Z', 'var(--wm)', { ao: 12, rim: 2.2, sw: 1.3 }); [H, H.replace(/(-?[\d.]+),(-?[\d.]+)/g, function (q, a, b) { return (-a) + ',' + b; })].forEach(function (d) { A.solid(c.inner, d, 'var(--gm)', { ao: 6, rim: 1.2, sw: .8, edge: mx('var(--gm)', 50, DK) }); }); S('ellipse', { cx: 0, cy: -2, rx: 2, ry: 1.7, fill: 'var(--csf)', stroke: 'var(--csf-edge)', 'stroke-width': .7 }, c.inner); A.line(c.inner, 'M0,-33 V-10', DK, .9, .4); return G;
+  }
+  /* ---------- 胸髓背面观：硬膜、蛛网膜下腔、后正中沟、后根丝、齿状韧带 ---------- */
+  function plCordPost(g) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G0 = S('g', { class: 'flat' }, g), id = 'cp1', G, i, NV = mx('var(--nerve)', 74, 'var(--wm)'); S('rect', { x: 66, y: 96, width: 330, height: 410 }, S('clipPath', { id: id }, G0)); G = S('g', { 'clip-path': 'url(#' + id + ')' }, G0);
+    A.solid(G, 'M84,80 H376 V520 H84 Z', mx('var(--csf)', 72, 'var(--pan)'), { ao: 34, aoo: .4, rim: 0, sw: .1 }); A.shade(G, 'M166,80 H300 V520 H166 Z', .4, 7);
+    [118, 198, 278, 358, 438].forEach(function (y, k) { [-1, 1].forEach(function (s) { if (s < 0 && k === 0) return; var d = '', j, ex = 230 + s * 98, ey = y + 44; for (j = 0; j < 6; j++) d += 'M' + (230 + s * 40) + ',' + (y - 22 + j * 9) + ' Q' + (230 + s * 70) + ',' + (y + 2 + j * 7) + ' ' + ex + ',' + (ey - 3 + j) + ' '; A.line(G, d, mx(NV, 50, DK), 3.4, .9); A.line(G, d, NV, 2, 1); A.tube(G, 'M' + (ex - s * 4) + ',' + (ey - 2) + ' L' + (230 + s * 152) + ',' + (ey + 22), 9, NV); }); });
+    var C = A.solid(G, 'M172,80 H288 C290,200 290,400 288,520 H172 C170,400 170,200 172,80 Z', 'var(--wm)', { ao: 34, aoo: .55, rim: 4, sw: 1.4 }); A.soft(C.inner, 'M230,80 V520', DK, 7, .4, 2.4); A.line(C.inner, 'M230,80 V520', DK, 1.4, .7); A.line(C.inner, 'M193,80 C195,220 191,380 193,520 M267,80 C265,220 269,380 267,520', DK, 1.2, .45); A.line(C.inner, 'M214,80 C216,240 213,400 214,520 M246,80 C244,240 247,400 246,520', '#fff', 1, .14);
+    for (i = 0; i < 9; i++) A.line(C.inner, 'M' + (178 + i % 3 * 5) + ',' + (110 + i * 45) + ' q18,' + (8 - i % 4 * 5) + ' 40,4 M' + (282 - i % 3 * 6) + ',' + (126 + i * 43) + ' q-16,' + (6 - i % 3 * 6) + ' -36,3', 'var(--blood)', 1, .4);
+    [-1, 1].forEach(function (s) { A.tube(G, 'M' + (230 + s * 149) + ',84 V518', 7, 'var(--dura)'); [160, 240, 320, 400, 480].forEach(function (y) { A.solid(G, 'M' + (230 + s * 58) + ',' + (y - 9) + ' L' + (230 + s * 146) + ',' + y + ' L' + (230 + s * 58) + ',' + (y + 9) + ' Q' + (230 + s * 74) + ',' + y + ' ' + (230 + s * 58) + ',' + (y - 9) + ' Z', '#d9cfc6', { ao: 2, aoo: .2, rim: .6, sw: .5 }).setAttribute('opacity', .32); }); });
+    return G0;
+  }
+  // 神经根袖处的动静脉瘘：根动脉供血，经根静脉逆行灌进髓周静脉
+  function plFistula(g, VN) {
+    var A = window.Atlas, G = S('g', { class: 'flat' }, g); A.tube(G, 'M400,306 C378,312 362,318 344,328', 7, 'var(--blood)', { ends: [1, 0] }); A.tube(G, 'M334,332 C316,332 304,322 286,312 C274,306 266,300 258,298', 8, VN, { cap: 'round' });
+    A.line(G, 'M330,324 q8,-8 14,0 q6,8 -2,12 q-10,4 -12,-4 q-2,-8 8,-6 q8,2 4,8', '#7a1a20', 5.4, 1); A.line(G, 'M330,324 q8,-8 14,0 q6,8 -2,12 q-10,4 -12,-4 q-2,-8 8,-6 q8,2 4,8', '#e2594d', 3.6, 1); A.line(G, 'M331,323 q7,-6 12,0', '#ffd0c4', 1, .7); return G;
+  }
+  /* ---------- 椎管横断面：骨、硬膜外脂肪、硬膜、脑脊液、脊髓和肿瘤。kind：in 髓内 / ex 髓外硬膜内 / epi 硬膜外 ---------- */
+  function plSpineAx(g, cx, cy, kind) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, TU = '#c98f5f', G = S('g', { class: 'flat' }, g), dx = kind === 'ex' ? -15 : kind === 'epi' ? -14 : 0, i, s = '', e = 5, B = A.solid(G, A.ell(cx, cy, 82, 80), 'var(--bone)', { ao: 12, aoo: .5, rim: 2.6, sw: 1.4 }); for (i = 0; i < 90; i++) { e = e * 16807 % 2147483647; var a = e % 628 / 100, r = 71 + e % 9; s += 'M' + (cx + Math.cos(a) * r).toFixed(1) + ',' + (cy + Math.sin(a) * r * .97).toFixed(1) + 'l2.4,1.6 '; } A.line(B.inner, s, mx('var(--bone)', 50, DK), 1.5, .6);
+    var F = A.solid(G, A.ell(cx, cy, 68, 66), mx('var(--fat)', 70, DK), { ao: 10, aoo: .5, rim: 0, sw: 1.2 }); s = ''; for (i = 0; i < 70; i++) { e = e * 16807 % 2147483647; a = e % 628 / 100; s += 'M' + (cx + Math.cos(a) * 62 - 3).toFixed(1) + ',' + (cy + Math.sin(a) * 60).toFixed(1) + 'a3,2.6 0 1 0 6,0a3,2.6 0 1 0 -6,0'; } S('path', { d: s, fill: 'var(--fat)', stroke: mx('var(--fat)', 54, DK), 'stroke-width': .6 }, F.inner);
+    if (kind === 'epi') { var ep = 'M' + (cx + 40) + ',' + (cy - 46) + ' C' + (cx + 60) + ',' + (cy - 54) + ' ' + (cx + 88) + ',' + (cy - 44) + ' ' + (cx + 92) + ',' + (cy - 22) + ' C' + (cx + 104) + ',' + (cy - 8) + ' ' + (cx + 102) + ',' + (cy + 14) + ' ' + (cx + 90) + ',' + (cy + 24) + ' C' + (cx + 86) + ',' + (cy + 44) + ' ' + (cx + 60) + ',' + (cy + 54) + ' ' + (cx + 40) + ',' + (cy + 46) + ' C' + (cx + 34) + ',' + (cy + 16) + ' ' + (cx + 34) + ',' + (cy - 16) + ' ' + (cx + 40) + ',' + (cy - 46) + ' Z'; }
+    var rx = kind === 'epi' ? 49 : 57, D = A.solid(G, A.ell(cx + (kind === 'epi' ? -7 : 0), cy, rx, 55), 'var(--csf)', { ao: 12, aoo: .4, rim: 0, sw: 3.4, edge: 'var(--dura)' });
+    if (ep) { var E = A.solid(G, ep, TU, { ao: 14, aoo: .55, rim: 2.4, sw: 1.4 }); A.line(E.inner, 'M' + (cx + 46) + ',' + (cy - 26) + ' q14,-12 26,0 q12,-8 18,6 M' + (cx + 44) + ',' + (cy + 4) + ' q16,-10 26,2 q14,-6 22,8 M' + (cx + 48) + ',' + (cy + 30) + ' q12,-10 24,-2', mx(TU, 54, DK), 1.6, .6); }
+    plCordAx(G, cx + dx, cy, kind === 'in' ? 45 : 35, kind === 'in' ? 36 : 28);
+    if (kind === 'in') { var M = A.solid(G, 'M' + (cx - 19) + ',' + (cy - 2) + ' C' + (cx - 20) + ',' + (cy - 13) + ' ' + (cx - 8) + ',' + (cy - 17) + ' ' + (cx + 2) + ',' + (cy - 14) + ' C' + (cx + 14) + ',' + (cy - 17) + ' ' + (cx + 21) + ',' + (cy - 6) + ' ' + (cx + 18) + ',' + (cy + 3) + ' C' + (cx + 19) + ',' + (cy + 13) + ' ' + (cx + 6) + ',' + (cy + 17) + ' ' + (cx - 3) + ',' + (cy + 14) + ' C' + (cx - 13) + ',' + (cy + 16) + ' ' + (cx - 19) + ',' + (cy + 8) + ' ' + (cx - 19) + ',' + (cy - 2) + ' Z', TU, { ao: 8, aoo: .5, rim: 1.4, sw: 1 }); A.line(M.inner, 'M' + (cx - 12) + ',' + (cy - 4) + ' q6,-6 12,0 q6,-4 10,3 M' + (cx - 10) + ',' + (cy + 6) + ' q8,-5 16,1', mx(TU, 54, DK), 1.3, .6); }
+    if (kind === 'ex') { var X = A.solid(G, 'M' + (cx + 22) + ',' + (cy - 8) + ' C' + (cx + 22) + ',' + (cy - 24) + ' ' + (cx + 34) + ',' + (cy - 30) + ' ' + (cx + 43) + ',' + (cy - 25) + ' C' + (cx + 53) + ',' + (cy - 18) + ' ' + (cx + 54) + ',' + (cy + 2) + ' ' + (cx + 46) + ',' + (cy + 11) + ' C' + (cx + 36) + ',' + (cy + 19) + ' ' + (cx + 22) + ',' + (cy + 10) + ' ' + (cx + 22) + ',' + (cy - 8) + ' Z', TU, { ao: 9, aoo: .5, rim: 2.4, sw: 1.8, edge: mx(TU, 60, '#fff') }); A.line(X.inner, 'M' + (cx + 28) + ',' + (cy - 14) + ' q8,-6 16,0 M' + (cx + 27) + ',' + (cy - 3) + ' q10,-6 20,1', mx(TU, 54, DK), 1.3, .5); }
+    return G;
+  }
+  /* ---------- 椎管造影（正位片）：椎体影、造影剂柱、肿瘤造成的缺损 ---------- */
+  function plMyelo(g, x, kind) {
+    var A = window.Atlas, mx = A.mx, G = S('g', { class: 'flat' }, g), id = 'my' + kind, i, CO = '#e6edf1', TU = '#c98f5f'; S('rect', { x: x - 44, y: 106, width: 88, height: 200, rx: 3 }, S('clipPath', { id: id }, G)); S('rect', { x: x - 44, y: 106, width: 88, height: 200, rx: 3, fill: '#0b0e11' }, G); var I = S('g', { 'clip-path': 'url(#' + id + ')' }, G);
+    for (i = 0; i < 4; i++) { var y = 98 + i * 54; S('path', { d: 'M' + (x - 38) + ',' + y + ' Q' + x + ',' + (y + 5) + ' ' + (x + 38) + ',' + y + ' Q' + (x + 33) + ',' + (y + 22) + ' ' + (x + 38) + ',' + (y + 45) + ' Q' + x + ',' + (y + 40) + ' ' + (x - 38) + ',' + (y + 45) + ' Q' + (x - 33) + ',' + (y + 22) + ' ' + (x - 38) + ',' + y + ' Z', fill: '#69737b', 'fill-opacity': .55, stroke: '#9aa4ab', 'stroke-width': 1.4, 'stroke-opacity': .6, filter: A.blur(.8) }, I); S('ellipse', { cx: x, cy: y + 26, rx: 4, ry: 7, fill: '#aab3b9', 'fill-opacity': .4, filter: A.blur(1.2) }, I); }
+    function col(d) { S('path', { d: d, fill: CO, 'fill-opacity': .32, filter: A.blur(3.4) }, I); S('path', { d: d, fill: CO, 'fill-opacity': .94, filter: A.blur(.7) }, I); }
+    if (kind === 'in') { col('M' + (x - 24) + ',100 H' + (x - 12) + ' V164 C' + (x - 25) + ',184 ' + (x - 25) + ',226 ' + (x - 12) + ',246 V312 H' + (x - 24) + ' V246 C' + (x - 31) + ',226 ' + (x - 31) + ',184 ' + (x - 24) + ',164 Z'); col('M' + (x + 24) + ',100 H' + (x + 12) + ' V164 C' + (x + 25) + ',184 ' + (x + 25) + ',226 ' + (x + 12) + ',246 V312 H' + (x + 24) + ' V246 C' + (x + 31) + ',226 ' + (x + 31) + ',184 ' + (x + 24) + ',164 Z'); S('ellipse', { cx: x, cy: 205, rx: 13, ry: 30, fill: TU, 'fill-opacity': .8, filter: A.blur(1.6) }, I); }
+    if (kind === 'ex') { col('M' + (x - 24) + ',312 V214 C' + (x - 24) + ',196 ' + (x - 20) + ',190 ' + (x - 16) + ',188 C' + (x - 15) + ',212 ' + (x + 15) + ',212 ' + (x + 16) + ',188 C' + (x + 20) + ',190 ' + (x + 24) + ',196 ' + (x + 24) + ',214 V312 Z'); A.solid(I, A.ell(x, 181, 15.500, 22), TU, { ao: 9, aoo: .5, rim: 2, sw: 1.2 }); }
+    if (kind === 'epi') { col('M' + (x - 24) + ',312 V208 L' + (x - 19) + ',196 L' + (x - 14) + ',209 L' + (x - 9) + ',193 L' + (x - 4) + ',208 L' + (x + 1) + ',195 L' + (x + 6) + ',210 L' + (x + 12) + ',194 L' + (x + 17) + ',207 L' + (x + 24) + ',197 V312 Z'); S('path', { d: 'M' + (x - 34) + ',128 C' + (x - 10) + ',120 ' + (x + 14) + ',126 ' + (x + 36) + ',134 C' + (x + 40) + ',160 ' + (x + 30) + ',186 ' + (x + 14) + ',188 C' + (x - 6) + ',192 ' + (x - 28) + ',186 ' + (x - 34) + ',170 Z', fill: TU, 'fill-opacity': .62, filter: A.blur(3) }, I); }
+    S('rect', { x: x - 44, y: 106, width: 88, height: 200, rx: 3, fill: 'none', stroke: 'var(--line)' }, G); return G;
+  }
   function rSVM() {
     var g = L.root;
     title('脊髓血管畸形与三种间歇性跛行');
     panel(20, 48, 440, 484, '硬脊膜动静脉瘘（最常见的脊髓血管畸形）', VEIN);
     var cd = S('g', null, g);
-    S('rect', { x: 80, y: 96, width: 300, height: 410, rx: 20, fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.4, 'stroke-dasharray': '6 4' }, cd);
+    plCordPost(cd);
     lbl(cd, 92, 520, '硬脊膜', MUT, 'start', 11.5, 600);
-    var cord = S('rect', { x: 170, y: 104, width: 120, height: 394, rx: 50, fill: 'var(--tis)', stroke: 'var(--edge)', 'stroke-width': 1.4 }, cd);
-    var ed = S('rect', { x: 170, y: 104, width: 120, height: 394, rx: 50, fill: LES, opacity: 0 }, g);
+        var ed = S('rect', { x: 184, y: 120, width: 92, height: 372, rx: 40, fill: LES, opacity: 0, filter: window.Atlas.blur(11) }, g);
     var vv = S('g', { opacity: 0 }, g);
     var d = 'M200,120';
     for (var i = 0; i < 14; i++) d += ' q' + (i % 2 ? 18 : -18) + ',14 ' + (i % 2 ? 4 : -4) + ',27';
-    S('path', { d: d, fill: 'none', stroke: VEIN, 'stroke-width': 5, 'stroke-linecap': 'round' }, vv);
-    S('path', { d: d.replace('M200,120', 'M258,140'), fill: 'none', stroke: VEIN, 'stroke-width': 4, 'stroke-linecap': 'round', transform: 'translate(0,0)' }, vv);
-    S('path', { d: 'M380,330 L330,330 C310,330 300,320 290,316', fill: 'none', stroke: NERVE, 'stroke-width': 4 }, cd);
-    S('circle', { cx: 338, cy: 330, r: 8, fill: '#d24c44', stroke: '#8f2a24' }, g);
-    lbl(g, 392, 322, '瘘口', 'var(--lesion)', 'start', 12.5);
-    lbl(g, 440, 340, '（神经根袖处）', MUT, 'end', 11.5, 600);
-    lbl(g, 92, 132, '髓周静脉', VEIN, 'start', 12);
-    lbl(g, 92, 150, '扩张迂曲', VEIN, 'start', 12);
+    var AV = window.Atlas; AV.tube(vv, d.replace('M200,120', 'M254,96').replace(/ q-?18,14 -?4,27/g, function (q) { return q.replace('18', '13'); }), 6, VEIN, { cap: 'round' }); AV.tube(vv, 'M216,176 C228,184 240,176 252,190 M212,262 C226,254 240,268 254,258 M214,372 C228,380 240,366 252,376', 4, VEIN, { cap: 'round' }); AV.tube(vv, d.replace('M200,120', 'M208,98'), 10, VEIN, { cap: 'round' });
+    plFistula(g, VEIN);
+    lbl(g, 404, 326, '瘘口', 'var(--lesion)', 'start', 12.5);
+    lbl(g, 456, 343, '（神经根袖处）', MUT, 'end', 11.5, 600).setAttribute('class', 'halo');
+    lbl(g, 94, 132, '髓周静脉', VEIN, 'start', 12).setAttribute('class', 'halo');
+    lbl(g, 94, 150, '扩张迂曲', VEIN, 'start', 12).setAttribute('class', 'halo');
     var nt = G(g);
     Sh.block(nt, 230, 470, '静脉高压 → 脊髓水肿、缺血', { size: 13, width: 104, lh: 18, attrs: { 'text-anchor': 'middle', fill: 'var(--lesion)', 'font-weight': 700, class: 'halo' } });
     panel(476, 48, 464, 222, '硬脊膜动静脉瘘要点（教材 p331–332）', VEIN);
@@ -420,7 +459,7 @@
     seq.tick = function (t) {
       var e = Sh.ease(Math.min(1, t / 1200));
       vv.setAttribute('opacity', e.toFixed(2));
-      ed.setAttribute('opacity', (.2 * Sh.ease(Math.min(1, Math.max(0, (t - 1000) / 1200)))).toFixed(2));
+      ed.setAttribute('opacity', (.62 * Sh.ease(Math.min(1, Math.max(0, (t - 1000) / 1200)))).toFixed(2));
       if (t > 1800 && !nt.__on) { nt.__on = 1; Sh.fade(nt, 1, 400); }
       seqIn(cols, t, 1200, 350);
     };
@@ -470,19 +509,11 @@
       lbl(gg, x + 16, 74, d[0], d[1], 'start', 16);
       lbl(gg, x + 284, 74, d[2], MUT, 'end', 12, 600);
       var cx = x + 92, cy = 196;
-      S('circle', { cx: cx, cy: cy, r: 70, fill: 'none', stroke: 'var(--edge)', 'stroke-width': 4, opacity: .5 }, gg);
-      S('circle', { cx: cx, cy: cy, r: 58, fill: 'var(--csf)', opacity: .6, stroke: 'var(--csf-edge)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' }, gg);
-      var dx = d[3] === 'ex' ? -14 : d[3] === 'epi' ? -10 : 0;
-      S('ellipse', { cx: cx + dx, cy: cy, rx: d[3] === 'in' ? 44 : 36, ry: d[3] === 'in' ? 34 : 28, fill: 'var(--wm)', stroke: 'var(--edge)', 'stroke-width': 1.4 }, gg);
-      if (d[3] === 'in') S('ellipse', { cx: cx, cy: cy, rx: 18, ry: 14, fill: '#c98f5f', stroke: '#8a5a32' }, gg);
-      if (d[3] === 'ex') S('ellipse', { cx: cx + 36, cy: cy - 6, rx: 15, ry: 19, fill: '#c98f5f', stroke: '#8a5a32' }, gg);
-      if (d[3] === 'epi') S('path', { d: 'M' + (cx + 66) + ',' + (cy - 40) + ' C' + (cx + 104) + ',' + (cy - 26) + ' ' + (cx + 106) + ',' + (cy + 26) + ' ' + (cx + 66) + ',' + (cy + 40) + ' C' + (cx + 76) + ',' + (cy + 16) + ' ' + (cx + 76) + ',' + (cy - 16) + ' ' + (cx + 66) + ',' + (cy - 40) + ' Z', fill: '#c98f5f', stroke: '#8a5a32' }, gg);
+      plSpineAx(gg, cx, cy, d[3]);
       lbl(gg, cx, cy + 92, '横断面', MUT, 'middle', 11.5, 600);
       var mx = x + 226, top = 100, bot = 300;
       lbl(gg, mx, 96, '造影', MUT, 'middle', 11.5, 600);
-      if (d[3] === 'in') S('path', { d: 'M' + (mx - 18) + ',' + (top + 8) + ' L' + (mx - 18) + ',170 C' + (mx - 34) + ',190 ' + (mx - 34) + ',220 ' + (mx - 18) + ',240 L' + (mx - 18) + ',' + bot + ' M' + (mx + 18) + ',' + (top + 8) + ' L' + (mx + 18) + ',170 C' + (mx + 34) + ',190 ' + (mx + 34) + ',220 ' + (mx + 18) + ',240 L' + (mx + 18) + ',' + bot, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.4 }, gg);
-      if (d[3] === 'ex') { S('path', { d: 'M' + (mx - 24) + ',' + bot + ' L' + (mx - 24) + ',210 C' + (mx - 24) + ',180 ' + (mx + 24) + ',180 ' + (mx + 24) + ',210 L' + (mx + 24) + ',' + bot + ' Z', fill: '#9fb7c9', stroke: 'var(--ink)', 'stroke-width': 1.6 }, gg); S('ellipse', { cx: mx, cy: 182, rx: 16, ry: 22, fill: '#c98f5f', stroke: '#8a5a32' }, gg); }
-      if (d[3] === 'epi') S('path', { d: 'M' + (mx - 24) + ',' + bot + ' L' + (mx - 24) + ',206 L' + (mx - 14) + ',194 L' + (mx - 6) + ',206 L' + (mx + 4) + ',192 L' + (mx + 12) + ',206 L' + (mx + 24) + ',194 L' + (mx + 24) + ',' + bot + ' Z', fill: '#9fb7c9', stroke: 'var(--ink)', 'stroke-width': 1.6 }, gg);
+      plMyelo(gg, mx, d[3]);
       lbl(gg, mx, 322, d[4], d[1], 'middle', 14);
       els.push(gg);
     });

@@ -173,7 +173,7 @@
     window.Atlas.footCavus(sp);
     S('path', { d: 'M486,228 C500,206 530,204 556,224', fill: 'none', stroke: 'var(--stt)', 'stroke-width': 2, 'stroke-dasharray': '3 2' }, sp);
     label(sp, 520, 248, '弓形足', 'var(--stt)', 'middle', 12);
-    S('path', { d: 'M574,104 C566,92 548,94 548,110 C548,126 574,140 574,140 C574,140 600,126 600,110 C600,94 582,92 574,104 Z', fill: '#d9534a' }, sp);
+    window.Atlas.icon(sp, 574, 116, 'heart', 46);
     label(sp, 574, 160, '心肌病', 'var(--lesion)', 'middle', 12);
     els.push(sp);
     bullets(g, 346, 290, ['常染色体隐性，FXN 基因 GAA 重复', '儿童或青少年起病，进行性共济失调', '腱反射消失 + Babinski 征阳性，深感觉障碍', '弓形足、脊柱侧弯、肥厚型心肌病、糖尿病'], 270, 13);
@@ -409,8 +409,17 @@
   }
 
   /* ---------- 睡眠障碍 ---------- */
-  function bed(g, x, y) { S('rect', { x: x, y: y, width: 130, height: 12, rx: 4, fill: 'var(--tis2)', stroke: 'var(--edge)' }, g); S('rect', { x: x, y: y - 22, width: 8, height: 46, fill: 'var(--edge)' }, g); S('rect', { x: x + 4, y: y - 10, width: 30, height: 10, rx: 4, fill: 'var(--pan)', stroke: 'var(--line)' }, g); }
-  function lyer(g, x, y) { S('circle', { cx: x + 22, cy: y - 18, r: 11, class: 'skinF' }, g); S('rect', { x: x + 34, y: y - 26, width: 86, height: 18, rx: 9, fill: '#6b8fb8' }, g); }
+  /* ---------- 床和睡着的人（侧面，头在左）。y 是床面；返回可以摆姿势的人 ---------- */
+  function plBed(g, x, y) {
+    var A = window.Atlas, G = S('g', { class: 'flat' }, g), W = '#80603f'; [[x + 3, 0], [x + 119, 0]].forEach(function (l) { A.solid(G, 'M' + l[0] + ',' + (y + 14) + ' h7 v17 h-7 Z', W, { ao: 3, rim: .8, sw: .7 }); });
+    A.solid(G, 'M' + (x - 6) + ',' + (y + 22) + ' V' + (y - 26) + ' q0,-5 5,-5 q5,0 5,5 V' + (y + 22) + ' Z', W, { ao: 4, rim: 1, sw: .8 }); A.solid(G, 'M' + (x - 2) + ',' + (y + 12) + ' h134 v8 h-134 Z', W, { ao: 4, rim: 1, sw: .8 });
+    A.solid(G, 'M' + (x + 2) + ',' + (y + 3) + ' q0,-5 5,-5 H' + (x + 126) + ' q5,0 5,5 V' + (y + 13) + ' H' + (x + 2) + ' Z', '#c6ced6', { ao: 5, aoo: .4, rim: 1.2, sw: .8 }); A.solid(G, 'M' + (x + 5) + ',' + y + ' C' + (x + 2) + ',' + (y - 10) + ' ' + (x + 9) + ',' + (y - 13) + ' ' + (x + 21) + ',' + (y - 11) + ' C' + (x + 34) + ',' + (y - 13) + ' ' + (x + 40) + ',' + (y - 8) + ' ' + (x + 36) + ',' + y + ' Z', '#e9edf1', { ao: 4, aoo: .35, rim: 1, sw: .7 }); return G;
+  }
+  function plShut(head) { var c = head.querySelectorAll('circle')[1]; if (c) c.setAttribute('opacity', 0); S('path', { d: 'M5,-1 q4,2.6 8,.4', fill: 'none', stroke: '#2a1a12', 'stroke-width': 1.7, 'stroke-linecap': 'round' }, head); }
+  function plLie(g, x, y, shut) { var L = window.Walker.lying(S('g', null, g), x + 70, y - 1, .35, { nose: 1 }); if (shut) plShut(L.man.head); L.pose({ lean: 3, head: 7, F: { h: 3, k: 5, a: 0 }, B: { h: -1, k: 3, a: 0 }, aF: { s: 6, e: 12 }, aB: { s: -6, e: 6 } }); return L; }
+  function plCover(g, x, y) { var A = window.Atlas, q = A.solid(S('g', { class: 'flat' }, g), 'M' + (x + 52) + ',' + (y + 4) + ' C' + (x + 50) + ',' + (y - 12) + ' ' + (x + 60) + ',' + (y - 17) + ' ' + (x + 74) + ',' + (y - 16) + ' C' + (x + 94) + ',' + (y - 14) + ' ' + (x + 108) + ',' + (y - 11) + ' ' + (x + 120) + ',' + (y - 15) + ' C' + (x + 130) + ',' + (y - 16) + ' ' + (x + 133) + ',' + (y - 6) + ' ' + (x + 131) + ',' + (y + 6) + ' Z', '#7f9cba', { ao: 6, aoo: .45, rim: 1.4, sw: .9 }); A.line(q.inner, 'M' + (x + 64) + ',' + (y - 15) + ' q-3,10 1,19 M' + (x + 84) + ',' + (y - 14) + ' q-4,9 0,18 M' + (x + 104) + ',' + (y - 12) + ' q-3,8 1,16', A.mx('#7f9cba', 58, A.DK), 1, .6); return q; }
+  function bed(g, x, y) { plBed(g, x, y); }
+  function lyer(g, x, y, open) { var L = plLie(g, x, y, !open); plCover(g, x, y); return L; }
   function rSleep() {
     var g = L.root, els = [];
     title('睡眠障碍：发作性睡病四联征、RBD、不宁腿综合征');
@@ -422,14 +431,14 @@
       S('rect', { x: tl[0], y: tl[1], width: 204, height: 150, rx: 10, fill: 'var(--pan)', stroke: 'var(--line)' }, G);
       label(G, tl[0] + 12, tl[1] + 22, tl[2], 'var(--cn)', 'start', 13);
       var cx = tl[0] + 102, cy = tl[1] + 92;
-      if (i === 0) { S('path', { d: 'M' + (cx - 70) + ',' + (cy + 30) + ' L' + (cx + 70) + ',' + (cy + 30), stroke: 'var(--edge)', 'stroke-width': 4 }, G); S('ellipse', { cx: cx - 10, cy: cy + 18, rx: 36, ry: 10, fill: '#6b8fb8' }, G); S('circle', { cx: cx - 18, cy: cy + 2, r: 13, class: 'skinF' }, G); anim.z = T(G, cx + 30, cy - 16, 'Z z z', { 'font-size': 18, 'font-weight': 700, fill: 'var(--cn)' }); }
-      if (i === 1) { anim.fig = S('g', null, G); var F = anim.fig; S('circle', { cx: 0, cy: -46, r: 11, class: 'skinF' }, F); S('path', { d: 'M-5,-42 Q0,-36 5,-42', fill: 'none', stroke: '#a0504a', 'stroke-width': 2 }, F); S('path', { d: 'M0,-35 L0,0 M0,-26 L-16,-10 M0,-26 L16,-10', class: 'ico', stroke: '#6b8fb8' }, F); anim.legs = S('path', { class: 'ico', stroke: '#6b8fb8' }, F); anim.fx = cx; anim.fy = cy + 30; T(G, cx + 40, cy - 30, '哈哈', { 'font-size': 14, 'font-weight': 700, fill: 'var(--sym)' }); }
-      if (i === 2) { bed(G, cx - 66, cy + 22); lyer(G, cx - 66, cy + 22); S('circle', { cx: cx - 41, cy: cy + 1, r: 2.2, fill: '#222' }, G); S('rect', { x: cx + 40, y: cy - 34, width: 22, height: 18, rx: 3, fill: 'var(--sym)' }, G); S('path', { d: 'M' + (cx + 44) + ',' + (cy - 34) + ' C' + (cx + 44) + ',' + (cy - 48) + ' ' + (cx + 58) + ',' + (cy - 48) + ' ' + (cx + 58) + ',' + (cy - 34), fill: 'none', stroke: 'var(--sym)', 'stroke-width': 3 }, G); T(G, cx - 66, cy - 40, '醒了却动不了', { 'font-size': 12, class: 't-mut' }); }
+      if (i === 0) { var by = tl[1] + 143, bx = cx - 16, sc = .41, ch = S('g', { class: 'flat' }, G), A0 = window.Atlas, m0 = window.Walker.side(S('g', null, G), bx, by, sc, { nose: 1 }); m0({ lean: 13, head: 44, F: { h: 88, k: 92, a: 0 }, B: { h: 80, k: 80, a: 0 }, aF: { s: 28, e: 46 }, aB: { s: 20, e: 58 } }); plShut(m0.head); var hx = bx + m0.loc.hip[0] * sc, sy = by + m0.loc.hip[1] * sc + 7; A0.tube(ch, 'M' + (hx - 13) + ',' + (sy + 2) + ' L' + (hx - 21) + ',' + (sy - 50), 5, '#80603f', { cap: 'round' }); A0.tube(ch, 'M' + (hx - 11) + ',' + sy + ' L' + (hx - 14) + ',' + by, 4.4, '#80603f', { cap: 'round' }); A0.tube(ch, 'M' + (hx + 22) + ',' + sy + ' L' + (hx + 24) + ',' + by, 4.4, '#80603f', { cap: 'round' }); A0.tube(ch, 'M' + (hx - 14) + ',' + sy + ' H' + (hx + 26), 6, '#8d6b47', { cap: 'round' }); anim.z = T(G, cx + 30, cy - 16, 'Z z z', { 'font-size': 18, 'font-weight': 700, fill: 'var(--cn)' }); }
+      if (i === 1) { anim.m1 = window.Walker.side(S('g', null, G), cx - 12, tl[1] + 144, .32, { nose: 1 }); T(G, cx + 40, cy - 30, '哈哈', { 'font-size': 14, 'font-weight': 700, fill: 'var(--sym)' }); }
+      if (i === 2) { bed(G, cx - 66, cy + 22); lyer(G, cx - 66, cy + 22, 1); window.Atlas.solid(G, 'M' + (cx + 40) + ',' + (cy - 31) + ' q0,-3 3,-3 h16 q3,0 3,3 v13 q0,3 -3,3 h-16 q-3,0 -3,-3 Z', '#d9a93c', { ao: 5, aoo: .45, rim: 1.4, sw: .9 }); S('path', { d: 'M' + (cx + 51) + ',' + (cy - 28) + ' v5', stroke: '#4a3410', 'stroke-width': 3, 'stroke-linecap': 'round' }, G); S('path', { d: 'M' + (cx + 44) + ',' + (cy - 34) + ' C' + (cx + 44) + ',' + (cy - 48) + ' ' + (cx + 58) + ',' + (cy - 48) + ' ' + (cx + 58) + ',' + (cy - 34), fill: 'none', stroke: 'var(--sym)', 'stroke-width': 3 }, G); T(G, cx - 66, cy - 40, '醒了却动不了', { 'font-size': 12, class: 't-mut' }); }
       if (i === 3) { bed(G, cx - 66, cy + 22); lyer(G, cx - 66, cy + 22); anim.gh = S('path', { d: 'M' + (cx + 20) + ',' + (cy - 8) + ' C' + (cx + 20) + ',' + (cy - 44) + ' ' + (cx + 60) + ',' + (cy - 44) + ' ' + (cx + 60) + ',' + (cy - 8) + ' L' + (cx + 54) + ',' + (cy - 14) + ' L' + (cx + 47) + ',' + (cy - 6) + ' L' + (cx + 40) + ',' + (cy - 14) + ' L' + (cx + 33) + ',' + (cy - 6) + ' L' + (cx + 26) + ',' + (cy - 14) + ' Z', fill: '#d6dcea', stroke: '#8a94b0' }, G); T(G, cx - 66, cy - 40, '似梦非梦的鲜明幻觉', { 'font-size': 12, class: 't-mut' }); }
     });
     bullets(g, 36, 420, ['下丘脑食欲素（orexin）神经元缺失', '猝倒：大笑、激动时突然肌张力丧失，意识清楚', '治疗：首选替洛利生；莫达非尼改善嗜睡；抗抑郁药、羟丁酸钠治猝倒'], 418, 13);
     panel(490, 48, 450, 238, '快速眼动期睡眠行为障碍（RBD）', 'var(--sym)');
-    var RB = S('g', null, g); bed(RB, 510, 196); S('circle', { cx: 532, cy: 178, r: 11, class: 'skinF' }, RB); S('rect', { x: 544, y: 170, width: 60, height: 18, rx: 9, fill: '#6b8fb8' }, RB);
+    var RB = S('g', null, g); bed(RB, 510, 196); var RM = plLie(RB, 510, 196, 1);
     var kick = S('path', { class: 'ico', stroke: '#6b8fb8', 'stroke-width': 9 }, RB), punch = S('path', { class: 'ico', stroke: '#6b8fb8', 'stroke-width': 7 }, RB);
     S('path', { d: 'M560,118 C548,118 544,104 556,100 C556,88 576,86 580,96 C592,90 604,100 598,110 C606,118 596,128 586,124 C580,132 564,130 560,118 Z', fill: 'var(--pan)', stroke: 'var(--line)' }, RB);
     T(RB, 576, 116, '梦境', { 'font-size': 12, 'text-anchor': 'middle', class: 't-b' });
@@ -437,7 +446,7 @@
     panel(490, 296, 450, 236, '不宁腿综合征（RLS）', 'var(--stt)');
     var RL = S('g', null, g);
     S('path', { d: 'M520,356 C524,350 532,348 536,354 C534,346 540,340 546,344 C540,352 538,360 528,362 C524,362 520,360 520,356 Z', fill: '#e8c66a' }, RL);
-    bed(RL, 510, 446); S('circle', { cx: 532, cy: 428, r: 11, class: 'skinF' }, RL); S('path', { d: 'M527,427 h4 M534,427 h4', stroke: '#2a1c12', 'stroke-width': 1.8 }, RL); S('rect', { x: 544, y: 420, width: 46, height: 18, rx: 9, fill: '#6b8fb8' }, RL);
+    bed(RL, 510, 446); var LM = plLie(RL, 510, 446, 0);
     var rlA = S('path', { class: 'ico', stroke: 'var(--skin-edge)', 'stroke-width': 9 }, RL), rlB = S('path', { class: 'ico', stroke: 'var(--skin2)' }, RL); rlA.style.strokeWidth = rlB.style.strokeWidth = '9px'; kick.style.strokeWidth = '9px'; punch.style.strokeWidth = '7px';
     var crawl = [0, 1, 2, 3].map(function (i) { return S('path', { d: 'M' + (592 + i * 16) + ',398 q3,-5 6,0 q3,5 6,0', fill: 'none', stroke: 'var(--lesion)', 'stroke-width': 2 }, RL); });
     T(RL, 596, 494, '夜间、静息时出现', { 'font-size': 12, 'text-anchor': 'middle', class: 't-mut' });
@@ -445,12 +454,11 @@
     seq.tick = function (t) {
       seqIn(els, t, 200, 450);
       if (anim.z) anim.z.setAttribute('opacity', (0.4 + 0.6 * Math.abs(Math.sin(t / 700))).toFixed(2));
-      if (anim.fig) { var c = ease(((t % 3200) - 1000) / 500) * (1 - ease(((t % 3200) - 2400) / 600)), dy = c * 22; anim.fig.setAttribute('transform', 'translate(' + anim.fx + ',' + (anim.fy - 20 + dy).toFixed(1) + ')'); anim.legs.setAttribute('d', 'M0,0 L' + (-10 - c * 8).toFixed(1) + ',' + (18 - c * 10).toFixed(1) + ' L' + (-8 + c * 6).toFixed(1) + ',' + (34 - c * 22).toFixed(1) + ' M0,0 L' + (10 + c * 8).toFixed(1) + ',' + (18 - c * 10).toFixed(1) + ' L' + (8 - c * 6).toFixed(1) + ',' + (34 - c * 22).toFixed(1)); }
+      if (anim.m1) { var c = ease(((t % 3200) - 1000) / 500) * (1 - ease(((t % 3200) - 2400) / 600)), d1 = 1 - c; anim.m1({ lean: 27 * c - 4 * d1, head: 42 * c - 9 * d1, F: { h: 70 * c + 3 * d1, k: 126 * c + 4 * d1, a: 0 }, B: { h: 36 * c - 3 * d1, k: 106 * c + 2 * d1, a: 0 }, aF: { s: 12 * c + 34 * d1, e: 6 * c + 78 * d1 }, aB: { s: 4 * c + 16 * d1, e: 4 * c + 66 * d1 } }); }
       if (anim.gh) anim.gh.setAttribute('opacity', (0.25 + 0.75 * Math.abs(Math.sin(t / 900))).toFixed(2));
       var k = Math.abs(Math.sin(t / 260));
-      kick.setAttribute('d', 'M600,182 L' + (622 + k * 10).toFixed(1) + ',' + (178 - k * 26).toFixed(1));
-      punch.setAttribute('d', 'M560,176 L' + (566 + k * 6).toFixed(1) + ',' + (152 - k * 12).toFixed(1));
-      var w1 = Math.sin(t / 420), w2 = Math.sin(t / 420 + 2.2); rlA.setAttribute('d', 'M586,430 L' + (608 + w1 * 3).toFixed(1) + ',' + (416 - w1 * 7).toFixed(1) + ' L' + (632 + w1 * 6).toFixed(1) + ',436'); rlB.setAttribute('d', 'M586,432 L' + (610 + w2 * 3).toFixed(1) + ',' + (418 - w2 * 7).toFixed(1) + ' L' + (634 + w2 * 6).toFixed(1) + ',437');
+      RM.pose({ lean: 5, head: 8 + 4 * k, F: { h: 16 + 46 * k, k: 18 + 34 * k, a: 0 }, B: { h: 8 + 22 * (1 - k), k: 14 + 30 * (1 - k), a: 0 }, aF: { s: 58 + 44 * k, e: 26 - 14 * k }, aB: { s: 40 + 40 * (1 - k), e: 60 - 30 * (1 - k) } });
+      var w1 = Math.sin(t / 420), w2 = Math.sin(t / 420 + 2.2); LM.pose({ lean: 3, head: 9, F: { h: 40 + 9 * w1, k: 74 + 14 * w1, a: 0 }, B: { h: 47 + 9 * w2, k: 84 + 14 * w2, a: 0 }, aF: { s: 8, e: 14 }, aB: { s: -6, e: 8 } });
       crawl.forEach(function (p, i) { p.setAttribute('transform', 'translate(0,' + (Math.sin(t / 200 + i) * 3).toFixed(1) + ')'); });
     };
   }

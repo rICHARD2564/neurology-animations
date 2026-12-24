@@ -90,12 +90,18 @@
     { name: '面神经管内 · 镫骨肌神经以上', at: [1, .5], f: [1, 1, 1, 0, 0], note: '再加听觉过敏' },
     { name: '膝状神经节', at: [0, 1], f: [1, 1, 1, 1, 1], note: '再加泪液减少、耳后剧痛、鼓膜和外耳道疱疹 = 亨特综合征' }
   ];
+  /* ---------- 面神经走行的底图：脑桥断面、岩骨和面神经管 ---------- */
+  function plPetrous(g) {
+    var A = window.Atlas, mx = A.mx, DK = A.DK, G = S('g', { class: 'flat' }, g), i, s = '', e = 3, B = A.solid(S('g', { opacity: .8 }, G), 'M178,150 C200,120 262,112 318,122 C372,112 442,124 486,150 C524,172 536,214 530,262 C528,300 518,336 500,352 C486,364 456,362 442,348 C430,326 424,292 404,268 C366,236 262,236 206,216 C176,204 166,174 178,150 Z', mx('var(--bone)', 88, DK), { ao: 22, aoo: .42, rim: 2.6, sw: 1.4 });
+    for (i = 0; i < 150; i++) { e = e * 16807 % 2147483647; var x = 176 + e % 356; e = e * 16807 % 2147483647; s += 'M' + x + ',' + (118 + e % 240) + 'l' + (3 + e % 4) + ',' + (1 + e % 3) + ' '; } A.line(B.inner, s, mx('var(--bone)', 44, DK), 1.8, .5);
+    A.line(B.inner, 'M134,176 L318,176', mx(DK, 80, 'var(--pan)'), 24, .55); A.line(B.inner, 'M318,176 C370,176 410,182 432,200 C452,216 462,236 466,262 L474,330', mx(DK, 80, 'var(--pan)'), 20, .6); A.line(B.inner, 'M318,176 L318,112 M432,200 L500,146 M466,262 C430,268 408,276 384,292', mx(DK, 80, 'var(--pan)'), 9, .45);
+    var P = A.solid(G, 'M84,106 C58,104 38,122 35,150 C31,178 34,214 48,234 C60,250 108,250 120,234 C134,214 137,178 133,150 C130,122 110,104 84,106 Z', 'var(--wm)', { ao: 18, aoo: .5, rim: 2.8, sw: 1.4 }); s = ''; for (i = 0; i < 6; i++) s += 'M38,' + (196 + i * 8) + ' C62,' + (204 + i * 8) + ' 106,' + (204 + i * 8) + ' 130,' + (196 + i * 8) + ' '; A.line(P.inner, s, mx('var(--wm)', 60, DK), 1.6, .6); A.solid(P.inner, 'M56,104 C66,122 102,122 112,104 Z', 'var(--csf)', { ao: 4, rim: 0, sw: 1, edge: 'var(--csf-edge)' }); A.line(P.inner, 'M84,122 V240', DK, 1, .3); S('ellipse', { cx: 66, cy: 206, rx: 9, ry: 13, fill: mx('var(--gm)', 70, 'var(--wm)'), 'fill-opacity': .7 }, P.inner); S('ellipse', { cx: 102, cy: 206, rx: 9, ry: 13, fill: mx('var(--gm)', 70, 'var(--wm)'), 'fill-opacity': .7 }, P.inner); return G;
+  }
   function rSeg() {
     var g = L.root;
     T(g, 30, 36, '面神经走行（右侧）：在哪一段断，下游的功能就丢', { 'font-size': 17, class: 't-b' });
-    S('rect', { x: 34, y: 112, width: 100, height: 130, rx: 30, class: 'ctx' }, g); T(g, 84, 264, '脑桥', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
-    S('path', { d: 'M318,176 C370,176 410,182 432,200 C452,216 462,236 466,262 L474,326', class: 'canal' }, g);
-    T(g, 500, 262, '面神经管', { 'font-size': 12.5, class: 't-mut' }); T(g, 212, 164, '内耳道', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut' });
+    plPetrous(g); T(g, 84, 264, '脑桥', { 'font-size': 13, 'text-anchor': 'middle', class: 't-mut' });
+    T(g, 538, 262, '面神经管', { 'font-size': 12.5, class: 't-mut halo' }); S('path', { d: 'M534,258 L478,258', stroke: 'var(--mut)', 'stroke-width': 1 }, g); T(g, 222, 154, '内耳道', { 'font-size': 12.5, 'text-anchor': 'middle', class: 't-mut halo' });
     var face = bigFace(g, 812, 186, 1.86, true); face.face('R', 'peri', true);
     var D = ['M108,176 L318,176', 'M318,176 C370,176 410,182 432,200', 'M432,200 C452,216 462,236 466,262', 'M466,262 L474,326', 'M474,326 C500,364 600,366 668,300 C684,284 694,266 704,250'];
     var B = { tear: ['M318,176 L318,112', 0], stap: ['M432,200 L500,146', 1], taste: ['M466,262 C430,268 408,276 384,292', 2] };
@@ -104,8 +110,8 @@
     var fan = [[752, 132], [742, 164], [746, 214], [752, 250], [772, 286]].map(function (q) { return S('path', { d: 'M704,250 Q716,' + (q[1] + 30) + ' ' + q[0] + ',' + q[1], class: 'fan' }, g); });
     var br = {}; Object.keys(B).forEach(function (k) { S('path', { d: B[k][0], class: 'br off' }, g); var p = S('path', { d: B[k][0], class: 'br' }, g); br[k] = { p: p, len: p.getTotalLength(), from: B[k][1] }; });
     S('circle', { cx: 100, cy: 176, r: 15, class: 'nucc' }, g); T(g, 84, 104, '面神经核', { 'font-size': 13, 'text-anchor': 'middle' });
-    S('ellipse', { cx: 318, cy: 176, rx: 17, ry: 13, class: 'gang' }, g); T(g, 318, 210, '膝状神经节', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b' });
-    S('rect', { x: 462, y: 320, width: 26, height: 13, rx: 4, class: 'gang' }, g); T(g, 452, 332, '茎乳孔', { 'font-size': 13, 'text-anchor': 'end', class: 't-b' });
+    S('ellipse', { cx: 318, cy: 176, rx: 17, ry: 13, class: 'gang' }, g); T(g, 318, 210, '膝状神经节', { 'font-size': 13, 'text-anchor': 'middle', class: 't-b halo' });
+    S('rect', { x: 462, y: 320, width: 26, height: 13, rx: 4, class: 'gang' }, g); T(g, 434, 346, '茎乳孔', { 'font-size': 13, 'text-anchor': 'end', class: 't-b halo' });
     var icon = {
       tear: S('path', { d: 'M318,66 C328,82 333,90 333,98 A15,15 0 1 1 303,98 C303,90 308,82 318,66 Z', class: 'tgt' }, g),
       stap: S('path', { d: 'M500,132 a14,16 0 0 1 28,0 l5,14 h-38 z M508,132 a6,8 0 0 1 12,0 v6 h-12 z', class: 'tgt', 'fill-rule': 'evenodd' }, g),
